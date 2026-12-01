@@ -287,7 +287,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}table.
 <div id="ask" class="sheet-bg ask" hidden><div class="sheet sm" role="alertdialog" aria-modal="true" aria-labelledby="askT"><h2 id="askT"></h2><p id="askP" class="mut"></p><div class="acts stack" id="askB"></div></div></div>
 <div id="toast" class="toast" role="status" hidden></div>
 <script src="firebase-config.js"></script>
-<script>window.BM_WEB=true;window.BM_VER='12483fe';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+<script>window.BM_WEB=true;window.BM_VER='0e424ed';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 <script>
 {
 'use strict';
@@ -466,6 +466,10 @@ function snap(weekKeys=[],months=[]){const s={core:clone(S.core),w:{},m:{}};for(
  return()=>{S.core=s.core;saveCore();for(const k in s.w){S.weeks[k]=s.w[k];saveWeek(k)}for(const m in s.m){S.checks[m]=s.m[m];saveMonth(m)}render()}}
 function setCheck(hid,d,v){const m=S.checks[mon(d)];if(!m)return false;m.d[d]=m.d[d]||{};if(v)m.d[d][hid]=v;else delete m.d[d][hid];if(!Object.keys(m.d[d]).length)delete m.d[d];saveMonth(mon(d));return true}
 
+/* the person is typing or choosing on the page itself (not in a sheet): no automatic re-render may wipe that */
+function busyUI(){const m=$('#main');if(!m)return false;const a=document.activeElement;
+ if(a&&m.contains(a)&&a.matches('input,textarea,select'))return true;
+ return $$('textarea,input',m).some(el=>el.type!=='checkbox'&&el.type!=='file'&&el.value!==el.defaultValue)||!!$('#sugs [aria-pressed=true]',m)}
 /* ---------- sheet, ask, toast ---------- */
 let lastFocus=null,askRes=null,toastT=null;
 function sheet(html,focusInput){lastFocus=document.activeElement;const bg=$('#sheet'),sh=$('.sheet',bg);sh.innerHTML=html;bg.hidden=false;sh.scrollTop=0;
@@ -558,7 +562,7 @@ function rToday(){
  for(const id of['tAddB','tAddB2'])if($('#'+id))$('#'+id).onclick=addB;
  if($('#tGoal'))$('#tGoal').onclick=()=>{goTab('goals');openGoal(null)};
  const find=el=>(instances(t)||[]).find(x=>x.kind===el.dataset.k&&x.id===el.dataset.id);
- $$('.arow .chk,.nowc .chk').forEach(b=>b.onclick=()=>{const it=find(b);if(it){setDone(it,!it.done);render()}});
+ $$('.arow .chk,.nowc .chk').forEach(b=>b.onclick=()=>{const it=find(b);if(it){setDone(it,it.half||!it.done);render()}});
  $$('.ain').forEach(b=>b.onclick=()=>{const it=find(b);if(it)openBlock(it)});
  $$('.hab .chk,.hab .flr').forEach(b=>b.onclick=()=>{const v=+b.dataset.v;setCheck(b.dataset.h,t,chk(b.dataset.h,t)===v?0:v);render()});
  $$('[data-eh]').forEach(b=>b.onclick=()=>openHabit(hb(b.dataset.eh)));
@@ -611,7 +615,7 @@ function findInst(el){const l=instances(el.dataset.d);return l&&l.find(x=>x.id==
 const futureLinked=it=>!!it.h&&(it.od||it.d)>tk();
 function bindGrid(){const body=$('.gbody');
  body.addEventListener('click',e=>{if(Date.now()<quiet)return;const ok=e.target.closest('.ok');const b=e.target.closest('.blk');
-  if(ok&&b){const it=findInst(b);if(it){if(futureLinked(it)){toast('لسا ما إجا يومها');return}setDone(it,!it.done);render()}return}
+  if(ok&&b){const it=findInst(b);if(it){if(futureLinked(it)){toast('لسا ما إجا يومها');return}setDone(it,it.half||!it.done);render()}return}
   if(b){const it=findInst(b);if(it)openBlock(it);return}
   const col=e.target.closest('.col');if(!col||!S.weeks[wks(col.dataset.d)])return;const r=col.getBoundingClientRect(),lo=S.core.set.h0*60,hi=S.core.set.h1*60;
   const s=clamp(lo+Math.floor((e.clientY-r.top)/(HH/2))*30,lo,hi-30);openBlock({d:col.dataset.d,s,e:Math.min(s+60,hi)})});
@@ -905,7 +909,9 @@ async function rProg(){
  ${S.core.habits.length?S.core.habits.map(h=>{const st=streak(h);return `<div class="hst"><div class="nm">${esc(h.t)}<small>${st?streakTxt(st):'ما في سلسلة هلأ'}</small></div><div class="cells">${last7.map(d=>{const v=chk(h.id,d);const c=!sched(h,d)?'n':v===1?'f':v===2?'h':'';return `<i class="${c}" title="${esc(dlong(d))}"></i>`}).join('')}</div></div>`}).join('')+'<div class="key"><span><span class="cells"><i class="f"></i></span>كاملة</span><span><span class="cells"><i class="h"></i></span>حد أدنى</span><span><span class="cells"><i></i></span>ما انعملت</span><span><span class="cells"><i class="n"></i></span>مش يومها</span></div>':'<p class="mut">لسا ما في عادات.</p>'}</section>`;
  $$('[data-og]').forEach(b=>b.onclick=()=>openGoalPage(b.dataset.og));
  $$('[data-rw]').forEach(b=>b.onclick=()=>{S.rvw=b.dataset.rw;render()});
- $('#rvf').onsubmit=e=>{e.preventDefault();const f=e.target,w=S.weeks[rw];if(!w)return;w.rv={a:f.a.value.trim(),b:f.b.value.trim(),c:f.c.value.trim(),at:tk()};saveWeek(rw);$('#rvS').textContent='انحفظت'};
+ $('#rvf').onsubmit=async e=>{e.preventDefault();const f=e.target;let w=null;try{w=await ensureWeek(rw)}catch{}
+  if(!w){$('#rvS').textContent='ما قدرت أحفظ، جرّب كمان مرة';return}
+  w.rv={a:f.a.value.trim(),b:f.b.value.trim(),c:f.c.value.trim(),at:tk()};saveWeek(rw);$$('textarea',f).forEach(x=>x.defaultValue=x.value);$('#rvS').textContent='انحفظت'};
  lineChart($('#trend'),ws.map(x=>({l:wkLabel(x.w),a:x.c.pct,b:x.s.pct})),[{k:'a',c:'var(--s1)',n:'التقويم'},{k:'b',c:'var(--s2)',n:'السيستيم'}])}
 /* weekly percentages, newest week on the left (time reads right to left) */
 function lineChart(box,data,series){const svg=$('svg',box),tip=$('.tip',box),multi=series.length>1;let ro;
@@ -974,6 +980,7 @@ async function importBackup(file){let j=null;try{j=JSON.parse(await file.text())
  const docs=j&&j.docs&&typeof j.docs==='object'?Object.entries(j.docs).filter(([p,d])=>/^bm\/(core|w-\d{4}-\d\d-\d\d|c-\d{4}-\d\d)$/.test(p)&&d&&typeof d==='object'&&!Array.isArray(d)):[];
  if(!docs.some(([p])=>p==='bm/core'))return toast('هاد الملف مش نسخة من Beast Mode');
  const c=await ask('ترجّع من النسخة؟',`رح ينكتب ${docs.length} ملف بيانات من النسخة فوق اللي هون.`,[['y','رجّعها','pri']]);if(c!=='y')return;
+ Store.flushAll();for(let i=0;i<25&&!Store.idle();i++)await sleep(120);
  try{await Store.putMany(docs);closeSheet();S.ready=false;S.weeks={};S.checks={};await load();toast('رجعت بياناتك')}catch{toast('ما زبط، جرّب كمان مرة')}}
 
 /* ---------- shell ---------- */
@@ -988,7 +995,7 @@ let booting=false;
 async function load(){if(booting)return;booting=true;status('loading');$('#main').innerHTML='<div class="empty"><b>عم بحمّل…</b></div>';
  try{const core=await Store.get('bm/core');S.core=fixCore(core);const cw=wks(tk());await Promise.all([ensureWeek(cw),...weekMonths(cw).map(ensureMonth)]);
   S.ready=true;S.blocked=false;status(Store.idle()?'ok':'saving');render();
-  Promise.all(recentMonths(4).map(m=>ensureMonth(m).catch(()=>null))).then(()=>{if(S.tab!=='cal'&&$('#sheet').hidden)render()})}
+  Promise.all(recentMonths(4).map(m=>ensureMonth(m).catch(()=>null))).then(()=>{if(S.tab!=='cal'&&$('#sheet').hidden&&!busyUI())render()})}
  catch{S.blocked=true;status('off');$('#main').innerHTML='<div class="empty"><b>ما قدرت أوصل لبياناتك</b>ما رح أحفظ إشي لحد ما توصل، عشان ما يضيع إشي.<div class="acts c"><button type="button" class="btn pri" id="retry">جرّب كمان مرة</button></div></div>';$('#retry').onclick=load}
  finally{booting=false}}
 /* web version: Firebase keeps the data under the signed-in Google account */
@@ -1008,16 +1015,16 @@ async function signIn(){const pv=new FB.au.GoogleAuthProvider();try{await FB.au.
 function gateErr(e){const el=$('#gErr');if(el&&e&&e.code&&e.code!=='auth/popup-closed-by-user')el.textContent=`ما زبط الدخول (${String(e.code).replace('auth/','')}). جرّب كمان مرة.`}
 addEventListener('online',()=>{if(Store.mode==='fb'&&FB.fs&&FB.db)FB.fs.waitForPendingWrites(FB.db).then(()=>{Store.queued=false;if(Store.idle())status('ok')}).catch(()=>{})});
 Store.init().then(()=>Store.mode==='fb'?fbBoot():load());
-setInterval(()=>{const t=tk();if(t!==S.day){if(S.sday===S.day)S.sday=t;if(S.anchor===S.day)S.anchor=t;S.day=t;$('#todayLbl').textContent=dlong(t);if(S.ready&&!drag&&$('#sheet').hidden)render();return}
+setInterval(()=>{const t=tk();if(t!==S.day){if(S.sday===S.day)S.sday=t;if(S.anchor===S.day)S.anchor=t;S.day=t;$('#todayLbl').textContent=dlong(t);if(S.ready&&!drag&&$('#sheet').hidden&&!busyUI())render();return}
  if(S.tab==='cal'&&S.ready){const n=$('.now'),top=nowTop();if(n&&top!=null)n.style.top=top+'px'}
- if(S.tab==='today'&&S.ready&&!drag&&$('#sheet').hidden&&$('#ask').hidden&&nowM()!==painted)render()},30000);
+ if(S.tab==='today'&&S.ready&&!drag&&$('#sheet').hidden&&$('#ask').hidden&&nowM()!==painted&&!busyUI())render()},30000);
 /* another device may have changed things while this one sat in the background: re-read when it comes back, never over unsaved edits */
 let refreshing=false,lastRefresh=0;
 async function refresh(){
- if(!S.ready||S.blocked||refreshing||Date.now()-lastRefresh<800||!Store.idle())return;refreshing=true;lastRefresh=Date.now();
+ if(!S.ready||S.blocked||refreshing||Date.now()-lastRefresh<800||!Store.idle()||busyUI())return;refreshing=true;lastRefresh=Date.now();
  try{const wk=[...new Set([wks(tk()),...calDays().map(wks),wks(S.sday)])],ms=[...new Set([...recentMonths(4),...weekMonths(wks(S.sday)),...weekMonths(wks(tk()))])];
   const [core,ws,cs]=await Promise.all([Store.get('bm/core'),Promise.all(wk.map(k=>Store.get('bm/w-'+k))),Promise.all(ms.map(m=>Store.get('bm/c-'+m)))]);
-  if(!Store.idle()||drag||!$('#sheet').hidden||!$('#ask').hidden)return;
+  if(!Store.idle()||drag||!$('#sheet').hidden||!$('#ask').hidden||busyUI())return;
   S.core=fixCore(core);S.weeks={};wk.forEach((k,i)=>S.weeks[k]=fixWeek(ws[i]));S.checks={};ms.forEach((m,i)=>S.checks[m]={d:cs[i]&&cs[i].d&&typeof cs[i].d==='object'?cs[i].d:{}});render()}
  catch{}finally{refreshing=false}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')Store.flushAll();else refresh()});
