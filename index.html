@@ -28,8 +28,8 @@
 --hh:52px;--nav:88px;--r:20px;
 --disp:Alexandria,"IBM Plex Sans Arabic",system-ui,sans-serif;--numf:"Barlow Condensed",Alexandria,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
-html{background:var(--bg)}
-body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
+html{background:var(--bg);overscroll-behavior-y:contain}
+body{margin:0;min-height:100dvh;overscroll-behavior-y:contain;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.35}
 :focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 ::selection{background:rgba(255,45,63,.35)}
@@ -133,6 +133,8 @@ textarea.in{min-height:92px;resize:vertical;line-height:1.55}
 .wd .bar{display:block;height:4px;border-radius:2px;background:var(--sf3);margin:6px 8px 0;overflow:hidden}.wd .bar i{display:block;height:100%;background:var(--good)}
 .dayhead{display:flex;align-items:baseline;gap:10px;margin:0 0 6px}.dayhead h3{margin:0;font:800 21px/1.3 var(--disp)}
 .grp{display:flex;align-items:center;gap:8px;margin:20px 0 4px;padding:2px 0;font-size:15px}.grp b{flex:1}
+.fgrp{display:flex;align-items:center;gap:10px;margin:26px 0 12px}.fgrp h3{margin:0;display:flex;align-items:center;gap:9px;font:800 21px/1.2 var(--disp)}.fgrp .mut{flex:1;font-size:14px;white-space:nowrap}.fgrp h3{min-width:0}.fgrp .btn{padding-inline:10px}
+.sec+.fgrp{margin-top:6px}
 .lnk{display:inline-flex;align-items:center;gap:2px;min-height:40px;padding:0 8px;border:0;border-radius:10px;background:transparent;color:var(--mut);font-size:13.5px;font-weight:600}.lnk:hover{color:var(--ink);background:var(--sf2)}.lnk svg.i{width:16px;height:16px}
 .hab{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-top:8px;border:1px solid var(--line);border-radius:18px;background:var(--sf1)}
 .chk{width:46px;height:46px;border-radius:50%;border:2px solid var(--line2);background:var(--sf2);display:grid;place-items:center;flex:none;color:transparent;padding:0;transition:background .15s,border-color .15s}
@@ -245,7 +247,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}table.
 .tp::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--sf3) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px))}
 /* sheets */
 .sheet-bg{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.62);backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center}.ask{z-index:56}
-.sheet{width:100%;max-width:540px;max-height:92dvh;overflow:auto;background:var(--sf1);border:1px solid var(--line2);border-bottom:0;border-radius:26px 26px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom));position:relative}
+.sheet{width:100%;max-width:540px;max-height:92dvh;overflow:auto;overscroll-behavior:contain;background:var(--sf1);border:1px solid var(--line2);border-bottom:0;border-radius:26px 26px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom));position:relative}
 .sheet::before{content:"";position:sticky;display:block;top:-12px;margin:-12px auto 8px;width:40px;height:4px;border-radius:2px;background:var(--line2)}
 .sheet.sm{max-width:420px}
 @media(min-width:700px){.sheet-bg{align-items:center}.sheet{border-radius:26px;border-bottom:1px solid var(--line2)}.sheet::before{display:none}}
@@ -287,7 +289,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}table.
 <div id="ask" class="sheet-bg ask" hidden><div class="sheet sm" role="alertdialog" aria-modal="true" aria-labelledby="askT"><h2 id="askT"></h2><p id="askP" class="mut"></p><div class="acts stack" id="askB"></div></div></div>
 <div id="toast" class="toast" role="status" hidden></div>
 <script src="firebase-config.js"></script>
-<script>window.BM_WEB=true;window.BM_VER='0e424ed';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+<script>window.BM_WEB=true;window.BM_VER='a011ec4';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 <script>
 {
 'use strict';
@@ -338,6 +340,7 @@ const TABN=['today','goals','sys','cal','prog'],H0=location.hash.slice(1);
 const S={core:null,weeks:{},checks:{},tab:TABN.includes(H0)?H0:'today',view:LS.get('bm:view')||(innerWidth>=900?'week':'3'),anchor:tk(),sday:tk(),goal:null,rvw:null,ready:false,blocked:false,scroll:null,day:tk()};
 if(!['day','3','week'].includes(S.view))S.view='3';
 const FB={};
+let bkG=false,bkIgn=false,bkT=0;
 /* web version. Firestore refuses some shapes of data (an array inside an array, for one), and one refused field loses the whole document,
    so each document goes up as a single JSON string. And every change waits in a journal on this device until the server confirms it:
    a refresh, a closed app or a refused write never loses what was typed. */
@@ -413,7 +416,8 @@ function status(st,msg){const el=$('#save');el.className='save is-'+st;
 const saveCore=()=>Store.save('bm/core',S.core),saveWeek=k=>Store.save('bm/w-'+k,S.weeks[k]),saveMonth=m=>Store.save('bm/c-'+m,S.checks[m]);
 const fixCore=c=>{const b={v:1,fronts:[],goals:[],habits:[],rules:[],series:[],set:{h0:5,h1:24}};if(!c||typeof c!=='object')return b;
  for(const k of['fronts','goals','habits','rules','series'])c[k]=Array.isArray(c[k])?c[k].filter(x=>x&&typeof x==='object'&&x.id):[];
- for(const h of c.habits){if(!Array.isArray(h.days))h.days=[0,1,2,3,4,5,6];if(typeof h.g!=='string')h.g='';if(!(Number.isFinite(h.s)&&Number.isFinite(h.e)&&h.e>h.s)){h.s=null;h.e=null}}
+ for(const h of c.habits){if(!Array.isArray(h.days))h.days=[0,1,2,3,4,5,6];if(typeof h.g!=='string')h.g='';
+  if(!Array.isArray(h.gs))h.gs=h.g?[h.g]:[];h.gs=[...new Set(h.gs.filter(x=>typeof x==='string'&&x))];if(h.gs.length)h.g=h.gs[0];if(!(Number.isFinite(h.s)&&Number.isFinite(h.e)&&h.e>h.s)){h.s=null;h.e=null}}
  for(const g of c.goals)if(g.kind==='steps'&&!Array.isArray(g.steps))g.steps=[];
  if(!c.set||typeof c.set!=='object')c.set={h0:5,h1:24};c.set.h0=clamp(parseInt(c.set.h0)||0,0,12);c.set.h1=clamp(parseInt(c.set.h1)||24,13,24);c.v=1;return c};
 const fixWeek=w=>{const o={b:Array.isArray(w&&w.b)?w.b.filter(x=>x&&x.id):[],sk:w&&w.sk&&typeof w.sk==='object'?w.sk:{},dn:w&&w.dn&&typeof w.dn==='object'?w.dn:{}};if(w&&w.rv&&typeof w.rv==='object')o.rv=w.rv;return o};
@@ -431,12 +435,16 @@ function need(weeks,months){const w=[...new Set(weeks)].filter(k=>!S.weeks[k]),m
 const fr=id=>S.core.fronts.find(f=>f.id===id);
 const gl=id=>id?S.core.goals.find(g=>g.id===id):undefined;
 const hb=id=>id?S.core.habits.find(h=>h.id===id):undefined;
+/* a habit can serve more than one goal (swimming: the weight goal and the swimming goal); the first is where it lives on the system page */
+const hgs=h=>(Array.isArray(h.gs)?h.gs:h.g?[h.g]:[]).filter(id=>gl(id)),hg1=h=>hgs(h)[0]||'',hasG=(h,id)=>hgs(h).includes(id);
+const gNames=ids=>ids.map(id=>gl(id)).filter(Boolean).map(g=>g.t);
 const fc=f=>clamp(parseInt(f&&f.c)||1,1,10);
 const fcol=id=>{const f=fr(id);return f?`var(--f${fc(f)})`:'var(--f0)'};
 const fname=id=>{const f=fr(id);return f?f.n:'بدون جبهة'};
-const hfront=h=>{const g=gl(h.g);return g?(g.f||''):(h.f||'')};
+const hfront=h=>{const g=gl(hg1(h));return g?(g.f||''):(h.f||'')};
 const timed=h=>h.s!=null&&h.e!=null;
 const daysTxt=ds=>{const a=[...new Set(ds||[])].sort();return a.length===7?'كل يوم':String(a)==='0,1,2,3,4'?'أحد–خميس':a.map(i=>DSH[i]).join('، ')};
+const nGoals=n=>n===1?'هدف واحد':n===2?'هدفين':n<=10?`${n} أهداف`:`${n} هدف`;
 const streakTxt=n=>n===1?'مرة وحدة':n===2?'مرتين ورا بعض':n<=10?`${n} مرات ورا بعض`:`${n} مرة ورا بعض`;
 const leftTxt=g=>{if(!g.dl)return'';const l=Math.round((pd(g.dl)-pd(tk()))/864e5);return `<span>${l>1?`باقي ${l} يوم`:l===1?'باقي يوم':l===0?'اليوم آخر يوم':'خلص الوقت'}</span>`};
 function nextColor(){const used=S.core.fronts.map(fc);for(let i=1;i<=10;i++)if(!used.includes(i))return i;return S.core.fronts.length%10+1}
@@ -449,15 +457,15 @@ const nextStep=g=>gsteps(g).find(x=>!x.done);
 function gpct(g){if(isSteps(g)){const ss=gsteps(g);return ss.length?ss.filter(x=>x.done).length/ss.length*100:0}
  const a=Number(g.a),b=Number(g.b),c=Number(g.c);if(![a,b,c].every(Number.isFinite))return 0;if(a===b)return c===b?100:0;return clamp((c-a)/(b-a)*100,0,100)}
 /* one week of a goal's system: scheduled habit-days up to today vs. the ones done (the minimum counts as showing up) */
-function gSys(g,w){return sysStats(w,S.core.habits.filter(h=>h.g===g.id))}
+function gSys(g,w){return sysStats(w,S.core.habits.filter(h=>hasG(h,g.id)))}
 function instances(d){const w=S.weeks[wks(d)];if(!w)return null;const out=[],wd=dow(d);
  for(const b of w.b){if(b.d!==d)continue;const h=b.h?hb(b.h):null;
-  if(h){const c=chk(h.id,b.od||d);out.push({kind:'one',id:b.id,t:b.t,f:hfront(h),g:gl(h.g)?h.g:'',h:h.id,od:b.od||'',s:+b.s,e:+b.e,done:!!c,half:c===2,d})}
-  else out.push({kind:'one',id:b.id,t:b.t,f:b.f||'',g:gl(b.g)?b.g:'',h:'',s:+b.s,e:+b.e,done:!!b.done,half:false,d})}
+  if(h){const c=chk(h.id,b.od||d);out.push({kind:'one',id:b.id,t:b.t,f:hfront(h),g:hg1(h),gs:hgs(h),h:h.id,od:b.od||'',s:+b.s,e:+b.e,done:!!c,half:c===2,d})}
+  else out.push({kind:'one',id:b.id,t:b.t,f:b.f||'',g:gl(b.g)?b.g:'',gs:gl(b.g)?[b.g]:[],h:'',s:+b.s,e:+b.e,done:!!b.done,half:false,d})}
  for(const s of S.core.series){if(!Array.isArray(s.days)||!s.days.includes(wd)||d<s.from||(s.until&&d>s.until))continue;const k=s.id+'@'+d;if(w.sk[k])continue;
-  out.push({kind:'rep',id:s.id,t:s.t,f:s.f||'',g:gl(s.g)?s.g:'',h:'',s:+s.s,e:+s.e,done:!!w.dn[k],half:false,d})}
+  out.push({kind:'rep',id:s.id,t:s.t,f:s.f||'',g:gl(s.g)?s.g:'',gs:gl(s.g)?[s.g]:[],h:'',s:+s.s,e:+s.e,done:!!w.dn[k],half:false,d})}
  for(const h of S.core.habits){if(!timed(h)||!sched(h,d)||w.sk[h.id+'@'+d])continue;const c=chk(h.id,d);
-  out.push({kind:'hab',id:h.id,t:h.t,f:hfront(h),g:gl(h.g)?h.g:'',h:h.id,s:+h.s,e:+h.e,done:!!c,half:c===2,d})}
+  out.push({kind:'hab',id:h.id,t:h.t,f:hfront(h),g:hg1(h),gs:hgs(h),h:h.id,s:+h.s,e:+h.e,done:!!c,half:c===2,d})}
  return out.sort((a,b)=>a.s-b.s||b.e-a.e)}
 function layout(list){let cl=[],end=-1;const groups=[];
  for(const it of list){if(cl.length&&it.s>=end){groups.push(cl);cl=[];end=-1}cl.push(it);end=Math.max(end,it.e)}if(cl.length)groups.push(cl);
@@ -473,14 +481,14 @@ function busyUI(){const m=$('#main');if(!m)return false;const a=document.activeE
 /* ---------- sheet, ask, toast ---------- */
 let lastFocus=null,askRes=null,toastT=null;
 function sheet(html,focusInput){lastFocus=document.activeElement;const bg=$('#sheet'),sh=$('.sheet',bg);sh.innerHTML=html;bg.hidden=false;sh.scrollTop=0;
- $$('[data-close]',sh).forEach(b=>b.onclick=closeSheet);
+ $$('[data-close]',sh).forEach(b=>b.onclick=closeSheet);syncSoon();
  setTimeout(()=>{const f=focusInput?$('input.in,textarea.in',sh):$('h2',sh);if(f){if(!focusInput)f.tabIndex=-1;f.focus({preventScroll:true})}},40);return sh}
-function closeSheet(){$('#sheet').hidden=true;if(lastFocus&&lastFocus.isConnected)lastFocus.focus({preventScroll:true})}
+function closeSheet(){$('#sheet').hidden=true;if(lastFocus&&lastFocus.isConnected)lastFocus.focus({preventScroll:true});syncSoon()}
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
 function ask(title,text,opts){return new Promise(r=>{askRes=r;$('#askT').textContent=title;$('#askP').textContent=text||'';
  $('#askB').innerHTML=opts.map(([v,l,c])=>`<button type="button" class="btn ${c||''}" data-v="${v}">${esc(l)}</button>`).join('')+'<button type="button" class="btn ghost" data-v="">إلغاء</button>';
- $('#ask').hidden=false;$$('#askB button').forEach(b=>b.onclick=()=>askDone(b.dataset.v||null));$('#askB button').focus()})}
-function askDone(v){$('#ask').hidden=true;const r=askRes;askRes=null;if(r)r(v)}
+ $('#ask').hidden=false;$$('#askB button').forEach(b=>b.onclick=()=>askDone(b.dataset.v||null));$('#askB button').focus();syncSoon()})}
+function askDone(v){$('#ask').hidden=true;const r=askRes;askRes=null;if(r)r(v);syncSoon()}
 $('#ask').addEventListener('click',e=>{if(e.target.id==='ask')askDone(null)});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#ask').hidden)askDone(null);else if(!$('#sheet').hidden)closeSheet()});
 function toast(msg,undo){const el=$('#toast');el.innerHTML='<span></span>'+(undo?'<button type="button">تراجع</button>':'');$('span',el).textContent=msg;el.hidden=false;
@@ -504,6 +512,12 @@ function bindGC(root,onPick,toggle){const box=$('.gsel',root);if(!box)return{get
  box.onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;const was=b.getAttribute('aria-pressed')==='true';clear();
   const v=toggle&&was?'':b.dataset.g;if(v||!toggle)b.setAttribute('aria-pressed',String(!(toggle&&was)));if(onPick)onPick(v)};
  return{get:()=>{const b=$('[data-g][aria-pressed=true]',box);return b?b.dataset.g:''},clear}}
+/* several goals at once, in the order they were picked (the first one is the habit's home) */
+const goalChipsM=sel=>`<div class="chips gsel">${S.core.goals.map(g=>`<button type="button" class="chip" data-g="${esc(g.id)}" aria-pressed="${sel.includes(g.id)}"><i class="dot" style="--c:${fcol(g.f)}"></i>${esc(g.t)}</button>`).join('')}</div>`;
+function bindGCM(root,sel,onChange){const box=$('.gsel',root);let order=[...sel];if(!box)return()=>[];
+ box.onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));
+  order=on?order.filter(x=>x!==b.dataset.g).concat(b.dataset.g):order.filter(x=>x!==b.dataset.g);if(onChange)onChange(order)};
+ return()=>order.filter(id=>gl(id))}
 const dayPicker=days=>`<div class="chips daypick">${DSH.map((n,i)=>`<button type="button" class="chip" data-w="${i}" aria-pressed="${days.includes(i)}">${n}</button>`).join('')}</div>`;
 function bindDP(root){const box=$('.daypick',root);box.onclick=e=>{const b=e.target.closest('[data-w]');if(b)b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'))};
  return()=>$$('[data-w][aria-pressed=true]',box).map(b=>+b.dataset.w)}
@@ -554,7 +568,7 @@ function rToday(){
  ${cur||nxt?nowCard(cur||nxt,!!cur,nm):n&&dn===n?'<div class="nowc fin"><div class="nm"><b>خلّصت كل إشي اليوم</b></div></div>':''}
  <section class="tsec"><div class="sec"><h2>برنامج اليوم</h2><button type="button" class="btn" id="tAddB">${I.plus}<span>بلوك</span></button></div>
  ${ag.length?`<ul class="tlist">${rows}</ul>`:'<p class="mut">ما في إشي بالتقويم اليوم.</p>'}</section>
- ${loose.length?`<section class="tsec"><div class="sec"><h2>بلا وقت</h2></div>${loose.map(h=>habRow(h,t,false,!gl(h.g),true)).join('')}</section>`:''}
+ ${loose.length?`<section class="tsec"><div class="sec"><h2>بلا وقت</h2></div>${loose.map(h=>habRow(h,t,false,!hgs(h).length,true)).join('')}</section>`:''}
  ${gs.length?`<section class="tsec"><div class="sec"><h2>أهدافك</h2></div>${gs.map(tGoal).join('')}</section>`:''}
  ${S.core.rules.length?`<section class="tsec"><div class="sec"><h2>قوانيني</h2></div><ol class="rules">${S.core.rules.map(r=>`<li><span>${esc(r.t)}</span></li>`).join('')}</ol></section>`:''}`}`;
  bindSetup();
@@ -667,8 +681,8 @@ async function changeTime(it,v){
  else if(c==='all'){const sr=isH?hb(it.id):S.core.series.find(x=>x.id===it.id);if(sr){sr.s=v.s;sr.e=v.e;if(v.d!==it.d){const o=dow(it.d),n=dow(v.d);sr.days=[...new Set(sr.days.filter(x=>x!==o).concat(n))].sort();if(v.d<(sr.from||v.d))sr.from=v.d}saveCore()}}
  render()}
 function openBlock(it){
- const isNew=!it.kind,isHab=it.kind==='hab',h=it.h?hb(it.h):null,linked=!!h,sr=it.kind==='rep'?S.core.series.find(x=>x.id===it.id):null,days=sr?sr.days:[dow(it.d)],fut=linked&&futureLinked(it),g=linked?gl(h.g):null;
- const sh=sheet(`<h2 id="sheetT">${isNew?'بلوك جديد':'تعديل البلوك'}</h2>${linked?`<p class="from" style="--c:${fcol(it.f)}"><i class="dot"></i>من السيستيم${g?` · ${esc(g.t)}`:''}</p>`:''}<form id="bf" novalidate>
+ const isNew=!it.kind,isHab=it.kind==='hab',h=it.h?hb(it.h):null,linked=!!h,sr=it.kind==='rep'?S.core.series.find(x=>x.id===it.id):null,days=sr?sr.days:[dow(it.d)],fut=linked&&futureLinked(it),gn=linked?gNames(hgs(h)).join(' · '):'';
+ const sh=sheet(`<h2 id="sheetT">${isNew?'بلوك جديد':'تعديل البلوك'}</h2>${linked?`<p class="from" style="--c:${fcol(it.f)}"><i class="dot"></i>من السيستيم${gn?` · ${esc(gn)}`:''}</p>`:''}<form id="bf" novalidate>
  <label class="fld"><span>شو بدك تعمل؟</span><input class="in" name="t" maxlength="80" autocomplete="off" value="${esc(it.t||'')}"></label>
  ${linked?'':`<div class="fld"><span class="fl">الجبهة</span>${frontPicker(it.f)}</div>${S.core.goals.length?`<div class="fld"><span class="fl">لأيا هدف؟ (إذا بدك)</span>${goalChips(it.g)}</div>`:''}`}
  ${isHab?'':`<label class="fld"><span>اليوم</span><input class="in" type="date" name="d" value="${esc(it.d)}"></label>`}
@@ -718,7 +732,7 @@ function rSys(){
  const t=tk(),day=S.sday,ws=wks(day),week=weekDays(ws);
  const p=need([],week.map(mon));if(p)return loadThen(p,'sys','ما قدرت أحمّل العادات');
  const hs=S.core.habits,todays=hs.filter(h=>sched(h,day)),ok=todays.filter(h=>chk(h.id,day)).length,fut=day>t;
- const groups=S.core.goals.map(g=>[g,todays.filter(h=>h.g===g.id)]).filter(x=>x[1].length),loose=todays.filter(h=>!gl(h.g));
+ const groups=S.core.goals.map(g=>[g,todays.filter(h=>hg1(h)===g.id)]).filter(x=>x[1].length),loose=todays.filter(h=>!hg1(h));
  const list=!hs.length?(S.core.goals.length?`<div class="empty"><b>لسا ما في عادات</b>السيستيم هو اللي بتعمله بشكل ثابت لتوصل لأهدافك.<div class="acts c"><button type="button" class="btn pri" id="addH2">${I.plus}<span>زيد عادة</span></button></div></div>`
    :`<div class="empty"><b>لسا ما في عادات</b>ابدأ بهدف، وبعدين ابنيله سيستيم.<div class="acts c"><button type="button" class="btn pri" id="toGoals">${I.plus}<span>زيد هدف</span></button></div></div>`)
   :!todays.length?'<p class="mut">ما في عادات بهاليوم.</p>'
@@ -737,29 +751,29 @@ function rSys(){
  $$('[data-r]').forEach(b=>b.onclick=()=>openRule(S.core.rules.find(r=>r.id===b.dataset.r)));
  $$('[data-eh]').forEach(b=>b.onclick=()=>openHabit(hb(b.dataset.eh)));
  $$('.chk,.flr').forEach(b=>b.onclick=()=>{const v=+b.dataset.v;setCheck(b.dataset.h,day,chk(b.dataset.h,day)===v?0:v);render()})}
-function habRow(h,day,fut,loose,showGoal){const v=chk(h.id,day),st=streak(h),g=showGoal?gl(h.g):null;
+function habRow(h,day,fut,loose,showGoal){const v=chk(h.id,day),st=streak(h),gn=gNames(hgs(h)),gt=showGoal?gn.join(' · '):gn.length>1?'كمان: '+gn.slice(1).join('، '):'';
  return `<div class="hab" style="--c:${fcol(hfront(h))}"><button type="button" class="chk${v===1?' on':''}" data-h="${esc(h.id)}" data-v="1" aria-pressed="${v===1}" aria-label="خلّصت: ${esc(h.t)}"${fut?' disabled':''}>${I.check}</button>
- <div class="nm"><b>${esc(h.t)}</b><small>${g?`<span>${esc(g.t)}</span>`:''}${loose?`<span><i class="dot"></i> ${esc(fname(hfront(h)))}</span>`:''}${timed(h)?`<span class="tt"><span class="ltr">${hm(h.s)}–${hm(h.e)}</span></span>`:''}${h.floor?`<span>الحد الأدنى: ${esc(h.floor)}</span>`:''}${st>1?`<span class="fl-ic">${I.flame}${streakTxt(st)}</span>`:''}</small></div>
+ <div class="nm"><b>${esc(h.t)}</b><small>${gt?`<span>${esc(gt)}</span>`:''}${loose?`<span><i class="dot"></i> ${esc(fname(hfront(h)))}</span>`:''}${timed(h)?`<span class="tt"><span class="ltr">${hm(h.s)}–${hm(h.e)}</span></span>`:''}${h.floor?`<span>الحد الأدنى: ${esc(h.floor)}</span>`:''}${st>1?`<span class="fl-ic">${I.flame}${streakTxt(st)}</span>`:''}</small></div>
  <button type="button" class="flr${v===2?' on':''}" data-h="${esc(h.id)}" data-v="2" aria-pressed="${v===2}"${fut?' disabled':''}>حد أدنى</button>
  <button type="button" class="ib" data-eh="${esc(h.id)}" aria-label="عدّل: ${esc(h.t)}">${I.edit}</button></div>`}
-function openHabit(h,pre={}){const isNew=!h;h=h||{t:'',g:pre.g||'',f:'',days:[0,1,2,3,4,5,6],floor:'',s:null,e:null};const tOn=timed(h)||!!pre.time,gsel=gl(h.g)?h.g:'';
+function openHabit(h,pre={}){const isNew=!h;h=h||{t:'',g:'',gs:[],f:'',days:[0,1,2,3,4,5,6],floor:'',s:null,e:null};const tOn=timed(h)||!!pre.time,gsel=isNew?(gl(pre.g)?[pre.g]:[]):hgs(h);
  const sh=sheet(`<h2 id="sheetT">${isNew?'عادة جديدة':'تعديل العادة'}</h2><form id="hf" novalidate>
  <label class="fld"><span>العادة</span><input class="in" name="t" maxlength="80" autocomplete="off" value="${esc(h.t)}"></label>
- ${S.core.goals.length?`<div class="fld"><span class="fl">لأيا هدف؟</span>${goalChips(gsel,'بدون هدف')}</div>`:''}
- <div class="fld" id="hfF"${gsel?' hidden':''}><span class="fl">الجبهة</span>${frontPicker(h.f)}</div>
+ ${S.core.goals.length?`<div class="fld"><span class="fl">لأيا هدف؟ <small class="mut">(بتقدر تختار أكتر من واحد)</small></span>${goalChipsM(gsel)}</div>`:''}
+ <div class="fld" id="hfF"${gsel.length?' hidden':''}><span class="fl">الجبهة</span>${frontPicker(h.f)}</div>
  <div class="fld"><span class="fl">أي أيام؟</span>${dayPicker(h.days||[])}</div>
  <label class="fld"><span>الحد الأدنى (إذا بدك)</span><input class="in" name="fl" maxlength="80" autocomplete="off" value="${esc(h.floor||'')}" placeholder="أقل إشي بينحسب"></label>
  <label class="sw"><input type="checkbox" name="tmo"${tOn?' checked':''}><span>حطها بالتقويم</span></label>
  <div class="row2" id="tmW"${tOn?'':' hidden'}><label class="fld"><span>من</span><input class="in ltr" type="time" step="900" name="s" value="${timed(h)?hm(h.s):''}"></label><label class="fld"><span>لحد</span><input class="in ltr" type="time" step="900" name="e" value="${timed(h)?(h.e>=1440?'00:00':hm(h.e)):''}"></label></div>
  <p class="err" role="alert"></p><div class="acts">${isNew?'':`<button type="button" class="btn danger" id="delH">${I.trash}امحي</button>`}<span class="sp"></span><button type="button" class="btn" data-close>إلغاء</button><button class="btn pri">حفظ</button></div></form>`,isNew);
- const f=$('#hf',sh),fp=bindFP(sh),getD=bindDP(sh),gc=bindGC(sh,gid=>{$('#hfF',sh).hidden=!!gid},false);
+ const f=$('#hf',sh),fp=bindFP(sh),getD=bindDP(sh),getG=bindGCM(sh,gsel,ids=>{$('#hfF',sh).hidden=ids.length>0});
  f.tmo.onchange=()=>{$('#tmW',sh).hidden=!f.tmo.checked};
  if(pre.time)setTimeout(()=>{$('#tmW',sh).scrollIntoView({block:'center'});f.s.focus({preventScroll:true})},80);
  if(!isNew)$('#delH',sh).onclick=()=>{const undo=snap();S.core.habits=S.core.habits.filter(x=>x.id!==h.id);saveCore();closeSheet();render();toast('انمحت العادة',undo)};
  f.onsubmit=e=>{e.preventDefault();const t=f.t.value.trim(),days=getD(),tmo=f.tmo.checked,s=tm(f.s.value);let en=tm(f.e.value);if(en===0&&s>0)en=1440;
   if(!t)return formErr(f,'اكتب اسم العادة');if(!days.length)return formErr(f,'اختار يوم واحد على الأقل');
   if(tmo&&(!f.s.value||!f.e.value))return formErr(f,'اختار من إيمتى لإيمتى');if(tmo&&en<=s)return formErr(f,'وقت النهاية لازم يكون بعد البداية');
-  const g=gc.get(),v={t,g,f:g?'':fp.get(),days,floor:f.fl.value.trim(),s:tmo?s:null,e:tmo?en:null};const wasT=timed(h);
+  const gs=getG(),v={t,gs,g:gs[0]||'',f:gs.length?'':fp.get(),days,floor:f.fl.value.trim(),s:tmo?s:null,e:tmo?en:null};const wasT=timed(h);
   if(isNew)S.core.habits.push({id:uid(),from:tk(),...v});else Object.assign(h,v);saveCore();closeSheet();render();
   if(tmo&&!wasT)toast('انحطت بالتقويم')}}
 function openRule(r){const isNew=!r;const sh=sheet(`<h2 id="sheetT">${isNew?'قانون جديد':'تعديل القانون'}</h2><form id="rf" novalidate>
@@ -774,21 +788,23 @@ function openGoalPage(id){S.goal=id;goTab('goals')}
 function rGoals(){const g=gl(S.goal);if(g)return rGoal(g);S.goal=null;
  const p=need([],weekMonths(wks(tk())));if(p)return loadThen(p,'goals','ما قدرت أحمّل الأهداف');
  const gs=[...S.core.goals].sort((a,b)=>(a.dl||'9999').localeCompare(b.dl||'9999'));
+ /* each front is the big goal; the goals under it are the results that show it is happening */
+ const groups=[...S.core.fronts.map(f=>[f.id,gs.filter(g=>g.f===f.id)]),['',gs.filter(g=>!fr(g.f))]].filter(([,l])=>l.length);
  $('#main').innerHTML=`${setupHTML()}<div class="sec"><h2>الأهداف</h2><button type="button" class="btn pri" id="addG">${I.plus}<span>هدف</span></button></div>
- ${gs.length?`<div class="cards">${gs.map(goalCard).join('')}</div>`:`<div class="empty"><b>لسا ما في أهداف</b>بتحط هدف، وبتبنيله سيستيم، والسيستيم بيطلع بالتقويم.<div class="acts c"><button type="button" class="btn pri" id="addG2">${I.plus}<span>زيد هدف</span></button></div></div>`}`;
- bindSetup();$('#addG').onclick=()=>openGoal(null);if($('#addG2'))$('#addG2').onclick=()=>openGoal(null);
+ ${gs.length?groups.map(([fid,l])=>`<div class="fgrp" style="--c:${fcol(fid)}"><h3><i class="dot"></i>${esc(fname(fid))}</h3><span class="mut">${nGoals(l.length)} · <span class="ltr">${Math.round(l.reduce((a,g)=>a+gpct(g),0)/l.length)}%</span></span>${fid?`<button type="button" class="btn ghost" data-addg="${esc(fid)}" aria-label="هدف جديد بـ${esc(fname(fid))}">${I.plus}<span>هدف</span></button>`:''}</div><div class="cards">${l.map(goalCard).join('')}</div>`).join(''):`<div class="empty"><b>لسا ما في أهداف</b>بتحط هدف، وبتبنيله سيستيم، والسيستيم بيطلع بالتقويم.<div class="acts c"><button type="button" class="btn pri" id="addG2">${I.plus}<span>زيد هدف</span></button></div></div>`}`;
+ bindSetup();$('#addG').onclick=()=>openGoal(null);$$('[data-addg]').forEach(b=>b.onclick=()=>openGoal(null,{f:b.dataset.addg}));if($('#addG2'))$('#addG2').onclick=()=>openGoal(null);
  $$('[data-og]').forEach(el=>{el.onclick=()=>openGoalPage(el.dataset.og);el.onkeydown=e=>{if(e.key==='Enter')openGoalPage(el.dataset.og)}})}
-function goalCard(g){const p=Math.round(gpct(g)),nh=S.core.habits.filter(h=>h.g===g.id).length,sy=gSys(g,wks(tk())),ns=nextStep(g),ss=gsteps(g);
+function goalCard(g){const p=Math.round(gpct(g)),nh=S.core.habits.filter(h=>hasG(h,g.id)).length,sy=gSys(g,wks(tk())),ns=nextStep(g),ss=gsteps(g);
  return `<article class="card glink" data-og="${esc(g.id)}" tabindex="0" role="link" aria-label="${esc(g.t)}" style="--c:${fcol(g.f)}">
- <div class="gm"><span class="chip sm"><i class="dot"></i>${esc(fname(g.f))}</span>${leftTxt(g)}</div><h3 class="gt">${esc(g.t)}</h3>
+ ${g.dl?`<div class="gm">${leftTxt(g)}</div>`:''}<h3 class="gt">${esc(g.t)}</h3>
  <div class="gring${p>=100?' full':''}" style="--p:${p}"><span class="pct ltr">${p}%</span></div>
  <dl class="gfacts"><div><dt>${isSteps(g)?'الخطوة الجاية':'هلأ'}</dt><dd>${isSteps(g)?(ns?esc(ns.t):ss.length?'خلصوا كلهم':'ما في خطوات'):`<span class="ltr">${fmtN(g.c)}</span> ${esc(g.unit||'')} · الهدف <span class="ltr">${fmtN(g.b)}</span>`}</dd></div>
  <div><dt>السيستيم هالأسبوع</dt><dd>${nh?(sy.pct==null?'لسا':`<span class="ltr">${sy.pct}%</span>`):'<span class="warn">ما إله سيستيم</span>'}</dd></div></dl></article>`}
 function rGoal(g){
  const t=tk(),cw=wks(t),W8=Array.from({length:8},(_,i)=>add(cw,-7*(7-i))),week=weekDays(cw);
  const p0=need([cw],W8.flatMap(weekMonths));if(p0)return loadThen(p0,'goals','ما قدرت أحمّل الهدف');
- const p=Math.round(gpct(g)),st=isSteps(g),ss=gsteps(g),dn=ss.filter(x=>x.done).length,hs=S.core.habits.filter(h=>h.g===g.id),untimed=hs.filter(h=>!timed(h));
- const ag=week.flatMap(d=>(instances(d)||[]).filter(it=>it.g===g.id)),plan=ag.reduce((a,it)=>a+it.e-it.s,0),done=ag.filter(it=>it.done).reduce((a,it)=>a+it.e-it.s,0);
+ const p=Math.round(gpct(g)),st=isSteps(g),ss=gsteps(g),dn=ss.filter(x=>x.done).length,hs=S.core.habits.filter(h=>hasG(h,g.id)),untimed=hs.filter(h=>!timed(h));
+ const ag=week.flatMap(d=>(instances(d)||[]).filter(it=>(it.gs||[]).includes(g.id))),plan=ag.reduce((a,it)=>a+it.e-it.s,0),done=ag.filter(it=>it.done).reduce((a,it)=>a+it.e-it.s,0);
  const syW=W8.map(w=>({l:wkLabel(w),a:gSys(g,w).pct})),sy=syW[7].a,best=hs.reduce((m,h)=>Math.max(m,streak(h)),0);
  const L=(Array.isArray(g.log)?g.log:[]).filter(x=>Array.isArray(x)&&Number.isFinite(Number(x[1])));
  $('#main').innerHTML=`<div class="gpage" style="--c:${fcol(g.f)}">
@@ -830,7 +846,7 @@ function gHabRow(h,week,t){const st=streak(h);
  <span class="cells" aria-hidden="true">${week.map(d=>{const v=chk(h.id,d);return `<i class="${!sched(h,d)?'n':d>t?'u':v===1?'f':v===2?'h':''}${d===t?' td':''}"></i>`}).join('')}</span></button>`}
 const stepRow=x=>`<div class="addrow srow" data-sid="${esc(x.id||'')}"><input class="in" maxlength="120" autocomplete="off" value="${esc(x.t||'')}" placeholder="خطوة" aria-label="خطوة"><button type="button" class="ib" data-rm aria-label="شيل الخطوة">${I.x}</button></div>`;
 const K_HINT={steps:'قسّم الهدف لخطوات، وكل ما تخلّص خطوة علّم عليها.',num:'لإشي بينعدّ: وزن، كتب، سور، مقابلات.'};
-function openGoal(g){const isNew=!g;g=g||{t:'',f:'',kind:'steps',steps:[],dl:'',why:''};const k0=isSteps(g)?'steps':'num';
+function openGoal(g,pre={}){const isNew=!g;g=g||{t:'',f:pre.f||'',kind:'steps',steps:[],dl:'',why:''};const k0=isSteps(g)?'steps':'num';
  const sh=sheet(`<h2 id="sheetT">${isNew?'هدف جديد':'تعديل الهدف'}</h2><form id="gf" novalidate>
  <label class="fld"><span>الهدف</span><input class="in" name="t" maxlength="90" autocomplete="off" value="${esc(g.t)}"></label>
  <div class="fld"><span class="fl">الجبهة</span>${frontPicker(g.f)}</div>
@@ -849,7 +865,7 @@ function openGoal(g){const isNew=!g;g=g||{t:'',f:'',kind:'steps',steps:[],dl:'',
  list.onclick=e=>{const b=e.target.closest('[data-rm]');if(b)b.closest('.srow').remove()};
  list.onkeydown=e=>{if(e.key!=='Enter'||!e.target.matches('input'))return;e.preventDefault();const r=e.target.closest('.srow');if(r===list.lastElementChild)addRow(true);else r.nextElementSibling.querySelector('input').focus()};
  setK(k0);
- if(!isNew)$('#delG',sh).onclick=()=>{const undo=snap();for(const h of S.core.habits)if(h.g===g.id){h.g='';h.f=g.f||''}S.core.goals=S.core.goals.filter(x=>x.id!==g.id);if(S.goal===g.id)S.goal=null;saveCore();closeSheet();render();toast('انمحى الهدف، وعاداته ضلّت بالسيستيم',undo)};
+ if(!isNew)$('#delG',sh).onclick=()=>{const undo=snap();for(const h of S.core.habits)if(hasG(h,g.id)){h.gs=hgs(h).filter(x=>x!==g.id);h.g=h.gs[0]||'';if(!h.gs.length)h.f=g.f||''}S.core.goals=S.core.goals.filter(x=>x.id!==g.id);if(S.goal===g.id)S.goal=null;saveCore();closeSheet();render();toast('انمحى الهدف، وعاداته ضلّت بالسيستيم',undo)};
  f.onsubmit=e=>{e.preventDefault();const t=f.t.value.trim();if(!t)return formErr(f,'اكتب الهدف');
   const v={t,f:fp.get(),kind:k,dl:f.dl.value||'',why:f.w.value.trim()};
   if(k==='num'){const a=num(f.a.value),b=num(f.b.value);if(!Number.isFinite(a)||!Number.isFinite(b))return formErr(f,'اكتب رقم البداية ورقم الهدف');if(a===b)return formErr(f,'رقم البداية لازم يختلف عن رقم الهدف');Object.assign(v,{a,b,unit:f.u.value.trim()})}
@@ -873,7 +889,7 @@ function calStats(w){const t=tk(),nm=nowM();let el=0,dn=0;const hp={},hd={};
   if(it.done){dn++;hd[f]=(hd[f]||0)+m}if(it.done||d<t||(d===t&&it.e<=nm))el++}}
  return{pct:el?Math.round(dn/el*100):null,el,dn,hp,hd}}
 function sysStats(w,hs=S.core.habits){const t=tk();let sc=0,ok=0;for(const d of weekDays(w)){if(d>t)break;for(const h of hs){if(!sched(h,d))continue;const c=chk(h.id,d);if(d===t&&!c)continue;sc++;if(c)ok++}}return{pct:sc?Math.round(ok/sc*100):null,sc,ok}}
-function goalHours(w){const o={};for(const d of weekDays(w))for(const it of instances(d)||[]){if(!it.g)continue;const x=o[it.g]||(o[it.g]={p:0,d:0}),m=it.e-it.s;x.p+=m;if(it.done)x.d+=m}return o}
+function goalHours(w){const o={};for(const d of weekDays(w))for(const it of instances(d)||[]){const m=it.e-it.s;for(const id of it.gs||[]){const x=o[id]||(o[id]={p:0,d:0});x.p+=m;if(it.done)x.d+=m}}return o}
 const delta=(a,b)=>a==null||b==null?'<div class="dl">ما في مقارنة لسا</div>':`<div class="dl${a-b>0?' up':''}">${a-b>0?'↑':a-b<0?'↓':'='} ${a-b>0?'+':''}${a-b} نقطة عن الأسبوع الماضي</div>`;
 const wkLabel=w=>{const d=pd(w);return `${d.getDate()}/${d.getMonth()+1}`};
 async function rProg(){
@@ -988,7 +1004,7 @@ const TABS=[['today','اليوم',I.today],['goals','الأهداف',I.goal],['s
 const tabsHTML=TABS.map(([t,l,i])=>`<button type="button" data-t="${t}">${i}<span>${l}</span></button>`).join('');
 $('#tabsTop').innerHTML=tabsHTML;$('#tabsBot').innerHTML=tabsHTML;
 $$('.tabs button').forEach(b=>b.onclick=()=>{const t=b.dataset.t;if(t==='goals'&&S.goal){S.goal=null;goTab(t);return}if(S.tab===t&&t!=='cal')return;goTab(t)});
-function render(){document.body.classList.toggle('calmode',S.tab==='cal');$$('.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.t===S.tab?'page':'false'));
+function render(){document.body.classList.toggle('calmode',S.tab==='cal');syncSoon();$$('.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.t===S.tab?'page':'false'));
  if(!S.ready)return;({today:rToday,goals:rGoals,sys:rSys,cal:rCal,prog:rProg})[S.tab]()}
 $('#todayLbl').textContent=dlong(tk());render();
 let booting=false;
@@ -1029,6 +1045,15 @@ async function refresh(){
  catch{}finally{refreshing=false}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')Store.flushAll();else refresh()});
 addEventListener('pagehide',()=>Store.flushAll());
+/* the phone's back button (web app): close what is open, then a goal page, then back to Today; on Today with nothing open it leaves the app.
+   One history entry stands for "not on Today"; it is added when leaving Today and taken back when returning there by tapping. */
+function syncBack(){if(!window.BM_WEB)return;const home=document.body.classList.contains('gated')||(S.tab==='today'&&!S.goal&&$('#sheet').hidden&&$('#ask').hidden);
+ if(home){if(bkG){bkG=false;bkIgn=true;history.back()}}else if(!bkG){history.pushState({bm:1},'');bkG=true}}
+function syncSoon(){clearTimeout(bkT);bkT=setTimeout(syncBack,0)}
+if(window.BM_WEB)addEventListener('popstate',()=>{if(bkIgn){bkIgn=false;return}bkG=false;
+ if(!$('#ask').hidden)askDone(null);else if(!$('#sheet').hidden)closeSheet();
+ else if(!drag){if(S.tab==='goals'&&S.goal){S.goal=null;render();window.scrollTo(0,0)}else if(S.tab!=='today')goTab('today')}
+ syncSoon()});
 }
 
 </script>
