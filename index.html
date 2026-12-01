@@ -287,7 +287,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}table.
 <div id="ask" class="sheet-bg ask" hidden><div class="sheet sm" role="alertdialog" aria-modal="true" aria-labelledby="askT"><h2 id="askT"></h2><p id="askP" class="mut"></p><div class="acts stack" id="askB"></div></div></div>
 <div id="toast" class="toast" role="status" hidden></div>
 <script src="firebase-config.js"></script>
-<script>window.BM_WEB=true;if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+<script>window.BM_WEB=true;window.BM_VER='12483fe';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 <script>
 {
 'use strict';
@@ -333,45 +333,80 @@ edit:ic('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>'),trash:ic
 google:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" stroke="none" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3zM12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22zM6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2L6.4 14zM12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10c.8-2.4 3-4.1 5.6-4.1z"/></svg>'};
 
 /* ---------- storage: the artifact's db when this view has one, otherwise this browser ---------- */
-const LS={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch{return false}}};
+const LS={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch{return false}},del(k){try{localStorage.removeItem(k)}catch{}}};
 const TABN=['today','goals','sys','cal','prog'],H0=location.hash.slice(1);
 const S={core:null,weeks:{},checks:{},tab:TABN.includes(H0)?H0:'today',view:LS.get('bm:view')||(innerWidth>=900?'week':'3'),anchor:tk(),sday:tk(),goal:null,rvw:null,ready:false,blocked:false,scroll:null,day:tk()};
 if(!['day','3','week'].includes(S.view))S.view='3';
 const FB={};
-const Store={mode:'loading',db:null,pend:{},tmr:{},busy:{},queued:false,
+/* web version. Firestore refuses some shapes of data (an array inside an array, for one), and one refused field loses the whole document,
+   so each document goes up as a single JSON string. And every change waits in a journal on this device until the server confirms it:
+   a refresh, a closed app or a refused write never loses what was typed. */
+const Jr={k(p){return 'bm:j:'+(FB.user&&FB.user.uid)+':'+p},
+ get(p){try{const j=JSON.parse(LS.get(this.k(p))||'null');return j&&typeof j.t==='number'&&j.b&&typeof j.b==='object'?j:null}catch{return null}},
+ set(p,t,b){LS.set(this.k(p),JSON.stringify({t,b}))},
+ done(p,t){const j=this.get(p);if(j&&j.t<=t)LS.del(this.k(p))},
+ all(){const pre=this.k(''),out=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(pre))out.push(k.slice(pre.length))}}catch{}return out}};
+const fbEnc=(b,t)=>({json:JSON.stringify(b),t});
+const fbDec=d=>{if(!d||typeof d!=='object')return null;if(typeof d.json!=='string')return{t:0,b:d};
+ let b=null;try{b=JSON.parse(d.json)}catch{}if(!b||typeof b!=='object')throw{code:'corrupt'};return{t:Number(d.t)||0,b}};
+const errCode=e=>String(e&&e.code||'').replace(/-/g,'_');
+function saveErr(c,fatal){if(c==='quota_exceeded')return 'المساحة خلصت، ما انحفظ';
+ if(Store.mode==='fb')return c==='permission_denied'||c==='unauthenticated'?'Firebase رافض الحفظ. محفوظ على هالجهاز':'ما وصل للسيرفر. محفوظ على هالجهاز';
+ return fatal?'ما بقدر أحفظ هون':null}
+const Store={mode:'loading',db:null,pend:{},tmr:{},busy:{},jt:{},rq:new Set(),queued:false,warned:false,
  async init(){if(window.claude&&typeof window.claude.use==='function'){let db=null;try{db=await Promise.race([window.claude.use('db'),sleep(10000).then(()=>null)])}catch{db=null}if(db){this.db=db;this.mode='db';return}}
   if(window.BM_FIREBASE&&typeof window.BM_FIREBASE==='object'){this.mode='fb';return}
   this.mode='local';this.lsOk=LS.set('bm:test','1')},
  ref(p){return FB.fs.doc(FB.db,'users',FB.user.uid,...p.split('/'))},
  async get(p){
-  if(this.mode==='fb'){const s=await Promise.race([FB.fs.getDoc(this.ref(p)),sleep(10000).then(()=>{throw{code:'timeout'}})]);return s.exists()?clone(s.data()):null}
+  if(this.mode==='fb'){const s=await Promise.race([FB.fs.getDoc(this.ref(p)),sleep(10000).then(()=>{throw{code:'timeout'}})]);
+   const d=s.exists()?fbDec(s.data()):null,j=Jr.get(p),pw=!!(s.metadata&&s.metadata.hasPendingWrites);
+   if(d)this.jt[p]=Math.max(this.jt[p]||0,d.t);
+   /* this device has a change the server never confirmed, newer than what the server holds: keep it and send it again */
+   if(j&&(!d||j.t>d.t)){this.jt[p]=Math.max(this.jt[p]||0,j.t);this.rq.add(p);setTimeout(()=>this.resend(p),300);return clone(j.b)}
+   if(j&&(j.t<d.t||!pw))Jr.done(p,d.t);
+   return d?d.b:null}
   if(this.mode==='db'){const go=()=>Promise.race([this.db.doc(p).get(),sleep(10000).then(()=>{throw{code:'timeout'}})]);
    let s;try{s=await go()}catch(e){if(e&&e.code==='unavailable'){await sleep(400+Math.random()*700);s=await go()}else throw e}
    return s&&s.exists?clone(s.data()):null}
   const v=LS.get('bm:'+p);try{return v?JSON.parse(v):null}catch{return null}},
- save(p,obj){if(S.blocked)return;this.pend[p]=obj;clearTimeout(this.tmr[p]);this.tmr[p]=setTimeout(()=>this.flush(p),450);status('saving')},
+ save(p,obj){if(S.blocked)return;this.pend[p]=obj;
+  if(this.mode==='fb'&&FB.user){const t=Math.max(Date.now(),(this.jt[p]||0)+1);this.jt[p]=t;Jr.set(p,t,obj)}
+  clearTimeout(this.tmr[p]);this.tmr[p]=setTimeout(()=>this.flush(p),450);status('saving')},
+ resend(p){if(S.blocked)return;if(!S.ready||refreshing||booting){setTimeout(()=>this.resend(p),500);return}
+  this.rq.delete(p);if(this.pend[p]||this.busy[p])return;const o=p==='bm/core'?S.core:p.startsWith('bm/w-')?S.weeks[p.slice(5)]:p.startsWith('bm/c-')?S.checks[p.slice(5)]:null;if(o)this.save(p,o)},
+ failed(c,fatal){const m=saveErr(c,fatal);status('err',m);if(this.mode==='fb'&&m&&!this.warned){this.warned=true;toast(m)}},
  async flush(p){
-  if(this.busy[p])return;const obj=this.pend[p];if(!obj)return;delete this.pend[p];this.busy[p]=true;
-  try{await this.put(p,clone(obj));
+  if(this.busy[p])return;const obj=this.pend[p];if(!obj)return;const t=this.jt[p]||Date.now();delete this.pend[p];this.busy[p]=true;
+  try{await this.put(p,clone(obj),t);
    this.busy[p]=false;
    if(this.pend[p])return this.flush(p);
    if(this.idle())status(this.queued?'queued':'ok');
-  }catch(e){this.busy[p]=false;if(!this.pend[p])this.pend[p]=obj;const c=e&&e.code;
+  }catch(e){this.busy[p]=false;if(!this.pend[p])this.pend[p]=obj;const c=errCode(e);
    const fatal=['invalid_argument','quota_exceeded','revoked','not_granted','capability_disabled','capability_removed','transform_error'].includes(c);
-   status('err',c==='quota_exceeded'?'المساحة خلصت، ما انحفظ':fatal?'ما بقدر أحفظ هون':null);
+   this.failed(c,fatal);
    if(!fatal)setTimeout(()=>this.flush(p),6000)}},
- async put(p,body){
+ async put(p,body,t){
   if(this.mode==='db'){try{await this.db.doc(p).set(body)}catch(e){if(e&&e.code==='unavailable'){await sleep(500+Math.random()*800);await this.db.doc(p).set(body)}else throw e}return}
   /* Firestore keeps the write on this device straight away and sends it when there is a connection */
-  if(this.mode==='fb'){const w=FB.fs.setDoc(this.ref(p),body);if(await Promise.race([w.then(()=>1),sleep(2500).then(()=>0)]))return;this.queued=true;w.then(()=>{this.queued=false;if(this.idle())status('ok')}).catch(()=>status('err'));return}
+  if(this.mode==='fb'){t=t||Date.now();const w=FB.fs.setDoc(this.ref(p),fbEnc(body,t));w.then(()=>Jr.done(p,t)).catch(()=>{});
+   if(await Promise.race([w.then(()=>1),sleep(2500).then(()=>0)]))return;
+   this.queued=true;w.then(()=>{this.queued=false;if(this.idle())status('ok')}).catch(e=>{this.queued=false;this.failed(errCode(e),false);setTimeout(()=>this.resend(p),6000)});return}
   if(!LS.set('bm:'+p,JSON.stringify(body)))throw{code:'local'}},
  async list(){
-  if(this.mode==='fb'){const q=await FB.fs.getDocs(FB.fs.collection(FB.db,'users',FB.user.uid,'bm'));return q.docs.map(d=>['bm/'+d.id,d.data()])}
+  if(this.mode==='fb'){const q=await FB.fs.getDocs(FB.fs.collection(FB.db,'users',FB.user.uid,'bm'));const out={};
+   for(const d of q.docs){const x=fbDec(d.data());if(x)out['bm/'+d.id]=x}
+   for(const p of Jr.all()){const j=Jr.get(p);if(j&&(!out[p]||j.t>out[p].t))out[p]=j}
+   return Object.entries(out).map(([p,x])=>[p,x.b])}
   if(this.mode==='db'){const q=await this.db.collection('bm').limit(1000).get();return q.docs.map(d=>['bm/'+d.id,d.data()])}
   const out=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('bm:bm/'))try{out.push([k.slice(3),JSON.parse(localStorage.getItem(k))])}catch{}}return out},
- async putMany(list){if(this.mode==='fb'){for(let i=0;i<list.length;i+=400){const b=FB.fs.writeBatch(FB.db);for(const[p,d]of list.slice(i,i+400))b.set(this.ref(p),d);await Promise.race([b.commit(),sleep(5000)])}return}for(const[p,d]of list)await this.put(p,d)},
+ async putMany(list){if(this.mode==='fb'){const t=Date.now();
+   for(let i=0;i<list.length;i+=400){const part=list.slice(i,i+400),b=FB.fs.writeBatch(FB.db);
+    for(const[p,d]of part){b.set(this.ref(p),fbEnc(d,t));Jr.set(p,t,d);this.jt[p]=Math.max(this.jt[p]||0,t)}
+    await Promise.race([b.commit().then(()=>part.forEach(([p])=>Jr.done(p,t))),sleep(5000)])}return}
+  for(const[p,d]of list)await this.put(p,d)},
  flushAll(){for(const p of Object.keys(this.pend)){clearTimeout(this.tmr[p]);this.flush(p)}},
- idle(){return!Object.keys(this.pend).length&&!Object.values(this.busy).some(Boolean)}};
+ idle(){return!Object.keys(this.pend).length&&!Object.values(this.busy).some(Boolean)&&!this.rq.size}};
 function status(st,msg){const el=$('#save');el.className='save is-'+st;
  const t={loading:'عم بحمّل…',saving:'عم بحفظ…',queued:'محفوظ هون، رح يتزامن',ok:Store.mode==='db'||Store.mode==='fb'?'محفوظ':(Store.lsOk?'محفوظ على هالجهاز بس':'مش رح ينحفظ'),err:msg||'ما انحفظ، رح جرّب كمان شوي',off:'ما وصلت لبياناتك'}[st];
  $('span',el).textContent=t}
@@ -918,7 +953,7 @@ function openSettings(){if(!S.ready)return;const sh=sheet(`<h2 id="sheetT">ال�
  <h3 class="fl" style="margin-top:20px">ساعات التقويم</h3><div class="row2"><label class="fld"><span>من الساعة</span><select class="in ltr" id="h0">${Array.from({length:13},(_,i)=>`<option value="${i}"${i===S.core.set.h0?' selected':''}>${pad(i)}:00</option>`).join('')}</select></label>
  <label class="fld"><span>لحد الساعة</span><select class="in ltr" id="h1">${Array.from({length:12},(_,i)=>i+13).map(i=>`<option value="${i}"${i===S.core.set.h1?' selected':''}>${pad(i)}:00</option>`).join('')}</select></label></div>
  ${window.BM_WEB?`<h3 class="fl" style="margin-top:20px">بياناتك</h3>${Store.mode==='fb'&&FB.user?`<p class="mut" style="margin:0">داخل بـ <span class="ltr">${esc(FB.user.email||'')}</span></p>`:Store.mode==='local'?'<p class="mut" style="margin:0">محفوظة على هالجهاز بس.</p>':''}
- <div class="bk"><button type="button" class="btn" id="bkOut">نزّل نسخة احتياطية</button><button type="button" class="btn" id="bkIn">رجّع من نسخة</button>${Store.mode==='fb'?'<button type="button" class="btn ghost" id="lgOut">اطلع من الحساب</button>':''}</div><input type="file" id="bkFile" accept="application/json,.json" hidden>`:''}
+ <div class="bk"><button type="button" class="btn" id="bkOut">نزّل نسخة احتياطية</button><button type="button" class="btn" id="bkIn">رجّع من نسخة</button>${Store.mode==='fb'?'<button type="button" class="btn ghost" id="lgOut">اطلع من الحساب</button>':''}</div><input type="file" id="bkFile" accept="application/json,.json" hidden><p class="mut ltr" style="margin:10px 0 0;font-size:12px">v ${esc(String(window.BM_VER||''))}</p>`:''}
  <div class="acts"><span class="sp"></span><button type="button" class="btn pri" data-close>خلص</button></div>`);
  if(window.BM_WEB){$('#bkOut',sh).onclick=exportBackup;$('#bkIn',sh).onclick=()=>$('#bkFile',sh).click();$('#bkFile',sh).onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(f)importBackup(f)};if($('#lgOut',sh))$('#lgOut',sh).onclick=()=>FB.au.signOut(FB.auth).then(()=>location.reload())}
  const list=open=>{$('#frs',sh).innerHTML=S.core.fronts.length?S.core.fronts.map(f=>`<div class="frow" data-id="${esc(f.id)}"><div class="addrow"><button type="button" class="swc" style="--c:var(--f${fc(f)})" aria-expanded="${f.id===open}" aria-label="لون ${esc(f.n)}"></button><input class="in" value="${esc(f.n)}" maxlength="30" aria-label="اسم الجبهة"><button type="button" class="ib" data-del aria-label="امحي ${esc(f.n)}">${I.trash}</button></div>
@@ -952,7 +987,7 @@ $('#todayLbl').textContent=dlong(tk());render();
 let booting=false;
 async function load(){if(booting)return;booting=true;status('loading');$('#main').innerHTML='<div class="empty"><b>عم بحمّل…</b></div>';
  try{const core=await Store.get('bm/core');S.core=fixCore(core);const cw=wks(tk());await Promise.all([ensureWeek(cw),...weekMonths(cw).map(ensureMonth)]);
-  S.ready=true;S.blocked=false;status('ok');render();
+  S.ready=true;S.blocked=false;status(Store.idle()?'ok':'saving');render();
   Promise.all(recentMonths(4).map(m=>ensureMonth(m).catch(()=>null))).then(()=>{if(S.tab!=='cal'&&$('#sheet').hidden)render()})}
  catch{S.blocked=true;status('off');$('#main').innerHTML='<div class="empty"><b>ما قدرت أوصل لبياناتك</b>ما رح أحفظ إشي لحد ما توصل، عشان ما يضيع إشي.<div class="acts c"><button type="button" class="btn pri" id="retry">جرّب كمان مرة</button></div></div>';$('#retry').onclick=load}
  finally{booting=false}}
@@ -979,7 +1014,7 @@ setInterval(()=>{const t=tk();if(t!==S.day){if(S.sday===S.day)S.sday=t;if(S.anch
 /* another device may have changed things while this one sat in the background: re-read when it comes back, never over unsaved edits */
 let refreshing=false,lastRefresh=0;
 async function refresh(){
- if(!S.ready||S.blocked||refreshing||Date.now()-lastRefresh<3000||!Store.idle())return;refreshing=true;lastRefresh=Date.now();
+ if(!S.ready||S.blocked||refreshing||Date.now()-lastRefresh<800||!Store.idle())return;refreshing=true;lastRefresh=Date.now();
  try{const wk=[...new Set([wks(tk()),...calDays().map(wks),wks(S.sday)])],ms=[...new Set([...recentMonths(4),...weekMonths(wks(S.sday)),...weekMonths(wks(tk()))])];
   const [core,ws,cs]=await Promise.all([Store.get('bm/core'),Promise.all(wk.map(k=>Store.get('bm/w-'+k))),Promise.all(ms.map(m=>Store.get('bm/c-'+m)))]);
   if(!Store.idle()||drag||!$('#sheet').hidden||!$('#ask').hidden)return;
