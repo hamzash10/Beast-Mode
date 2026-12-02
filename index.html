@@ -121,6 +121,7 @@ textarea.in{min-height:92px;resize:vertical;line-height:1.55}
 .blk.sm .ok{top:1px;width:18px;height:18px}.blk.xs .ok{display:none}
 .rs{position:absolute;inset-inline:0;bottom:0;height:9px;cursor:ns-resize}
 .blk.lift{box-shadow:0 14px 34px rgba(0,0,0,.6),0 0 0 1px var(--c);z-index:12}
+.blk{--nest:min(16px,14%)}.blk.nest{box-shadow:0 0 0 2px var(--sf1),0 6px 16px rgba(0,0,0,.45)}
 .newb{position:absolute;inset-inline:2px;z-index:3;border-radius:9px;border:2px dashed var(--brand);background:rgba(255,45,63,.16);font:700 12.5px/1.2 var(--numf);color:var(--ink);padding:3px 6px;direction:ltr;pointer-events:none}
 .now{position:absolute;inset-inline:0;height:2px;background:var(--brand);z-index:5;pointer-events:none;box-shadow:0 0 10px rgba(255,45,63,.8)}
 .now::before{content:"";position:absolute;inset-inline-start:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--brand)}
@@ -290,7 +291,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}table.
 <div id="ask" class="sheet-bg ask" hidden><div class="sheet sm" role="alertdialog" aria-modal="true" aria-labelledby="askT"><h2 id="askT"></h2><p id="askP" class="mut"></p><div class="acts stack" id="askB"></div></div></div>
 <div id="toast" class="toast" role="status" hidden></div>
 <script src="firebase-config.js"></script>
-<script>window.BM_WEB=true;window.BM_VER='e634a84';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+<script>window.BM_WEB=true;window.BM_VER='695202b';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 <script>
 {
 'use strict';
@@ -468,9 +469,16 @@ function instances(d){const w=S.weeks[wks(d)];if(!w)return null;const out=[],wd=
  for(const h of S.core.habits){if(!timed(h)||!sched(h,d)||w.sk[h.id+'@'+d])continue;const c=chk(h.id,d);
   out.push({kind:'hab',id:h.id,t:h.t,f:hfront(h),g:hg1(h),gs:hgs(h),h:h.id,s:+h.s,e:+h.e,done:!!c,half:c===2,d})}
  return out.sort((a,b)=>a.s-b.s||b.e-a.e)}
-function layout(list){let cl=[],end=-1;const groups=[];
- for(const it of list){if(cl.length&&it.s>=end){groups.push(cl);cl=[];end=-1}cl.push(it);end=Math.max(end,it.e)}if(cl.length)groups.push(cl);
- for(const g of groups){const cols=[];for(const it of g){let c=cols.findIndex(e=>e<=it.s);if(c<0){c=cols.length;cols.push(it.e)}else cols[c]=it.e;it.col=c}for(const it of g)it.ncol=cols.length}}
+/* overlapping blocks, as in Google Calendar: a block that starts at least half an hour after the one under it sits on top of it,
+   full width but for a small step in from the start edge (a walk inside the work day); blocks that start within half an hour
+   of each other share the width side by side. Each item gets depth (steps in), col and ncol (side-by-side columns in its row). */
+function layout(list){const NEAR=30,items=[...list].sort((a,b)=>a.s-b.s||b.e-a.e),rows=[],row=new Map();
+ for(const it of items){const act=items.filter(a=>row.has(a)&&a.s<it.e&&it.s<a.e),near=act.filter(a=>it.s-a.s<NEAR);let r;
+  if(near.length)r=row.get(near.reduce((m,a)=>row.get(a).depth>row.get(m).depth?a:m));
+  else{const p=act.reduce((m,a)=>!m||a.s>m.s||(a.s===m.s&&row.get(a).depth>row.get(m).depth)?a:m,null);r={depth:p?row.get(p).depth+1:0,items:[]};rows.push(r)}
+  row.set(it,r);r.items.push(it)}
+ for(const r of rows){const cols=[];for(const it of r.items){let c=cols.findIndex(e=>e<=it.s);if(c<0){c=cols.length;cols.push(it.e)}else cols[c]=it.e;it.col=c}
+  for(const it of r.items){it.ncol=cols.length;it.depth=Math.min(r.depth,3)}}}
 function snap(weekKeys=[],months=[]){const s={core:clone(S.core),w:{},m:{}};for(const k of weekKeys)if(S.weeks[k])s.w[k]=clone(S.weeks[k]);for(const m of months)if(S.checks[m])s.m[m]=clone(S.checks[m]);
  return()=>{S.core=s.core;saveCore();for(const k in s.w){S.weeks[k]=s.w[k];saveWeek(k)}for(const m in s.m){S.checks[m]=s.m[m];saveMonth(m)}render()}}
 function setCheck(hid,d,v){const m=S.checks[mon(d)];if(!m)return false;m.d[d]=m.d[d]||{};if(v)m.d[d][hid]=v;else delete m.d[d][hid];if(!Object.keys(m.d[d]).length)delete m.d[d];saveMonth(mon(d));return true}
@@ -592,9 +600,9 @@ function calDays(){const n=S.view==='day'?1:S.view==='3'?3:7;const st=S.view==='
 function rangeLabel(a,b){const A=pd(a),B=pd(b);if(a===b)return dlong(a);
  return A.getMonth()===B.getMonth()?`${A.getDate()}–${B.getDate()} ${MON[B.getMonth()]}`:`${A.getDate()} ${MON[A.getMonth()]} – ${B.getDate()} ${MON[B.getMonth()]}`}
 function blocksHTML(d){const list=instances(d);if(!list)return'';layout(list);const lo=S.core.set.h0*60,hi=S.core.set.h1*60;
- return list.map(it=>{const s=Math.max(it.s,lo),e=Math.min(it.e,hi);if(e<=s)return'';const top=(s-lo)*HH/60,h=Math.max((e-s)*HH/60-2,16),w=100/it.ncol;
-  const cls='blk'+(it.done?' done':'')+(it.half?' half':'')+(h<36?' sm':'')+(h<22?' xs':'');
-  return `<div class="${cls}" tabindex="0" data-k="${it.kind}" data-id="${esc(it.id)}" data-d="${esc(d)}" style="--c:${fcol(it.f)};top:${top}px;height:${h}px;inset-inline-start:calc(${it.col*w}% + 2px);width:calc(${w}% - 4px)" title="${esc(it.t)} ${hm(it.s)}–${hm(it.e)}${it.h?' · من السيستيم':''}">`+
+ return list.map(it=>{const s=Math.max(it.s,lo),e=Math.min(it.e,hi);if(e<=s)return'';const top=(s-lo)*HH/60,h=Math.max((e-s)*HH/60-2,16),d0=it.depth||0,room=`(100% - ${d0} * var(--nest))`;
+  const cls='blk'+(it.done?' done':'')+(it.half?' half':'')+(h<36?' sm':'')+(h<22?' xs':'')+(d0?' nest':'');
+  return `<div class="${cls}" tabindex="0" data-k="${it.kind}" data-id="${esc(it.id)}" data-d="${esc(d)}" style="--c:${fcol(it.f)};top:${top}px;height:${h}px;z-index:${2+d0};inset-inline-start:calc(${d0} * var(--nest) + ${room} * ${it.col} / ${it.ncol} + 2px);width:calc(${room} / ${it.ncol} - 4px)" title="${esc(it.t)} ${hm(it.s)}–${hm(it.e)}${it.h?' · من السيستيم':''}">`+
   `<span class="t">${esc(it.t||'بدون اسم')}</span><span class="tm"><span class="ltr">${hm(it.s)}–${hm(it.e)}</span></span>`+
   `<button type="button" class="ok" aria-label="${it.done?'رجّعه مش مخلّص':'خلّصته'}: ${esc(it.t)}" aria-pressed="${it.done}">${I.check}</button><span class="rs" aria-hidden="true"></span></div>`}).join('')}
 function nowTop(){const lo=S.core.set.h0*60,hi=S.core.set.h1*60,m=nowM();return m<lo||m>hi?null:(m-lo)*HH/60}
