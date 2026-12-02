@@ -133,6 +133,7 @@ textarea.in{min-height:92px;resize:vertical;line-height:1.55}
 .wd .bar{display:block;height:4px;border-radius:2px;background:var(--sf3);margin:6px 8px 0;overflow:hidden}.wd .bar i{display:block;height:100%;background:var(--good)}
 .dayhead{display:flex;align-items:baseline;gap:10px;margin:0 0 6px}.dayhead h3{margin:0;font:800 21px/1.3 var(--disp)}
 .grp{display:flex;align-items:center;gap:8px;margin:20px 0 4px;padding:2px 0;font-size:15px}.grp b{flex:1}
+body.demo .top{flex-wrap:wrap;row-gap:8px}.demobar{order:9;flex-basis:100%;display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;background:rgba(255,176,32,.1);border:1px solid rgba(255,176,32,.35);font-size:13.5px;line-height:1.45}.demobar b{color:var(--warn)}.demobar a{margin-inline-start:auto;flex:none;color:var(--warn);font-weight:700;text-decoration:none;white-space:nowrap;padding:6px 10px;border-radius:10px;border:1px solid rgba(255,176,32,.45)}
 .fgrp{display:flex;align-items:center;gap:10px;margin:26px 0 12px}.fgrp h3{margin:0;display:flex;align-items:center;gap:9px;font:800 21px/1.2 var(--disp)}.fgrp .mut{flex:1;font-size:14px;white-space:nowrap}.fgrp h3{min-width:0}.fgrp .btn{padding-inline:10px}
 .sec+.fgrp{margin-top:6px}
 .lnk{display:inline-flex;align-items:center;gap:2px;min-height:40px;padding:0 8px;border:0;border-radius:10px;background:transparent;color:var(--mut);font-size:13.5px;font-weight:600}.lnk:hover{color:var(--ink);background:var(--sf2)}.lnk svg.i{width:16px;height:16px}
@@ -289,7 +290,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}table.
 <div id="ask" class="sheet-bg ask" hidden><div class="sheet sm" role="alertdialog" aria-modal="true" aria-labelledby="askT"><h2 id="askT"></h2><p id="askP" class="mut"></p><div class="acts stack" id="askB"></div></div></div>
 <div id="toast" class="toast" role="status" hidden></div>
 <script src="firebase-config.js"></script>
-<script>window.BM_WEB=true;window.BM_VER='a011ec4';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+<script>window.BM_WEB=true;window.BM_VER='55f5ade';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 <script>
 {
 'use strict';
@@ -337,7 +338,9 @@ google:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" 
 /* ---------- storage: the artifact's db when this view has one, otherwise this browser ---------- */
 const LS={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch{return false}},del(k){try{localStorage.removeItem(k)}catch{}}};
 const TABN=['today','goals','sys','cal','prog'],H0=location.hash.slice(1);
-const S={core:null,weeks:{},checks:{},tab:TABN.includes(H0)?H0:'today',view:LS.get('bm:view')||(innerWidth>=900?'week':'3'),anchor:tk(),sday:tk(),goal:null,rvw:null,ready:false,blocked:false,scroll:null,day:tk()};
+/* ?demo opens an example (web app only): kept in memory, never saved, never mixed with anyone's data */
+const DEMO=!!window.BM_WEB&&/[?&]demo(?:[=&]|$)/.test(location.search);
+const S={core:null,weeks:{},checks:{},tab:TABN.includes(H0)?H0:DEMO?'goals':'today',view:LS.get('bm:view')||(innerWidth>=900?'week':'3'),anchor:tk(),sday:tk(),goal:null,rvw:null,ready:false,blocked:false,scroll:null,day:tk()};
 if(!['day','3','week'].includes(S.view))S.view='3';
 const FB={};
 let bkG=false,bkIgn=false,bkT=0;
@@ -357,11 +360,13 @@ function saveErr(c,fatal){if(c==='quota_exceeded')return 'المساحة خلص�
  if(Store.mode==='fb')return c==='permission_denied'||c==='unauthenticated'?'Firebase رافض الحفظ. محفوظ على هالجهاز':'ما وصل للسيرفر. محفوظ على هالجهاز';
  return fatal?'ما بقدر أحفظ هون':null}
 const Store={mode:'loading',db:null,pend:{},tmr:{},busy:{},jt:{},rq:new Set(),queued:false,warned:false,
- async init(){if(window.claude&&typeof window.claude.use==='function'){let db=null;try{db=await Promise.race([window.claude.use('db'),sleep(10000).then(()=>null)])}catch{db=null}if(db){this.db=db;this.mode='db';return}}
+ async init(){if(DEMO){this.mode='demo';this.mem=demoData();return}
+  if(window.claude&&typeof window.claude.use==='function'){let db=null;try{db=await Promise.race([window.claude.use('db'),sleep(10000).then(()=>null)])}catch{db=null}if(db){this.db=db;this.mode='db';return}}
   if(window.BM_FIREBASE&&typeof window.BM_FIREBASE==='object'){this.mode='fb';return}
   this.mode='local';this.lsOk=LS.set('bm:test','1')},
  ref(p){return FB.fs.doc(FB.db,'users',FB.user.uid,...p.split('/'))},
  async get(p){
+  if(this.mode==='demo')return this.mem[p]?clone(this.mem[p]):null;
   if(this.mode==='fb'){const s=await Promise.race([FB.fs.getDoc(this.ref(p)),sleep(10000).then(()=>{throw{code:'timeout'}})]);
    const d=s.exists()?fbDec(s.data()):null,j=Jr.get(p),pw=!!(s.metadata&&s.metadata.hasPendingWrites);
    if(d)this.jt[p]=Math.max(this.jt[p]||0,d.t);
@@ -390,6 +395,7 @@ const Store={mode:'loading',db:null,pend:{},tmr:{},busy:{},jt:{},rq:new Set(),qu
    this.failed(c,fatal);
    if(!fatal)setTimeout(()=>this.flush(p),6000)}},
  async put(p,body,t){
+  if(this.mode==='demo'){this.mem[p]=clone(body);return}
   if(this.mode==='db'){try{await this.db.doc(p).set(body)}catch(e){if(e&&e.code==='unavailable'){await sleep(500+Math.random()*800);await this.db.doc(p).set(body)}else throw e}return}
   /* Firestore keeps the write on this device straight away and sends it when there is a connection */
   if(this.mode==='fb'){t=t||Date.now();const w=FB.fs.setDoc(this.ref(p),fbEnc(body,t));w.then(()=>Jr.done(p,t)).catch(()=>{});
@@ -397,6 +403,7 @@ const Store={mode:'loading',db:null,pend:{},tmr:{},busy:{},jt:{},rq:new Set(),qu
    this.queued=true;w.then(()=>{this.queued=false;if(this.idle())status('ok')}).catch(e=>{this.queued=false;this.failed(errCode(e),false);setTimeout(()=>this.resend(p),6000)});return}
   if(!LS.set('bm:'+p,JSON.stringify(body)))throw{code:'local'}},
  async list(){
+  if(this.mode==='demo')return Object.entries(this.mem).map(([p,d])=>[p,clone(d)]);
   if(this.mode==='fb'){const q=await FB.fs.getDocs(FB.fs.collection(FB.db,'users',FB.user.uid,'bm'));const out={};
    for(const d of q.docs){const x=fbDec(d.data());if(x)out['bm/'+d.id]=x}
    for(const p of Jr.all()){const j=Jr.get(p);if(j&&(!out[p]||j.t>out[p].t))out[p]=j}
@@ -411,7 +418,7 @@ const Store={mode:'loading',db:null,pend:{},tmr:{},busy:{},jt:{},rq:new Set(),qu
  flushAll(){for(const p of Object.keys(this.pend)){clearTimeout(this.tmr[p]);this.flush(p)}},
  idle(){return!Object.keys(this.pend).length&&!Object.values(this.busy).some(Boolean)&&!this.rq.size}};
 function status(st,msg){const el=$('#save');el.className='save is-'+st;
- const t={loading:'عم بحمّل…',saving:'عم بحفظ…',queued:'محفوظ هون، رح يتزامن',ok:Store.mode==='db'||Store.mode==='fb'?'محفوظ':(Store.lsOk?'محفوظ على هالجهاز بس':'مش رح ينحفظ'),err:msg||'ما انحفظ، رح جرّب كمان شوي',off:'ما وصلت لبياناتك'}[st];
+ const t={loading:'عم بحمّل…',saving:'عم بحفظ…',queued:'محفوظ هون، رح يتزامن',ok:Store.mode==='demo'?'مثال، ما بينحفظ':Store.mode==='db'||Store.mode==='fb'?'محفوظ':(Store.lsOk?'محفوظ على هالجهاز بس':'مش رح ينحفظ'),err:msg||'ما انحفظ، رح جرّب كمان شوي',off:'ما وصلت لبياناتك'}[st];
  $('span',el).textContent=t}
 const saveCore=()=>Store.save('bm/core',S.core),saveWeek=k=>Store.save('bm/w-'+k,S.weeks[k]),saveMonth=m=>Store.save('bm/c-'+m,S.checks[m]);
 const fixCore=c=>{const b={v:1,fronts:[],goals:[],habits:[],rules:[],series:[],set:{h0:5,h1:24}};if(!c||typeof c!=='object')return b;
@@ -478,6 +485,33 @@ function setCheck(hid,d,v){const m=S.checks[mon(d)];if(!m)return false;m.d[d]=m.
 function busyUI(){const m=$('#main');if(!m)return false;const a=document.activeElement;
  if(a&&m.contains(a)&&a.matches('input,textarea,select'))return true;
  return $$('textarea,input',m).some(el=>el.type!=='checkbox'&&el.type!=='file'&&el.value!==el.defaultValue)||!!$('#sugs [aria-pressed=true]',m)}
+/* ---------- the example: the body front after eight weeks ---------- */
+/* weight going down from 86.9, swimming steps ticking off, one swimming habit serving both goals. Dates follow today, so it always looks current. */
+function demoData(){const t=tk(),w0=add(wks(t),-56);let x=11;const rnd=()=>(x=(x*16807)%2147483647)/2147483647;
+ const F='fdemo',GW='gwt',GS='gsw';
+ const fri=[];for(let d=add(w0,5);d<t;d=add(d,7))fri.push(d);
+ const kg=[86.9,86.6,86.7,86.0,85.6,85.7,85.2,84.9];
+ const log=fri.map((d,i)=>[d,kg[Math.min(i,kg.length-1)]]);
+ const st=['100 م حرة بلا وقفة، نفَس كل 3','200 م حرة بلا وقفة','25 م ظهر و25 م صدر نظاف','400 م حرة بلا وقفة','25 م حرة بـ18 ضربة أو أقل (هسّا 22)','شقلبة عند الحيط','1 كم بلا وقفة','100 م حرة بأقل من دقيقتين','25 م فراشة','1.5 كم بأقل من 35 دقيقة'];
+ const doneAt=[w0,w0,w0,add(t,-16)];
+ const habits=[
+  {id:'hswim',t:'سباحة',gs:[GS,GW],days:[1,3],floor:'روحت وسبحت 30 دقيقة',s:1170,e:1290,p:[.86,.08]},
+  {id:'heat',t:'أكلت حسب الخطة',gs:[GW],days:[0,1,2,3,4,5,6],floor:'بلا حلو وبلا مشروبات محلاية',s:null,e:null,p:[.66,.2]},
+  {id:'hstep',t:'8000 خطوة',gs:[GW],days:[0,2,4,5,6],floor:'4000',s:null,e:null,p:[.55,.3]},
+  {id:'hweigh',t:'وزن الصبح',gs:[GW],days:[5],floor:'',s:null,e:null,p:[1,0]},
+  {id:'hvid',t:'فيديو حركة الشهر، 10 دقايق',gs:[GS],days:[6],floor:'',s:null,e:null,p:[.7,0]}];
+ const core={v:1,fronts:[{id:F,n:'الجسم',c:2}],
+  goals:[{id:GW,t:'أنزل لـ 70 كغ',f:F,kind:'num',a:86.9,b:70,unit:'كغ',c:log.length?log[log.length-1][1]:86.9,log,dl:'2027-07-01',why:''},
+   {id:GS,t:'أتقن السباحة',f:F,kind:'steps',steps:st.map((tx,i)=>i<doneAt.length?{id:'s'+i,t:tx,done:1,at:doneAt[i]}:{id:'s'+i,t:tx,done:0}),dl:'2027-10-01',why:''}],
+  habits:habits.map(h=>({id:h.id,t:h.t,g:h.gs[0],gs:h.gs,f:'',days:h.days,floor:h.floor,s:h.s,e:h.e,from:w0})),
+  rules:[{id:'r1',t:'الصحن: نص خضرا، ربع بروتين، ربع نشويات'},{id:'r2',t:'أول حصة بالشهر: فحص سباحة'}],
+  series:[],set:{h0:6,h1:24}};
+ const out={'bm/core':core};
+ for(let d=w0,wi=0;d<t;d=add(d,1)){if(dow(d)===0&&d!==w0)wi++;
+  for(const h of habits){if(!h.days.includes(dow(d)))continue;const r=rnd(),lift=wi*.015,v=r<h.p[0]+lift?1:r<h.p[0]+lift+h.p[1]?2:0;if(!v)continue;
+   const k='bm/c-'+mon(d),m=out[k]||(out[k]={d:{}});(m.d[d]||(m.d[d]={}))[h.id]=v}}
+ const lw=add(wks(t),-7);out['bm/w-'+lw]={b:[],sk:{},dn:{},rv:{a:'سبحت مرتين وركّزت عالنفَس',b:'الأكل بالويكند',c:'أحضّر أكل الويكند من الخميس',at:add(lw,6)}};
+ return out}
 /* ---------- sheet, ask, toast ---------- */
 let lastFocus=null,askRes=null,toastT=null;
 function sheet(html,focusInput){lastFocus=document.activeElement;const bg=$('#sheet'),sh=$('.sheet',bg);sh.innerHTML=html;bg.hidden=false;sh.scrollTop=0;
@@ -618,9 +652,9 @@ function rCal(){
  $('#prev').onclick=()=>{S.anchor=add(S.view==='week'?wks(S.anchor):S.anchor,-step);render()};
  $('#next').onclick=()=>{S.anchor=add(S.view==='week'?wks(S.anchor):S.anchor,step);render()};
  $('#goT').onclick=()=>{S.anchor=tk();S.scroll=null;render()};
- $$('.seg button').forEach(b=>b.onclick=()=>{S.view=b.dataset.v;LS.set('bm:view',S.view);render()});
+ $$('.seg button').forEach(b=>b.onclick=()=>{S.view=b.dataset.v;if(!DEMO)LS.set('bm:view',S.view);render()});
  $('#addB').onclick=()=>{const d=days.includes(t)?t:days[0];let s=Math.ceil(nowM()/15)*15;if(d!==t||s<h0*60||s>h1*60-60)s=Math.max(h0*60,9*60);openBlock({d,s,e:Math.min(s+60,h1*60)})};
- $$('.dh').forEach(b=>b.onclick=()=>{S.view='day';S.anchor=b.dataset.d;LS.set('bm:view','day');render()});
+ $$('.dh').forEach(b=>b.onclick=()=>{S.view='day';S.anchor=b.dataset.d;if(!DEMO)LS.set('bm:view','day');render()});
  const gw=$('#gw');gw.scrollTop=S.scroll!=null?S.scroll:Math.max(0,((days.includes(t)&&nt!=null?nowM():8*60)-h0*60-60)*HH/60);
  gw.addEventListener('scroll',()=>{S.scroll=gw.scrollTop},{passive:true});
  bindGrid();$$('.gbody .blk').forEach(b=>{if(b.offsetWidth<74)b.classList.add('nw')});
@@ -974,10 +1008,10 @@ function openSettings(){if(!S.ready)return;const sh=sheet(`<h2 id="sheetT">ال�
  <div class="addrow"><input class="in" id="nf" maxlength="30" placeholder="جبهة جديدة" aria-label="جبهة جديدة"><button type="button" class="btn" id="nfB">زيد</button></div>
  <h3 class="fl" style="margin-top:20px">ساعات التقويم</h3><div class="row2"><label class="fld"><span>من الساعة</span><select class="in ltr" id="h0">${Array.from({length:13},(_,i)=>`<option value="${i}"${i===S.core.set.h0?' selected':''}>${pad(i)}:00</option>`).join('')}</select></label>
  <label class="fld"><span>لحد الساعة</span><select class="in ltr" id="h1">${Array.from({length:12},(_,i)=>i+13).map(i=>`<option value="${i}"${i===S.core.set.h1?' selected':''}>${pad(i)}:00</option>`).join('')}</select></label></div>
- ${window.BM_WEB?`<h3 class="fl" style="margin-top:20px">بياناتك</h3>${Store.mode==='fb'&&FB.user?`<p class="mut" style="margin:0">داخل بـ <span class="ltr">${esc(FB.user.email||'')}</span></p>`:Store.mode==='local'?'<p class="mut" style="margin:0">محفوظة على هالجهاز بس.</p>':''}
+ ${Store.mode==='demo'?`<h3 class="fl" style="margin-top:20px">مثال</h3><p class="mut" style="margin:0 0 10px">هاد مثال، وولا إشي فيه بينحفظ. بياناتك ما انلمست.</p><a class="btn" href="./">افتح تطبيقي</a>`:window.BM_WEB?`<h3 class="fl" style="margin-top:20px">بياناتك</h3>${Store.mode==='fb'&&FB.user?`<p class="mut" style="margin:0">داخل بـ <span class="ltr">${esc(FB.user.email||'')}</span></p>`:Store.mode==='local'?'<p class="mut" style="margin:0">محفوظة على هالجهاز بس.</p>':''}
  <div class="bk"><button type="button" class="btn" id="bkOut">نزّل نسخة احتياطية</button><button type="button" class="btn" id="bkIn">رجّع من نسخة</button>${Store.mode==='fb'?'<button type="button" class="btn ghost" id="lgOut">اطلع من الحساب</button>':''}</div><input type="file" id="bkFile" accept="application/json,.json" hidden><p class="mut ltr" style="margin:10px 0 0;font-size:12px">v ${esc(String(window.BM_VER||''))}</p>`:''}
  <div class="acts"><span class="sp"></span><button type="button" class="btn pri" data-close>خلص</button></div>`);
- if(window.BM_WEB){$('#bkOut',sh).onclick=exportBackup;$('#bkIn',sh).onclick=()=>$('#bkFile',sh).click();$('#bkFile',sh).onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(f)importBackup(f)};if($('#lgOut',sh))$('#lgOut',sh).onclick=()=>FB.au.signOut(FB.auth).then(()=>location.reload())}
+ if(window.BM_WEB&&Store.mode!=='demo'){$('#bkOut',sh).onclick=exportBackup;$('#bkIn',sh).onclick=()=>$('#bkFile',sh).click();$('#bkFile',sh).onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(f)importBackup(f)};if($('#lgOut',sh))$('#lgOut',sh).onclick=()=>FB.au.signOut(FB.auth).then(()=>location.reload())}
  const list=open=>{$('#frs',sh).innerHTML=S.core.fronts.length?S.core.fronts.map(f=>`<div class="frow" data-id="${esc(f.id)}"><div class="addrow"><button type="button" class="swc" style="--c:var(--f${fc(f)})" aria-expanded="${f.id===open}" aria-label="لون ${esc(f.n)}"></button><input class="in" value="${esc(f.n)}" maxlength="30" aria-label="اسم الجبهة"><button type="button" class="ib" data-del aria-label="امحي ${esc(f.n)}">${I.trash}</button></div>
   <div class="pal" role="group" aria-label="اللون"${f.id===open?'':' hidden'}>${Array.from({length:10},(_,i)=>i+1).map(c=>`<button type="button" style="--c:var(--f${c})" data-c="${c}" aria-pressed="${fc(f)===c}" aria-label="لون ${c}"></button>`).join('')}</div></div>`).join(''):'<p class="mut">لسا ما في جبهات.</p>';
   $$('.frow',sh).forEach(row=>{const f=fr(row.dataset.id);$('.swc',row).onclick=e=>{const pl=$('.pal',row),o=pl.hidden;pl.hidden=!o;e.currentTarget.setAttribute('aria-expanded',String(o))};
@@ -1030,6 +1064,7 @@ async function signIn(){const pv=new FB.au.GoogleAuthProvider();try{await FB.au.
  catch(e){if(e&&['auth/popup-blocked','auth/operation-not-supported-in-this-environment','auth/cancelled-popup-request'].includes(e.code))return FB.au.signInWithRedirect(FB.auth,pv);gateErr(e)}}
 function gateErr(e){const el=$('#gErr');if(el&&e&&e.code&&e.code!=='auth/popup-closed-by-user')el.textContent=`ما زبط الدخول (${String(e.code).replace('auth/','')}). جرّب كمان مرة.`}
 addEventListener('online',()=>{if(Store.mode==='fb'&&FB.fs&&FB.db)FB.fs.waitForPendingWrites(FB.db).then(()=>{Store.queued=false;if(Store.idle())status('ok')}).catch(()=>{})});
+if(DEMO){document.body.classList.add('demo');$('.top').insertAdjacentHTML('beforeend','<div class="demobar" role="note"><span><b>مثال:</b> الجسم بعد 8 أسابيع، وزن وسباحة.</span><a href="./">افتح تطبيقي</a></div>')}
 Store.init().then(()=>Store.mode==='fb'?fbBoot():load());
 setInterval(()=>{const t=tk();if(t!==S.day){if(S.sday===S.day)S.sday=t;if(S.anchor===S.day)S.anchor=t;S.day=t;$('#todayLbl').textContent=dlong(t);if(S.ready&&!drag&&$('#sheet').hidden&&!busyUI())render();return}
  if(S.tab==='cal'&&S.ready){const n=$('.now'),top=nowTop();if(n&&top!=null)n.style.top=top+'px'}
