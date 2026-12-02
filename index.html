@@ -121,7 +121,12 @@ textarea.in{min-height:92px;resize:vertical;line-height:1.55}
 .blk.sm .ok{top:1px;width:18px;height:18px}.blk.xs .ok{display:none}
 .rs{position:absolute;inset-inline:0;bottom:0;height:9px;cursor:ns-resize}
 .blk.lift{box-shadow:0 14px 34px rgba(0,0,0,.6),0 0 0 1px var(--c);z-index:12}
-.blk{--nest:min(16px,14%)}.blk.ov1{border-bottom-left-radius:0;border-bottom-right-radius:0;border-bottom-style:dashed}.blk.ov2{border-top-left-radius:0;border-top-right-radius:0;border-top-style:dashed}
+.col{container-type:inline-size}.blk.bpush .ok{top:calc(var(--tp) + 3px)}@container (width < 180px){.blk.bpush{padding-top:calc(var(--tp) + 3px)}}
+.pgm{margin-top:6px}.pgm>summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;list-style:none;font-size:13px;font-weight:700;color:color-mix(in srgb,var(--c,var(--ink)) 70%,var(--ink));padding:4px 0;-webkit-tap-highlight-color:transparent}
+.pgm>summary::-webkit-details-marker{display:none}.pgm>summary::before{content:"\25C2";font-size:11px;line-height:1}.pgm[open]>summary::before{content:"\25BE"}
+.pgm>p,.pgv>p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.6;color:color-mix(in srgb,var(--ink) 86%,transparent)}
+textarea.in[name=pg]{min-height:150px}
+.pgv{margin:8px 0 14px;padding:10px 14px;border-radius:14px;background:var(--sf2);border-inline-start:3px solid var(--c)}.pgv>.fl{font-size:13px;color:var(--mut)}.blk.ov1{border-bottom-left-radius:0;border-bottom-right-radius:0;border-bottom-style:dashed}.blk.ov2{border-top-left-radius:0;border-top-right-radius:0;border-top-style:dashed}
 .blk.nest{box-shadow:0 0 0 2px var(--sf1),0 6px 16px rgba(0,0,0,.45)}
 .newb{position:absolute;inset-inline:2px;z-index:3;border-radius:9px;border:2px dashed var(--brand);background:rgba(255,45,63,.16);font:700 12.5px/1.2 var(--numf);color:var(--ink);padding:3px 6px;direction:ltr;pointer-events:none}
 .now{position:absolute;inset-inline:0;height:2px;background:var(--brand);z-index:5;pointer-events:none;box-shadow:0 0 10px rgba(255,45,63,.8)}
@@ -292,7 +297,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}table.
 <div id="ask" class="sheet-bg ask" hidden><div class="sheet sm" role="alertdialog" aria-modal="true" aria-labelledby="askT"><h2 id="askT"></h2><p id="askP" class="mut"></p><div class="acts stack" id="askB"></div></div></div>
 <div id="toast" class="toast" role="status" hidden></div>
 <script src="firebase-config.js"></script>
-<script>window.BM_WEB=true;window.BM_VER='d574286';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+<script>window.BM_WEB=true;window.BM_VER='87047e2';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 <script>
 {
 'use strict';
@@ -342,7 +347,7 @@ google:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" 
 /* ---------- storage: the artifact's db when this view has one, otherwise this browser ---------- */
 const LS={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch{return false}},del(k){try{localStorage.removeItem(k)}catch{}}};
 const TABN=['today','goals','sys','cal','prog'],H0=location.hash.slice(1);
-const S={core:null,weeks:{},checks:{},tab:TABN.includes(H0)?H0:'today',view:LS.get('bm:view')||(innerWidth>=900?'week':'3'),anchor:tk(),sday:tk(),goal:null,rvw:null,ready:false,blocked:false,scroll:null,day:tk()};
+const S={core:null,weeks:{},checks:{},tab:TABN.includes(H0)?H0:'today',view:LS.get('bm:view')||(innerWidth>=900?'week':'3'),anchor:tk(),sday:tk(),goal:null,rvw:null,ready:false,blocked:false,scroll:null,day:tk(),pgx:{}};
 if(!['day','3','week'].includes(S.view))S.view='3';
 const FB={};
 let bkG=false,bkIgn=false,bkT=0;
@@ -475,13 +480,20 @@ function instances(d){const w=S.weeks[wks(d)];if(!w)return null;const out=[],wd=
 /* overlapping blocks, as in Google Calendar: a block that starts at least half an hour after the one under it sits on top of it,
    full width but for a small step in from the start edge (a walk inside the work day); blocks that start within half an hour
    of each other share the width side by side. Each item gets depth (steps in), col and ncol (side-by-side columns in its row). */
-function layout(list){const NEAR=30,items=[...list].sort((a,b)=>a.s-b.s||b.e-a.e),rows=[],row=new Map();
+/* Blocks that start within 30 minutes of each other share the width in columns. A block that starts 30+ minutes into another sits on top of it, toward the end side.
+   A short block that starts with a much longer one also sits on top of it, so the long one keeps its full width all day.
+   A block on top takes half the width when the column is wide, and stays at least 120px wide (keeping a thin strip of the block under it) when it is narrow. */
+function layout(list){const NEAR=30,len=x=>x.e-x.s,items=[...list].sort((a,b)=>a.s-b.s||b.e-a.e),rows=[],row=new Map();
+ const mk=p=>{const r={depth:p?p.depth+1:0,items:[],lo:'0px',room:'100%'};
+  if(p){r.lo=p.lo;r.room=p.room;if(p.depth<3){const off=`clamp(min(16px,14%),${p.room} - 120px,(${p.room}) / 2)`;r.lo=`${p.lo} + ${off}`;r.room=`${p.room} - ${off}`}}
+  rows.push(r);return r};
  for(const it of items){const act=items.filter(a=>row.has(a)&&a.s<it.e&&it.s<a.e),near=act.filter(a=>it.s-a.s<NEAR);let r;
-  if(near.length)r=row.get(near.reduce((m,a)=>row.get(a).depth>row.get(m).depth?a:m));
-  else{const p=act.reduce((m,a)=>!m||a.s>m.s||(a.s===m.s&&row.get(a).depth>row.get(m).depth)?a:m,null);r={depth:p?row.get(p).depth+1:0,items:[]};rows.push(r)}
+  if(near.length){const a=near.reduce((m,x)=>row.get(x).depth>row.get(m).depth?x:m),ra=row.get(a);
+   if(near.length===1&&act.every(x=>x===a||row.get(x)!==ra)&&len(it)*2<=len(a)&&it.e<a.e){r=mk(ra);(a.ovl||(a.ovl=[])).push(it)}else r=ra}
+  else{const p=act.reduce((m,a)=>!m||a.s>m.s||(a.s===m.s&&row.get(a).depth>row.get(m).depth)?a:m,null);r=mk(p?row.get(p):null)}
   row.set(it,r);r.items.push(it)}
  for(const r of rows){const cols=[];for(const it of r.items){let c=cols.findIndex(e=>e<=it.s);if(c<0){c=cols.length;cols.push(it.e)}else cols[c]=it.e;it.col=c}
-  for(const it of r.items){it.ncol=cols.length;it.depth=Math.min(r.depth,3)}}}
+  for(const it of r.items){it.ncol=cols.length;it.depth=Math.min(r.depth,3);it.lo=r.lo;it.room=r.room}}}
 function snap(weekKeys=[],months=[]){const s={core:clone(S.core),w:{},m:{}};for(const k of weekKeys)if(S.weeks[k])s.w[k]=clone(S.weeks[k]);for(const m of months)if(S.checks[m])s.m[m]=clone(S.checks[m]);
  return()=>{S.core=s.core;saveCore();for(const k in s.w){S.weeks[k]=s.w[k];saveWeek(k)}for(const m in s.m){S.checks[m]=s.m[m];saveMonth(m)}render()}}
 function setCheck(hid,d,v){const m=S.checks[mon(d)];if(!m)return false;m.d[d]=m.d[d]||{};if(v)m.d[d][hid]=v;else delete m.d[d][hid];if(!Object.keys(m.d[d]).length)delete m.d[d];saveMonth(mon(d));return true}
@@ -561,8 +573,8 @@ function agRow(it,nm){const g=gl(it.g),late=it.e<=nm&&!it.done;
  return `<li class="arow${it.done?' on':''}${late?' late':''}" style="--c:${fcol(it.f)}"><span class="when ltr">${hm(it.cont?it.ds:it.s)}<small>${hmE(it.cont?it.de:it.e)}</small></span><i class="abar"></i>
  <button type="button" class="ain" ${agAttr(it)}><b>${esc(it.t)}</b>${g?`<small>${esc(g.t)}</small>`:it.h?'<small>من السيستيم</small>':''}</button>
  <button type="button" class="chk${it.done?' on':''}${it.half?' half':''}" ${agAttr(it)} aria-pressed="${it.done}" aria-label="خلّصت: ${esc(it.t)}">${I.check}</button></li>`}
-function nowCard(it,isNow,nm){const g=gl(it.g);
- return `<div class="nowc" style="--c:${fcol(it.f)}"><div class="nm"><small>${isNow?`هلأ · لحد <span class="ltr">${hmE(it.e)}</span>`:`الجاي · <span class="ltr">${hm(it.s)}</span> · <span class="cd">${inTxt(it.s-nm)}</span>`}</small><b>${esc(it.t)}</b>${g?`<span class="mut">${esc(g.t)}</span>`:''}</div>
+function nowCard(it,isNow,nm){const g=gl(it.g),pg=it.h?pgOf(hb(it.h)):'';
+ return `<div class="nowc" style="--c:${fcol(it.f)}"><div class="nm"><small>${isNow?`هلأ · لحد <span class="ltr">${hmE(it.e)}</span>`:`الجاي · <span class="ltr">${hm(it.s)}</span> · <span class="cd">${inTxt(it.s-nm)}</span>`}</small><b>${esc(it.t)}</b>${g?`<span class="mut">${esc(g.t)}</span>`:''}${pg.trim()?pgBox(pg,'n:'+it.h+'@'+it.d,isNow):''}</div>
  <button type="button" class="chk" ${agAttr(it)} aria-pressed="false" aria-label="خلّصت: ${esc(it.t)}">${I.check}</button></div>`}
 function tGoal(g){const p=Math.round(gpct(g)),st=isSteps(g),ns=st?nextStep(g):null;
  return `<div class="tg" style="--c:${fcol(g.f)}"><button type="button" class="tgo" data-og="${esc(g.id)}"><b>${esc(g.t)}</b><small>${st?(ns?`الجاي: ${esc(ns.t)}`:gsteps(g).length?'خلصوا الخطوات':'ما في خطوات لسا'):`هلأ <span class="ltr">${fmtN(g.c)}</span> ${esc(g.unit||'')} · الهدف <span class="ltr">${fmtN(g.b)}</span>`}</small><span class="meter"><i style="width:${p}%"></i></span></button>
@@ -603,12 +615,16 @@ let drag=null,lp=null,quiet=0;const touchUI=matchMedia('(pointer:coarse)').match
 function calDays(){const n=S.view==='day'?1:S.view==='3'?3:7;const st=S.view==='week'?wks(S.anchor):S.anchor;return Array.from({length:n},(_,i)=>add(st,i))}
 function rangeLabel(a,b){const A=pd(a),B=pd(b);if(a===b)return dlong(a);
  return A.getMonth()===B.getMonth()?`${A.getDate()}–${B.getDate()} ${MON[B.getMonth()]}`:`${A.getDate()} ${MON[A.getMonth()]} – ${B.getDate()} ${MON[B.getMonth()]}`}
+/* how far a block's title and check button move down so a short block sitting on its top end doesn't hide them */
+function pushOf(it,lo,hi,h){if(!it.ovl)return 0;const top=(Math.max(it.s,lo)-lo)*HH/60;let m=0;
+ for(const c of it.ovl){const cs=Math.max(c.s,lo),ce=Math.min(c.e,hi);if(ce<=cs)continue;m=Math.max(m,(cs-lo)*HH/60+Math.max((ce-cs)*HH/60-2,16)-top)}
+ return m>0&&m+2<h-20?Math.round(m+2):0}
 function blocksHTML(d){const own=instances(d);if(!own)return'';
  const list=own.concat((instances(add(d,-1))||[]).filter(it=>it.e>1440).map(it=>({...it,cont:true,ds:it.s,de:it.e,s:0,e:it.e-1440})));
  layout(list);const lo=S.core.set.h0*60,hi=S.core.set.h1*60;
- return list.map(it=>{const s=Math.max(it.s,lo),e=Math.min(it.e,hi);if(e<=s)return'';const top=(s-lo)*HH/60,h=Math.max((e-s)*HH/60-2,16),d0=it.depth||0,room=`(100% - ${d0} * var(--nest))`;
-  const cls='blk'+(it.done?' done':'')+(it.half?' half':'')+(h<36?' sm':'')+(h<22?' xs':'')+(d0?' nest':'')+(it.e>1440?' ov1':'')+(it.cont?' ov2':'');
-  return `<div class="${cls}" tabindex="0" data-k="${it.kind}" data-id="${esc(it.id)}" data-d="${esc(it.d)}" style="--c:${fcol(it.f)};top:${top}px;height:${h}px;z-index:${2+d0};inset-inline-start:calc(${d0} * var(--nest) + ${room} * ${it.col} / ${it.ncol} + 2px);width:calc(${room} / ${it.ncol} - 4px)" title="${esc(it.t)} ${hm(it.cont?it.ds:it.s)}–${hmE(it.cont?it.de:it.e)}${it.h?' · من السيستيم':''}">`+
+ return list.map(it=>{const s=Math.max(it.s,lo),e=Math.min(it.e,hi);if(e<=s)return'';const top=(s-lo)*HH/60,h=Math.max((e-s)*HH/60-2,16),d0=it.depth||0,lo0=it.lo||'0px',room=`(${it.room||'100%'})`,tp=pushOf(it,lo,hi,h);
+  const cls='blk'+(it.done?' done':'')+(it.half?' half':'')+(h<36?' sm':'')+(h<22?' xs':'')+(d0?' nest':'')+(it.e>1440?' ov1':'')+(it.cont?' ov2':'')+(tp?' bpush':'');
+  return `<div class="${cls}" tabindex="0" data-k="${it.kind}" data-id="${esc(it.id)}" data-d="${esc(it.d)}" style="--c:${fcol(it.f)};${tp?`--tp:${tp}px;`:''}top:${top}px;height:${h}px;z-index:${2+d0};inset-inline-start:calc(${lo0} + ${room} * ${it.col} / ${it.ncol} + 2px);width:calc(${room} / ${it.ncol} - 4px)" title="${esc(it.t)} ${hm(it.cont?it.ds:it.s)}–${hmE(it.cont?it.de:it.e)}${it.h?' · من السيستيم':''}">`+
   `<span class="t">${esc(it.t||'بدون اسم')}</span><span class="tm"><span class="ltr">${hm(it.cont?it.ds:it.s)}–${hmE(it.cont?it.de:it.e)}</span></span>`+
   `<button type="button" class="ok" aria-label="${it.done?'رجّعه مش مخلّص':'خلّصته'}: ${esc(it.t)}" aria-pressed="${it.done}">${I.check}</button><span class="rs" aria-hidden="true"></span></div>`}).join('')}
 function nowTop(){const lo=S.core.set.h0*60,hi=S.core.set.h1*60,m=nowM();return m<lo||m>hi?null:(m-lo)*HH/60}
@@ -697,7 +713,7 @@ async function changeTime(it,v){
  render()}
 function openBlock(it){
  const isNew=!it.kind,isHab=it.kind==='hab',h=it.h?hb(it.h):null,linked=!!h,sr=it.kind==='rep'?S.core.series.find(x=>x.id===it.id):null,days=sr?sr.days:[dow(it.d)],fut=linked&&futureLinked(it),gn=linked?gNames(hgs(h)).join(' · '):'';
- const sh=sheet(`<h2 id="sheetT">${isNew?'بلوك جديد':'تعديل البلوك'}</h2>${linked?`<p class="from" style="--c:${fcol(it.f)}"><i class="dot"></i>من السيستيم${gn?` · ${esc(gn)}`:''}</p>`:''}<form id="bf" novalidate>
+ const sh=sheet(`<h2 id="sheetT">${isNew?'بلوك جديد':'تعديل البلوك'}</h2>${linked?`<p class="from" style="--c:${fcol(it.f)}"><i class="dot"></i>من السيستيم${gn?` · ${esc(gn)}`:''}</p>${pgOf(h).trim()?`<div class="pgv" style="--c:${fcol(it.f)}"><span class="fl">البرنامج</span><p>${esc(pgOf(h))}</p></div>`:''}`:''}<form id="bf" novalidate>
  <label class="fld"><span>شو بدك تعمل؟</span><input class="in" name="t" maxlength="80" autocomplete="off" value="${esc(it.t||'')}"></label>
  ${linked?'':`<div class="fld"><span class="fl">الجبهة</span>${frontPicker(it.f)}</div>${S.core.goals.length?`<div class="fld"><span class="fl">لأيا هدف؟ (إذا بدك)</span>${goalChips(it.g)}</div>`:''}`}
  ${isHab?'':`<label class="fld"><span>اليوم</span><input class="in" type="date" name="d" value="${esc(it.d)}"></label>`}
@@ -766,9 +782,12 @@ function rSys(){
  $$('[data-r]').forEach(b=>b.onclick=()=>openRule(S.core.rules.find(r=>r.id===b.dataset.r)));
  $$('[data-eh]').forEach(b=>b.onclick=()=>openHabit(hb(b.dataset.eh)));
  $$('.chk,.flr').forEach(b=>b.onclick=()=>{const v=+b.dataset.v;setCheck(b.dataset.h,day,chk(b.dataset.h,day)===v?0:v);render()})}
+/* a habit's program: what to do each time (a workout, say). Shown folded in habit rows, open on Today while it's on, and in the block's sheet. */
+const pgOf=h=>h&&typeof h.pg==='string'?h.pg:'';
+function pgBox(txt,k,open){const o=k in S.pgx?S.pgx[k]:open;return `<details class="pgm" data-pg="${esc(k)}"${o?' open':''}><summary>البرنامج</summary><p>${esc(txt)}</p></details>`}
 function habRow(h,day,fut,loose,showGoal){const v=chk(h.id,day),st=streak(h),gn=gNames(hgs(h)),gt=showGoal?gn.join(' · '):gn.length>1?'كمان: '+gn.slice(1).join('، '):'';
  return `<div class="hab" style="--c:${fcol(hfront(h))}"><button type="button" class="chk${v===1?' on':''}" data-h="${esc(h.id)}" data-v="1" aria-pressed="${v===1}" aria-label="خلّصت: ${esc(h.t)}"${fut?' disabled':''}>${I.check}</button>
- <div class="nm"><b>${esc(h.t)}</b><small>${gt?`<span>${esc(gt)}</span>`:''}${loose?`<span><i class="dot"></i> ${esc(fname(hfront(h)))}</span>`:''}${timed(h)?`<span class="tt"><span class="ltr">${hm(h.s)}–${hmE(h.e)}</span></span>`:''}${h.floor?`<span>الحد الأدنى: ${esc(h.floor)}</span>`:''}${st>1?`<span class="fl-ic">${I.flame}${streakTxt(st)}</span>`:''}</small></div>
+ <div class="nm"><b>${esc(h.t)}</b><small>${gt?`<span>${esc(gt)}</span>`:''}${loose?`<span><i class="dot"></i> ${esc(fname(hfront(h)))}</span>`:''}${timed(h)?`<span class="tt"><span class="ltr">${hm(h.s)}–${hmE(h.e)}</span></span>`:''}${h.floor?`<span>الحد الأدنى: ${esc(h.floor)}</span>`:''}${st>1?`<span class="fl-ic">${I.flame}${streakTxt(st)}</span>`:''}</small>${pgOf(h).trim()?pgBox(pgOf(h),'h:'+h.id,false):''}</div>
  <button type="button" class="flr${v===2?' on':''}" data-h="${esc(h.id)}" data-v="2" aria-pressed="${v===2}"${fut?' disabled':''}>حد أدنى</button>
  <button type="button" class="ib" data-eh="${esc(h.id)}" aria-label="عدّل: ${esc(h.t)}">${I.edit}</button></div>`}
 function openHabit(h,pre={}){const isNew=!h;h=h||{t:'',g:'',gs:[],f:'',days:[0,1,2,3,4,5,6],floor:'',s:null,e:null};const tOn=timed(h)||!!pre.time,gsel=isNew?(gl(pre.g)?[pre.g]:[]):hgs(h);
@@ -778,6 +797,7 @@ function openHabit(h,pre={}){const isNew=!h;h=h||{t:'',g:'',gs:[],f:'',days:[0,1
  <div class="fld" id="hfF"${gsel.length?' hidden':''}><span class="fl">الجبهة</span>${frontPicker(h.f)}</div>
  <div class="fld"><span class="fl">أي أيام؟</span>${dayPicker(h.days||[])}</div>
  <label class="fld"><span>الحد الأدنى (إذا بدك)</span><input class="in" name="fl" maxlength="80" autocomplete="off" value="${esc(h.floor||'')}" placeholder="أقل إشي بينحسب"></label>
+ <label class="fld"><span>البرنامج (إذا بدك)</span><textarea class="in" name="pg" maxlength="3000" placeholder="شو بتعمل كل مرة، كل إشي بسطر">${esc(pgOf(h))}</textarea></label>
  <label class="sw"><input type="checkbox" name="tmo"${tOn?' checked':''}><span>حطها بالتقويم</span></label>
  <div class="row2" id="tmW"${tOn?'':' hidden'}><label class="fld"><span>من</span><input class="in ltr" type="time" step="900" name="s" value="${timed(h)?hm(h.s):''}"></label><label class="fld"><span>لحد</span><input class="in ltr" type="time" step="900" name="e" value="${timed(h)?hmIn(h.e):''}"></label></div><p class="hint" id="ovH" hidden></p>
  <p class="err" role="alert"></p><div class="acts">${isNew?'':`<button type="button" class="btn danger" id="delH">${I.trash}امحي</button>`}<span class="sp"></span><button type="button" class="btn" data-close>إلغاء</button><button class="btn pri">حفظ</button></div></form>`,isNew);
@@ -788,7 +808,7 @@ function openHabit(h,pre={}){const isNew=!h;h=h||{t:'',g:'',gs:[],f:'',days:[0,1
  f.onsubmit=e=>{e.preventDefault();const t=f.t.value.trim(),days=getD(),tmo=f.tmo.checked,s=tm(f.s.value);let en=tm(f.e.value);
   if(!t)return formErr(f,'اكتب اسم العادة');if(!days.length)return formErr(f,'اختار يوم واحد على الأقل');
   if(tmo&&(!f.s.value||!f.e.value))return formErr(f,'اختار من إيمتى لإيمتى');if(tmo&&en===s)return formErr(f,'البداية والنهاية نفس الوقت');if(tmo&&en<s)en+=1440;
-  const gs=getG(),v={t,gs,g:gs[0]||'',f:gs.length?'':fp.get(),days,floor:f.fl.value.trim(),s:tmo?s:null,e:tmo?en:null};const wasT=timed(h);
+  const gs=getG(),v={t,gs,g:gs[0]||'',f:gs.length?'':fp.get(),days,floor:f.fl.value.trim(),pg:f.pg.value.replace(/\s+$/,'').replace(/^\s*\n/,''),s:tmo?s:null,e:tmo?en:null};const wasT=timed(h);
   if(isNew)S.core.habits.push({id:uid(),from:tk(),...v});else Object.assign(h,v);saveCore();closeSheet();render();
   if(tmo&&!wasT)toast('انحطت بالتقويم')}}
 function openRule(r){const isNew=!r;const sh=sheet(`<h2 id="sheetT">${isNew?'قانون جديد':'تعديل القانون'}</h2><form id="rf" novalidate>
@@ -1083,6 +1103,7 @@ async function refresh(){
  catch{}finally{refreshing=false}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')Store.flushAll();else refresh()});
 addEventListener('pagehide',()=>Store.flushAll());
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.matches&&d.matches('details.pgm'))S.pgx[d.dataset.pg]=d.open},true);
 /* the phone's back button (web app): close what is open, then a goal page, then back to Today; on Today with nothing open it leaves the app.
    One history entry stands for "not on Today"; it is added when leaving Today and taken back when returning there by tapping. */
 function syncBack(){if(!window.BM_WEB)return;const home=document.body.classList.contains('gated')||(S.tab==='today'&&!S.goal&&$('#sheet').hidden&&$('#ask').hidden);
