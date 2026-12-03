@@ -129,18 +129,20 @@ textarea.in[name=pg]{min-height:150px}
 .plink{display:flex;align-items:center;gap:10px;width:100%;margin:6px 0 14px;padding:12px 14px;border-radius:14px;border:1px solid var(--line2);background:var(--sf2);color:var(--ink);text-align:start;font:inherit}
 button.plink{cursor:pointer}button.plink:active{background:var(--sf3)}.plink .pl1{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
 .plink .pl1 .fl{font-size:12px;color:var(--mut)}.plink b{font-size:16px;font-weight:800}.plink small{color:var(--dim);font-size:12.5px}.plink svg.i{width:18px;height:18px;color:var(--mut);flex:none}
-.msx{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}.msh h4{margin:0;font-size:17px;font-weight:800}.msh .sub{margin:2px 0 12px;color:var(--mut);font-size:13px}
-.msg{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
-.mst{display:flex;flex-direction:column;min-height:176px;padding:12px 12px 10px;border-radius:18px;background:var(--sf2);border:1px solid var(--line2);min-width:0}
-.mst1{display:flex;align-items:center;justify-content:space-between;gap:6px}.mst .msn{font-size:13px;font-weight:700;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msx{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}.msh h4{margin:0;font-size:17px;font-weight:800}.msh .sub{margin:2px 0 12px;color:var(--mut);font-size:13px}.msh.pgh{margin-top:22px}.msh.pgh h4{margin-bottom:8px}
+.msg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.mst{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;min-height:92px;padding:12px;border-radius:18px;background:var(--sf2);border:1px solid var(--line2)}
+.mst .gring{width:64px;height:64px;--w:7px}.mst .gring .pct{font-size:17px}
+.msi{display:flex;flex-direction:column;gap:1px;min-width:0}.msi .msn{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msv{display:flex;align-items:baseline;gap:5px}.msv b{font-family:var(--numf);font-variant-numeric:tabular-nums;font-size:24px;font-weight:800;line-height:1.15}.msv small{font-size:12.5px;color:var(--mut)}
+.msi .mr{font-size:12px;color:var(--mut)}.msi .md{font-size:11.5px;color:var(--dim)}.msi .mr .ltr{font-family:var(--numf);font-weight:700;color:var(--ink)}
+.msa{display:flex;flex-direction:column;justify-content:space-between;align-self:stretch;gap:6px}
 .ib.sm{width:32px;height:32px;min-height:32px}.ib.sm svg.i{width:16px;height:16px}
-.msv{display:flex;align-items:baseline;gap:6px;margin-top:2px}.msv b{font-family:var(--numf);font-variant-numeric:tabular-nums;font-size:34px;font-weight:800;line-height:1.05;color:var(--ink)}.msv small{font-size:13px;color:var(--mut)}
-.msd{font-size:12px;color:var(--mut);margin-top:2px}.msd .ltr{font-family:var(--numf);font-weight:700;color:var(--ink)}
-.spk{display:block;width:100%;height:42px;margin:8px 0 6px;overflow:visible}
-.mst2{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto}.mst2 span{font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mslog{border-radius:50%;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--ink);flex:none}.mslog:hover{background:color-mix(in srgb,var(--c) 34%,transparent)}
-.mst.add{align-items:center;justify-content:center;text-align:center;gap:6px;border-style:dashed;background:transparent;color:var(--mut);cursor:pointer;font:inherit}
-.mst.add svg.i{width:22px;height:22px}.mst.add b{color:var(--ink);font-size:15px}.mst.add small{font-size:12px;color:var(--dim)}.mst.add:hover{border-color:var(--mut)}
-.msfig{margin:4px 0 14px}.mslist{list-style:none;margin:6px 0 0;padding:0;max-height:240px;overflow:auto}.mslist li{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}.mslist li span{flex:1;color:var(--mut);font-size:13.5px}
+.mslog{border-radius:50%;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--ink)}.mslog:hover{background:color-mix(in srgb,var(--c) 34%,transparent)}
+.mst.add{display:flex;align-items:center;justify-content:center;gap:10px;border-style:dashed;background:transparent;color:var(--mut);cursor:pointer;font:inherit;text-align:start}
+.mst.add>svg.i{width:22px;height:22px}.mst.add span{display:flex;flex-direction:column}.mst.add b{color:var(--ink);font-size:15px}.mst.add small{font-size:12px;color:var(--dim)}.mst.add:hover{border-color:var(--mut)}
+.fig.gprog{height:250px}.dlb.main{font-weight:800;font-size:13px;fill:var(--ink)}.dlb.sub{font-weight:600;font-size:12px;fill:var(--mut)}.tip .tm{font-weight:800}
+.mslist{list-style:none;margin:6px 0 0;padding:0;max-height:240px;overflow:auto}.mslist li{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}.mslist li span{flex:1;color:var(--mut);font-size:13.5px}
 .peek h2{display:flex;align-items:center;gap:10px}.peek h2 .dot{width:12px;height:12px}.pk1{margin:2px 0 4px;font-size:15px}.pk2{margin:0 0 4px;font-size:13.5px;color:var(--mut)}
 .pkst{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 6px}.pkst>span{flex:1;min-width:90px;font-weight:600}
 .btn.sm{min-height:36px;padding:0 12px;font-size:13px;gap:6px}.btn.sm svg.i{width:16px;height:16px}
@@ -321,7 +323,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}table.
 <div id="ask" class="sheet-bg ask" hidden><div class="sheet sm" role="alertdialog" aria-modal="true" aria-labelledby="askT"><h2 id="askT"></h2><p id="askP" class="mut"></p><div class="acts stack" id="askB"></div></div></div>
 <div id="toast" class="toast" role="status" hidden></div>
 <script src="firebase-config.js"></script>
-<script>window.BM_WEB=true;window.BM_VER='e44bb50';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+<script>window.BM_WEB=true;window.BM_VER='346800e';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 <script>
 {
 'use strict';
@@ -453,7 +455,7 @@ const fixCore=c=>{const b={v:1,fronts:[],goals:[],habits:[],rules:[],series:[],s
  for(const h of c.habits){if(!Array.isArray(h.days))h.days=[0,1,2,3,4,5,6];if(typeof h.g!=='string')h.g='';
   if(!Array.isArray(h.gs))h.gs=h.g?[h.g]:[];h.gs=[...new Set(h.gs.filter(x=>typeof x==='string'&&x))];if(h.gs.length)h.g=h.gs[0];if(!(Number.isFinite(h.s)&&Number.isFinite(h.e)&&h.e>h.s&&h.e-h.s<=1440)){h.s=null;h.e=null}}
  for(const g of c.goals){if(g.kind==='steps'&&!Array.isArray(g.steps))g.steps=[];
-  if(g.ms!==undefined)g.ms=Array.isArray(g.ms)?g.ms.filter(m=>m&&typeof m==='object'&&m.id&&typeof m.n==='string').map(m=>({...m,u:typeof m.u==='string'?m.u:'',log:Array.isArray(m.log)?m.log.filter(x=>Array.isArray(x)&&typeof x[0]==='string'&&Number.isFinite(Number(x[1]))):[]})):[]}
+  if(g.ms!==undefined)g.ms=Array.isArray(g.ms)?g.ms.filter(m=>m&&typeof m==='object'&&m.id&&typeof m.n==='string').map(m=>({...m,u:typeof m.u==='string'?m.u:'',a:Number.isFinite(Number(m.a))&&m.a!==''&&m.a!=null?Number(m.a):null,b:Number.isFinite(Number(m.b))&&m.b!==''&&m.b!=null?Number(m.b):null,log:Array.isArray(m.log)?m.log.filter(x=>Array.isArray(x)&&typeof x[0]==='string'&&Number.isFinite(Number(x[1]))):[]})):[]}
  if(!c.set||typeof c.set!=='object')c.set={h0:5,h1:24};c.set.h0=clamp(parseInt(c.set.h0)||0,0,12);c.set.h1=clamp(parseInt(c.set.h1)||24,13,24);c.v=1;return c};
 const fixWeek=w=>{const o={b:Array.isArray(w&&w.b)?w.b.filter(x=>x&&x.id):[],sk:w&&w.sk&&typeof w.sk==='object'?w.sk:{},dn:w&&w.dn&&typeof w.dn==='object'?w.dn:{}};if(w&&w.rv&&typeof w.rv==='object')o.rv=w.rv;return o};
 const loading={};
@@ -925,7 +927,6 @@ function rGoal(g){
  const p=Math.round(gpct(g)),st=isSteps(g),ss=gsteps(g),dn=ss.filter(x=>x.done).length,hs=S.core.habits.filter(h=>hasG(h,g.id)),untimed=hs.filter(h=>!timed(h));
  const ag=week.flatMap(d=>(instances(d)||[]).filter(it=>(it.gs||[]).includes(g.id))),plan=ag.reduce((a,it)=>a+it.e-it.s,0),done=ag.filter(it=>it.done).reduce((a,it)=>a+it.e-it.s,0);
  const syW=W8.map(w=>({l:wkLabel(w),a:gSys(g,w).pct})),sy=syW[7].a,best=hs.reduce((m,h)=>Math.max(m,streak(h)),0);
- const L=(Array.isArray(g.log)?g.log:[]).filter(x=>Array.isArray(x)&&Number.isFinite(Number(x[1])));
  $('#main').innerHTML=`<div class="gpage" style="--c:${fcol(g.f)}">
  <div class="ptop"><button type="button" class="btn ghost back" id="gBack">${I.chevR}<span>الأهداف</span></button><span class="sp"></span><button type="button" class="ib" id="gEdit" aria-label="عدّل الهدف">${I.edit}</button></div>
  <div class="gm"><span class="chip sm"><i class="dot"></i>${esc(fname(g.f))}</span>${leftTxt(g)}${g.dl?`<span>لحد ${esc(dshort(g.dl))}</span>`:''}</div>
@@ -937,7 +938,7 @@ function rGoal(g){
    ${ss.length?`<ul class="steps">${ss.map(x=>{const hasP=!!pgOf(x).trim(),cur=hasP&&x===curProg(g);return `<li${cur?' class="cur"':''}><button type="button" class="stp${x.done?' on':''}" data-sid="${esc(x.id)}" aria-pressed="${!!x.done}"><i>${I.check}</i><span class="sx"><span class="stt">${esc(x.t)}</span>${x.done&&x.at?`<small class="sd">خلّصتها ${esc(dshort(x.at))}</small>`:''}${cur?'<small class="sd snow">هلأ</small>':''}</span></button><button type="button" class="ib sed" data-sed="${esc(x.id)}" aria-label="افتح الخطوة">${I.edit}</button>${hasP?pgBox(pgOf(x),'s:'+x.id,cur):''}</li>`}).join('')}</ul>`:''}
    <div class="addrow"><input class="in" id="qs" maxlength="120" placeholder="خطوة جديدة" aria-label="خطوة جديدة"><button type="button" class="btn" id="qsB">زيد</button><button type="button" class="btn" id="qpB">${I.plus}برنامج</button></div>`
   :`<div class="meta"><span>البداية <b class="ltr">${fmtN(g.a)}</b></span><span>هلأ <b class="ltr">${fmtN(g.c)}</b></span><span>الهدف <b class="ltr">${fmtN(g.b)}</b> ${esc(g.unit||'')}</span></div></div></div>
-   ${L.length>1?'<div class="fig sm" id="gRes"><svg role="img" aria-label="الأرقام اللي سجّلتها"></svg><div class="tip" hidden></div></div>':''}
+   
    <div class="acts"><button type="button" class="btn pri" id="gLog">سجّل رقم جديد</button></div>`}${msBlock(g)}</li>
  <li class="st"><span class="num">2</span><h3>السيستيم</h3><p class="sub">شو بتعمل بشكل ثابت لتوصل؟</p>
   ${hs.length?`<div class="ghabs">${hs.map(h=>gHabRow(h,week,t)).join('')}</div>`:''}
@@ -959,49 +960,82 @@ function rGoal(g){
  $$('.stp').forEach(b=>b.onclick=()=>{const x=ss.find(y=>y.id===b.dataset.sid);if(!x)return;const was=gpct(g);x.done=x.done?0:1;if(x.done)x.at=t;else delete x.at;saveCore();render();if(was<100&&gpct(g)>=100)toast('وصلت للهدف');else if(x.done&&pgOf(x).trim()){const nx=curProg(g);toast(nx?`خلّصت «${x.t}». هلأ «${nx.t}»`:`خلّصت «${x.t}»`)}});
  $$('[data-sed]').forEach(b=>b.onclick=()=>{const x=ss.find(y=>y.id===b.dataset.sed);if(x)openStep(g,x)});
  if(st){$('#qpB').onclick=()=>openStep(g,null);const addS=()=>{const v=$('#qs').value.trim();if(!v)return;g.steps=ss.concat({id:uid(),t:v.slice(0,120),done:0});saveCore();render();$('#qs').focus()};$('#qsB').onclick=addS;$('#qs').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addS()}}}
- else{$('#gLog').onclick=()=>openLog(g);if(L.length>1)resultChart($('#gRes'),g,L)}
+ else $('#gLog').onclick=()=>openLog(g);
  if(hs.length)lineChart($('#gTrend'),syW,[{k:'a',c:'var(--c)',n:'السيستيم'}]);
  bindMs(g)}
-/* ---------- measurements: extra numbers any goal can track besides its result (waist, body fat, a 100 m time...) ---------- */
+/* ---------- sub-goals: numbers a goal also tracks (waist, body fat, a 100 m time), each with a start and a target ---------- */
 const gms=g=>Array.isArray(g&&g.ms)?g.ms:[];
 function msLog(m,d,v){m.log=(Array.isArray(m.log)?m.log:[]).filter(x=>x[0]!==d);m.log.push([d,v]);m.log.sort((a,b)=>a[0]<b[0]?-1:1)}
-function msBlock(g){const ms=gms(g);
- return `<div class="msx"><div class="msh"><h4>قياسات</h4><p class="sub">أرقام تانية بتتابعها مع الهدف.</p></div><div class="msg">${ms.map(m=>{const L=m.log||[],a=L[0],z=L[L.length-1],dv=L.length>1?Number(z[1])-Number(a[1]):0;
-  return `<div class="mst"><div class="mst1"><span class="msn">${esc(m.n)}</span><button type="button" class="ib sm" data-mse="${esc(m.id)}" aria-label="افتح «${esc(m.n)}»: الأرقام والرسم">${I.edit}</button></div>
-  <div class="msv">${z?`<b class="ltr">${esc(fmtN(Number(z[1])))}</b>${m.u?`<small>${esc(m.u)}</small>`:''}`:'<b>—</b>'}</div>
-  <div class="msd">${dv?`<span class="ltr">${dv>0?'▲':'▼'} ${esc(fmtN(Math.abs(dv)))}</span> من أول مرة`:L.length?'أول رقم':'لسا ما سجّلت'}</div>
-  <svg class="spk" data-spk="${esc(m.id)}" aria-hidden="true"></svg>
-  <div class="mst2"><span>${z?esc(dshort(z[0])):''}</span><button type="button" class="ib sm mslog" data-msl="${esc(m.id)}" aria-label="سجّل رقم لـ«${esc(m.n)}»" title="سجّل رقم">${I.plus}</button></div></div>`}).join('')}
- <button type="button" class="mst add" id="msAdd">${I.plus}<b>قياس جديد</b><small>خصر، دهن، وقت 100 متر</small></button></div></div>`}
-/* a small line of a measurement's numbers, oldest on the right like the other charts; the latest number gets a dot */
-function sparkline(svg,L){const P=L.map(x=>({t:pd(x[0]).getTime(),v:Number(x[1])}));let ro;if(!P.length)return;
+const numOr=v=>v===''||v==null||!Number.isFinite(Number(v))?NaN:Number(v);
+const msStart=m=>Number.isFinite(numOr(m.a))?numOr(m.a):(m.log&&m.log.length?Number(m.log[0][1]):NaN);
+const msCur=m=>m.log&&m.log.length?Number(m.log[m.log.length-1][1]):NaN;
+/* how far v has gone from start a to target b, 0-100 (either direction) */
+const pctOf=(a,b,v)=>Number.isFinite(a)&&Number.isFinite(b)&&Number.isFinite(v)&&a!==b?clamp((v-a)/(b-a)*100,0,100):null;
+function msTile(m){const a=msStart(m),b=numOr(m.b),z=msCur(m),p=pctOf(a,b,z),L=m.log||[],last=L[L.length-1],pp=p==null?0:Math.round(p);
+ return `<div class="mst"><div class="gring${pp>=100?' full':''}" style="--p:${pp}"><span class="pct ltr">${p==null?'—':pp+'%'}</span></div>
+ <div class="msi"><span class="msn">${esc(m.n)}</span><div class="msv">${Number.isFinite(z)?`<b class="ltr">${esc(fmtN(z))}</b>${m.u?`<small>${esc(m.u)}</small>`:''}`:'<b>—</b>'}</div>
+  <small class="mr">${Number.isFinite(b)?`${Number.isFinite(a)?`من <span class="ltr">${esc(fmtN(a))}</span> لـ`:'الهدف'} <span class="ltr">${esc(fmtN(b))}</span>`:'ما في هدف لسا'}</small><small class="md">${last?esc(dshort(last[0])):'لسا ما سجّلت'}</small></div>
+ <div class="msa"><button type="button" class="ib sm" data-mse="${esc(m.id)}" aria-label="عدّل «${esc(m.n)}»">${I.edit}</button><button type="button" class="ib sm mslog" data-msl="${esc(m.id)}" aria-label="سجّل رقم لـ«${esc(m.n)}»" title="سجّل رقم">${I.plus}</button></div></div>`}
+/* the goal's own progress and every sub-goal's, each in % of the way from its start to its target, by date */
+function goalSeries(g){const P=(d,v,p)=>({d,t:pd(d).getTime(),v,p}),out=[];
+ const main={n:g.t,main:true,u:'',pts:[]};
+ if(isSteps(g)){const ss=gsteps(g),n=ss.length;let c=0;main.u='خطوات';
+  for(const x of ss.filter(y=>y.done&&y.at).sort((a,b)=>a.at<b.at?-1:1)){c++;const last=main.pts[main.pts.length-1];if(last&&last.d===x.at){last.v=c;last.p=c/n*100}else main.pts.push(P(x.at,c,c/n*100))}}
+ else{main.u=g.unit||'';for(const x of Array.isArray(g.log)?g.log:[]){const v=Number(x[1]),p=pctOf(numOr(g.a),numOr(g.b),v);if(p!=null)main.pts.push(P(x[0],v,p))}}
+ out.push(main);
+ for(const m of gms(g)){const a=msStart(m),b=numOr(m.b),se={n:m.n,main:false,u:m.u||'',pts:[]};
+  for(const x of m.log||[]){const v=Number(x[1]),p=pctOf(a,b,v);if(p!=null)se.pts.push(P(x[0],v,p))}if(se.pts.length)out.push(se)}
+ const all=out.flatMap(x=>x.pts);if(isSteps(g)&&all.length){const t0=Math.min(...all.map(x=>x.t));if(!main.pts.length||main.pts[0].t>t0){const d0=key(new Date(t0));main.pts.unshift(P(d0,0,0))}}
+ return out}
+function msBlock(g){const ms=gms(g),sr=goalSeries(g),days=new Set(sr.flatMap(x=>x.pts.map(p=>p.d)));
+ return `<div class="msx"><div class="msh"><h4>أهداف فرعية</h4><p class="sub">أرقام بتمشي مع الهدف، لكل واحد بداية وهدف.</p></div>
+ <div class="msg">${ms.map(msTile).join('')}<button type="button" class="mst add" id="msAdd">${I.plus}<span><b>هدف فرعي جديد</b><small>خصر، دهن، وقت 100 متر</small></span></button></div>
+ ${days.size>1?`<div class="msh pgh"><h4>التقدّم مع الوقت</h4></div><div class="fig gprog" id="gProg"><svg role="img" aria-label="تقدّم الهدف والأهداف الفرعية مع الوقت"></svg><div class="tip" hidden></div></div>`:''}</div>`}
+/* one axis, 0-100%: the goal's line is thick and in its colour, sub-goals thin and grey with their own dash, each named at its end */
+function progChart(box,series){const svg=$('svg',box),tip=$('.tip',box),all=series.flatMap(s=>s.pts);let ro;if(!all.length)return;
+ const t0=Math.min(...all.map(p=>p.t)),t1=Math.max(...all.map(p=>p.t)),span=Math.max(t1-t0,864e5),dates=[...new Set(all.map(p=>p.t))].sort((a,b)=>a-b);
  const draw=()=>{if(!svg.isConnected){ro&&ro.disconnect();return}const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
-  const t0=P[0].t,span=Math.max(P[P.length-1].t-t0,1),vs=P.map(p=>p.v),lo=Math.min(...vs),hi=Math.max(...vs),m5=5,
-   x=t=>P.length>1?W-m5-(t-t0)/span*(W-2*m5):W/2,y=v=>hi===lo?H/2:m5+(H-2*m5)*(1-(v-lo)/(hi-lo)),z=P[P.length-1];
-  const line=P.map((p,i)=>(i?'L':'M')+x(p.t).toFixed(1)+' '+y(p.v).toFixed(1)).join('');
-  svg.innerHTML=(P.length>1?`<path d="${line}L${x(z.t).toFixed(1)} ${H}L${x(P[0].t).toFixed(1)} ${H}Z" fill="var(--c)" opacity=".12"/><path d="${line}" fill="none" stroke="var(--c)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`
-   :`<line x1="0" x2="${W}" y1="${H/2}" y2="${H/2}" stroke="var(--line2)" stroke-dasharray="3 4"/>`)+`<circle cx="${x(z.t).toFixed(1)}" cy="${y(z.v).toFixed(1)}" r="4" fill="var(--c)" stroke="var(--sf2)" stroke-width="2"/>`};
+  const pl=W<460?84:104,pr=40,pt=14,pb=26,iw=W-pl-pr,ih=H-pt-pb,x=t=>W-pr-(t-t0)/span*iw,y=p=>pt+ih-p/100*ih;
+  let s='';for(const v of[0,50,100])s+=`<line class="gl" x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}"/><text class="ax" x="${W-pr+6}" y="${y(v)+4}">${v}%</text>`;
+  s+=`<text class="ax" x="${x(t0)}" y="${H-6}" text-anchor="middle">${esc(wkLabel(key(new Date(t0))))}</text>`;if(t1>t0)s+=`<text class="ax" x="${x(t1)}" y="${H-6}" text-anchor="middle">${esc(wkLabel(key(new Date(t1))))}</text>`;
+  const labs=[];let k=0;
+  for(const se of[...series].sort((a,b)=>a.main-b.main)){const P=se.pts;if(!P.length)continue;const z=P[P.length-1],d=P.map((p,i)=>(i?'L':'M')+x(p.t).toFixed(1)+' '+y(p.p).toFixed(1)).join('');
+   if(se.main){if(P.length>1)s+=`<path d="${d}L${x(z.t).toFixed(1)} ${y(0)}L${x(P[0].t).toFixed(1)} ${y(0)}Z" fill="var(--c)" opacity=".1"/>`;
+    s+=`<path class="lmain" d="${d}" fill="none" stroke="var(--c)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`+P.map(p=>`<circle cx="${x(p.t).toFixed(1)}" cy="${y(p.p).toFixed(1)}" r="4" fill="var(--c)" stroke="var(--bg)" stroke-width="2"/>`).join('')}
+   else{const dash=['','7 5','2 5'][k++%3];s+=`<path class="lsub" d="${d}" fill="none" stroke="var(--mut)" stroke-width="1.75"${dash?` stroke-dasharray="${dash}"`:''} stroke-linejoin="round" stroke-linecap="round"/><circle cx="${x(z.t).toFixed(1)}" cy="${y(z.p).toFixed(1)}" r="4" fill="var(--sf2)" stroke="var(--mut)" stroke-width="2"/>`}
+   labs.push({x:x(z.t)-10,y:y(z.p)+4,n:se.n,main:se.main})}
+  labs.sort((a,b)=>a.y-b.y);for(let i=1;i<labs.length;i++)if(labs[i].y-labs[i-1].y<15)labs[i].y=labs[i-1].y+15;
+  for(const l of labs)s+=`<text class="dlb${l.main?' main':' sub'}" x="${l.x.toFixed(1)}" y="${l.y.toFixed(1)}" text-anchor="end">${esc(l.n)}</text>`;
+  s+=`<line class="gl xh" y1="${pt}" y2="${pt+ih}" stroke-dasharray="3 3" visibility="hidden"/><rect x="0" y="0" width="${W}" height="${H}" fill="transparent" class="hz"/>`;
+  svg.innerHTML=s;const hz=$('.hz',svg),xh=$('.xh',svg);
+  const show=ev=>{const r=svg.getBoundingClientRect(),px=ev.clientX-r.left;let at=dates[0];for(const t of dates)if(Math.abs(x(t)-px)<Math.abs(x(at)-px))at=t;
+   xh.setAttribute('x1',x(at));xh.setAttribute('x2',x(at));xh.setAttribute('visibility','visible');
+   const rows=series.map(se=>{let q=null;for(const p of se.pts)if(p.t<=at)q=p;return q?`<div${se.main?' class="tm"':''}>${esc(se.n)}: <span class="ltr">${esc(fmtN(q.v))}</span> ${esc(se.u)} · <span class="ltr">${Math.round(q.p)}%</span></div>`:''}).join('');
+   tip.innerHTML=`<b>${esc(dlong(key(new Date(at))))}</b>${rows}`;tip.hidden=false;const tw=tip.offsetWidth;tip.style.left=clamp(x(at)-tw/2,0,W-tw)+'px'};
+  hz.addEventListener('pointermove',show);hz.addEventListener('pointerdown',show);hz.addEventListener('pointerleave',()=>{tip.hidden=true;xh.setAttribute('visibility','hidden')})};
  ro=new ResizeObserver(draw);ro.observe(svg);draw()}
 function bindMs(g){const find=id=>gms(g).find(x=>x.id===id),ab=$('#msAdd');if(!ab)return;ab.onclick=()=>openMs(g,null);
  $$('[data-msl]').forEach(b=>b.onclick=()=>{const m=find(b.dataset.msl);if(m)openMsLog(g,m)});
  $$('[data-mse]').forEach(b=>b.onclick=()=>{const m=find(b.dataset.mse);if(m)openMs(g,m)});
- $$('[data-spk]').forEach(svg=>{const m=find(svg.dataset.spk);if(m&&m.log.length)sparkline(svg,m.log)})}
-function openMs(g,m){const isNew=!m;m=m||{id:uid(),n:'',u:'',log:[]};const L=m.log||[],drop=new Set();
- const sh=sheet(`<h2 id="sheetT">${isNew?'قياس جديد':esc(m.n)}</h2>${isNew?`<p class="mut">بتسجّل أرقامه من صفحة «${esc(g.t)}».</p>`:''}${L.length>1?`<div class="fig sm msfig" style="--c:${fcol(g.f)}"><svg role="img" aria-label="${esc(m.n)}"></svg><div class="tip" hidden></div></div>`:''}<form id="msf" novalidate>
+ if($('#gProg'))progChart($('#gProg'),goalSeries(g))}
+function openMs(g,m){const isNew=!m;m=m||{id:uid(),n:'',u:'',a:null,b:null,log:[]};const L=m.log||[],drop=new Set();
+ const sh=sheet(`<h2 id="sheetT">${isNew?'هدف فرعي جديد':esc(m.n)}</h2>${isNew?`<p class="mut">رقم بيمشي مع «${esc(g.t)}»، وبتسجّل أرقامه من صفحة الهدف.</p>`:''}<form id="msf" novalidate>
  <label class="fld"><span>شو بتقيس؟</span><input class="in" name="n" maxlength="40" autocomplete="off" value="${esc(m.n)}" placeholder="خصر، دهن، وقت 100 متر"></label>
  <label class="fld"><span>الوحدة (إذا بدك)</span><input class="in" name="u" maxlength="12" autocomplete="off" value="${esc(m.u||'')}" placeholder="سم، %، ثانية"></label>
+ <div class="row2"><label class="fld"><span>البداية (إذا بدك)</span><input class="in ltr" name="a" inputmode="decimal" value="${esc(raw(m.a))}" placeholder="أول رقم بتسجّله"></label><label class="fld"><span>الهدف</span><input class="in ltr" name="b" inputmode="decimal" value="${esc(raw(m.b))}"></label></div>
  ${L.length?`<div class="fld"><span class="fl">الأرقام اللي سجّلتها</span><ul class="mslist">${[...L].reverse().map(x=>`<li><span>${esc(dlong(x[0]))}</span><b class="ltr">${esc(fmtN(Number(x[1])))}</b><button type="button" class="ib" data-mx="${esc(x[0])}" aria-label="امحي رقم ${esc(dshort(x[0]))}">${I.x}</button></li>`).join('')}</ul></div>`:''}
  <p class="err" role="alert"></p>
  <div class="acts">${isNew?'':`<button type="button" class="btn danger" id="msDel">${I.trash}امحي</button>`}<span class="sp"></span><button type="button" class="btn" data-close>إلغاء</button><button class="btn pri">حفظ</button></div></form>`,isNew);
- const f=$('#msf',sh);if(L.length>1)resultChart($('.msfig',sh),{b:NaN,unit:m.u},L);
+ const f=$('#msf',sh);
  $$('[data-mx]',sh).forEach(b=>b.onclick=()=>{drop.add(b.dataset.mx);b.closest('li').remove()});
- if(!isNew)$('#msDel',sh).onclick=async()=>{const c=await ask('تمحي القياس؟',`«${m.n}» وكل أرقامه رح ينمحوا.`,[['del','امحي','danger']]);if(c!=='del')return;g.ms=gms(g).filter(x=>x!==m);saveCore();closeSheet();render()};
- f.onsubmit=e=>{e.preventDefault();const n=f.n.value.trim().slice(0,40);if(!n)return formErr(f,'اكتب شو بتقيس');
-  m.n=n;m.u=f.u.value.trim().slice(0,12);m.log=(m.log||[]).filter(x=>!drop.has(x[0]));if(isNew)g.ms=gms(g).concat(m);saveCore();render();
+ if(!isNew)$('#msDel',sh).onclick=async()=>{const c=await ask('تمحي الهدف الفرعي؟',`«${m.n}» وكل أرقامه رح ينمحوا.`,[['del','امحي','danger']]);if(c!=='del')return;g.ms=gms(g).filter(x=>x!==m);saveCore();closeSheet();render()};
+ f.onsubmit=e=>{e.preventDefault();const n=f.n.value.trim().slice(0,40),a=f.a.value.trim()===''?null:num(f.a.value),b=num(f.b.value);
+  if(!n)return formErr(f,'اكتب شو بتقيس');if(a!==null&&!Number.isFinite(a))return formErr(f,'البداية لازم تكون رقم');if(!Number.isFinite(b))return formErr(f,'اكتب رقم الهدف');if(a!==null&&a===b)return formErr(f,'البداية والهدف نفس الرقم');
+  m.n=n;m.u=f.u.value.trim().slice(0,12);m.a=a;m.b=b;m.log=(m.log||[]).filter(x=>!drop.has(x[0]));if(isNew)g.ms=gms(g).concat(m);saveCore();render();
   if(isNew)openMsLog(g,m);else closeSheet()}}
 function openMsLog(g,m){const L=m.log||[],z=L[L.length-1],stp=L.some(x=>!Number.isInteger(Number(x[1])))?.1:1;
  const sh=sheet(`<h2 id="sheetT">${esc(m.n)}</h2><form id="mlf" novalidate><label class="fld"><span>الرقم${m.u?` (${esc(m.u)})`:''}</span>
- <div class="stepper"><button type="button" class="btn" data-st="-1" aria-label="نقّص">−</button><input class="in ltr" name="v" inputmode="decimal" value="${z?esc(raw(z[1])):''}"><button type="button" class="btn" data-st="1" aria-label="زيد">+</button></div></label>
+ <div class="stepper"><button type="button" class="btn" data-st="-1" aria-label="نقّص">−</button><input class="in ltr" name="v" inputmode="decimal" value="${z?esc(raw(z[1])):esc(raw(m.a))}"><button type="button" class="btn" data-st="1" aria-label="زيد">+</button></div></label>
  <label class="fld"><span>التاريخ</span><input class="in" type="date" name="d" value="${tk()}"></label><p class="err" role="alert"></p>
  <div class="acts"><span class="sp"></span><button type="button" class="btn" data-close>إلغاء</button><button class="btn pri">حفظ</button></div></form>`,true);
  const f=$('#mlf',sh);$$('[data-st]',sh).forEach(b=>b.onclick=()=>{const v=num(f.v.value);f.v.value=fmtN((Number.isFinite(v)?v:Number(z&&z[1])||0)+stp*+b.dataset.st)});
@@ -1139,23 +1173,6 @@ function lineChart(box,data,series){const svg=$('svg',box),tip=$('.tip',box),mul
   hz.addEventListener('pointermove',show);hz.addEventListener('pointerdown',show);hz.addEventListener('pointerleave',()=>{tip.hidden=true;xh.setAttribute('visibility','hidden')})};
  ro=new ResizeObserver(draw);ro.observe(svg);draw()}
 /* a number goal over real dates, with the target as a dashed line */
-function resultChart(box,g,L){const svg=$('svg',box),tip=$('.tip',box),b=Number(g.b),P=L.map(x=>({d:x[0],t:pd(x[0]).getTime(),v:Number(x[1])}));let ro;
- const draw=()=>{if(!svg.isConnected){ro&&ro.disconnect();return}const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
-  const t0=P[0].t,span=Math.max(P[P.length-1].t-t0,1),vs=P.map(p=>p.v).concat(Number.isFinite(b)?[b]:[]),lo=Math.min(...vs),hi=Math.max(...vs),pdg=(hi-lo)*.15||1,y0=lo-pdg,y1=hi+pdg;
-  const pl=16,pr=56,pt=12,pb=26,iw=W-pl-pr,ih=H-pt-pb,x=tt=>W-pr-(tt-t0)/span*iw,y=v=>pt+ih-(v-y0)/(y1-y0)*ih;
-  let s=`<line class="gl" x1="${pl}" x2="${W-pr}" y1="${pt+ih}" y2="${pt+ih}"/>`;
-  if(Number.isFinite(b))s+=`<line x1="${pl}" x2="${W-pr}" y1="${y(b)}" y2="${y(b)}" stroke="var(--mut)" stroke-dasharray="5 4"/><text class="ax" x="${W-pr+6}" y="${y(b)+4}">الهدف ${esc(fmtN(b))}</text>`;
-  s+=`<text class="ax" x="${x(P[0].t)}" y="${H-6}" text-anchor="middle">${esc(wkLabel(P[0].d))}</text>`;if(P.length>1)s+=`<text class="ax" x="${x(P[P.length-1].t)}" y="${H-6}" text-anchor="middle">${esc(wkLabel(P[P.length-1].d))}</text>`;
-  s+=`<path d="${P.map((p,i)=>(i?'L':'M')+x(p.t)+' '+y(p.v)).join('')}" fill="none" stroke="var(--c)" stroke-width="2" stroke-linejoin="round"/>`;
-  s+=P.map(p=>`<circle cx="${x(p.t)}" cy="${y(p.v)}" r="4" fill="var(--c)" stroke="var(--bg)" stroke-width="2"/>`).join('');
-  s+=`<line class="gl xh" y1="${pt}" y2="${pt+ih}" stroke-dasharray="3 3" visibility="hidden"/><rect x="0" y="0" width="${W}" height="${H}" fill="transparent" class="hz"/>`;
-  svg.innerHTML=s;const hz=$('.hz',svg),xh=$('.xh',svg);
-  const show=ev=>{const r=svg.getBoundingClientRect(),px=ev.clientX-r.left;let best=P[0];for(const p of P)if(Math.abs(x(p.t)-px)<Math.abs(x(best.t)-px))best=p;
-   xh.setAttribute('x1',x(best.t));xh.setAttribute('x2',x(best.t));xh.setAttribute('visibility','visible');
-   tip.innerHTML=`<b>${esc(dlong(best.d))}</b><br><span class="ltr">${esc(fmtN(best.v))}</span> ${esc(g.unit||'')}`;tip.hidden=false;const tw=tip.offsetWidth;tip.style.left=clamp(x(best.t)-tw/2,0,W-tw)+'px'};
-  hz.addEventListener('pointermove',show);hz.addEventListener('pointerdown',show);hz.addEventListener('pointerleave',()=>{tip.hidden=true;xh.setAttribute('visibility','hidden')})};
- ro=new ResizeObserver(draw);ro.observe(svg);draw()}
-
 /* ---------- settings ---------- */
 function openSettings(){if(!S.ready)return;const sh=sheet(`<h2 id="sheetT">الإعدادات</h2>
  <h3 class="fl" style="margin-top:14px">الجبهات</h3><div id="frs"></div>
