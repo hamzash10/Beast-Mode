@@ -297,7 +297,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}table.
 <div id="ask" class="sheet-bg ask" hidden><div class="sheet sm" role="alertdialog" aria-modal="true" aria-labelledby="askT"><h2 id="askT"></h2><p id="askP" class="mut"></p><div class="acts stack" id="askB"></div></div></div>
 <div id="toast" class="toast" role="status" hidden></div>
 <script src="firebase-config.js"></script>
-<script>window.BM_WEB=true;window.BM_VER='14ab210';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+<script>window.BM_WEB=true;window.BM_VER='bcfd969';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 <script>
 {
 'use strict';
@@ -787,8 +787,9 @@ function rSys(){
 /* a habit's program: what to do each time (a workout, say). Shown folded in habit rows, open on Today while it's on, and in the block's sheet. */
 const pgOf=h=>h&&typeof h.pg==='string'?h.pg:'',normPg=v=>String(v||'').replace(/\s+$/,'').replace(/^\s*\n/,''),withPg=(o,pg)=>{if(pg)o.pg=pg;else delete o.pg;return o};
 function pgBox(txt,k,open,label){const o=k in S.pgx?S.pgx[k]:open;return `<details class="pgm" data-pg="${esc(k)}"${o?' open':''}><summary>${esc(label||'البرنامج')}</summary><p>${esc(txt)}</p></details>`}
-/* a goal's steps can each hold a program: the current one (the first step not done yet) shows on whatever serves that goal */
-function goalProgs(ids){const out=[];for(const id of new Set(ids||[])){const g=gl(id);if(!g||!isSteps(g))continue;const x=gsteps(g).find(y=>!y.done);if(x&&pgOf(x).trim())out.push(x)}return out}
+/* a goal's steps can each hold a program: the current one (the first program not done yet; plain steps in between don't hide it) shows on whatever serves that goal */
+const curProg=g=>gsteps(g).find(y=>!y.done&&pgOf(y).trim());
+function goalProgs(ids){const out=[];for(const id of new Set(ids||[])){const g=gl(id);if(!g||!isSteps(g))continue;const x=curProg(g);if(x)out.push(x)}return out}
 /* one step of a goal. A done step is read only, so a finished program stays as it was; untick it on the goal page to change it. */
 function openStep(g,x){const done=!!x.done,pg=pgOf(x);
  const sh=sheet(`<h2>${done?'خطوة خلّصتها':'الخطوة'}</h2><form id="sf" novalidate>
@@ -866,7 +867,7 @@ function rGoal(g){
  <li class="st"><span class="num">1</span><h3>النتيجة</h3><p class="sub">وين صرت بالهدف.</p>
   <div class="gp"><div class="gring${p>=100?' full':''}" style="--p:${p}"><span class="pct ltr">${p}%</span></div><div class="gpx">${p>=100?`<div class="won">${I.check}وصلت</div>`:''}
   ${st?`<div class="meta"><span>خلّصت <b>${dn}</b> من <b>${ss.length}</b> خطوات</span></div>${nextStep(g)?`<div class="mut">الجاي: ${esc(nextStep(g).t)}</div>`:''}</div></div>
-   ${ss.length?`<ul class="steps">${ss.map(x=>{const hasP=!!pgOf(x).trim(),cur=hasP&&x===nextStep(g);return `<li${cur?' class="cur"':''}><button type="button" class="stp${x.done?' on':''}" data-sid="${esc(x.id)}" aria-pressed="${!!x.done}"><i>${I.check}</i><span class="sx"><span class="stt">${esc(x.t)}</span>${x.done&&x.at?`<small class="sd">خلّصتها ${esc(dshort(x.at))}</small>`:''}${cur?'<small class="sd snow">هلأ</small>':''}</span></button><button type="button" class="ib sed" data-sed="${esc(x.id)}" aria-label="افتح الخطوة">${I.edit}</button>${hasP?pgBox(pgOf(x),'s:'+x.id,cur):''}</li>`}).join('')}</ul>`:''}
+   ${ss.length?`<ul class="steps">${ss.map(x=>{const hasP=!!pgOf(x).trim(),cur=hasP&&x===curProg(g);return `<li${cur?' class="cur"':''}><button type="button" class="stp${x.done?' on':''}" data-sid="${esc(x.id)}" aria-pressed="${!!x.done}"><i>${I.check}</i><span class="sx"><span class="stt">${esc(x.t)}</span>${x.done&&x.at?`<small class="sd">خلّصتها ${esc(dshort(x.at))}</small>`:''}${cur?'<small class="sd snow">هلأ</small>':''}</span></button><button type="button" class="ib sed" data-sed="${esc(x.id)}" aria-label="افتح الخطوة">${I.edit}</button>${hasP?pgBox(pgOf(x),'s:'+x.id,cur):''}</li>`}).join('')}</ul>`:''}
    <div class="addrow"><input class="in" id="qs" maxlength="120" placeholder="خطوة جديدة" aria-label="خطوة جديدة"><button type="button" class="btn" id="qsB">زيد</button></div>`
   :`<div class="meta"><span>البداية <b class="ltr">${fmtN(g.a)}</b></span><span>هلأ <b class="ltr">${fmtN(g.c)}</b></span><span>الهدف <b class="ltr">${fmtN(g.b)}</b> ${esc(g.unit||'')}</span></div></div></div>
    ${L.length>1?'<div class="fig sm" id="gRes"><svg role="img" aria-label="الأرقام اللي سجّلتها"></svg><div class="tip" hidden></div></div>':''}
@@ -888,7 +889,7 @@ function rGoal(g){
  $('#gBack').onclick=()=>{S.goal=null;render();window.scrollTo(0,0)};$('#gEdit').onclick=()=>openGoal(g);
  $('#gAddH').onclick=()=>openHabit(null,{g:g.id});$('#gCal').onclick=()=>{S.anchor=tk();S.scroll=null;goTab('cal')};
  $$('[data-eh]').forEach(b=>b.onclick=()=>openHabit(hb(b.dataset.eh)));$$('[data-tm]').forEach(b=>b.onclick=()=>openHabit(hb(b.dataset.tm),{time:true}));
- $$('.stp').forEach(b=>b.onclick=()=>{const x=ss.find(y=>y.id===b.dataset.sid);if(!x)return;const was=gpct(g);x.done=x.done?0:1;if(x.done)x.at=t;else delete x.at;saveCore();render();if(was<100&&gpct(g)>=100)toast('وصلت للهدف');else if(x.done&&pgOf(x).trim()){const nx=nextStep(g);toast(nx?`خلّصت «${x.t}». هلأ «${nx.t}»`:`خلّصت «${x.t}»`)}});
+ $$('.stp').forEach(b=>b.onclick=()=>{const x=ss.find(y=>y.id===b.dataset.sid);if(!x)return;const was=gpct(g);x.done=x.done?0:1;if(x.done)x.at=t;else delete x.at;saveCore();render();if(was<100&&gpct(g)>=100)toast('وصلت للهدف');else if(x.done&&pgOf(x).trim()){const nx=curProg(g);toast(nx?`خلّصت «${x.t}». هلأ «${nx.t}»`:`خلّصت «${x.t}»`)}});
  $$('[data-sed]').forEach(b=>b.onclick=()=>{const x=ss.find(y=>y.id===b.dataset.sed);if(x)openStep(g,x)});
  if(st){const addS=()=>{const v=$('#qs').value.trim();if(!v)return;g.steps=ss.concat({id:uid(),t:v.slice(0,120),done:0});saveCore();render();$('#qs').focus()};$('#qsB').onclick=addS;$('#qs').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addS()}}}
  else{$('#gLog').onclick=()=>openLog(g);if(L.length>1)resultChart($('#gRes'),g,L)}
