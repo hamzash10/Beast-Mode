@@ -184,10 +184,10 @@ textarea.in[name=pg]{min-height:150px}
 .st>h3{margin:2px 0 2px;font:800 21px/1.35 var(--disp)}
 .st>.sub{margin:0 0 14px;color:var(--mut);font-size:14px}
 .st .gp{margin-bottom:6px}.st .gring{--rc:var(--c);width:110px;height:110px;--w:10px}.st .gring .pct{font-size:34px}
-.steps{list-style:none;margin:10px 0 8px;padding:0}.steps li+li .stp{border-top:1px solid var(--line)}
+.steps{list-style:none;margin:10px 0 8px;padding:0}.steps li{display:flex;flex-wrap:wrap;align-items:center;gap:0 4px}.steps li+li{border-top:1px solid var(--line)}.steps .stp{flex:1;min-width:0}.steps .sed{flex:none}.steps .pgm{flex-basis:100%;margin:-4px 0 10px;padding-inline-start:38px}
 .stp{width:100%;display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 0;border:0;background:transparent;text-align:start;font-size:15px;line-height:1.4;color:var(--ink)}
 .stp i{width:26px;height:26px;border-radius:50%;border:2px solid var(--line2);display:grid;place-items:center;color:transparent;flex:none}.stp i svg.i{width:15px;height:15px;stroke-width:3}
-.stp.on i{background:var(--good);border-color:var(--good);color:#06240f}.stp.on span{color:var(--dim);text-decoration:line-through;text-decoration-thickness:1px}
+.stp.on i{background:var(--good);border-color:var(--good);color:#06240f}.stp .sx{display:flex;flex-direction:column;min-width:0}.stp .sd{font-size:12px;color:var(--dim);margin-top:1px}.stp .sd.snow{color:var(--brand);font-weight:800}.steps li.cur .stp i{border-color:var(--brand)}.stp.on .stt{color:var(--dim);text-decoration:line-through;text-decoration-thickness:1px}.stitle{font-size:17px;font-weight:700;margin:4px 0 2px}
 .st .addrow{margin-top:8px}.st>.chips{margin:0 0 12px}
 .ghabs{margin:0 0 12px;border-top:1px solid var(--line)}
 .ghab{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 0;border:0;border-bottom:1px solid var(--line);background:transparent;text-align:start;color:var(--ink)}
@@ -297,7 +297,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}table.
 <div id="ask" class="sheet-bg ask" hidden><div class="sheet sm" role="alertdialog" aria-modal="true" aria-labelledby="askT"><h2 id="askT"></h2><p id="askP" class="mut"></p><div class="acts stack" id="askB"></div></div></div>
 <div id="toast" class="toast" role="status" hidden></div>
 <script src="firebase-config.js"></script>
-<script>window.BM_WEB=true;window.BM_VER='8f8e49b';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+<script>window.BM_WEB=true;window.BM_VER='14ab210';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 <script>
 {
 'use strict';
@@ -574,7 +574,7 @@ function agRow(it,nm){const g=gl(it.g),late=it.e<=nm&&!it.done;
  <button type="button" class="ain" ${agAttr(it)}><b>${esc(it.t)}</b>${g?`<small>${esc(g.t)}</small>`:it.h?'<small>من السيستيم</small>':''}</button>
  <button type="button" class="chk${it.done?' on':''}${it.half?' half':''}" ${agAttr(it)} aria-pressed="${it.done}" aria-label="خلّصت: ${esc(it.t)}">${I.check}</button></li>`}
 function nowCard(it,isNow,nm){const g=gl(it.g),pg=it.h?pgOf(hb(it.h)):(it.pg||'');
- return `<div class="nowc" style="--c:${fcol(it.f)}"><div class="nm"><small>${isNow?`هلأ · لحد <span class="ltr">${hmE(it.e)}</span>`:`الجاي · <span class="ltr">${hm(it.s)}</span> · <span class="cd">${inTxt(it.s-nm)}</span>`}</small><b>${esc(it.t)}</b>${g?`<span class="mut">${esc(g.t)}</span>`:''}${pg.trim()?pgBox(pg,'n:'+(it.h||it.id)+'@'+it.d,isNow):''}</div>
+ return `<div class="nowc" style="--c:${fcol(it.f)}"><div class="nm"><small>${isNow?`هلأ · لحد <span class="ltr">${hmE(it.e)}</span>`:`الجاي · <span class="ltr">${hm(it.s)}</span> · <span class="cd">${inTxt(it.s-nm)}</span>`}</small><b>${esc(it.t)}</b>${g?`<span class="mut">${esc(g.t)}</span>`:''}${pg.trim()?pgBox(pg,'n:'+(it.h||it.id)+'@'+it.d,isNow):''}${goalProgs(it.gs).map(x=>pgBox(pgOf(x),'n:'+x.id+'@'+it.d,isNow,x.t)).join('')}</div>
  <button type="button" class="chk" ${agAttr(it)} aria-pressed="false" aria-label="خلّصت: ${esc(it.t)}">${I.check}</button></div>`}
 function tGoal(g){const p=Math.round(gpct(g)),st=isSteps(g),ns=st?nextStep(g):null;
  return `<div class="tg" style="--c:${fcol(g.f)}"><button type="button" class="tgo" data-og="${esc(g.id)}"><b>${esc(g.t)}</b><small>${st?(ns?`الجاي: ${esc(ns.t)}`:gsteps(g).length?'خلصوا الخطوات':'ما في خطوات لسا'):`هلأ <span class="ltr">${fmtN(g.c)}</span> ${esc(g.unit||'')} · الهدف <span class="ltr">${fmtN(g.b)}</span>`}</small><span class="meter"><i style="width:${p}%"></i></span></button>
@@ -713,7 +713,7 @@ async function changeTime(it,v){
  render()}
 function openBlock(it){
  const isNew=!it.kind,isHab=it.kind==='hab',h=it.h?hb(it.h):null,linked=!!h,sr=it.kind==='rep'?S.core.series.find(x=>x.id===it.id):null,days=sr?sr.days:[dow(it.d)],fut=linked&&futureLinked(it),gn=linked?gNames(hgs(h)).join(' · '):'';
- const sh=sheet(`<h2 id="sheetT">${isNew?'بلوك جديد':'تعديل البلوك'}</h2>${linked?`<p class="from" style="--c:${fcol(it.f)}"><i class="dot"></i>من السيستيم${gn?` · ${esc(gn)}`:''}</p>${pgOf(h).trim()?`<div class="pgv" style="--c:${fcol(it.f)}"><span class="fl">البرنامج</span><p>${esc(pgOf(h))}</p></div>`:''}`:''}<form id="bf" novalidate>
+ const sh=sheet(`<h2 id="sheetT">${isNew?'بلوك جديد':'تعديل البلوك'}</h2>${linked?`<p class="from" style="--c:${fcol(it.f)}"><i class="dot"></i>من السيستيم${gn?` · ${esc(gn)}`:''}</p>${pgOf(h).trim()?`<div class="pgv" style="--c:${fcol(it.f)}"><span class="fl">البرنامج</span><p>${esc(pgOf(h))}</p></div>`:''}`:''}${isNew?'':goalProgs(it.gs).map(x=>`<div class="pgv" style="--c:${fcol(it.f)}"><span class="fl">${esc(x.t)}</span><p>${esc(pgOf(x))}</p></div>`).join('')}<form id="bf" novalidate>
  <label class="fld"><span>شو بدك تعمل؟</span><input class="in" name="t" maxlength="80" autocomplete="off" value="${esc(it.t||'')}"></label>
  ${linked?'':`<div class="fld"><span class="fl">الجبهة</span>${frontPicker(it.f)}</div>${S.core.goals.length?`<div class="fld"><span class="fl">لأيا هدف؟ (إذا بدك)</span>${goalChips(it.g)}</div>`:''}`}
  ${isHab?'':`<label class="fld"><span>اليوم</span><input class="in" type="date" name="d" value="${esc(it.d)}"></label>`}
@@ -786,10 +786,24 @@ function rSys(){
  $$('.chk,.flr').forEach(b=>b.onclick=()=>{const v=+b.dataset.v;setCheck(b.dataset.h,day,chk(b.dataset.h,day)===v?0:v);render()})}
 /* a habit's program: what to do each time (a workout, say). Shown folded in habit rows, open on Today while it's on, and in the block's sheet. */
 const pgOf=h=>h&&typeof h.pg==='string'?h.pg:'',normPg=v=>String(v||'').replace(/\s+$/,'').replace(/^\s*\n/,''),withPg=(o,pg)=>{if(pg)o.pg=pg;else delete o.pg;return o};
-function pgBox(txt,k,open){const o=k in S.pgx?S.pgx[k]:open;return `<details class="pgm" data-pg="${esc(k)}"${o?' open':''}><summary>البرنامج</summary><p>${esc(txt)}</p></details>`}
+function pgBox(txt,k,open,label){const o=k in S.pgx?S.pgx[k]:open;return `<details class="pgm" data-pg="${esc(k)}"${o?' open':''}><summary>${esc(label||'البرنامج')}</summary><p>${esc(txt)}</p></details>`}
+/* a goal's steps can each hold a program: the current one (the first step not done yet) shows on whatever serves that goal */
+function goalProgs(ids){const out=[];for(const id of new Set(ids||[])){const g=gl(id);if(!g||!isSteps(g))continue;const x=gsteps(g).find(y=>!y.done);if(x&&pgOf(x).trim())out.push(x)}return out}
+/* one step of a goal. A done step is read only, so a finished program stays as it was; untick it on the goal page to change it. */
+function openStep(g,x){const done=!!x.done,pg=pgOf(x);
+ const sh=sheet(`<h2>${done?'خطوة خلّصتها':'الخطوة'}</h2><form id="sf" novalidate>
+ ${done?`<p class="stitle">${esc(x.t)}</p>${x.at?`<p class="mut">خلّصتها ${esc(dlong(x.at))}</p>`:''}${pg.trim()?`<div class="pgv"><span class="fl">البرنامج</span><p>${esc(pg)}</p></div>`:''}<p class="hint">مقفولة لأنك خلّصتها. لتغيّرها، شيل العلامة عنها بصفحة الهدف.</p>`
+ :`<label class="fld"><span>الخطوة</span><input class="in" name="t" maxlength="120" value="${esc(x.t)}"></label>
+ <label class="fld"><span>البرنامج (إذا بدك)</span><textarea class="in" name="pg" maxlength="3000" placeholder="شو بتعمل بهاي الخطوة، كل إشي بسطر">${esc(pg)}</textarea></label>`}
+ <p class="err" role="alert"></p>
+ <div class="acts">${done?'':`<button type="button" class="btn danger" id="sDel">${I.trash}امحي</button>`}<span class="sp"></span><button type="button" class="btn" data-close>${done?'سكّر':'إلغاء'}</button>${done?'':'<button class="btn pri">حفظ</button>'}</div></form>`,false);
+ const f=$('#sf',sh);
+ if(done){f.onsubmit=e=>{e.preventDefault();closeSheet()};return}
+ $('#sDel',sh).onclick=async()=>{const c=await ask('تمحي الخطوة؟',pg.trim()?'بتنمحى الخطوة وبرنامجها.':'بتنمحى الخطوة.',[['del','امحي','danger']]);if(c!=='del')return;g.steps=gsteps(g).filter(y=>y!==x);saveCore();closeSheet();render()};
+ f.onsubmit=e=>{e.preventDefault();const t=f.t.value.trim().slice(0,120);if(!t)return formErr(f,'اكتب الخطوة');x.t=t;withPg(x,normPg(f.pg.value));saveCore();closeSheet();render()}}
 function habRow(h,day,fut,loose,showGoal){const v=chk(h.id,day),st=streak(h),gn=gNames(hgs(h)),gt=showGoal?gn.join(' · '):gn.length>1?'كمان: '+gn.slice(1).join('، '):'';
  return `<div class="hab" style="--c:${fcol(hfront(h))}"><button type="button" class="chk${v===1?' on':''}" data-h="${esc(h.id)}" data-v="1" aria-pressed="${v===1}" aria-label="خلّصت: ${esc(h.t)}"${fut?' disabled':''}>${I.check}</button>
- <div class="nm"><b>${esc(h.t)}</b><small>${gt?`<span>${esc(gt)}</span>`:''}${loose?`<span><i class="dot"></i> ${esc(fname(hfront(h)))}</span>`:''}${timed(h)?`<span class="tt"><span class="ltr">${hm(h.s)}–${hmE(h.e)}</span></span>`:''}${h.floor?`<span>الحد الأدنى: ${esc(h.floor)}</span>`:''}${st>1?`<span class="fl-ic">${I.flame}${streakTxt(st)}</span>`:''}</small>${pgOf(h).trim()?pgBox(pgOf(h),'h:'+h.id,false):''}</div>
+ <div class="nm"><b>${esc(h.t)}</b><small>${gt?`<span>${esc(gt)}</span>`:''}${loose?`<span><i class="dot"></i> ${esc(fname(hfront(h)))}</span>`:''}${timed(h)?`<span class="tt"><span class="ltr">${hm(h.s)}–${hmE(h.e)}</span></span>`:''}${h.floor?`<span>الحد الأدنى: ${esc(h.floor)}</span>`:''}${st>1?`<span class="fl-ic">${I.flame}${streakTxt(st)}</span>`:''}</small>${pgOf(h).trim()?pgBox(pgOf(h),'h:'+h.id,false):''}${goalProgs(hgs(h)).map(x=>pgBox(pgOf(x),'s:'+x.id+':'+h.id,false,x.t)).join('')}</div>
  <button type="button" class="flr${v===2?' on':''}" data-h="${esc(h.id)}" data-v="2" aria-pressed="${v===2}"${fut?' disabled':''}>حد أدنى</button>
  <button type="button" class="ib" data-eh="${esc(h.id)}" aria-label="عدّل: ${esc(h.t)}">${I.edit}</button></div>`}
 function openHabit(h,pre={}){const isNew=!h;h=h||{t:'',g:'',gs:[],f:'',days:[0,1,2,3,4,5,6],floor:'',s:null,e:null};const tOn=timed(h)||!!pre.time,gsel=isNew?(gl(pre.g)?[pre.g]:[]):hgs(h);
@@ -852,7 +866,7 @@ function rGoal(g){
  <li class="st"><span class="num">1</span><h3>النتيجة</h3><p class="sub">وين صرت بالهدف.</p>
   <div class="gp"><div class="gring${p>=100?' full':''}" style="--p:${p}"><span class="pct ltr">${p}%</span></div><div class="gpx">${p>=100?`<div class="won">${I.check}وصلت</div>`:''}
   ${st?`<div class="meta"><span>خلّصت <b>${dn}</b> من <b>${ss.length}</b> خطوات</span></div>${nextStep(g)?`<div class="mut">الجاي: ${esc(nextStep(g).t)}</div>`:''}</div></div>
-   ${ss.length?`<ul class="steps">${ss.map(x=>`<li><button type="button" class="stp${x.done?' on':''}" data-sid="${esc(x.id)}" aria-pressed="${!!x.done}"><i>${I.check}</i><span>${esc(x.t)}</span></button></li>`).join('')}</ul>`:''}
+   ${ss.length?`<ul class="steps">${ss.map(x=>{const hasP=!!pgOf(x).trim(),cur=hasP&&x===nextStep(g);return `<li${cur?' class="cur"':''}><button type="button" class="stp${x.done?' on':''}" data-sid="${esc(x.id)}" aria-pressed="${!!x.done}"><i>${I.check}</i><span class="sx"><span class="stt">${esc(x.t)}</span>${x.done&&x.at?`<small class="sd">خلّصتها ${esc(dshort(x.at))}</small>`:''}${cur?'<small class="sd snow">هلأ</small>':''}</span></button><button type="button" class="ib sed" data-sed="${esc(x.id)}" aria-label="افتح الخطوة">${I.edit}</button>${hasP?pgBox(pgOf(x),'s:'+x.id,cur):''}</li>`}).join('')}</ul>`:''}
    <div class="addrow"><input class="in" id="qs" maxlength="120" placeholder="خطوة جديدة" aria-label="خطوة جديدة"><button type="button" class="btn" id="qsB">زيد</button></div>`
   :`<div class="meta"><span>البداية <b class="ltr">${fmtN(g.a)}</b></span><span>هلأ <b class="ltr">${fmtN(g.c)}</b></span><span>الهدف <b class="ltr">${fmtN(g.b)}</b> ${esc(g.unit||'')}</span></div></div></div>
    ${L.length>1?'<div class="fig sm" id="gRes"><svg role="img" aria-label="الأرقام اللي سجّلتها"></svg><div class="tip" hidden></div></div>':''}
@@ -874,7 +888,8 @@ function rGoal(g){
  $('#gBack').onclick=()=>{S.goal=null;render();window.scrollTo(0,0)};$('#gEdit').onclick=()=>openGoal(g);
  $('#gAddH').onclick=()=>openHabit(null,{g:g.id});$('#gCal').onclick=()=>{S.anchor=tk();S.scroll=null;goTab('cal')};
  $$('[data-eh]').forEach(b=>b.onclick=()=>openHabit(hb(b.dataset.eh)));$$('[data-tm]').forEach(b=>b.onclick=()=>openHabit(hb(b.dataset.tm),{time:true}));
- $$('.stp').forEach(b=>b.onclick=()=>{const x=ss.find(y=>y.id===b.dataset.sid);if(!x)return;const was=gpct(g);x.done=x.done?0:1;if(x.done)x.at=t;else delete x.at;saveCore();render();if(was<100&&gpct(g)>=100)toast('وصلت للهدف')});
+ $$('.stp').forEach(b=>b.onclick=()=>{const x=ss.find(y=>y.id===b.dataset.sid);if(!x)return;const was=gpct(g);x.done=x.done?0:1;if(x.done)x.at=t;else delete x.at;saveCore();render();if(was<100&&gpct(g)>=100)toast('وصلت للهدف');else if(x.done&&pgOf(x).trim()){const nx=nextStep(g);toast(nx?`خلّصت «${x.t}». هلأ «${nx.t}»`:`خلّصت «${x.t}»`)}});
+ $$('[data-sed]').forEach(b=>b.onclick=()=>{const x=ss.find(y=>y.id===b.dataset.sed);if(x)openStep(g,x)});
  if(st){const addS=()=>{const v=$('#qs').value.trim();if(!v)return;g.steps=ss.concat({id:uid(),t:v.slice(0,120),done:0});saveCore();render();$('#qs').focus()};$('#qsB').onclick=addS;$('#qs').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addS()}}}
  else{$('#gLog').onclick=()=>openLog(g);if(L.length>1)resultChart($('#gRes'),g,L)}
  if(hs.length)lineChart($('#gTrend'),syW,[{k:'a',c:'var(--c)',n:'السيستيم'}])}
@@ -1105,7 +1120,8 @@ async function refresh(){
  catch{}finally{refreshing=false}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')Store.flushAll();else refresh()});
 addEventListener('pagehide',()=>Store.flushAll());
-document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.matches&&d.matches('details.pgm'))S.pgx[d.dataset.pg]=d.open},true);
+/* remember a program box the user opened or closed (a click on its summary; boxes drawn open don't count) */
+document.addEventListener('click',e=>{const sm=e.target.closest&&e.target.closest('details.pgm>summary');if(sm)S.pgx[sm.parentElement.dataset.pg]=!sm.parentElement.open},true);
 /* the phone's back button (web app): close what is open, then a goal page, then back to Today; on Today with nothing open it leaves the app.
    One history entry stands for "not on Today"; it is added when leaving Today and taken back when returning there by tapping. */
 function syncBack(){if(!window.BM_WEB)return;const home=document.body.classList.contains('gated')||(S.tab==='today'&&!S.goal&&$('#sheet').hidden&&$('#ask').hidden);
