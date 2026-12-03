@@ -129,6 +129,9 @@ textarea.in[name=pg]{min-height:150px}
 .plink{display:flex;align-items:center;gap:10px;width:100%;margin:6px 0 14px;padding:12px 14px;border-radius:14px;border:1px solid var(--line2);background:var(--sf2);color:var(--ink);text-align:start;font:inherit}
 button.plink{cursor:pointer}button.plink:active{background:var(--sf3)}.plink .pl1{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
 .plink .pl1 .fl{font-size:12px;color:var(--mut)}.plink b{font-size:16px;font-weight:800}.plink small{color:var(--dim);font-size:12.5px}.plink svg.i{width:18px;height:18px;color:var(--mut);flex:none}
+.msx{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}.msh{display:flex;align-items:center;justify-content:space-between;gap:10px}.msh h4{margin:0;font-size:16px;font-weight:800}
+.msr{padding:10px 0;border-bottom:1px solid var(--line)}.msr:last-child{border-bottom:0}.msl{display:flex;align-items:center;gap:8px}.msn{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.msn small{color:var(--mut);font-size:12.5px}
+.msem{margin:10px 0 0}.mslist{list-style:none;margin:6px 0 0;padding:0;max-height:240px;overflow:auto}.mslist li{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}.mslist li span{flex:1;color:var(--mut);font-size:13.5px}
 .peek h2{display:flex;align-items:center;gap:10px}.peek h2 .dot{width:12px;height:12px}.pk1{margin:2px 0 4px;font-size:15px}.pk2{margin:0 0 4px;font-size:13.5px;color:var(--mut)}
 .pkst{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 6px}.pkst>span{flex:1;min-width:90px;font-weight:600}
 .btn.sm{min-height:36px;padding:0 12px;font-size:13px;gap:6px}.btn.sm svg.i{width:16px;height:16px}
@@ -309,7 +312,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}table.
 <div id="ask" class="sheet-bg ask" hidden><div class="sheet sm" role="alertdialog" aria-modal="true" aria-labelledby="askT"><h2 id="askT"></h2><p id="askP" class="mut"></p><div class="acts stack" id="askB"></div></div></div>
 <div id="toast" class="toast" role="status" hidden></div>
 <script src="firebase-config.js"></script>
-<script>window.BM_WEB=true;window.BM_VER='507463a';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+<script>window.BM_WEB=true;window.BM_VER='8be4c36';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 <script>
 {
 'use strict';
@@ -440,7 +443,8 @@ const fixCore=c=>{const b={v:1,fronts:[],goals:[],habits:[],rules:[],series:[],s
  for(const k of['fronts','goals','habits','rules','series'])c[k]=Array.isArray(c[k])?c[k].filter(x=>x&&typeof x==='object'&&x.id):[];
  for(const h of c.habits){if(!Array.isArray(h.days))h.days=[0,1,2,3,4,5,6];if(typeof h.g!=='string')h.g='';
   if(!Array.isArray(h.gs))h.gs=h.g?[h.g]:[];h.gs=[...new Set(h.gs.filter(x=>typeof x==='string'&&x))];if(h.gs.length)h.g=h.gs[0];if(!(Number.isFinite(h.s)&&Number.isFinite(h.e)&&h.e>h.s&&h.e-h.s<=1440)){h.s=null;h.e=null}}
- for(const g of c.goals)if(g.kind==='steps'&&!Array.isArray(g.steps))g.steps=[];
+ for(const g of c.goals){if(g.kind==='steps'&&!Array.isArray(g.steps))g.steps=[];
+  if(g.ms!==undefined)g.ms=Array.isArray(g.ms)?g.ms.filter(m=>m&&typeof m==='object'&&m.id&&typeof m.n==='string').map(m=>({...m,u:typeof m.u==='string'?m.u:'',log:Array.isArray(m.log)?m.log.filter(x=>Array.isArray(x)&&typeof x[0]==='string'&&Number.isFinite(Number(x[1]))):[]})):[]}
  if(!c.set||typeof c.set!=='object')c.set={h0:5,h1:24};c.set.h0=clamp(parseInt(c.set.h0)||0,0,12);c.set.h1=clamp(parseInt(c.set.h1)||24,13,24);c.v=1;return c};
 const fixWeek=w=>{const o={b:Array.isArray(w&&w.b)?w.b.filter(x=>x&&x.id):[],sk:w&&w.sk&&typeof w.sk==='object'?w.sk:{},dn:w&&w.dn&&typeof w.dn==='object'?w.dn:{}};if(w&&w.rv&&typeof w.rv==='object')o.rv=w.rv;return o};
 const loading={};
@@ -925,7 +929,7 @@ function rGoal(g){
    <div class="addrow"><input class="in" id="qs" maxlength="120" placeholder="خطوة جديدة" aria-label="خطوة جديدة"><button type="button" class="btn" id="qsB">زيد</button><button type="button" class="btn" id="qpB">${I.plus}برنامج</button></div>`
   :`<div class="meta"><span>البداية <b class="ltr">${fmtN(g.a)}</b></span><span>هلأ <b class="ltr">${fmtN(g.c)}</b></span><span>الهدف <b class="ltr">${fmtN(g.b)}</b> ${esc(g.unit||'')}</span></div></div></div>
    ${L.length>1?'<div class="fig sm" id="gRes"><svg role="img" aria-label="الأرقام اللي سجّلتها"></svg><div class="tip" hidden></div></div>':''}
-   <div class="acts"><button type="button" class="btn pri" id="gLog">سجّل رقم جديد</button></div>`}</li>
+   <div class="acts"><button type="button" class="btn pri" id="gLog">سجّل رقم جديد</button></div>`}${msBlock(g)}</li>
  <li class="st"><span class="num">2</span><h3>السيستيم</h3><p class="sub">شو بتعمل بشكل ثابت لتوصل؟</p>
   ${hs.length?`<div class="ghabs">${hs.map(h=>gHabRow(h,week,t)).join('')}</div>`:''}
   <button type="button" class="btn${hs.length?'':' pri'}" id="gAddH">${I.plus}<span>${hs.length?'عادة':'زيد أول عادة'}</span></button></li>
@@ -947,7 +951,42 @@ function rGoal(g){
  $$('[data-sed]').forEach(b=>b.onclick=()=>{const x=ss.find(y=>y.id===b.dataset.sed);if(x)openStep(g,x)});
  if(st){$('#qpB').onclick=()=>openStep(g,null);const addS=()=>{const v=$('#qs').value.trim();if(!v)return;g.steps=ss.concat({id:uid(),t:v.slice(0,120),done:0});saveCore();render();$('#qs').focus()};$('#qsB').onclick=addS;$('#qs').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addS()}}}
  else{$('#gLog').onclick=()=>openLog(g);if(L.length>1)resultChart($('#gRes'),g,L)}
- if(hs.length)lineChart($('#gTrend'),syW,[{k:'a',c:'var(--c)',n:'السيستيم'}])}
+ if(hs.length)lineChart($('#gTrend'),syW,[{k:'a',c:'var(--c)',n:'السيستيم'}]);
+ bindMs(g)}
+/* ---------- measurements: extra numbers any goal can track besides its result (waist, body fat, a 100 m time...) ---------- */
+const gms=g=>Array.isArray(g&&g.ms)?g.ms:[];
+function msLog(m,d,v){m.log=(Array.isArray(m.log)?m.log:[]).filter(x=>x[0]!==d);m.log.push([d,v]);m.log.sort((a,b)=>a[0]<b[0]?-1:1)}
+function msBlock(g){const ms=gms(g);
+ return `<div class="msx"><div class="msh"><h4>قياسات</h4><button type="button" class="btn sm" id="msAdd">${I.plus}قياس</button></div>
+ ${ms.length?ms.map(m=>{const L=m.log||[],a=L[0],z=L[L.length-1],dv=L.length>1?Number(z[1])-Number(a[1]):0;
+  return `<div class="msr"><div class="msl"><div class="msn"><b>${esc(m.n)}</b><small>${z?`<span class="ltr">${esc(fmtN(Number(z[1])))}</span> ${esc(m.u||'')} · ${esc(dshort(z[0]))}`:'لسا ما سجّلت'}${dv?` · <span class="ltr">${dv>0?'+':'−'}${esc(fmtN(Math.abs(dv)))}</span> من أول مرة`:''}</small></div>
+   <button type="button" class="btn sm" data-msl="${esc(m.id)}">سجّل</button><button type="button" class="ib" data-mse="${esc(m.id)}" aria-label="عدّل «${esc(m.n)}»">${I.edit}</button></div>
+   ${L.length>1?`<div class="fig sm" data-msc="${esc(m.id)}"><svg role="img" aria-label="${esc(m.n)}"></svg><div class="tip" hidden></div></div>`:''}</div>`}).join('')
+ :'<p class="mut msem">زيد إشي بدك تقيسه مع هاد الهدف، زي الخصر، نسبة الدهن، أو وقت 100 متر.</p>'}</div>`}
+function bindMs(g){const find=id=>gms(g).find(x=>x.id===id),ab=$('#msAdd');if(!ab)return;ab.onclick=()=>openMs(g,null);
+ $$('[data-msl]').forEach(b=>b.onclick=()=>{const m=find(b.dataset.msl);if(m)openMsLog(g,m)});
+ $$('[data-mse]').forEach(b=>b.onclick=()=>{const m=find(b.dataset.mse);if(m)openMs(g,m)});
+ $$('[data-msc]').forEach(box=>{const m=find(box.dataset.msc);if(m&&m.log.length>1)resultChart(box,{b:NaN,unit:m.u},m.log)})}
+function openMs(g,m){const isNew=!m;m=m||{id:uid(),n:'',u:'',log:[]};const L=m.log||[],drop=new Set();
+ const sh=sheet(`<h2 id="sheetT">${isNew?'قياس جديد':'تعديل القياس'}</h2>${isNew?`<p class="mut">بتسجّل أرقامه من صفحة «${esc(g.t)}».</p>`:''}<form id="msf" novalidate>
+ <label class="fld"><span>شو بتقيس؟</span><input class="in" name="n" maxlength="40" autocomplete="off" value="${esc(m.n)}" placeholder="خصر، دهن، وقت 100 متر"></label>
+ <label class="fld"><span>الوحدة (إذا بدك)</span><input class="in" name="u" maxlength="12" autocomplete="off" value="${esc(m.u||'')}" placeholder="سم، %، ثانية"></label>
+ ${L.length?`<div class="fld"><span class="fl">الأرقام اللي سجّلتها</span><ul class="mslist">${[...L].reverse().map(x=>`<li><span>${esc(dlong(x[0]))}</span><b class="ltr">${esc(fmtN(Number(x[1])))}</b><button type="button" class="ib" data-mx="${esc(x[0])}" aria-label="امحي رقم ${esc(dshort(x[0]))}">${I.x}</button></li>`).join('')}</ul></div>`:''}
+ <p class="err" role="alert"></p>
+ <div class="acts">${isNew?'':`<button type="button" class="btn danger" id="msDel">${I.trash}امحي</button>`}<span class="sp"></span><button type="button" class="btn" data-close>إلغاء</button><button class="btn pri">حفظ</button></div></form>`,isNew);
+ const f=$('#msf',sh);
+ $$('[data-mx]',sh).forEach(b=>b.onclick=()=>{drop.add(b.dataset.mx);b.closest('li').remove()});
+ if(!isNew)$('#msDel',sh).onclick=async()=>{const c=await ask('تمحي القياس؟',`«${m.n}» وكل أرقامه رح ينمحوا.`,[['del','امحي','danger']]);if(c!=='del')return;g.ms=gms(g).filter(x=>x!==m);saveCore();closeSheet();render()};
+ f.onsubmit=e=>{e.preventDefault();const n=f.n.value.trim().slice(0,40);if(!n)return formErr(f,'اكتب شو بتقيس');
+  m.n=n;m.u=f.u.value.trim().slice(0,12);m.log=(m.log||[]).filter(x=>!drop.has(x[0]));if(isNew)g.ms=gms(g).concat(m);saveCore();render();
+  if(isNew)openMsLog(g,m);else closeSheet()}}
+function openMsLog(g,m){const L=m.log||[],z=L[L.length-1],stp=L.some(x=>!Number.isInteger(Number(x[1])))?.1:1;
+ const sh=sheet(`<h2 id="sheetT">${esc(m.n)}</h2><form id="mlf" novalidate><label class="fld"><span>الرقم${m.u?` (${esc(m.u)})`:''}</span>
+ <div class="stepper"><button type="button" class="btn" data-st="-1" aria-label="نقّص">−</button><input class="in ltr" name="v" inputmode="decimal" value="${z?esc(raw(z[1])):''}"><button type="button" class="btn" data-st="1" aria-label="زيد">+</button></div></label>
+ <label class="fld"><span>التاريخ</span><input class="in" type="date" name="d" value="${tk()}"></label><p class="err" role="alert"></p>
+ <div class="acts"><span class="sp"></span><button type="button" class="btn" data-close>إلغاء</button><button class="btn pri">حفظ</button></div></form>`,true);
+ const f=$('#mlf',sh);$$('[data-st]',sh).forEach(b=>b.onclick=()=>{const v=num(f.v.value);f.v.value=fmtN((Number.isFinite(v)?v:Number(z&&z[1])||0)+stp*+b.dataset.st)});
+ f.onsubmit=e=>{e.preventDefault();const v=num(f.v.value),d=f.d.value||tk();if(!Number.isFinite(v))return formErr(f,'اكتب رقم');msLog(m,d,v);saveCore();closeSheet();render()}}
 function gHabRow(h,week,t){const st=streak(h);
  return `<button type="button" class="ghab" data-eh="${esc(h.id)}"><span class="nm"><b>${esc(h.t)}</b><small>${esc(daysTxt(h.days))} · ${timed(h)?`<span class="ltr">${hm(h.s)}–${hmE(h.e)}</span>`:'بدون وقت'}${h.floor?` · الحد الأدنى: ${esc(h.floor)}`:''}${st>1?` · ${streakTxt(st)}`:''}</small></span>
  <span class="cells" aria-hidden="true">${week.map(d=>{const v=chk(h.id,d);return `<i class="${!sched(h,d)?'n':d>t?'u':v===1?'f':v===2?'h':v===3?'x':''}${d===t?' td':''}"></i>`}).join('')}</span></button>`}
