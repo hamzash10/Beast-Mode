@@ -1,5 +1,5 @@
 /* Beast Mode offline shell. Pages come from the network first so updates show up; everything else from cache. Firebase traffic is never touched. */
-const V='bm-91234a0c4a';
+const V='bm-593a911a01';
 const CORE=['./','./index.html','./manifest.webmanifest','./firebase-config.js','./vendor/firebase.js','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 /* pages skip the browser's HTTP cache, so a new version shows up on the next open */
