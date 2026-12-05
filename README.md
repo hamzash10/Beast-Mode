@@ -1,12 +1,11 @@
 # Beast Mode
 
-A personal planner in one flow: **goal → system → calendar → progress**, with a Today screen for running the day.
+A personal planner: **goals with levels → blocks in the calendar → progress**, with a Today screen for running the day.
 
-- **Today**: the day's score ring, what is on now or next, the day's plan in time order, habits without a set time, and each goal's next step.
-- **Goals**: each goal has its own page with four parts: result (steps or a number), system (the habits that serve it), its time in the calendar, and progress.
-- **System**: daily habits grouped by goal, with a minimum version and streaks.
-- **Calendar**: Google-Calendar-style time blocks (drag, resize, weekly repeat). Habits with a set time appear here by themselves, and ticking a block ticks the habit.
-- **Progress**: weekly scores, per-goal table, hours by area, 8-week trend, and a weekly review.
+- **Today**: only what there is to do today. The day's ring, what is on now or next (with its tasks to tick), the day's blocks in time order, and the blocks for any time of the day. A block with tasks counts as part done (e.g. 1 of 2) until every task is ticked.
+- **Goals**: each goal is split into levels. A level holds a program: the boxes that finish it (shown on the goal's card), the tasks that repeat in the goal's blocks, and notes. Ticking the last box finishes the level and the next one starts by itself. Number goals (weight, say) track a number instead. Each goal's page shows the current program, all levels, its weekly blocks and its sub-goal numbers. Rules live at the bottom of the Goals page.
+- **Calendar**: Google-Calendar-style time blocks (drag, resize, weekly repeat). Pressing a block shows that day's tasks to tick. One editor for every block: one time or every week, at a set time or any time of the day, for goals or not.
+- **Progress**: a briefing per goal for a day, a week or a month, picked in one place: how much of its blocks got done, hours, a square per day, levels finished, and how its numbers moved.
 
 Arabic (Levantine), right-to-left, dark theme. Installable on a phone (PWA) and works offline.
 
@@ -24,9 +23,9 @@ Updating the app never touches the data: the data lives in Firestore, the code l
 
 | Document | Holds |
 |---|---|
-| `bm/core` | areas (fronts), goals, habits, rules, recurring blocks, settings |
-| `bm/w-YYYY-MM-DD` | one week (starting Sunday): single blocks, skipped and done repeats, the weekly review |
-| `bm/c-YYYY-MM` | one month of habit check-marks |
+| `bm/core` | areas (fronts), goals with their levels (boxes `ck`, tasks `tk`, notes `pg`), weekly blocks (`habits`, `series`), rules, settings |
+| `bm/w-YYYY-MM-DD` | one week (starting Sunday): one-time blocks, skipped and done repeats (and the old weekly review, kept) |
+| `bm/c-YYYY-MM` | one month of check-marks: a block done that day, and which of its tasks were ticked (`t:<block id>`) |
 
 ## Backup
 
