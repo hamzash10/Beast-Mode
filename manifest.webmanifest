@@ -1,14 +1,20 @@
 {
  "name": "Beast Mode",
  "short_name": "Beast Mode",
- "lang": "ar",
- "dir": "rtl",
+ "description": "Turn goals into a weekly plan, check off your day, and watch your progress.",
+ "lang": "en",
+ "dir": "auto",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
  "background_color": "#0a0a0c",
  "theme_color": "#0a0a0c",
+ "categories": [
+  "productivity",
+  "lifestyle",
+  "health"
+ ],
  "icons": [
   {
    "src": "icons/icon-192.png",
