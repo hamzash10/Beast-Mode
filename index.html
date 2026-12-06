@@ -15,321 +15,644 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800&family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
 <style>
 /* VOICE   a coach in your corner: short Levantine lines, numbers first, nothing extra
-   IDEA    a training dashboard after dark: the day is a score you push up, like a strain dial
-   PICTURE today's ring, big and red, filling as the day gets done
-   COLOUR  charcoal surfaces, one athletic red, green only for done, amber for part done; TYPE Alexandria headings, Barlow Condensed numerals, IBM Plex Sans Arabic text
-   LAYOUT  app shell: slim top bar, one tab at a time, floating tab bar at the thumb on phones, tabs in the top bar on desktop */
+   IDEA    a training dashboard after dark: the day is a dial you close, and the week is seven of them
+   COLOUR  charcoal surfaces, one athletic red, green only for done, amber for part done
+   TYPE    Alexandria headings, Barlow Condensed numerals, IBM Plex Sans Arabic text
+   LAYOUT  app shell: slim top bar, one tab at a time, a floating tab bar at the thumb with one + in the middle; on desktop the tabs and the + sit in the top bar */
 :root{color-scheme:dark;
---bg:#0a0a0c;--sf1:#141418;--sf2:#1c1c22;--sf3:#262630;--line:#25252d;--line2:#33333d;--panel:#22222a;
---ink:#f4f4f6;--mut:#a3a3ad;--dim:#73737e;
+--bg:#0a0a0c;--sf1:#131317;--sf2:#1b1b21;--sf3:#27272f;--line:#222228;--line2:#32323b;
+--ink:#f5f5f7;--mut:#a4a4ae;--dim:#74747f;
 --brand:#ff2d3f;--brand-d:#d81f30;--good:#30d158;--warn:#ffb020;
---s1:#338ced;--s2:#f47a3c;
 --f0:#7c7c86;--f1:#338ced;--f2:#f47a3c;--f3:#00b894;--f4:#e9a812;--f5:#ee5c99;--f6:#1fb83a;--f7:#9887ef;--f8:#f0585a;--f9:#8fa3b5;--f10:#c08b66;
---hh:52px;--nav:88px;--r:20px;
+--hh:52px;--nav:84px;--r:20px;
 --disp:Alexandria,"IBM Plex Sans Arabic",system-ui,sans-serif;--numf:"Barlow Condensed",Alexandria,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg);overscroll-behavior-y:contain}
-body{margin:0;min-height:100dvh;overscroll-behavior-y:contain;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
-button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.35}
+body{margin:0;min-height:100dvh;overscroll-behavior-y:contain;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;overflow-x:clip;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default;opacity:.35}
 :focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 ::selection{background:rgba(255,45,63,.35)}
-.ltr{direction:ltr;unicode-bidi:isolate}.mut{color:var(--mut)}[hidden]{display:none!important}
+h2,h3,h4{text-wrap:balance}
+[hidden]{display:none!important}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.mut{color:var(--mut)}
+.mut.sm{font-size:13.5px}
+.warn{color:var(--warn)}
 svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-/* shell */
-.top{position:sticky;top:0;z-index:30;flex:none;display:flex;align-items:center;gap:12px;padding:10px max(4vw,14px);padding-top:max(10px,env(safe-area-inset-top));background:rgba(10,10,12,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.brand{font:italic 800 26px/1 var(--numf);letter-spacing:0;color:var(--ink);white-space:nowrap}.brand span{color:var(--brand)}.today{display:none}
-.top>div:first-child{flex:none}
+.pct,.num{font-family:var(--numf);font-weight:800;letter-spacing:0;font-variant-numeric:tabular-nums}
+
+/* ---------- shell ---------- */
+.top{position:sticky;top:0;z-index:30;flex:none;display:flex;align-items:center;gap:10px;min-height:54px;padding:6px max(4vw,14px);padding-top:max(6px,env(safe-area-inset-top));background:rgba(10,10,12,.84);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.brand{flex:none;font:italic 800 24px/1 var(--numf);color:var(--ink);white-space:nowrap}
+.brand span{color:var(--brand)}
 .save{margin-inline-start:auto;display:flex;align-items:center;gap:7px;font-size:12.5px;line-height:1.25;color:var(--mut)}
-.save i{width:8px;height:8px;border-radius:50%;background:var(--dim);flex:none}.save.is-ok i{background:var(--good);box-shadow:0 0 8px rgba(48,209,88,.6)}.save.is-err i,.save.is-off i{background:var(--warn)}.save.is-saving i{background:var(--mut)}
+.save i{width:8px;height:8px;border-radius:50%;background:var(--dim);flex:none}
+.save.is-ok i{background:var(--good)}
+.save.is-err i,.save.is-off i,.save.is-queued i{background:var(--warn)}
+.save.is-saving i{background:var(--mut)}
+/* all is well: the green dot says it; words are kept for when something needs saying */
+.save.is-ok:not(.is-local) span,.save.is-saving:not(.is-local) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .ib{width:44px;height:44px;display:grid;place-items:center;border:0;background:transparent;border-radius:12px;color:var(--mut);flex:none;padding:0}
 .ib:hover{background:var(--sf2);color:var(--ink)}
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.tabs button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11.5px;font-weight:600;min-height:44px;color:var(--dim);position:relative}
-.tabs-bot{position:fixed;z-index:30;inset-inline:10px;bottom:calc(10px + env(safe-area-inset-bottom));height:66px;padding:0 4px;border-radius:24px;background:rgba(24,24,30,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line2);box-shadow:0 14px 40px rgba(0,0,0,.55)}
-.tabs-bot button[aria-current=page]{color:var(--ink)}.tabs-bot button[aria-current=page] svg.i{color:var(--brand)}
-.tabs-bot button[aria-current=page]::after{content:"";position:absolute;top:5px;width:30px;height:3px;border-radius:2px;background:var(--brand)}
-.tabs-top{display:none}
-@media(min-width:900px){:root{--nav:0px}.tabs-bot{display:none}.tabs-top{display:flex;gap:2px;margin-inline-start:22px}
-.tabs-top button{flex-direction:row;gap:8px;padding:0 14px;color:var(--mut);border-radius:12px;font-size:15px}.tabs-top button:hover{color:var(--ink);background:var(--sf1)}
-.tabs-top button[aria-current=page]{color:var(--ink);background:var(--sf2)}.tabs-top button[aria-current=page] svg.i{color:var(--brand)}}
-@media(min-width:900px) and (max-width:1120px){.tabs-top button svg{display:none}.tabs-top button{padding:0 11px}}
+.ib.bd{border:1px solid var(--line2);background:var(--sf2);color:var(--ink)}
+.ib.sm{width:34px;height:34px;min-height:34px;border-radius:10px}
+.ib.sm svg.i{width:17px;height:17px}
+.tabs button[data-t]{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11.5px;font-weight:600;min-height:48px;color:var(--dim);border-radius:14px}
+.tabs button[data-t] span{white-space:nowrap}
+.tabs-bot{position:fixed;z-index:30;inset-inline:12px;bottom:calc(10px + env(safe-area-inset-bottom));height:64px;display:grid;grid-template-columns:1fr 1fr 66px 1fr 1fr;align-items:center;padding:0 6px;border-radius:22px;background:rgba(22,22,27,.9);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);border:1px solid var(--line2);box-shadow:0 14px 40px rgba(0,0,0,.55)}
+.tabs-bot button[aria-current=page]{color:var(--ink)}
+.tabs-bot button[aria-current=page] svg.i{color:var(--brand)}
+.fab{width:50px;height:50px;margin:0 auto;border:0;border-radius:17px;background:var(--brand);color:#fff;display:grid;place-items:center;padding:0;box-shadow:0 8px 22px rgba(255,45,63,.38);transition:transform .12s}
+.fab:active{transform:scale(.93)}
+.fab svg.i{width:26px;height:26px;stroke-width:2.4}
+.tabs-top,.top .newtop{display:none}
+@media(min-width:900px){
+ :root{--nav:0px}
+ .tabs-bot{display:none}
+ .tabs-top{display:flex;gap:2px;margin-inline-start:22px}
+ .tabs-top button[data-t]{flex-direction:row;gap:8px;padding:0 14px;min-height:42px;color:var(--mut);font-size:15px}
+ .tabs-top button[data-t]:hover{color:var(--ink);background:var(--sf1)}
+ .tabs-top button[aria-current=page]{color:var(--ink);background:var(--sf2)}
+ .tabs-top button[aria-current=page] svg.i{color:var(--brand)}
+ .top .newtop{display:inline-flex}
+}
+@media(min-width:900px) and (max-width:1120px){.tabs-top button svg{display:none}.tabs-top button[data-t]{padding:0 11px}}
 main{flex:1;width:100%;max-width:1180px;margin:0 auto;padding:18px max(4vw,14px) calc(var(--nav) + 26px + env(safe-area-inset-bottom))}
+.pg{max-width:760px;margin:0 auto}
 body.calmode{height:100dvh;overflow:hidden}
 body.calmode main{max-width:none;min-height:0;display:flex;flex-direction:column;padding:10px max(2vw,8px) calc(var(--nav) + 10px + env(safe-area-inset-bottom))}
-h2,h3{text-wrap:balance}
-/* buttons, fields, chips */
-.btn{min-height:44px;padding:0 16px;border-radius:14px;border:1px solid var(--line2);background:var(--sf2);color:var(--ink);font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;transition:background .15s,transform .1s}
-.btn:hover{background:var(--sf3)}.btn:active{transform:scale(.98)}
-.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 8px 22px rgba(255,45,63,.28)}.btn.pri:hover{background:#ff4555}
-.btn.ghost{border-color:transparent;background:transparent;color:var(--mut)}.btn.ghost:hover{color:var(--ink);background:var(--sf2)}
-.btn.danger{color:#ff6b78}.btn svg.i{width:18px;height:18px}
-.sec{display:flex;align-items:center;gap:10px;margin:6px 0 14px}.sec h2{margin:0;flex:1;font:800 28px/1.15 var(--disp)}
+@media(prefers-reduced-motion:no-preference){main.enter>*{animation:enter .22s ease-out}@keyframes enter{from{opacity:0;transform:translateY(6px)}}}
+
+/* ---------- buttons, fields, chips ---------- */
+.btn{min-height:46px;padding:0 16px;border-radius:14px;border:1px solid var(--line2);background:var(--sf2);color:var(--ink);font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;transition:background .15s,transform .1s}
+.btn:hover{background:var(--sf3)}
+.btn:active{transform:scale(.98)}
+.btn svg.i{width:18px;height:18px}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.pri:hover{background:#ff4555}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--mut)}
+.btn.ghost:hover{color:var(--ink);background:var(--sf2)}
+.btn.danger{color:#ff6b78}
+.btn.sm{min-height:36px;padding:0 12px;font-size:13.5px;gap:6px;border-radius:11px}
+.btn.sm svg.i{width:16px;height:16px}
+.btn.big{width:100%;min-height:54px;font-size:17px;font-weight:700;border-radius:16px}
+.btn.big svg.i{width:22px;height:22px;stroke-width:2.6}
+.btn.isdone{background:color-mix(in srgb,var(--good) 16%,var(--sf2));border-color:color-mix(in srgb,var(--good) 45%,transparent);color:var(--good)}
+.lnk{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 8px;border:0;border-radius:10px;background:transparent;color:var(--mut);font-size:13.5px;font-weight:600}
+.lnk:hover{color:var(--ink);background:var(--sf2)}
+.lnk svg.i{width:16px;height:16px}
+.sec{display:flex;align-items:center;gap:10px;margin:4px 0 14px}
+.sec h2{margin:0;flex:1;font:800 27px/1.15 var(--disp)}
+.sech{display:flex;align-items:center;gap:8px;margin:22px 4px 8px;font-size:13.5px;font-weight:600;color:var(--mut)}
+.sech b{font:700 14px/1 var(--numf);color:var(--dim)}
 .empty{border:1.5px dashed var(--line2);border-radius:var(--r);padding:30px 18px;text-align:center;color:var(--mut);background:var(--sf1)}
 .empty b{display:block;color:var(--ink);font:800 19px/1.35 var(--disp);margin-bottom:6px}
-.acts{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;align-items:center}.acts .sp{flex:1}.acts.c{justify-content:center}
+.acts{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;align-items:center}
+.acts .sp{flex:1}
+.acts.c{justify-content:center}
+.acts.stack{flex-direction:column;align-items:stretch}
 .card{border:1px solid var(--line);border-radius:var(--r);padding:16px;background:var(--sf1)}
-.setup{margin-bottom:16px;background:linear-gradient(160deg,rgba(255,45,63,.14),var(--sf1) 60%)}.setup h2{margin:0 0 4px;font:800 21px/1.3 var(--disp)}.setup p{margin:0 0 14px;font-size:14.5px}
+.setup{margin-bottom:18px;background:linear-gradient(160deg,rgba(255,45,63,.13),var(--sf1) 60%)}
+.setup h2{margin:0 0 4px;font:800 21px/1.3 var(--disp)}
+.setup p{margin:0 0 14px;font-size:14.5px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:var(--sf2);color:var(--ink);display:inline-flex;align-items:center;gap:8px;font-size:14.5px}
+.chip{min-height:42px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:var(--sf2);color:var(--ink);display:inline-flex;align-items:center;gap:8px;font-size:14.5px}
 .chip[aria-pressed=true]{border-color:var(--brand);background:rgba(255,45,63,.14);box-shadow:inset 0 0 0 1px var(--brand);font-weight:600}
-.chip.sm{min-height:28px;padding:0 10px;font-size:12.5px;background:var(--sf2);color:var(--mut)}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--c,var(--f0));display:inline-block;flex:none;box-shadow:0 0 8px color-mix(in srgb,var(--c,var(--f0)) 60%,transparent)}
+.chip.sm{min-height:28px;padding:0 10px;font-size:12.5px;color:var(--mut)}
+.chip svg.i{width:17px;height:17px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--c,var(--f0));display:inline-block;flex:none}
 .addrow{display:flex;gap:8px;margin-top:10px}
 .in{width:100%;min-height:48px;border:1px solid var(--line2);border-radius:14px;padding:9px 14px;background:var(--sf2);color:var(--ink);font-size:16px;color-scheme:dark}
-.in::placeholder{color:var(--dim)}.in:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(255,45,63,.18)}
+.in::placeholder{color:var(--dim)}
+.in:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(255,45,63,.18)}
 textarea.in{min-height:92px;resize:vertical;line-height:1.55}
-.fld{display:block;margin:14px 0}.fld>span,.fl{display:block;font-size:13.5px;color:var(--mut);margin-bottom:7px;font-weight:500}
-.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.row2 .fld{margin-block:6px}
-.sw{display:flex;align-items:center;gap:10px;min-height:46px;font-weight:600;margin-top:6px}.sw input{width:22px;height:22px;accent-color:var(--brand)}
+textarea.in[name=pg]{min-height:130px}
+.fld{display:block;margin:16px 0}
+.fld>span,.fl{display:block;font-size:13.5px;color:var(--mut);margin-bottom:7px;font-weight:500}
+.fl small{font-weight:400}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.row2 .fld{margin-block:6px}
+.sw{display:flex;align-items:center;gap:10px;min-height:46px;font-weight:600;margin-top:6px}
+.sw input{width:22px;height:22px;accent-color:var(--brand)}
 .err{color:#ff6b78;font-size:13.5px;margin:6px 0 0;min-height:1.2em}
 .hint{margin:8px 2px 0;font-size:13.5px;color:var(--mut)}
+.hint.sm{font-size:12.5px;margin:0 2px 8px}
 .seg{display:inline-flex;background:var(--sf2);border:1px solid var(--line);border-radius:14px;padding:3px;gap:2px}
-.seg button{border:0;background:transparent;border-radius:11px;padding:0 12px;min-height:38px;font-size:14px;font-weight:600;color:var(--mut)}
-.seg button[aria-pressed=true]{background:var(--sf3);color:var(--ink);box-shadow:0 1px 0 rgba(255,255,255,.05) inset}
-.seg.two{display:flex;width:100%}.seg.two button{flex:1;min-height:42px;font-size:15px}
-.stepper{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;gap:8px}.stepper .in{text-align:center;font:700 26px/1 var(--numf)}.stepper .btn{font-size:22px}
-/* numbers */
-.pct,.ring b,.num{font-family:var(--numf);font-weight:800;letter-spacing:0;font-variant-numeric:tabular-nums}
-/* rings: a conic track masked to a band */
+.seg button{border:0;background:transparent;border-radius:11px;padding:0 12px;min-height:36px;font-size:14px;font-weight:600;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--sf3);color:var(--ink)}
+.seg.two{display:flex;width:100%}
+.seg.two button{flex:1;min-height:42px;font-size:15px}
+.stepper{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;gap:8px}
+.stepper .in{text-align:center;font:700 26px/1 var(--numf)}
+.stepper .btn{font-size:22px}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--mut);font-size:14px;min-height:34px}
+/* a week in one row: seven round toggles, the same letters the month grid uses */
+.daypick{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.daypick button{aspect-ratio:1;max-height:48px;width:100%;border-radius:50%;border:1px solid var(--line2);background:var(--sf2);color:var(--mut);font-weight:700;font-size:15px;padding:0;justify-self:center;max-width:48px}
+.daypick button[aria-pressed=true]{background:rgba(255,45,63,.16);border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand);color:var(--ink)}
+.dpq{display:flex;gap:4px;margin-top:6px}
+.durs{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.durs button{min-height:34px;padding:0 8px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--mut);font-size:13px;font-weight:600;white-space:nowrap}
+.durs button[aria-pressed=true]{background:var(--sf3);color:var(--ink);border-color:var(--mut)}
+.dquick{display:flex;gap:8px;align-items:center}
+.dquick .in{flex:1}
+.dquick .chip{flex:none}
+
+/* ---------- rings: a conic track masked to a band ---------- */
 .gring{--p:0;--w:9px;--rc:var(--brand);position:relative;display:grid;place-items:center;flex:none;width:96px;height:96px}
 .gring::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--rc) calc(var(--p)*1%),var(--sf3) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - var(--w)),#000 calc(100% - var(--w) + 1px));mask:radial-gradient(farthest-side,transparent calc(100% - var(--w)),#000 calc(100% - var(--w) + 1px))}
 .gring.full{--rc:var(--good)}
 .gring .pct{position:relative;font-size:30px;line-height:1}
-/* calendar */
-.cbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.cbar h2{margin:0 4px;flex:1 1 9em;font:800 20px/1.2 var(--disp);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ib.bd{border:1px solid var(--line2);background:var(--sf2);color:var(--ink)}
-.gwrap{flex:1;min-height:0;overflow:auto;border:1px solid var(--line);border-radius:18px;overscroll-behavior:contain;position:relative;background:var(--sf1)}
-.ghead,.gbody{display:grid;grid-template-columns:48px repeat(var(--n),minmax(0,1fr))}
-.ghead{position:sticky;top:0;z-index:6;background:rgba(20,20,24,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.gbody{user-select:none;-webkit-user-select:none}
-.dh{border:0;border-inline-start:1px solid var(--line);background:transparent;padding:6px 2px 7px;font-size:12px;color:var(--dim);text-align:center}
-.dh b{display:block;margin:3px auto 0;width:32px;height:32px;border-radius:50%;font:700 19px/32px var(--numf);color:var(--ink)}
-.dh.is-today{color:var(--brand)}.dh.is-today b{background:var(--brand);color:#fff;box-shadow:0 0 14px rgba(255,45,63,.5)}
-.hrs{position:relative}.hrs span{position:absolute;inset-inline:0;text-align:center;font:600 12px/1 var(--numf);color:var(--dim);transform:translateY(-50%);direction:ltr}.hrs span:first-child{transform:none;top:4px!important}
-.col{position:relative;border-inline-start:1px solid var(--line);background-image:repeating-linear-gradient(to bottom,transparent 0 calc(var(--hh) - 1px),var(--line) calc(var(--hh) - 1px) var(--hh));touch-action:pan-x pan-y}
-.col.is-today{background-color:rgba(255,45,63,.035)}
-.blk{position:absolute;z-index:2;overflow:hidden;border-radius:9px;padding:3px 6px;background:color-mix(in srgb,var(--c) 24%,var(--sf1));border:1px solid color-mix(in srgb,var(--c) 40%,transparent);border-inline-start:3px solid var(--c);color:var(--ink);font-size:12.5px;line-height:1.25;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.blk .t{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-inline-end:22px}
-.blk .tm{display:block;color:color-mix(in srgb,var(--ink) 66%,transparent);font:600 12px/1.3 var(--numf);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.blk.done{background:color-mix(in srgb,var(--c) 40%,var(--sf1))}.blk.done .t{opacity:.8}
-.blk.sm{padding-block:0}.blk.sm .tm{display:none}.blk.xs{font-size:11px}.blk.xs .t{padding-inline-end:0}
-.blk.nw{padding:2px 4px;font-size:11.5px}.blk.nw .ok,.blk.nw .tm{display:none}.blk.nw .t{white-space:normal;overflow-wrap:anywhere;line-height:1.2;padding-inline-end:0}
-.ok{position:absolute;top:3px;inset-inline-end:3px;width:22px;height:22px;padding:0;border-radius:50%;border:2px solid color-mix(in srgb,var(--c) 80%,#fff);background:rgba(10,10,12,.55);display:grid;place-items:center;color:transparent}
-.ok::after{content:"";position:absolute;inset:-7px}.ok svg.i{width:13px;height:13px;stroke-width:3.4}
-.blk.done .ok{background:var(--good);border-color:var(--good);color:#06240f}
-.blk.sm .ok{top:1px;width:18px;height:18px}.blk.xs .ok{display:none}
-.rs{position:absolute;inset-inline:0;bottom:0;height:9px;cursor:ns-resize}
-.blk.lift{box-shadow:0 14px 34px rgba(0,0,0,.6),0 0 0 1px var(--c);z-index:12}
-.col{container-type:inline-size}.blk.bpush .ok{top:calc(var(--tp) + 3px)}@container (width < 180px){.blk.bpush{padding-top:calc(var(--tp) + 3px)}}
-.pgm{margin-top:6px}.pgm>summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;list-style:none;font-size:13px;font-weight:700;color:color-mix(in srgb,var(--c,var(--ink)) 70%,var(--ink));padding:4px 0;-webkit-tap-highlight-color:transparent}
-.pgm>summary::-webkit-details-marker{display:none}.pgm>summary::before{content:"\25C2";font-size:11px;line-height:1}.pgm[open]>summary::before{content:"\25BE"}
-.pgm>p,.pgv>p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.6;color:color-mix(in srgb,var(--ink) 86%,transparent)}
-textarea.in[name=pg]{min-height:150px}
-.plink{display:flex;align-items:center;gap:10px;width:100%;margin:6px 0 14px;padding:12px 14px;border-radius:14px;border:1px solid var(--line2);background:var(--sf2);color:var(--ink);text-align:start;font:inherit}
-button.plink{cursor:pointer}button.plink:active{background:var(--sf3)}.plink .pl1{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
-.plink .pl1 .fl{font-size:12px;color:var(--mut)}.plink b{font-size:16px;font-weight:800}.plink small{color:var(--dim);font-size:12.5px}.plink svg.i{width:18px;height:18px;color:var(--mut);flex:none}
-.msx{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}.msh h4{margin:0;font-size:17px;font-weight:800}.msh .sub{margin:2px 0 12px;color:var(--mut);font-size:13px}.msh.pgh{margin-top:22px}.msh.pgh h4{margin-bottom:8px}
-.msg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
-.mst{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;min-height:92px;padding:12px;border-radius:18px;background:var(--sf2);border:1px solid var(--line2)}
-.mst .gring{width:64px;height:64px;--w:7px}.mst .gring .pct{font-size:17px}
-.msi{display:flex;flex-direction:column;gap:1px;min-width:0}.msi .msn{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.msv{display:flex;align-items:baseline;gap:5px}.msv b{font-family:var(--numf);font-variant-numeric:tabular-nums;font-size:24px;font-weight:800;line-height:1.15}.msv small{font-size:12.5px;color:var(--mut)}
-.msi .mr{font-size:12px;color:var(--mut)}.msi .md{font-size:11.5px;color:var(--dim)}.msi .mr .ltr{font-family:var(--numf);font-weight:700;color:var(--ink)}
-.msa{display:flex;flex-direction:column;justify-content:space-between;align-self:stretch;gap:6px}
-.ib.sm{width:32px;height:32px;min-height:32px}.ib.sm svg.i{width:16px;height:16px}
-.mslog{border-radius:50%;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--ink)}.mslog:hover{background:color-mix(in srgb,var(--c) 34%,transparent)}
-.mst.add{display:flex;align-items:center;justify-content:center;gap:10px;border-style:dashed;background:transparent;color:var(--mut);cursor:pointer;font:inherit;text-align:start}
-.mst.add>svg.i{width:22px;height:22px}.mst.add span{display:flex;flex-direction:column}.mst.add b{color:var(--ink);font-size:15px}.mst.add small{font-size:12px;color:var(--dim)}.mst.add:hover{border-color:var(--mut)}
-.fig.gprog{height:250px}.dlb.main{font-weight:800;font-size:13px;fill:var(--ink)}.dlb.sub{font-weight:600;font-size:12px;fill:var(--mut)}.tip .tm{font-weight:800}
-.mslist{list-style:none;margin:6px 0 0;padding:0;max-height:240px;overflow:auto}.mslist li{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}.mslist li span{flex:1;color:var(--mut);font-size:13.5px}
-.peek h2{display:flex;align-items:center;gap:10px}.peek h2 .dot{width:12px;height:12px}.pk1{margin:2px 0 4px;font-size:15px}.pk2{margin:0 0 4px;font-size:13.5px;color:var(--mut)}
-.pkst{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 6px}.pkst>span{flex:1;min-width:90px;font-weight:600}
-.btn.sm{min-height:36px;padding:0 12px;font-size:13px;gap:6px}.btn.sm svg.i{width:16px;height:16px}
-.pcard{margin:6px 0 14px;padding:12px 14px;border-radius:14px;background:var(--sf2);border:1px solid var(--line2)}.pcard .pch{display:flex;align-items:center;gap:10px}.pcard .pl1{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}.pcard .pl1 .fl{font-size:12px;color:var(--mut)}.pcard b{font-size:16px;font-weight:800}
-.pcard>p{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.6;color:color-mix(in srgb,var(--ink) 86%,transparent)}
-.plink.add{border-style:dashed;background:transparent;color:var(--mut)}.plink.add b{font-size:15px;color:var(--ink)}.plink.add>svg.i{width:20px;height:20px;color:var(--mut)}.plh{margin:6px 0 14px}
-.pgv.old{border-inline-start-color:var(--line2)}.pgv.old .btn{margin-top:8px}
-.pgv{margin:8px 0 14px;padding:10px 14px;border-radius:14px;background:var(--sf2);border-inline-start:3px solid var(--c)}.pgv>.fl{font-size:13px;color:var(--mut)}.blk.ov1{border-bottom-left-radius:0;border-bottom-right-radius:0;border-bottom-style:dashed}.blk.ov2{border-top-left-radius:0;border-top-right-radius:0;border-top-style:dashed}
-.blk.nest{box-shadow:0 0 0 2px var(--sf1),0 6px 16px rgba(0,0,0,.45)}
-.newb{position:absolute;inset-inline:2px;z-index:3;border-radius:9px;border:2px dashed var(--brand);background:rgba(255,45,63,.16);font:700 12.5px/1.2 var(--numf);color:var(--ink);padding:3px 6px;direction:ltr;pointer-events:none}
-.now{position:absolute;inset-inline:0;height:2px;background:var(--brand);z-index:5;pointer-events:none;box-shadow:0 0 10px rgba(255,45,63,.8)}
-.now::before{content:"";position:absolute;inset-inline-start:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--brand)}
-.calnote{font-size:13px;color:var(--mut);padding:6px 2px 0;min-height:1.6em}
-.fgrp{display:flex;align-items:center;gap:10px;margin:26px 0 12px}.fgrp h3{margin:0;display:flex;align-items:center;gap:9px;font:800 21px/1.2 var(--disp)}.fgrp .mut{flex:1;font-size:14px;white-space:nowrap}.fgrp h3{min-width:0}.fgrp .btn{padding-inline:10px}
-.sec+.fgrp{margin-top:6px}
-.lnk{display:inline-flex;align-items:center;gap:2px;min-height:40px;padding:0 8px;border:0;border-radius:10px;background:transparent;color:var(--mut);font-size:13.5px;font-weight:600}.lnk:hover{color:var(--ink);background:var(--sf2)}.lnk svg.i{width:16px;height:16px}
-.chk{width:46px;height:46px;border-radius:50%;border:2px solid var(--line2);background:var(--sf2);display:grid;place-items:center;flex:none;color:transparent;padding:0;transition:background .15s,border-color .15s}
-.chk:hover{border-color:var(--mut)}.chk svg.i{stroke-width:3}
-.chk.on{background:var(--good);border-color:var(--good);color:#06240f;box-shadow:0 0 16px rgba(48,209,88,.35)}
-.fl-ic{display:inline-flex;align-items:center;gap:3px;color:var(--warn)}.fl-ic svg.i{width:14px;height:14px}
-.rules{margin:0;padding:0;list-style:none;counter-reset:r}
-.rules li{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-top:8px;border:1px solid var(--line);border-radius:16px;background:var(--sf1);counter-increment:r}
-.rules li::before{content:counter(r);font:800 24px/1 var(--numf);color:var(--brand);min-width:1em}.rules li span{flex:1}
-/* goals */
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
-.gt{margin:8px 0 10px;font:800 20px/1.3 var(--disp)}
-.gm{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--mut);font-size:13.5px;margin:8px 0 12px}
-.warn{color:var(--warn)}
-.won{color:var(--good);font-weight:700;display:inline-flex;gap:4px;align-items:center}
-.meter{height:8px;border-radius:4px;background:var(--sf3);overflow:hidden;margin:12px 0 10px}.meter i{display:block;height:100%;border-radius:4px;background:var(--c,var(--brand))}
-.meta{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--mut);font-size:14px}.meta b{color:var(--ink);font-family:var(--numf);font-size:17px}
-.gp{display:flex;align-items:center;gap:16px}
-.why,.quote{white-space:pre-wrap}
-/* goal page */
-.gpage{max-width:780px;margin:0 auto}
-.ptop{display:flex;align-items:center;gap:8px;margin:-6px 0 8px}.back{padding-inline:4px 12px}
-.gtitle{margin:6px 0 0;font:800 clamp(28px,7vw,40px)/1.15 var(--disp)}
-.quote{margin:14px 0 0;padding:4px 14px;border-inline-start:3px solid var(--c);color:var(--mut)}
-.ghabs{margin:0 0 12px;border-top:1px solid var(--line)}
-.ghab{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 0;border:0;border-bottom:1px solid var(--line);background:transparent;text-align:start;color:var(--ink)}
-.ghab .nm{flex:1}.ghab .nm b{display:block;font-weight:600}.ghab .nm small{display:block;color:var(--mut);font-size:13px;line-height:1.5}
-.cells{display:flex;gap:4px;flex:none}.cells i{width:16px;height:16px;border-radius:5px;background:var(--sf3)}
-.cells i.f{background:var(--good)}.cells i.h{background:linear-gradient(to top,var(--warn) 50%,var(--sf3) 50%)}.cells i.n{background:transparent;border:1.5px dotted var(--line2)}
-.cells i.u{opacity:.45}.cells i.td{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--brand)}
-.from{display:flex;align-items:center;gap:8px;margin:-2px 0 4px;color:var(--mut);font-size:14px}
-/* progress */
-.fig{position:relative;height:240px}.fig svg{position:absolute;inset:0;width:100%;height:100%;direction:ltr;overflow:visible}.fig.sm{height:190px;margin-top:14px}
-.gl{stroke:var(--line2);stroke-width:1}.ax{fill:var(--dim);font:600 12px var(--numf)}.dlb{font-size:12.5px;font-weight:600;fill:var(--ink)}
-.tip{position:absolute;top:4px;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12.5px;line-height:1.45;padding:6px 10px;border-radius:10px;white-space:nowrap;z-index:5}
-details{margin-top:10px}summary{cursor:pointer;color:var(--mut);font-size:14px;min-height:34px}
-/* today */
-.tday{display:flex;flex-direction:column;align-items:center;text-align:center;margin:0 0 18px;padding:18px 16px 22px;border:1px solid var(--line);border-radius:26px;background:radial-gradient(120% 90% at 50% 0%,rgba(255,45,63,.18),var(--sf1) 62%)}
-.tday h2{margin:0;font:800 30px/1.15 var(--disp)}.tday .mut{font-size:14px}
-.ring{--p:0;position:relative;width:min(64vw,220px);aspect-ratio:1;display:grid;place-items:center;margin:16px 0 0}
-.ring::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--rc,var(--brand)) calc(var(--p)*1%),var(--sf3) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 16px),#000 calc(100% - 15px));mask:radial-gradient(farthest-side,transparent calc(100% - 16px),#000 calc(100% - 15px));filter:drop-shadow(0 0 14px rgba(255,45,63,.45))}
-.ring.full{--rc:var(--good)}.ring.full::before{filter:drop-shadow(0 0 14px rgba(48,209,88,.45))}
-.ring>div{position:relative;display:flex;flex-direction:column;align-items:center}
-.ring b{font-size:clamp(54px,15vw,72px);line-height:.95}.ring small{color:var(--mut);font-size:13px;margin-top:4px}
-.nowc{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--line);border-inline-start:5px solid var(--c);border-radius:22px;margin-bottom:20px;background:linear-gradient(100deg,color-mix(in srgb,var(--c) 16%,var(--sf1)),var(--sf1) 70%)}
-.nowc .nm{flex:1}.nowc small{display:block;color:var(--mut);font-size:13px}.nowc b{display:block;font:800 22px/1.3 var(--disp)}.nowc .mut{font-size:13.5px}
-.nowc .cd{font:800 17px/1 var(--numf);color:var(--ink)}
-.nowc.fin{--c:var(--good)}
-.tsec{margin-top:8px}.tsec .sec{margin-bottom:8px}.tsec .sec h2{font-size:21px}
-.tlist{list-style:none;margin:0 0 12px;padding:4px 14px;border:1px solid var(--line);border-radius:20px;background:var(--sf1)}
-.arow{display:flex;align-items:center;gap:12px;min-height:64px;border-bottom:1px solid var(--line)}.tlist>.arow:last-child{border-bottom:0}
-.arow .when{display:flex;flex-direction:column;align-items:center;min-width:3em;font:700 18px/1.1 var(--numf)}.arow .when small{font:600 13px/1.2 var(--numf);color:var(--dim)}
-.abar{width:4px;align-self:stretch;margin:12px 0;border-radius:2px;background:var(--c);flex:none;box-shadow:0 0 10px color-mix(in srgb,var(--c) 50%,transparent)}
-.ain{flex:1;text-align:start;border:0;background:transparent;padding:8px 0;min-height:48px;color:var(--ink)}.ain b{display:block;font-weight:600;font-size:15.5px}.ain small{display:block;color:var(--mut);font-size:13px}
-.arow.on .ain b{color:var(--dim);text-decoration:line-through;text-decoration-thickness:1px}.arow.late .when{color:var(--warn)}
-.nowmark{position:relative;height:0;border-top:2px solid var(--brand);margin:8px 0;box-shadow:0 0 8px rgba(255,45,63,.7)}
+.gring.sm{width:56px;height:56px;--w:6px}
+.gring.sm .pct{font-size:16px}
+.meter{height:6px;border-radius:3px;background:var(--sf3);overflow:hidden}
+.meter i{display:block;height:100%;border-radius:3px;background:var(--c,var(--brand))}
+
+/* ---------- today: the day's head, the week as seven dials, what's on now, then the day in order ---------- */
+.dhead{display:flex;align-items:flex-end;gap:12px}
+.dhead h2{margin:0;font:800 31px/1.1 var(--disp)}
+.dhead .mut{font-size:14px}
+.dhead .dsc{margin-inline-start:auto;text-align:end;flex:none}
+.dsc b{display:block;font:800 40px/.9 var(--numf);font-variant-numeric:tabular-nums}
+.dsc small{display:block;margin-top:5px;color:var(--mut);font-size:12.5px}
+.dsc.full b{color:var(--good)}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin:14px -4px 18px}
+.dial{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0 9px;border:0;border-radius:16px;background:transparent;color:var(--dim);font-size:11.5px;font-weight:600;line-height:1.2}
+.dial .gring{width:40px;height:40px;--w:4px}
+.dial .gring b{position:relative;font:700 17px/1 var(--numf);color:var(--mut)}
+.dial.fut .gring::before{opacity:.55}
+.dial.td{color:var(--brand)}
+.dial.td .gring b{color:var(--ink)}
+.dial.sel{background:var(--sf2);color:var(--ink)}
+.dial.sel.td{color:var(--brand)}
+.dial.sel .gring b{color:var(--ink)}
+.dial.sel .gring::before{background:conic-gradient(var(--rc) calc(var(--p)*1%),#3a3a45 0)}
+.nowc{position:relative;margin-bottom:8px;padding:16px 18px 18px;border-radius:24px;border:1px solid color-mix(in srgb,var(--c) 30%,var(--line));background:linear-gradient(150deg,color-mix(in srgb,var(--c) 18%,var(--sf1)),var(--sf1) 64%);overflow:hidden}
+.nowc .st{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:13.5px;color:var(--mut)}
+.live{display:inline-flex;align-items:center;gap:6px;min-height:24px;padding:0 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 24%,transparent);color:var(--ink);font-weight:700;font-size:12.5px}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--c)}
+@media(prefers-reduced-motion:no-preference){.live.on i{animation:pulse 1.8s ease-in-out infinite}@keyframes pulse{50%{opacity:.25}}}
+.nowc .cd{font-weight:600;color:var(--ink)}
+.nowc h3{margin:10px 0 0;font:800 24px/1.25 var(--disp)}
+.nowc .gn{display:block;margin-top:2px;font-size:14px;color:var(--mut)}
+.nowc .tks{margin-top:10px}
+.nowc .tkb{min-height:44px;padding:4px 2px}
+.nowc .btn.big{margin-top:14px}
+.nowc.fin{--c:var(--good);text-align:center;padding:22px 18px}
+.nowc.fin h3{margin:0}
+.nowc.fin .gn{margin-top:4px}
+.nxt{display:flex;align-items:center;gap:10px;width:100%;margin-top:14px;padding:12px 0 0;border:0;border-top:1px solid color-mix(in srgb,var(--ink) 9%,transparent);background:transparent;text-align:start;font-size:14px;color:var(--mut)}
+.nxt b{font:700 16px/1 var(--numf);color:var(--ink)}
+.nxt span{flex:1;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tlist{list-style:none;margin:0;padding:2px 14px;border:1px solid var(--line);border-radius:20px;background:var(--sf1)}
+.arow{display:flex;align-items:center;gap:12px;min-height:64px;border-bottom:1px solid var(--line)}
+.tlist>.arow:last-child{border-bottom:0}
+.arow .when{display:flex;flex-direction:column;align-items:center;min-width:2.9em;font:700 18px/1.1 var(--numf)}
+.arow .when small{font:600 13px/1.2 var(--numf);color:var(--dim)}
+.abar{width:4px;align-self:stretch;margin:13px 0;border-radius:2px;background:var(--c);flex:none}
+.ain{flex:1;text-align:start;border:0;background:transparent;padding:8px 0;min-height:48px;color:var(--ink)}
+.ain b{display:block;font-weight:600;font-size:15.5px}
+.ain small{display:block;color:var(--mut);font-size:13px}
+.arow.on .ain b{color:var(--dim);text-decoration:line-through;text-decoration-thickness:1px}
+.arow.on .when{color:var(--dim)}
+.arow.late .when{color:var(--warn)}
+.nowmark{position:relative;height:0;border-top:2px solid var(--brand);margin:8px 0}
 .nowmark span{position:absolute;inset-inline-start:0;top:-11px;background:var(--brand);color:#fff;font:700 12.5px/1.45 var(--numf);padding:0 8px;border-radius:999px}
-/* sheets */
-.sheet-bg{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.62);backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center}.ask{z-index:56}
-.sheet{width:100%;max-width:540px;max-height:92dvh;overflow:auto;overscroll-behavior:contain;background:var(--sf1);border:1px solid var(--line2);border-bottom:0;border-radius:26px 26px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom));position:relative}
-.sheet::before{content:"";position:sticky;display:block;top:-12px;margin:-12px auto 8px;width:40px;height:4px;border-radius:2px;background:var(--line2)}
-.sheet.sm{max-width:420px}
-@media(min-width:700px){.sheet-bg{align-items:center}.sheet{border-radius:26px;border-bottom:1px solid var(--line2)}.sheet::before{display:none}}
-@media(prefers-reduced-motion:no-preference){.sheet{animation:up .22s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{transform:translateY(30px);opacity:.5}}}
-.sheet h2{margin:0 0 6px;font:800 23px/1.25 var(--disp)}
-.acts.stack{flex-direction:column;align-items:stretch}
-.sheet:has(>form>.acts:last-child){padding-bottom:0}
-.sheet>form>.acts:last-child{position:sticky;bottom:0;z-index:3;background:var(--sf1);margin:18px -18px 0;padding:12px 18px max(14px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}
-.srow{margin:0 0 8px}#stepList{position:relative}.srow .sgrip{touch-action:none;cursor:grab;color:var(--dim);width:36px;margin-inline-end:-6px}
-.srow.drag{position:relative;z-index:3}.srow.drag .in{border-color:var(--brand);box-shadow:0 12px 30px rgba(0,0,0,.6);background:var(--sf2)}.srow.drag .sgrip{cursor:grabbing;color:var(--ink)}#addStep{margin-top:2px}
-.frow{padding:8px 0;border-bottom:1px solid var(--line)}.frow .addrow{margin:0;align-items:center}.pal{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.pal button{width:30px;height:30px;border-radius:50%;border:3px solid var(--sf1);background:var(--c);box-shadow:0 0 0 1px var(--line2);padding:0}.pal button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
-.swc{width:44px;height:44px;border-radius:14px;border:1px solid var(--line2);background:var(--sf2);display:grid;place-items:center;flex:none;padding:0}.swc::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--c)}.swc[aria-expanded=true]{border-color:var(--ink)}
-.toast{position:fixed;inset-inline:0;margin:0 auto;bottom:calc(var(--nav) + 14px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100% - 28px);background:var(--ink);color:var(--bg);border-radius:14px;padding:9px 16px;display:flex;gap:14px;align-items:center;z-index:60;font-size:14.5px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-.toast button{background:none;border:0;color:var(--brand-d);font-weight:800;min-height:36px;padding:0 4px}
+.chk{width:46px;height:46px;border-radius:50%;border:2px solid var(--line2);background:var(--sf2);display:grid;place-items:center;flex:none;color:transparent;padding:0;transition:background .15s,border-color .15s,transform .12s}
+.chk:hover{border-color:var(--mut)}
+.chk:active{transform:scale(.9)}
+.chk svg.i{stroke-width:3}
+.chk.on{background:var(--good);border-color:var(--good);color:#06240f}
 /* part done: the round tick fills like a ring */
 .chk.part{position:relative;border-color:transparent;background:conic-gradient(var(--warn) calc(var(--p)*1%),var(--sf3) 0);color:var(--ink)}
 .chk.part::before{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--sf2)}
 .chk .cf{position:relative;font:800 13px/1 var(--numf);font-variant-numeric:tabular-nums;color:var(--ink)}
-.blk.part .ok{border-color:var(--warn);background:conic-gradient(var(--warn) calc(var(--p)*1%),rgba(10,10,12,.55) 0)}
+@media(prefers-reduced-motion:no-preference){.chk.pop{animation:pop .28s cubic-bezier(.3,1.6,.5,1)}@keyframes pop{0%{transform:scale(.7)}}}
 /* a block's tasks */
 .tks{list-style:none;margin:10px 0 0;padding:0}
 .tkb{width:100%;display:flex;align-items:center;gap:10px;min-height:44px;padding:6px;border:0;border-radius:12px;background:transparent;text-align:start;color:var(--ink);font-size:15px;line-height:1.4}
 .tkb:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
-.tkb i{width:24px;height:24px;border-radius:7px;border:2px solid var(--line2);display:grid;place-items:center;color:transparent;flex:none}.tkb i svg.i{width:14px;height:14px;stroke-width:3.2}
-.tkb.on i{background:var(--good);border-color:var(--good);color:#06240f}.tkb.on span{color:var(--dim);text-decoration:line-through;text-decoration-thickness:1px}
-.tksec{margin:16px 0 4px;padding:10px 10px 6px;border-radius:16px;background:var(--sf2);border:1px solid var(--line2)}.tksec .tks{margin-top:4px}
-.tkh{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);font-weight:600;padding:0 6px}.tkh span{flex:1}.tkh b{font:800 20px/1 var(--numf);color:var(--ink)}
-.nowc .tks{margin-top:8px}.nowc .tkb{min-height:42px;padding:4px 2px}
-.tkro{margin:6px 0 6px;padding-inline-start:20px;font-size:14.5px;line-height:1.6}.tkro small{font-size:12px}.tkro.done li{color:var(--mut)}
+.tkb i{width:24px;height:24px;border-radius:7px;border:2px solid var(--line2);display:grid;place-items:center;color:transparent;flex:none}
+.tkb i svg.i{width:14px;height:14px;stroke-width:3.2}
+.tkb.on i{background:var(--good);border-color:var(--good);color:#06240f}
+.tkb.on span{color:var(--dim);text-decoration:line-through;text-decoration-thickness:1px}
+.tksec{margin:16px 0 4px;padding:10px 10px 6px;border-radius:16px;background:var(--sf2);border:1px solid var(--line2)}
+.tksec .tks{margin-top:4px}
+.tkh{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);font-weight:600;padding:0 6px}
+.tkh span{flex:1}
+.tkh b{font:800 20px/1 var(--numf);color:var(--ink)}
+.tkro{margin:6px 0;padding-inline-start:20px;font-size:14.5px;line-height:1.6}
+.tkro small{font-size:12px}
+.tkro.done li{color:var(--mut)}
 .tkl .addrow{margin:0 0 8px}
-.hint.sm{font-size:12.5px;margin:0 2px 8px}.mut.sm{font-size:13.5px}
-.slist{position:relative}.tkrow{padding:8px;border:1px solid var(--line);border-radius:16px;background:var(--sf1)}.tkrow .addrow{margin:0}.tkrow select.in{margin-top:6px;min-height:42px;padding-block:6px;font-size:14.5px}
-/* goal cards: the level, its bar, and the current level's boxes */
-.gcard{position:relative;overflow:hidden;padding:14px 16px 10px}
+.pgm{margin-top:6px}
+.pgm>summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;list-style:none;font-size:13px;font-weight:700;color:color-mix(in srgb,var(--c,var(--ink)) 70%,var(--ink));padding:4px 0;-webkit-tap-highlight-color:transparent}
+.pgm>summary::-webkit-details-marker{display:none}
+.pgm>summary::before{content:"\25C2";font-size:11px;line-height:1}
+.pgm[open]>summary::before{content:"\25BE"}
+.pgm>p,.pgv>p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.6;color:color-mix(in srgb,var(--ink) 86%,transparent)}
+.pgv{margin:8px 0 14px;padding:10px 14px;border-radius:14px;background:var(--sf2);border-inline-start:3px solid var(--c)}
+.pgv>.fl{font-size:13px;color:var(--mut)}
+.pgv.old{border-inline-start-color:var(--line2)}
+.pgv.old .btn{margin-top:8px}
+
+/* ---------- calendar ---------- */
+.cbar{display:flex;align-items:center;gap:6px;margin-bottom:10px}
+.cbar h2{margin:0 4px;flex:1;font:800 20px/1.2 var(--disp);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cbar .ib.bd{width:40px;height:40px}
+.gwrap{flex:1;min-height:0;overflow:auto;border:1px solid var(--line);border-radius:18px;overscroll-behavior:contain;position:relative;background:var(--sf1)}
+.ghead,.gbody{display:grid;grid-template-columns:48px repeat(var(--n),minmax(0,1fr))}
+.ghead{position:sticky;top:0;z-index:6;background:rgba(19,19,23,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.gbody{user-select:none;-webkit-user-select:none}
+.dh{border:0;border-inline-start:1px solid var(--line);background:transparent;padding:6px 2px 7px;font-size:12px;color:var(--dim);text-align:center}
+.dh b{display:block;margin:3px auto 0;width:32px;height:32px;border-radius:50%;font:700 19px/32px var(--numf);color:var(--ink)}
+.dh.is-today{color:var(--brand)}
+.dh.is-today b{background:var(--brand);color:#fff}
+.hrs{position:relative}
+.hrs span{position:absolute;inset-inline:0;text-align:center;font:600 12px/1 var(--numf);color:var(--dim);transform:translateY(-50%);direction:ltr}
+.hrs span:first-child{transform:none;top:4px!important}
+.col{position:relative;container-type:inline-size;border-inline-start:1px solid var(--line);background-image:repeating-linear-gradient(to bottom,transparent 0 calc(var(--hh) - 1px),var(--line) calc(var(--hh) - 1px) var(--hh));touch-action:pan-x pan-y}
+.col.is-today{background-color:rgba(255,45,63,.035)}
+.blk{position:absolute;z-index:2;overflow:hidden;border-radius:9px;padding:3px 6px;background:color-mix(in srgb,var(--c) 24%,var(--sf1));border:1px solid color-mix(in srgb,var(--c) 40%,transparent);border-inline-start:3px solid var(--c);color:var(--ink);font-size:12.5px;line-height:1.25;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.blk .t{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-inline-end:22px}
+.blk .tm{display:block;color:color-mix(in srgb,var(--ink) 66%,transparent);font:600 12px/1.3 var(--numf);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.blk.done{background:color-mix(in srgb,var(--c) 40%,var(--sf1))}
+.blk.done .t{opacity:.8}
+.blk.sm{padding-block:0}
+.blk.sm .tm{display:none}
+.blk.xs{font-size:11px}
+.blk.xs .t{padding-inline-end:0}
+.blk.nw{padding:2px 3px;font-size:11px}
+.blk.nw .ok,.blk.nw .tm{display:none}
+.blk.nw .t{white-space:normal;overflow-wrap:anywhere;line-height:1.2;padding-inline-end:0}
+.ok{position:absolute;top:3px;inset-inline-end:3px;width:22px;height:22px;padding:0;border-radius:50%;border:2px solid color-mix(in srgb,var(--c) 80%,#fff);background:rgba(10,10,12,.55);display:grid;place-items:center;color:transparent}
+.ok::after{content:"";position:absolute;inset:-7px}
+.ok svg.i{width:13px;height:13px;stroke-width:3.4}
+.blk.done .ok{background:var(--good);border-color:var(--good);color:#06240f}
+.blk.part .ok{border-color:var(--warn);background:conic-gradient(var(--warn) calc(var(--p)*1%),rgba(10,10,12,.55) 0)}
+.blk.sm .ok{top:1px;width:18px;height:18px}
+.blk.xs .ok{display:none}
+.blk.bpush .ok{top:calc(var(--tp) + 3px)}
+@container (width < 180px){.blk.bpush{padding-top:calc(var(--tp) + 3px)}}
+.blk.ov1{border-bottom-left-radius:0;border-bottom-right-radius:0;border-bottom-style:dashed}
+.blk.ov2{border-top-left-radius:0;border-top-right-radius:0;border-top-style:dashed}
+.blk.nest{box-shadow:0 0 0 2px var(--sf1),0 6px 16px rgba(0,0,0,.45)}
+.blk.lift{box-shadow:0 14px 34px rgba(0,0,0,.6),0 0 0 1px var(--c);z-index:12}
+.rs{position:absolute;inset-inline:0;bottom:0;height:9px;cursor:ns-resize}
+.newb{position:absolute;inset-inline:2px;z-index:3;border-radius:9px;border:2px dashed var(--brand);background:rgba(255,45,63,.16);font:700 12.5px/1.2 var(--numf);color:var(--ink);padding:3px 6px;direction:ltr;pointer-events:none}
+.now{position:absolute;inset-inline:0;height:2px;background:var(--brand);z-index:5;pointer-events:none}
+.now::before{content:"";position:absolute;inset-inline-start:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--brand)}
+.calnote{font-size:13px;color:var(--mut);padding:6px 2px 0;min-height:1.6em}
+
+/* ---------- goals: the list ---------- */
+.fgrp{display:flex;align-items:center;gap:10px;margin:26px 2px 10px}
+.sec+.fgrp{margin-top:6px}
+.fgrp h3{margin:0;flex:1;display:flex;align-items:center;gap:9px;min-width:0;font:800 19px/1.2 var(--disp)}
+.fgrp .mut{flex:none;font-size:13.5px;white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.gcard{position:relative;overflow:hidden;padding:14px 16px 12px}
 .gcard::after{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:3px;background:var(--c)}
 .gopen{display:flex;align-items:center;gap:14px;width:100%;padding:0;border:0;background:transparent;text-align:start;color:var(--ink);cursor:pointer}
-.gtx{flex:1;display:flex;flex-direction:column;gap:5px;min-width:0}.gopen .gm{margin:0}.gopen .gt{margin:0;font:800 19px/1.3 var(--disp)}
-.lvl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:13.5px;color:var(--mut)}.lvl b{color:var(--ink);font-family:var(--numf);font-size:17px}.lvn{color:var(--ink);font-weight:600}
+.gtx{flex:1;display:flex;flex-direction:column;gap:5px;min-width:0}
+.gt{font:800 19px/1.3 var(--disp)}
+.lvl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:13.5px;color:var(--mut)}
+.lvl b{color:var(--ink);font-family:var(--numf);font-size:17px}
+.lvn{color:var(--ink);font-weight:600}
 .lvb{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 18%,transparent);color:color-mix(in srgb,var(--c) 55%,var(--ink));font-size:12.5px;font-weight:700;white-space:nowrap;transition:background .3s,color .3s}
-.gcard .gring,.ghero .gring{--rc:var(--c)}.gcard .gring.full,.ghero .gring.full{--rc:var(--good)}
-.gcard .gring{width:74px;height:74px;--w:7px}.gcard .gring .pct{font-size:21px}
-.lvbar{display:flex;gap:3px;margin:12px 0 2px}.lvbar i{flex:1;height:6px;border-radius:3px;background:var(--sf3);position:relative;overflow:hidden}
-.lvbar i.f{background:var(--c)}.lvbar i.c::after{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:calc(var(--q)*1%);background:var(--c)}
-.ckl{list-style:none;margin:8px 0 0;padding:0}.gcard .ckl{margin-top:10px;padding-top:6px;border-top:1px solid var(--line)}
+.gcard .gring,.ghero .gring{--rc:var(--c)}
+.gcard .gring.full,.ghero .gring.full{--rc:var(--good)}
+.gcard .gring{width:70px;height:70px;--w:7px}
+.gcard .gring .pct{font-size:20px}
+.gleft{font-size:12.5px;color:var(--dim)}
+.ckl{list-style:none;margin:8px 0 0;padding:0}
+.gcard .ckl{margin-top:10px;padding-top:6px;border-top:1px solid var(--line)}
 .ckb{width:100%;display:flex;align-items:center;gap:11px;min-height:44px;padding:5px 2px;border:0;background:transparent;text-align:start;color:var(--ink);font-size:15px;line-height:1.4}
-.ckb i{width:24px;height:24px;border-radius:50%;border:2px solid color-mix(in srgb,var(--c) 70%,var(--line2));display:grid;place-items:center;color:transparent;flex:none}.ckb i svg.i{width:14px;height:14px;stroke-width:3.2}
-.ckb.on i{background:var(--c);border-color:var(--c);color:#0a0a0c}.ckb.on span{color:var(--mut)}
-.gact{margin-top:10px;display:flex;justify-content:flex-end}
+.ckb i{width:24px;height:24px;border-radius:50%;border:2px solid color-mix(in srgb,var(--c) 70%,var(--line2));display:grid;place-items:center;color:transparent;flex:none}
+.ckb i svg.i{width:14px;height:14px;stroke-width:3.2}
+.ckb.on i{background:var(--c);border-color:var(--c);color:#0a0a0c}
+.ckb.on span{color:var(--mut)}
+/* the goal's system on its card: this week, one square per day */
+.gsys{display:flex;align-items:center;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+.gsys>span:first-child{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gsys .btn{margin-inline-start:auto}
+.nosys{display:flex;align-items:center;gap:8px;width:100%;margin-top:10px;padding:10px 0 0;border:0;border-top:1px solid var(--line);background:transparent;color:var(--warn);font-size:13.5px;font-weight:600;text-align:start}
+.nosys svg.i{width:16px;height:16px}
+.cells{display:flex;gap:4px;flex:none}
+.cells i{width:15px;height:15px;border-radius:5px;background:var(--sf3)}
+.cells i.f{background:var(--c,var(--good))}
+.cells i.h{background:color-mix(in srgb,var(--c,var(--warn)) 45%,var(--sf3))}
+.cells i.n{background:transparent;border:1.5px dotted var(--line2)}
+.cells i.u{background:transparent;border:1.5px solid var(--sf3)}
+.cells i.td{box-shadow:0 0 0 2px var(--sf1),0 0 0 3.5px var(--brand)}
 @media(prefers-reduced-motion:no-preference){.lvup,.brief.flash{animation:lvup 1.8s cubic-bezier(.2,.8,.2,1)}
 @keyframes lvup{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 80%,transparent)}25%{box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 60%,transparent),0 0 46px color-mix(in srgb,var(--c) 55%,transparent)}100%{box-shadow:0 0 0 0 transparent}}}
 .gcard.lvup .lvb,.gpage.lvup .ghero .lvb{background:var(--c);color:#0a0a0c}
-/* goal page */
-.ghero{display:flex;align-items:center;gap:18px;margin-top:18px;padding:18px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(120deg,color-mix(in srgb,var(--c) 16%,var(--sf1)),var(--sf1) 70%)}
+.rsec{margin-top:34px}
+.rsec h2{font-size:21px}
+.rules{margin:0;padding:0;list-style:none;counter-reset:r}
+.rules li{display:flex;align-items:center;gap:12px;padding:10px 14px;margin-top:8px;border:1px solid var(--line);border-radius:16px;background:var(--sf1);counter-increment:r}
+.rules li::before{content:counter(r);font:800 24px/1 var(--numf);color:var(--brand);min-width:1em}
+.rules li span{flex:1}
+.lblk{margin-top:22px}
+.lblk summary{font-weight:600}
+
+/* ---------- one goal: head, where it stands, its system, its levels, its numbers ---------- */
+.gpage{max-width:760px;margin:0 auto}
+.ptop{display:flex;align-items:center;gap:8px;margin:-6px 0 8px}
+.ptop .sp{flex:1}
+.back{padding-inline:4px 12px}
+.gm{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--mut);font-size:13.5px;margin:8px 0}
+.gtitle{margin:6px 0 0;font:800 clamp(27px,7vw,38px)/1.18 var(--disp)}
+.quote{margin:14px 0 0;padding:4px 14px;border-inline-start:3px solid var(--c);color:var(--mut);white-space:pre-wrap}
+.won{color:var(--good);font-weight:700;display:inline-flex;gap:4px;align-items:center}
+.ghero{display:flex;align-items:center;gap:18px;margin-top:18px;padding:18px;border:1px solid color-mix(in srgb,var(--c) 26%,var(--line));border-radius:24px;background:linear-gradient(120deg,color-mix(in srgb,var(--c) 16%,var(--sf1)),var(--sf1) 70%)}
 .gpage.lvup .ghero{animation:lvup 1.8s cubic-bezier(.2,.8,.2,1)}
-.ghero .gring{width:112px;height:112px;--w:10px}.ghero .gring .pct{font-size:32px}
-.ghx{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}.ghx b{font:800 20px/1.3 var(--disp)}.ghx .lvbar{align-self:stretch}.ghx .mut{font-size:14px}
+.ghero .gring{width:108px;height:108px;--w:10px}
+.ghero .gring .pct{font-size:31px}
+.ghx{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+.ghx b{font:800 20px/1.3 var(--disp)}
+.ghx .mut{font-size:14px}
+.ghx .lvbar{align-self:stretch}
+.lvbar{display:flex;gap:3px;margin:8px 0 2px}
+.lvbar i{flex:1;height:6px;border-radius:3px;background:var(--sf3);position:relative;overflow:hidden}
+.lvbar i.f{background:var(--c)}
+.lvbar i.c::after{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:calc(var(--q)*1%);background:var(--c)}
 .gsec{margin-top:14px;padding:16px;border:1px solid var(--line);border-radius:22px;background:var(--sf1)}
-.gsec .sh{display:flex;align-items:center;gap:10px}.gsec h3{margin:0;flex:1;font:800 19px/1.3 var(--disp)}.gsec>.sub{margin:4px 0 10px;color:var(--mut);font-size:13.5px}
-.gcur{border-color:color-mix(in srgb,var(--c) 45%,var(--line))}.gcur>.sub{color:var(--ink);font-weight:700;font-size:15.5px}
-.ckh{margin:16px 0 2px;font-size:13px;color:var(--mut);font-weight:600}
-.tgrp{margin-top:8px}.tgrp b{font-size:13.5px;color:color-mix(in srgb,var(--c) 50%,var(--ink))}.tgrp ul{margin:3px 0 0;padding-inline-start:20px;font-size:14.5px;line-height:1.65}
-.lvls{list-style:none;margin:8px 0 0;padding:0}.lvls li+li{border-top:1px solid var(--line)}
+.gsec .sh{display:flex;align-items:center;gap:10px}
+.gsec h3{margin:0;flex:1;font:800 19px/1.3 var(--disp)}
+.gsec>.sub{margin:4px 0 12px;color:var(--mut);font-size:13.5px}
+/* a goal with no system yet: say so, with the way out */
+.nudge{display:flex;align-items:center;gap:14px;margin-top:14px;padding:14px 16px;border-radius:20px;border:1px dashed color-mix(in srgb,var(--warn) 55%,transparent);background:color-mix(in srgb,var(--warn) 7%,var(--sf1))}
+.nudge div{flex:1}
+.nudge b{display:block;font-weight:700}
+.nudge span{display:block;font-size:13.5px;color:var(--mut)}
+/* the system: one weekly block per row with this week's squares, and under it what gets done in it */
+.sysb{border-top:1px solid var(--line)}
+.sysb:first-of-type{margin-top:4px}
+.ghab{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 0;border:0;background:transparent;text-align:start;color:var(--ink)}
+.ghab .nm{flex:1}
+.ghab .nm b{display:block;font-weight:600}
+.ghab .nm small{display:block;color:var(--mut);font-size:13px;line-height:1.5}
+.ghabs{margin:0 0 12px;border-top:1px solid var(--line)}
+.ghabs .ghab{border-bottom:1px solid var(--line)}
+.fl-ic{display:inline-flex;align-items:center;gap:3px;color:var(--warn)}
+.fl-ic svg.i{width:14px;height:14px}
+.systk{list-style:none;margin:-2px 0 0;padding:0 0 4px}
+.systk li{display:flex;align-items:center;gap:8px;min-height:36px;padding-inline-start:4px;font-size:14.5px;color:color-mix(in srgb,var(--ink) 88%,transparent)}
+.systk li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--c);flex:none}
+.systk li span{flex:1}
+.systk .ib.sm{color:var(--dim)}
+.tkadd{display:flex;gap:6px;padding:2px 0 12px}
+.tkadd .in{min-height:40px;padding-block:6px;font-size:15px;border-radius:12px;background:transparent;border-style:dashed}
+.tkadd .in:focus{border-style:solid;background:var(--sf2)}
+.tkadd .ib{border:1px solid var(--line2);height:40px;width:40px}
+.sysall{margin:0 0 6px;font-size:13.5px;color:var(--mut)}
+.sysall b{color:var(--ink);font-weight:600}
+.sysum{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mut)}
+.sysum b{font:800 17px/1 var(--numf);color:var(--ink)}
+/* levels are a real sequence: numbered, joined by a line, the current one open */
+.lvls{list-style:none;margin:10px 0 0;padding:0}
+.lvls>li{position:relative;padding-inline-start:44px}
+.lvls>li::before{content:"";position:absolute;inset-inline-start:14px;top:44px;bottom:-14px;width:2px;background:var(--line2)}
+.lvls>li:last-child::before{display:none}
+.lvls>li.f::before{background:var(--good)}
 .lvi{width:100%;display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 0;border:0;background:transparent;text-align:start;color:var(--ink)}
-.lvno{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--sf3);color:var(--mut);font:800 15px/1 var(--numf)}.lvno svg.i{width:16px;height:16px;stroke-width:3}
-.lvls li.f .lvno{background:var(--good);color:#06240f}.lvls li.c .lvno{background:var(--c);color:#0a0a0c;box-shadow:0 0 12px color-mix(in srgb,var(--c) 55%,transparent)}
-.lvt{flex:1;display:flex;flex-direction:column;min-width:0}.lvt b{font-weight:600;line-height:1.35}.lvls li.f .lvt b{color:var(--mut)}.lvt small{color:var(--dim);font-size:12.5px}.lvls li.c .lvt small{color:var(--mut)}.lvi>svg.i{color:var(--dim);width:18px;height:18px}
-.gsec .msx{margin-top:0;padding-top:0;border-top:0}
+.lvno{position:absolute;inset-inline-start:0;top:14px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--sf3);color:var(--mut);font:800 15px/1 var(--numf)}
+.lvno svg.i{width:16px;height:16px;stroke-width:3}
+.lvls li.f .lvno{background:var(--good);color:#06240f}
+.lvls li.c .lvno{background:var(--c);color:#0a0a0c}
+.lvt{flex:1;display:flex;flex-direction:column;min-width:0}
+.lvt b{font-weight:600;line-height:1.35}
+.lvls li.f .lvt b{color:var(--mut)}
+.lvls li.c .lvt b{font-size:17px;font-weight:700}
+.lvt small{color:var(--dim);font-size:12.5px}
+.lvls li.c .lvt small{color:var(--mut)}
+.lvi>svg.i{color:var(--dim);width:18px;height:18px}
+.lvls li.c .ckl{margin:0 0 6px}
+.lvls li.c .pgm{margin:0 0 10px}
 .gprl{margin:16px auto 0;display:flex}
-.rsec{margin-top:32px}
-.lblk{margin-top:22px}.lblk summary{font-weight:600}
-#pkLv{margin:6px 0 0;padding-inline:4px}
-/* progress: one switch for day, week, month; a briefing per goal */
+/* numbers a goal also tracks */
+.msx{margin:0}
+.msh h4{margin:0;font-size:17px;font-weight:800}
+.msh .sub{margin:2px 0 12px;color:var(--mut);font-size:13px}
+.msh.pgh{margin-top:22px}
+.msh.pgh h4{margin-bottom:8px}
+.msg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.mst{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;min-height:92px;padding:12px;border-radius:18px;background:var(--sf2);border:1px solid var(--line2)}
+.mst .gring{width:64px;height:64px;--w:7px}
+.mst .gring .pct{font-size:17px}
+.msi{display:flex;flex-direction:column;gap:1px;min-width:0}
+.msi .msn{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msv{display:flex;align-items:baseline;gap:5px}
+.msv b{font-family:var(--numf);font-variant-numeric:tabular-nums;font-size:24px;font-weight:800;line-height:1.15}
+.msv small{font-size:12.5px;color:var(--mut)}
+.msi .mr{font-size:12px;color:var(--mut)}
+.msi .md{font-size:11.5px;color:var(--dim)}
+.msi .mr .ltr{font-family:var(--numf);font-weight:700;color:var(--ink)}
+.msa{display:flex;flex-direction:column;justify-content:space-between;align-self:stretch;gap:6px}
+.mslog{border-radius:50%;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--ink)}
+.mslog:hover{background:color-mix(in srgb,var(--c) 34%,transparent)}
+.mst.add{display:flex;align-items:center;justify-content:center;gap:10px;border-style:dashed;background:transparent;color:var(--mut);cursor:pointer;font:inherit;text-align:start}
+.mst.add>svg.i{width:22px;height:22px}
+.mst.add span{display:flex;flex-direction:column}
+.mst.add b{color:var(--ink);font-size:15px}
+.mst.add small{font-size:12px;color:var(--dim)}
+.mst.add:hover{border-color:var(--mut)}
+.mslist{list-style:none;margin:6px 0 0;padding:0;max-height:240px;overflow:auto}
+.mslist li{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.mslist li span{flex:1;color:var(--mut);font-size:13.5px}
+.fig{position:relative;height:240px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;direction:ltr;overflow:visible}
+.fig.gprog{height:250px}
+.gl{stroke:var(--line2);stroke-width:1}
+.ax{fill:var(--dim);font:600 12px var(--numf)}
+.dlb{font-size:12.5px;font-weight:600;fill:var(--ink)}
+.dlb.main{font-weight:800;font-size:13px;fill:var(--ink)}
+.dlb.sub{font-weight:600;font-size:12px;fill:var(--mut)}
+.tip{position:absolute;top:4px;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12.5px;line-height:1.45;padding:6px 10px;border-radius:10px;width:max-content;max-width:calc(100% - 8px);z-index:5}
+.tip .tm{font-weight:800}
+
+/* ---------- progress: one switch for day, week, month; per goal, how well the system ran and how far the goal moved ---------- */
 .sec .seg{flex:none}
-.pnav{display:flex;align-items:center;gap:8px;margin:0 0 14px}.pnav h3{flex:1;margin:0;text-align:center;font:800 19px/1.3 var(--disp)}
-.psum{display:flex;align-items:center;gap:18px;margin-bottom:16px;padding:16px 18px;border:1px solid var(--line);border-radius:24px;background:radial-gradient(120% 120% at 100% 0%,rgba(255,45,63,.14),var(--sf1) 60%)}
-.ring.sm{width:112px;margin:0;flex:none}.ring.sm::before{-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 11px),#000 calc(100% - 10px));mask:radial-gradient(farthest-side,transparent calc(100% - 11px),#000 calc(100% - 10px))}.ring.sm b{font-size:34px}
-.psx{flex:1;display:flex;flex-direction:column;gap:4px}.psx b{font:800 18px/1.35 var(--disp)}.psx span{color:var(--mut);font-size:13.5px}
-.psx .up,.bnotes .up{color:var(--good);display:inline-flex;align-items:center;gap:6px;font-weight:600}.psx .up svg.i{width:16px;height:16px}
-.briefs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
-.brief{position:relative;padding:16px 16px 16px;border:1px solid var(--line);border-radius:22px;background:var(--sf1);overflow:hidden}
-.brief::before{content:"";position:absolute;inset-inline:0;top:0;height:3px;background:var(--c)}
-.bhead{display:flex;align-items:center;gap:12px;width:100%;padding:0;border:0;background:transparent;text-align:start;color:var(--ink)}
-button.bhead{cursor:pointer}.bt{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}.bt b{font:800 18px/1.3 var(--disp)}.bt small{color:var(--mut);font-size:13px;line-height:1.45}
-.gring.sm{width:56px;height:56px;--w:6px}.gring.sm .pct{font-size:16px}.brief .gring{--rc:var(--c)}.brief .gring.full{--rc:var(--good)}
-.bnum{display:flex;align-items:center;gap:14px;margin:14px 0 12px}.bnum b{font:800 46px/1 var(--numf);font-variant-numeric:tabular-nums;min-width:2.2em}.bnum span{color:var(--mut);font-size:13.5px;line-height:1.5}
-.bnone{margin:14px 0 4px;font-size:14px}
-.hm.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.hm .hd{display:flex;flex-direction:column;align-items:center;gap:4px}.hm .hd small{font-size:11.5px;color:var(--dim)}
+.pnav{display:flex;align-items:center;gap:8px;margin:0 0 14px}
+.pnav h3{flex:1;margin:0;text-align:center;font:800 19px/1.3 var(--disp)}
+.psum{position:relative;margin-bottom:16px;padding:16px 18px;border:1px solid var(--line);border-radius:24px;background:radial-gradient(120% 120% at 100% 0%,rgba(255,45,63,.13),var(--sf1) 60%)}
+.psum .ph{display:flex;align-items:center;gap:18px}
+.psum .gring{width:104px;height:104px;--w:10px}
+.psum .gring .pct{font-size:31px}
+.psx{flex:1;display:flex;flex-direction:column;gap:4px}
+.psx b{font:800 18px/1.35 var(--disp)}
+.psx span{color:var(--mut);font-size:13.5px}
+.psx .up,.bnotes .up{color:var(--good);display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.psx .up svg.i{width:16px;height:16px}
+.psum .hm{margin-top:16px;--c:var(--brand)}
+.briefs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.brief{position:relative;padding:16px;border:1px solid var(--line);border-radius:22px;background:var(--sf1);overflow:hidden}
+.brief::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:3px;background:var(--c)}
+.bhead{display:flex;align-items:center;gap:8px;width:100%;padding:0;border:0;background:transparent;text-align:start;color:var(--ink)}
+button.bhead{cursor:pointer}
+.bhead b{flex:1;font:800 18px/1.3 var(--disp)}
+.bhead svg.i{width:18px;height:18px;color:var(--dim)}
+/* two measures, each named: how much of the system got done, and how far the goal itself has come */
+.pm{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:2px 14px;margin-top:14px}
+.pm .pv{grid-row:span 2;min-width:2.5em;font:800 40px/1 var(--numf);font-variant-numeric:tabular-nums}
+.pm .pl{font-size:12.5px;font-weight:600;color:var(--mut)}
+.pm .pt{font-size:14px;line-height:1.45}
+.pm.g2 .pv{font-size:26px;color:color-mix(in srgb,var(--c) 60%,var(--ink))}
+.pm.g2{padding-top:12px;border-top:1px solid var(--line)}
+.pm.g2 .meter{grid-column:1/-1;margin-top:8px}
+.bnone{margin:12px 0 0;font-size:14px}
+.brief .hm{margin-top:12px}
+.hm.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.hm .hd{display:flex;flex-direction:column;align-items:center;gap:4px}
+.hm .hd small{font-size:11.5px;color:var(--dim)}
 .hc{display:grid;place-items:center;width:100%;border-radius:8px;background:var(--sf3);font:700 11.5px/1 var(--numf);color:var(--mut);font-style:normal}
-.hm.wk .hc{height:34px}.hm.mo .hc{aspect-ratio:1}
-.hc.f{background:var(--c);color:#0a0a0c}.hc.h{background:color-mix(in srgb,var(--c) 42%,var(--sf3));color:var(--ink)}.hc.u{background:transparent;border:1.5px solid var(--sf3)}.hc.n{background:transparent;border:1.5px dotted var(--line2);color:var(--dim)}.hc.x{visibility:hidden}
+.hm.wk .hc{height:30px}
+.hm.mo .hc{aspect-ratio:1.25}
+.hc.f{background:var(--c);color:#0a0a0c}
+.hc.h{background:color-mix(in srgb,var(--c) 42%,var(--sf3));color:var(--ink)}
+.hc.u{background:transparent;border:1.5px solid var(--sf3)}
+.hc.n{background:transparent;border:1.5px dotted var(--line2);color:var(--dim)}
+.hc.x{visibility:hidden}
 .hc.td{box-shadow:0 0 0 2px var(--sf1),0 0 0 3.5px var(--brand)}
-.hm.mo .hh,.hm.mo .hg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.hm.mo .hh{margin-bottom:5px}.hm.mo .hh small{text-align:center;font-size:11.5px;color:var(--dim)}
-.bday{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.bday li{display:flex;align-items:center;gap:10px;min-height:42px;border-bottom:1px solid var(--line);font-size:14.5px}
-.bday .when{min-width:3.2em;color:var(--mut);font:700 15px/1 var(--numf)}.bday .what{flex:1}.bday li.on .what{color:var(--mut)}.bday .v{font:800 15px/1 var(--numf);color:var(--warn)}.bday li.on .v{color:var(--good)}.bday .v svg.i{width:18px;height:18px;stroke-width:3}
-.bnotes{list-style:none;margin:12px 0 0;padding:10px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px;font-size:13.5px;color:var(--mut)}.bnotes li{display:flex;align-items:center;gap:8px}.bnotes svg.i{width:16px;height:16px;flex:none}.bnotes b{color:var(--ink);font-family:var(--numf);font-size:15px}
-.key{--c:var(--mut);display:flex;gap:8px 14px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin:16px 2px 0}.key span{display:inline-flex;gap:6px;align-items:center}.key .hc{width:16px;height:16px;border-radius:5px}
-/* sign-in (web version) */
-.gated .tabs-bot,.gated .tabs-top,.gated #gear,.gated .save{display:none}
-.gate{min-height:70dvh;display:grid;place-items:center;text-align:center}.gate .card{max-width:420px;padding:28px 22px}
-.gate h2{font:italic 800 44px/1 var(--numf);margin:0 0 8px}.gate h2 span{color:var(--brand)}.gate p{color:var(--mut);margin:0 0 22px}
+.hm.mo .hh,.hm.mo .hg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.hm.mo .hh{margin-bottom:5px}
+.hm.mo .hh small{text-align:center;font-size:11.5px;color:var(--dim)}
+.bday{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--line)}
+.bday li{display:flex;align-items:center;gap:10px;min-height:42px;border-bottom:1px solid var(--line);font-size:14.5px}
+.bday .when{min-width:3.2em;color:var(--mut);font:700 15px/1 var(--numf)}
+.bday .what{flex:1}
+.bday li.on .what{color:var(--mut)}
+.bday .v{font:800 15px/1 var(--numf);color:var(--warn)}
+.bday li.on .v{color:var(--good)}
+.bday .v svg.i{width:18px;height:18px;stroke-width:3}
+.bnotes{list-style:none;margin:12px 0 0;padding:10px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px;font-size:13.5px;color:var(--mut)}
+.bnotes li{display:flex;align-items:center;gap:8px}
+.bnotes svg.i{width:16px;height:16px;flex:none}
+.bnotes b{color:var(--ink);font-family:var(--numf);font-size:15px}
+.key{--c:var(--mut);display:flex;gap:8px 14px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin:16px 2px 0}
+.key span{display:inline-flex;gap:6px;align-items:center}
+.key .hc{width:16px;height:16px;border-radius:5px}
+
+/* ---------- sheets ---------- */
+.sheet-bg{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center}
+.ask{z-index:56}
+.sheet{width:100%;max-width:540px;max-height:92dvh;overflow:auto;overscroll-behavior:contain;background:var(--sf1);border:1px solid var(--line2);border-bottom:0;border-radius:28px 28px 0 0;padding:26px 18px calc(18px + env(safe-area-inset-bottom));position:relative}
+/* the grab bar: pull it down to close */
+.sheet::before{content:"";position:sticky;display:block;top:-14px;margin:-14px auto 10px;width:40px;height:4px;border-radius:2px;background:var(--line2)}
+.sheet.sm{max-width:420px}
+.sheet.pull{transition:none}
+@media(min-width:700px){.sheet-bg{align-items:center}.sheet{border-radius:26px;border-bottom:1px solid var(--line2);padding-top:22px}.sheet::before{display:none}}
+@media(prefers-reduced-motion:no-preference){.sheet-bg:not([hidden]){animation:fade .18s ease-out}.sheet{animation:up .24s cubic-bezier(.2,.8,.2,1);transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}@keyframes fade{from{opacity:0}}}
+.sheet h2{margin:0 0 6px;font:800 23px/1.25 var(--disp)}
+.sheet:has(>form>.acts:last-child){padding-bottom:0}
+.sheet>form>.acts:last-child{position:sticky;bottom:0;z-index:3;background:var(--sf1);margin:18px -18px 0;padding:12px 18px max(14px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.from{display:flex;align-items:center;gap:8px;margin:-2px 0 4px;color:var(--mut);font-size:14px}
+.srow{margin:0 0 8px}
+.slist{position:relative}
+#stepList{position:relative}
+.srow .sgrip{touch-action:none;cursor:grab;color:var(--dim);width:36px;margin-inline-end:-6px}
+.srow.drag{position:relative;z-index:3}
+.srow.drag .in{border-color:var(--brand);box-shadow:0 12px 30px rgba(0,0,0,.6);background:var(--sf2)}
+.srow.drag .sgrip{cursor:grabbing;color:var(--ink)}
+.slist .addrow{margin-top:0}
+#addStep{margin-top:2px}
+/* a level's tasks, grouped by the block they belong to */
+.tkgrp{margin-top:10px;padding:10px 10px 10px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--sf2) 50%,var(--sf1))}
+.tkgrp>.fl{display:flex;align-items:center;gap:8px;margin-bottom:8px;color:var(--ink);font-weight:600}
+.tkgrp>.fl small{color:var(--mut);font-weight:400}
+.frow{padding:8px 0;border-bottom:1px solid var(--line)}
+.frow .addrow{margin:0;align-items:center}
+.pal{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pal button{width:30px;height:30px;border-radius:50%;border:3px solid var(--sf1);background:var(--c);box-shadow:0 0 0 1px var(--line2);padding:0}
+.pal button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.swc{width:44px;height:44px;border-radius:14px;border:1px solid var(--line2);background:var(--sf2);display:grid;place-items:center;flex:none;padding:0}
+.swc::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--c)}
+.swc[aria-expanded=true]{border-color:var(--ink)}
 .bk{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
-@media(max-width:600px){#addB{position:fixed;z-index:25;inset-inline-end:16px;bottom:calc(var(--nav) + 14px + env(safe-area-inset-bottom));width:60px;height:60px;padding:0;border-radius:20px}#addB span{display:none}#addB svg.i{width:28px;height:28px}
-.gbody{padding-bottom:90px}.toast{bottom:calc(var(--nav) + 90px + env(safe-area-inset-bottom))}.calnote{padding-inline-end:84px}
-.cbar h2{order:-1;flex-basis:100%;margin:0 2px 2px;font-size:19px}.btn{padding:0 13px}.sec h2{font-size:25px}.sec .seg button{padding:0 10px}
-.psum{gap:14px;padding:14px}.ring.sm{width:98px}.ring.sm b{font-size:29px}.ghero{gap:14px;padding:14px}.ghero .gring{width:94px;height:94px}.ghero .gring .pct{font-size:27px}.gsec{padding:14px}}
+.toast{position:fixed;inset-inline:0;margin:0 auto;bottom:calc(var(--nav) + 14px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100% - 28px);background:var(--ink);color:var(--bg);border-radius:14px;padding:9px 16px;display:flex;gap:14px;align-items:center;z-index:60;font-size:14.5px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.toast button{background:none;border:0;color:var(--brand-d);font-weight:800;min-height:36px;padding:0 4px}
+@media(prefers-reduced-motion:no-preference){.toast:not([hidden]){animation:up .2s ease-out}}
+/* a block seen on one day */
+.peek h2{display:flex;align-items:center;gap:10px}
+.peek h2 .dot{width:12px;height:12px}
+.pk1{margin:2px 0 4px;font-size:15px}
+.pk2{margin:0 0 4px;font-size:13.5px;color:var(--mut)}
+.pkmv{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:6px;font-size:13.5px}
+.pkg{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.peek .btn.big{margin-top:18px}
+/* the one + : a block, a goal, or a number to log */
+.newg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.newc{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px;border-radius:18px;border:1px solid var(--line2);background:var(--sf2);color:var(--ink);text-align:start}
+.newc:hover{background:var(--sf3)}
+.newc svg.i{width:26px;height:26px;color:var(--brand);margin-bottom:4px}
+.newc b{font:800 17px/1.3 var(--disp)}
+.newc small{font-size:12.5px;line-height:1.45;color:var(--mut)}
+.numl{margin-top:6px;border-top:1px solid var(--line)}
+.numr{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 0;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);text-align:start}
+.numr .nm{flex:1;display:flex;flex-direction:column}
+.numr .nm b{font-weight:600}
+.numr .nm small{font-size:12.5px;color:var(--mut)}
+.numr .v{font:800 20px/1 var(--numf)}
+.numr .v small{font:500 12.5px/1 "IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--mut)}
+.numr svg.i{width:18px;height:18px;color:var(--dim)}
+/* new goal: the goal, then its system */
+.wz{display:flex;align-items:center;gap:8px;list-style:none;margin:8px 0 2px;padding:0;font-size:13.5px;font-weight:600;color:var(--dim)}
+.wz li{display:flex;align-items:center;gap:7px}
+.wz li+li::before{content:"";width:22px;height:2px;border-radius:1px;background:var(--line2);margin-inline-end:1px}
+.wz b{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--sf3);font:800 13px/1 var(--numf);color:var(--mut)}
+.wz li.on{color:var(--ink)}
+.wz li.on b{background:var(--brand);color:#fff}
+.wz li.dn b{background:var(--good);color:#06240f}
+.kinds{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kinds button{display:flex;flex-direction:column;gap:3px;padding:12px;border-radius:16px;border:1px solid var(--line2);background:var(--sf2);color:var(--ink);text-align:start}
+.kinds button b{font-weight:700}
+.kinds button small{font-size:12.5px;line-height:1.45;color:var(--mut)}
+.kinds button[aria-pressed=true]{border-color:var(--brand);background:rgba(255,45,63,.12);box-shadow:inset 0 0 0 1px var(--brand)}
+.bcard{margin-top:10px;padding:12px;border:1px solid var(--line2);border-radius:18px;background:color-mix(in srgb,var(--sf2) 50%,var(--sf1))}
+.bcard .addrow{margin:0 0 10px}
+.bcard .sw{margin-top:8px;min-height:40px;font-size:14.5px}
+.bcard .row2 .fld{margin-block:2px 0}
+
+/* ---------- sign-in ---------- */
+.gated .tabs-bot,.gated .tabs-top,.gated #gear,.gated .save,.gated .newtop{display:none}
+.gate{min-height:70dvh;display:grid;place-items:center;text-align:center}
+.gate .card{max-width:420px;padding:28px 22px}
+.gate h2{font:italic 800 44px/1 var(--numf);margin:0 0 8px}
+.gate h2 span{color:var(--brand)}
+.gate p{color:var(--mut);margin:0 0 22px}
+
+@media(max-width:350px){.tabs-bot{inset-inline:8px;grid-template-columns:1fr 1fr 60px 1fr 1fr;padding:0 2px}.tabs-bot button[data-t]{font-size:10.5px}.save.is-local span{display:none}}
+@media(max-width:600px){
+ .sec h2{font-size:25px}
+ .sec .seg button{padding:0 10px}
+ .btn{padding:0 14px}
+ .ghero{gap:14px;padding:14px}
+ .ghero .gring{width:92px;height:92px}
+ .ghero .gring .pct{font-size:26px}
+ .gsec{padding:14px}
+ .psum{padding:14px}
+ .psum .ph{gap:14px}
+ .psum .gring{width:92px;height:92px}
+ .psum .gring .pct{font-size:27px}
+ .cbar{flex-wrap:wrap}
+ .cbar h2{flex-basis:100%;margin:0 2px 2px;font-size:19px}
+ .cbar .seg{margin-inline-start:auto}
+ .cbar .seg button{padding:0 9px;font-size:13px}
+ .gbody{padding-bottom:24px}
+}
 </style>
 </head>
 <body>
 <header class="top">
-  <div><div class="brand">Beast <span>Mode</span></div><div class="today" id="todayLbl"></div></div>
+  <div class="brand">Beast <span>Mode</span></div>
   <nav class="tabs tabs-top" id="tabsTop" aria-label="الأقسام"></nav>
   <div class="save" id="save" aria-live="polite"><i></i><span>عم بحمّل…</span></div>
+  <button class="btn pri sm newtop" id="newTop" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>جديد</span></button>
   <button class="ib" id="gear" type="button" aria-label="الإعدادات"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
 </header>
 <main id="main"><div class="empty"><b>عم بحمّل…</b></div></main>
@@ -338,7 +661,7 @@ button.bhead{cursor:pointer}.bt{flex:1;display:flex;flex-direction:column;gap:2p
 <div id="ask" class="sheet-bg ask" hidden><div class="sheet sm" role="alertdialog" aria-modal="true" aria-labelledby="askT"><h2 id="askT"></h2><p id="askP" class="mut"></p><div class="acts stack" id="askB"></div></div></div>
 <div id="toast" class="toast" role="status" hidden></div>
 <script src="firebase-config.js"></script>
-<script>window.BM_WEB=true;window.BM_VER='2ae2805';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+<script>window.BM_WEB=true;window.BM_VER='v2.0';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 <script>
 {
 'use strict';
@@ -387,7 +710,7 @@ google:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" 
 /* ---------- storage: the artifact's db when this view has one, otherwise this browser ---------- */
 const LS={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch{return false}},del(k){try{localStorage.removeItem(k)}catch{}}};
 const TABN=['today','goals','cal','prog'],H0=location.hash.slice(1);
-const S={core:null,weeks:{},checks:{},tab:TABN.includes(H0)?H0:'today',view:LS.get('bm:view')||(innerWidth>=900?'week':'3'),anchor:tk(),goal:null,ready:false,blocked:false,scroll:null,day:tk(),pgx:{},pv:LS.get('bm:pv')||'week',pa:tk(),lvup:null,pfocus:null};
+const S={core:null,weeks:{},checks:{},tab:TABN.includes(H0)?H0:'today',view:LS.get('bm:view')||(innerWidth>=900?'week':'3'),anchor:tk(),goal:null,ready:false,blocked:false,scroll:null,day:tk(),tday:tk(),pgx:{},pv:LS.get('bm:pv')||'week',pa:tk(),lvup:null,pfocus:null};
 if(!['day','3','week'].includes(S.view))S.view='3';if(!['day','week','month'].includes(S.pv))S.pv='week';
 const FB={};
 let bkG=false,bkIgn=false,bkT=0;
@@ -460,7 +783,7 @@ const Store={mode:'loading',db:null,pend:{},tmr:{},busy:{},jt:{},rq:new Set(),qu
   for(const[p,d]of list)await this.put(p,d)},
  flushAll(){for(const p of Object.keys(this.pend)){clearTimeout(this.tmr[p]);this.flush(p)}},
  idle(){return!Object.keys(this.pend).length&&!Object.values(this.busy).some(Boolean)&&!this.rq.size}};
-function status(st,msg){const el=$('#save');el.className='save is-'+st;
+function status(st,msg){const el=$('#save');el.className='save is-'+st+(Store.mode==='local'?' is-local':'');
  const t={loading:'عم بحمّل…',saving:'عم بحفظ…',queued:'محفوظ هون، رح يتزامن',ok:Store.mode==='db'||Store.mode==='fb'?'محفوظ':(Store.lsOk?'محفوظ على هالجهاز بس':'مش رح ينحفظ'),err:msg||'ما انحفظ، رح جرّب كمان شوي',off:'ما وصلت لبياناتك'}[st];
  $('span',el).textContent=t}
 const saveCore=()=>Store.save('bm/core',S.core),saveWeek=k=>Store.save('bm/w-'+k,S.weeks[k]),saveMonth=m=>Store.save('bm/c-'+m,S.checks[m]);
@@ -599,11 +922,19 @@ function busyUI(){const m=$('#main');if(!m)return false;const a=document.activeE
  return $$('textarea,input',m).some(el=>el.type!=='checkbox'&&el.type!=='file'&&el.value!==el.defaultValue)||!!$('#sugs [aria-pressed=true]',m)}
 /* ---------- sheet, ask, toast ---------- */
 let lastFocus=null,askRes=null,toastT=null;
-function sheet(html,focusInput){lastFocus=document.activeElement;const bg=$('#sheet'),sh=$('.sheet',bg);sh.innerHTML=html;bg.hidden=false;sh.scrollTop=0;
+const buzz=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch{}};
+function sheet(html,focusInput){lastFocus=document.activeElement;const bg=$('#sheet'),sh=$('.sheet',bg);sh.style.transform='';sh.innerHTML=html;bg.hidden=false;sh.scrollTop=0;
  $$('[data-close]',sh).forEach(b=>b.onclick=closeSheet);syncSoon();
  setTimeout(()=>{const f=focusInput?$('input.in,textarea.in',sh):$('h2',sh);if(f){if(!focusInput)f.tabIndex=-1;f.focus({preventScroll:true})}},40);return sh}
 function closeSheet(){$('#sheet').hidden=true;if(lastFocus&&lastFocus.isConnected)lastFocus.focus({preventScroll:true});syncSoon()}
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+/* on a phone a sheet closes by pulling its top edge down */
+{const sh=$('#sheet .sheet');let p=null;
+ sh.addEventListener('touchstart',e=>{const y=e.touches[0].clientY;p=e.touches.length===1&&y-sh.getBoundingClientRect().top<56&&sh.scrollTop<=0?{y,dy:0}:null},{passive:true});
+ sh.addEventListener('touchmove',e=>{if(!p)return;p.dy=Math.max(0,e.touches[0].clientY-p.y);if(p.dy>6){sh.classList.add('pull');sh.style.transform=`translateY(${p.dy}px)`}},{passive:true});
+ const end=()=>{if(!p)return;const dy=p.dy;p=null;sh.classList.remove('pull');
+  if(dy>110){sh.style.transform='translateY(100%)';setTimeout(()=>{closeSheet();sh.style.transform=''},170)}else sh.style.transform=''};
+ sh.addEventListener('touchend',end);sh.addEventListener('touchcancel',end)}
 function ask(title,text,opts){return new Promise(r=>{askRes=r;$('#askT').textContent=title;$('#askP').textContent=text||'';
  $('#askB').innerHTML=opts.map(([v,l,c])=>`<button type="button" class="btn ${c||''}" data-v="${v}">${esc(l)}</button>`).join('')+'<button type="button" class="btn ghost" data-v="">إلغاء</button>';
  $('#ask').hidden=false;$$('#askB button').forEach(b=>b.onclick=()=>askDone(b.dataset.v||null));$('#askB button').focus();syncSoon()})}
@@ -625,21 +956,29 @@ function bindFP(root,onChange){const box=$('.fp',root),row=$('.nfrow',root),inp=
   set(f.id);inp.value='';row.hidden=true;if(onChange)onChange(f.id)};
  $('button',row).onclick=addF;inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addF()}};
  return{get:()=>{const b=$('[data-f][aria-pressed=true]',box);return b?b.dataset.f:''},set}}
-const goalChips=(sel,none)=>`<div class="chips gsel">${S.core.goals.map(g=>`<button type="button" class="chip" data-g="${esc(g.id)}" aria-pressed="${g.id===sel}"><i class="dot" style="--c:${fcol(g.f)}"></i>${esc(g.t)}</button>`).join('')}${none?`<button type="button" class="chip" data-g="" aria-pressed="${!sel}">${none}</button>`:''}</div>`;
-function bindGC(root,onPick,toggle){const box=$('.gsel',root);if(!box)return{get:()=>'',clear(){}};
- const clear=()=>$$('[data-g]',box).forEach(x=>x.setAttribute('aria-pressed','false'));
- box.onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;const was=b.getAttribute('aria-pressed')==='true';clear();
-  const v=toggle&&was?'':b.dataset.g;if(v||!toggle)b.setAttribute('aria-pressed',String(!(toggle&&was)));if(onPick)onPick(v)};
- return{get:()=>{const b=$('[data-g][aria-pressed=true]',box);return b?b.dataset.g:''},clear}}
 /* several goals at once, in the order they were picked (the first one is the habit's home) */
 const goalChipsM=sel=>`<div class="chips gsel">${S.core.goals.map(g=>`<button type="button" class="chip" data-g="${esc(g.id)}" aria-pressed="${sel.includes(g.id)}"><i class="dot" style="--c:${fcol(g.f)}"></i>${esc(g.t)}</button>`).join('')}</div>`;
 function bindGCM(root,sel,onChange){const box=$('.gsel',root);let order=[...sel];if(!box)return()=>[];
  box.onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));
   order=on?order.filter(x=>x!==b.dataset.g).concat(b.dataset.g):order.filter(x=>x!==b.dataset.g);if(onChange)onChange(order)};
  return()=>order.filter(id=>gl(id))}
-const dayPicker=days=>`<div class="chips daypick">${DSH.map((n,i)=>`<button type="button" class="chip" data-w="${i}" aria-pressed="${days.includes(i)}">${n}</button>`).join('')}</div>`;
-function bindDP(root){const box=$('.daypick',root);box.onclick=e=>{const b=e.target.closest('[data-w]');if(b)b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'))};
+/* the days of a weekly block: seven round toggles in one row (the letters the month grid uses), and two shortcuts */
+const dayGrid=days=>`<div class="daypick" role="group" aria-label="الأيام">${HD.map((n,i)=>`<button type="button" data-w="${i}" aria-pressed="${days.includes(i)}" aria-label="${DAYS[i]}" title="${DAYS[i]}">${n}</button>`).join('')}</div>`;
+const dayPicker=days=>`${dayGrid(days)}<div class="dpq"><button type="button" class="lnk" data-dp="all">كل يوم</button><button type="button" class="lnk" data-dp="wk">أحد–خميس</button></div>`;
+const dayTap=e=>{const b=e.target.closest('[data-w]');if(b)b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));return!!b};
+function bindDP(root){const box=$('.daypick',root),q=box.nextElementSibling;box.onclick=dayTap;
+ if(q&&q.classList.contains('dpq'))q.onclick=e=>{const b=e.target.closest('[data-dp]');if(b)$$('[data-w]',box).forEach(x=>x.setAttribute('aria-pressed',String(b.dataset.dp==='all'||+x.dataset.w<5)))};
  return()=>$$('[data-w][aria-pressed=true]',box).map(b=>+b.dataset.w)}
+/* how long a block lasts: tapping one sets the end from the start */
+const DURS=[[15,'15 د'],[30,'30 د'],[45,'45 د'],[60,'ساعة'],[90,'ساعة ونص'],[120,'ساعتين']];
+const durChips=id=>`<div class="durs" id="${id}" role="group" aria-label="المدّة">${DURS.map(([m,l])=>`<button type="button" data-m="${m}" aria-pressed="false">${l}</button>`).join('')}</div>`;
+/* start, end and the length chips of one form kept in step: moving the start keeps the length */
+function bindDur(box,si,ei){const len=()=>{if(!si.value||!ei.value)return null;let x=tm(ei.value)-tm(si.value);if(x<=0)x+=1440;return x};let keep=len()||60;
+ const paint=()=>{const x=len();$$('[data-m]',box).forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.m===x)))};
+ const setEnd=m=>{if(!si.value)return;keep=m;ei.value=hm((tm(si.value)+m)%1440);ei.dispatchEvent(new Event('change'))};
+ box.onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;if(si.value)setEnd(+b.dataset.m);else si.focus()};
+ si.addEventListener('change',()=>{if(si.value)setEnd(keep)});
+ ei.addEventListener('change',()=>{const x=len();if(x)keep=x;paint()});paint()}
 const formErr=(f,m)=>{$('.err',f).textContent=m;return false};
 function loadThen(p,tab,msg){$('#main').innerHTML='<div class="empty"><b>عم بحمّل…</b></div>';p.then(()=>{if(S.tab===tab)render()}).catch(()=>{if(S.tab===tab)$('#main').innerHTML=`<div class="empty"><b>${msg}</b><div class="acts c"><button type="button" class="btn pri" id="rl">جرّب كمان مرة</button></div></div>`;const b=$('#rl');if(b)b.onclick=render})}
 
@@ -655,13 +994,16 @@ function bindSetup(){const box=$('#sugs');if(!box)return;const cnt=()=>{const n=
  $('#sugSave').onclick=()=>{const names=$$('[aria-pressed=true]',box).map(b=>b.dataset.n);if(!names.length){$('#sugN').textContent='اختار جبهة وحدة على الأقل';return}
   for(const n of names)S.core.fronts.push({id:uid(),n,c:nextColor()});saveCore();render()}}
 
-/* ---------- today: only what there is to do today. What's on now (with its tasks), the day's blocks in order, and the ones for any time ---------- */
+/* ---------- today: what's on now (with its tasks), the week as seven dials, then the day in order and the blocks for any time.
+   Any of the seven days opens the same way: three back to tick what was forgotten, three ahead to see what's coming ---------- */
 let painted=-1;
-const inTxt=m=>{if(m<60)return `بعد ${m} دقيقة`;const h=Math.floor(m/60),r=m%60;return `بعد ${h===1?'ساعة':h===2?'ساعتين':h<=10?h+' ساعات':h+' ساعة'}${r?` و${r} دقيقة`:''}`};
-function todayData(){const t=tk(),nm=nowM(),own=instances(t)||[],moved=new Set(own.filter(x=>x.h).map(x=>x.h));
- const night=(instances(add(t,-1))||[]).filter(it=>it.e>1440&&nm<it.e-1440).map(it=>({...it,cont:true,ds:it.s,de:it.e,s:0,e:it.e-1440})),ag=night.concat(own);
- const loose=untimedOn(t).filter(it=>!moved.has(it.id)),all=own.concat(loose);
- return{t,ag,loose,n:all.length,dn:all.reduce((a,x)=>a+x.fr,0),full:all.filter(x=>x.fr>=1).length}}
+const durTxt=m=>{if(m<60)return `${m} دقيقة`;const h=Math.floor(m/60),r=m%60;return `${h===1?'ساعة':h===2?'ساعتين':h<=10?h+' ساعات':h+' ساعة'}${r?` و${r} دقيقة`:''}`};
+const inTxt=m=>'بعد '+durTxt(m);
+function dayData(d){const t=tk(),nm=nowM(),own=instances(d)||[],moved=new Set(own.filter(x=>x.h).map(x=>x.h));
+ /* a night that started yesterday and is still running belongs to today's morning */
+ const night=d===t?(instances(add(t,-1))||[]).filter(it=>it.e>1440&&nm<it.e-1440).map(it=>({...it,cont:true,ds:it.s,de:it.e,s:0,e:it.e-1440})):[],ag=night.concat(own);
+ const loose=untimedOn(d).filter(it=>!moved.has(it.id)),all=own.concat(loose);
+ return{ag,loose,n:all.length,dn:all.reduce((a,x)=>a+x.fr,0),full:all.filter(x=>x.fr>=1).length}}
 const agAttr=it=>`data-k="${it.kind}" data-id="${esc(it.id)}" data-d="${esc(it.d)}"`;
 const nowMark=nm=>`<li class="nowmark" aria-hidden="true"><span class="ltr">${hm(nm)}</span></li>`;
 const futureLinked=it=>!!it.h&&(it.od||it.d)>tk();
@@ -672,33 +1014,52 @@ function tasksHTML(it,fut){const pr=it.pr;
  return `<ul class="tks" ${agAttr(it)}>${pr.ts.map(t=>`<li><button type="button" class="tkb${pr.on.has(t.id)?' on':''}" data-tk="${esc(t.id)}" aria-pressed="${pr.on.has(t.id)}"${fut?' disabled':''}><i>${I.check}</i><span>${esc(t.t)}</span></button></li>`).join('')}</ul>`}
 /* a level's notes (the program as it was written) on the blocks of its goal */
 function notesHTML(it,open){return (it.gs||[]).map(gl).filter(isSteps).map(curLv).filter(x=>x&&pgOf(x).trim()).map(x=>pgBox(pgOf(x),'n:'+x.id+'@'+it.d,open,'تفاصيل البرنامج · '+x.t)).join('')}
-function agRow(it,nm){const g=gl(it.g),late=it.s!=null&&it.e<=nm&&it.fr<1,pr=it.pr,sub=[g?esc(g.t):'',pr.n?`<span class="ltr">${pr.k}/${pr.n}</span> مهام`:''].filter(Boolean).join(' · ');
+/* nm is the minute the row is judged against: now for today, past the end of the day for a day gone by, before its start for a day to come */
+function agRow(it,nm){const g=gl(it.g),late=it.s!=null&&it.e<=nm&&it.fr<1,pr=it.pr,sub=[late?'<span class="warn">فات وقته</span>':'',g?esc(g.t):'',pr.n?`<span class="ltr">${pr.k}/${pr.n}</span> مهام`:''].filter(Boolean).join(' · ');
  return `<li class="arow${it.fr>=1?' on':''}${late?' late':''}${it.s==null?' any':''}" style="--c:${fcol(it.f)}">${it.s==null?'':`<span class="when ltr">${hm(it.cont?it.ds:it.s)}<small>${hmE(it.cont?it.de:it.e)}</small></span>`}<i class="abar"></i>
  <button type="button" class="ain" ${agAttr(it)}><b>${esc(it.t)}</b>${sub?`<small>${sub}</small>`:''}</button>
  ${chkBtn(it,futureLinked(it))}</li>`}
-function nowCard(it,isNow,nm){const g=gl(it.g),pr=it.pr;
- return `<div class="nowc" style="--c:${fcol(it.f)}"><div class="nm"><small>${isNow?`هلأ · لحد <span class="ltr">${hmE(it.e)}</span>`:`الجاي · <span class="ltr">${hm(it.s)}</span> · <span class="cd">${inTxt(it.s-nm)}</span>`}</small><b>${esc(it.t)}</b>${g?`<span class="mut">${esc(g.t)}</span>`:''}
- ${pr.n?tasksHTML(it,false):''}${notesHTML(it,isNow&&!pr.n)}</div>${chkBtn(it,false)}</div>`}
+/* what's on now, with its tasks and one big button; under it, what comes after. With nothing on, the next thing takes the card */
+function nowCard(cur,nxt,nm){const it=cur||nxt,g=gl(it.g),pr=it.pr;
+ return `<section class="nowc" style="--c:${fcol(it.f)}"><div class="st">${cur?`<span class="live on"><i></i>هلأ</span><span>لحد <span class="ltr">${hmE(cur.e)}</span></span><span class="cd">باقي ${durTxt(Math.max(1,cur.e-nm))}</span>`
+  :`<span class="live"><i></i>الجاي</span><span class="ltr">${hm(it.s)}</span><span class="cd">${inTxt(it.s-nm)}</span>`}</div>
+ <h3>${esc(it.t)}</h3>${g?`<span class="gn">${esc(g.t)}</span>`:''}
+ ${pr.n?tasksHTML(it,false):''}${notesHTML(it,!!cur&&!pr.n)}
+ <button type="button" class="btn big${cur?' pri':''} nowdone" ${agAttr(it)}>${I.check}<span>${pr.n?'خلّصت الكل':cur?'خلّصت':'خلّصته من هلأ'}</span></button>
+ ${cur&&nxt?`<button type="button" class="nxt" ${agAttr(nxt)}><small>بعده</small><b class="ltr">${hm(nxt.s)}</b><span>${esc(nxt.t)}</span>${I.chevL}</button>`:''}</section>`}
+function dialsHTML(t,sel){return `<nav class="wk" aria-label="الأيام">${Array.from({length:7},(_,i)=>add(t,i-3)).map(d=>{const a=dayAll(d)||[],n=a.length,p=n?Math.round(a.reduce((s,x)=>s+x.fr,0)/n*100):0;
+ return `<button type="button" class="dial${d===sel?' sel':''}${d===t?' td':''}${d>t?' fut':''}" data-day="${d}" aria-pressed="${d===sel}" aria-label="${esc(dlong(d))}${n&&d<=t?`، ${p}%`:''}"><span>${DSH[dow(d)]}</span><span class="gring${n&&p>=100&&d<=t?' full':''}" style="--p:${d>t?0:p}"><b>${pd(d).getDate()}</b></span></button>`}).join('')}</nav>`}
+let dialsWait=null;
 function rToday(){
- const t=tk(),w=S.weeks[wks(t)],odM=w?w.b.filter(b=>b.d===t&&b.od).map(b=>mon(b.od)):[];
- const y=add(t,-1),p0=need([wks(t),wks(y)],[mon(t),mon(y)].concat(odM));if(p0)return loadThen(p0,'today','ما قدرت أحمّل اليوم');
- const{ag,loose,n,dn,full}=todayData(),nm=nowM();painted=nm;
- const cur=ag.find(x=>x.s<=nm&&nm<x.e&&x.fr<1),nxt=ag.find(x=>x.s>nm&&x.fr<1),pct=n?Math.round(dn/n*100):0,nothing=!ag.length&&!loose.length;
- let marked=false;const rows=ag.map(it=>{let pre='';if(!marked&&it.s>nm){marked=true;pre=nowMark(nm)}return pre+agRow(it,nm)}).join('')+(!marked&&ag.length?nowMark(nm):'');
- $('#main').innerHTML=`${setupHTML()}<div class="tday"><div><h2>اليوم</h2><div class="mut">${esc(dlong(t))}</div></div>
- ${n?`<div class="ring${pct>=100?' full':''}" style="--p:${pct}" role="img" aria-label="خلّصت ${full} من ${n}، ${pct}% من اليوم"><div><b class="ltr">${full}/${n}</b><small>خلّصت من اليوم · <span class="ltr">${pct}%</span></small></div></div>`:''}</div>
- ${nothing?`<div class="empty"><b>ما في إشي لليوم</b>زيد بلوك لليوم، أو حط لأهدافك بلوكات بتتكرر، وبيطلعوا هون كل يوم.<div class="acts c"><button type="button" class="btn pri" id="tAddB2">${I.plus}<span>بلوك</span></button>${S.core.goals.length?'':`<button type="button" class="btn" id="tGoal">${I.plus}<span>هدف</span></button>`}</div></div>`:`
- ${cur||nxt?nowCard(cur||nxt,!!cur,nm):n&&full===n?'<div class="nowc fin"><div class="nm"><b>خلّصت كل إشي اليوم</b></div></div>':''}
- <section class="tsec"><div class="sec"><h2>برنامج اليوم</h2><button type="button" class="btn" id="tAddB">${I.plus}<span>بلوك</span></button></div>
- ${ag.length?`<ul class="tlist">${rows}</ul>`:'<p class="mut">ما في إشي بالتقويم اليوم.</p>'}</section>
- ${loose.length?`<section class="tsec"><div class="sec"><h2>بأي وقت اليوم</h2></div><ul class="tlist">${loose.map(it=>agRow(it,nm)).join('')}</ul></section>`:''}`}`;
+ const t=tk();if(S.tday<add(t,-3)||S.tday>add(t,3))S.tday=t;
+ const d=S.tday,isT=d===t,y=add(d,-1),strip=Array.from({length:7},(_,i)=>add(t,i-3));
+ const odM=ds=>ds.flatMap(k=>{const w=S.weeks[wks(k)];return w?w.b.filter(b=>b.d===k&&b.od).map(b=>mon(b.od)):[]});
+ /* the day on screen has to be there before anything is drawn; the other dials fill in when their weeks arrive, without holding the day up */
+ const p0=need([wks(d),wks(y)],[mon(d),mon(y)].concat(odM([d])));if(p0)return loadThen(p0,'today','ما قدرت أحمّل اليوم');
+ const p1=need(strip.map(wks),strip.map(mon).concat(odM(strip)));
+ if(p1&&!dialsWait){dialsWait=p1;p1.then(()=>{dialsWait=null;if(S.tab==='today'&&S.ready&&$('#sheet').hidden&&$('#ask').hidden&&!busyUI())render()},()=>{dialsWait=null})}
+ const{ag,loose,n,dn,full}=dayData(d),nm=isT?nowM():d<t?9999:-1;painted=nowM();
+ const cur=isT?ag.filter(x=>x.s<=nm&&nm<x.e&&x.fr<1).sort((a,b)=>b.s-a.s||a.e-b.e)[0]:null,nxt=isT?ag.find(x=>x.s>nm&&x.fr<1):null;
+ const pct=n?Math.round(dn/n*100):0,nothing=!ag.length&&!loose.length;
+ let marked=!isT;const rows=ag.map(it=>{let pre='';if(!marked&&it.s>nm){marked=true;pre=nowMark(nm)}return pre+agRow(it,nm)}).join('')+(!marked&&ag.length?nowMark(nm):'');
+ const title=isT?'اليوم':d===add(t,-1)?'مبارح':d===add(t,1)?'بكرا':DAYS[dow(d)];
+ $('#main').innerHTML=`<div class="pg">${setupHTML()}
+ <div class="dhead"><div><h2>${title}</h2><div class="mut">${esc(dlong(d))}</div></div>
+  ${n?(d>t?`<div class="dsc"><b class="ltr">${n}</b><small>بالخطة</small></div>`:`<div class="dsc${full===n?' full':''}" role="img" aria-label="خلّصت ${full} من ${n}، ${pct}%"><b class="ltr">${full}/${n}</b><small>خلّصت · <span class="ltr">${pct}%</span></small></div>`):''}</div>
+ ${dialsHTML(t,d)}
+ ${nothing?`<div class="empty"><b>ما في إشي ${isT?'لليوم':'لهاليوم'}</b>زيد بلوك، أو حط لأهدافك سيستم: بلوكات بتتكرر وبتطلع هون كل يوم.<div class="acts c"><button type="button" class="btn pri" id="tAddB2">${I.plus}<span>بلوك</span></button>${S.core.goals.length?'':`<button type="button" class="btn" id="tGoal">${I.plus}<span>هدف</span></button>`}</div></div>`:`
+ ${cur||nxt?nowCard(cur,nxt,nm):isT&&n&&full===n?'<section class="nowc fin"><h3>خلّصت كل إشي اليوم</h3><span class="gn">هيك بينبنى السيستم: يوم ورا يوم.</span></section>':''}
+ ${ag.length?`<h3 class="sech">${isT?'برنامج اليوم':'برنامج هاليوم'}</h3><ul class="tlist">${rows}</ul>`:''}
+ ${loose.length?`<h3 class="sech">بأي وقت</h3><ul class="tlist">${loose.map(it=>agRow(it,nm)).join('')}</ul>`:''}`}</div>`;
  bindSetup();
- const addB=()=>{let s=Math.ceil(nm/15)*15;const{h0,h1}=S.core.set;if(s<h0*60||s>h1*60-60)s=Math.max(h0*60,9*60);openItem({d:t,s,e:Math.min(s+60,h1*60)})};
- for(const id of['tAddB','tAddB2'])if($('#'+id))$('#'+id).onclick=addB;
+ $$('#main .dial').forEach(b=>b.onclick=()=>{S.tday=b.dataset.day;render()});
+ if($('#tAddB2'))$('#tAddB2').onclick=newBlock;
  if($('#tGoal'))$('#tGoal').onclick=()=>{goTab('goals');openGoal(null)};
  const find=el=>findIt(el.dataset.k,el.dataset.id,el.dataset.d);
- $$('#main .chk[data-k]').forEach(b=>b.onclick=()=>{const it=find(b);if(it){setDone(it,it.fr<1);render()}});
- $$('#main .ain').forEach(b=>b.onclick=()=>{const it=find(b);if(it)openPeek(it)});
+ $$('#main .chk[data-k],#main .nowdone').forEach(b=>b.onclick=()=>{const it=find(b);if(!it)return;if(futureLinked(it)){toast('لسا ما إجا يومها');return}
+  const on=it.fr<1,q=`.chk[data-k="${CSS.escape(b.dataset.k)}"][data-id="${CSS.escape(b.dataset.id)}"][data-d="${CSS.escape(b.dataset.d)}"]`;setDone(it,on);render();
+  if(on){buzz(12);const nb=$('#main '+q);if(nb)nb.classList.add('pop')}});
+ $$('#main .ain,#main .nxt').forEach(b=>b.onclick=()=>{const it=find(b);if(it)openPeek(it)});
  $$('#main .tks').forEach(u=>u.onclick=e=>{const b=e.target.closest('[data-tk]');if(!b)return;const it=find(u);if(it){toggleTask(it,b.dataset.tk);render()}})}
 /* ---------- calendar ---------- */
 let drag=null,lp=null,quiet=0;const touchUI=matchMedia('(pointer:coarse)').matches;
@@ -723,24 +1084,20 @@ function rCal(){
  const odM=days.flatMap(d=>{const w=S.weeks[wks(d)];return w?w.b.filter(b=>b.d===d&&b.od).map(b=>mon(b.od)):[]});
  const dPrev=add(days[0],-1),pending=need(days.concat(dPrev).map(wks),days.concat(dPrev).map(mon).concat(odM));
  const nt=nowTop(),any=S.core.series.length||S.core.habits.some(timed)||Object.values(S.weeks).some(w=>w.b.length);let hidden=0;for(const d of days){const l=instances(d);if(l)hidden+=l.filter(it=>it.e<=h0*60||it.s>=h1*60).length}
- $('#main').innerHTML=`${setupHTML()}
- <div class="cbar"><h2>${esc(rangeLabel(days[0],days[days.length-1]))}</h2>
+ $('#main').innerHTML=`<div class="cbar"><h2>${esc(rangeLabel(days[0],days[days.length-1]))}</h2>
+  <button type="button" class="btn sm" id="goT"${days.includes(t)?' hidden':''}>اليوم</button>
   <button type="button" class="ib bd" id="prev" aria-label="اللي قبل">${I.chevR}</button><button type="button" class="ib bd" id="next" aria-label="اللي بعد">${I.chevL}</button>
-  <button type="button" class="btn" id="goT">اليوم</button>
-  <div class="seg" role="group" aria-label="العرض">${[['day','يوم'],['3','3 أيام'],['week','أسبوع']].map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${S.view===v}">${l}</button>`).join('')}</div>
-  <button type="button" class="btn pri" id="addB" aria-label="بلوك جديد">${I.plus}<span>بلوك</span></button></div>
+  <div class="seg" role="group" aria-label="العرض">${[['day','يوم'],['3','3 أيام'],['week','أسبوع']].map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${S.view===v}">${l}</button>`).join('')}</div></div>
  <div class="gwrap" id="gw" style="--n:${days.length}">
   <div class="ghead"><div></div>${days.map(d=>`<button type="button" class="dh${d===t?' is-today':''}" data-d="${d}" aria-label="${esc(dlong(d))}">${DSH[dow(d)]}<b>${pd(d).getDate()}</b></button>`).join('')}</div>
   <div class="gbody"><div class="hrs" style="height:${H*HH}px">${Array.from({length:H},(_,i)=>`<span style="top:${i*HH}px">${pad(h0+i)}:00</span>`).join('')}</div>
   ${days.map(d=>`<div class="col${d===t?' is-today':''}" data-d="${d}" style="height:${H*HH}px">${blocksHTML(d)}${d===t&&nt!=null?`<div class="now" style="top:${nt}px"></div>`:''}</div>`).join('')}</div></div>
  <div class="calnote" id="calNote">${pending?'عم بحمّل…':hidden?`في ${hidden} بلوك برّا ساعات التقويم. غيّر الساعات من الإعدادات.`:any?'':touchUI?'دوس على أي ساعة لتزيد بلوك، ودوس مطوّل على البلوك لتسحبه.':'دوس على أي ساعة لتزيد بلوك، أو اسحب على الساعات لتحدد الوقت.'}</div>`;
- bindSetup();
  const step=S.view==='day'?1:S.view==='3'?3:7;
  $('#prev').onclick=()=>{S.anchor=add(S.view==='week'?wks(S.anchor):S.anchor,-step);render()};
  $('#next').onclick=()=>{S.anchor=add(S.view==='week'?wks(S.anchor):S.anchor,step);render()};
  $('#goT').onclick=()=>{S.anchor=tk();S.scroll=null;render()};
  $$('.seg button').forEach(b=>b.onclick=()=>{S.view=b.dataset.v;LS.set('bm:view',S.view);render()});
- $('#addB').onclick=()=>{const d=days.includes(t)?t:days[0];let s=Math.ceil(nowM()/15)*15;if(d!==t||s<h0*60||s>h1*60-60)s=Math.max(h0*60,9*60);openItem({d,s,e:Math.min(s+60,h1*60)})};
  $$('.dh').forEach(b=>b.onclick=()=>{S.view='day';S.anchor=b.dataset.d;LS.set('bm:view','day');render()});
  const gw=$('#gw');gw.scrollTop=S.scroll!=null?S.scroll:Math.max(0,((days.includes(t)&&nt!=null?nowM():8*60)-h0*60-60)*HH/60);
  gw.addEventListener('scroll',()=>{S.scroll=gw.scrollTop},{passive:true});
@@ -815,7 +1172,7 @@ function stopRec(r,d){r.until=add(d,-1);if(r.until<(r.from||'0000'))dropRec(r)}
 /* a block that turns into another keeps the tasks its goals' levels hold for it */
 function rehome(a,b){for(const g of S.core.goals)for(const x of gsteps(g))for(const t of lvTk(x))if(t.b===a)t.b=b}
 
-/* ---------- one editor for every block: one time or every week, at a set time or at any time that day, for goals or not.
+/* ---------- one editor for every block: what, then when (one time or every week, at a set time or at any time that day), then for which goals.
    Its tasks come from the current level of its goals; the ones for this block are edited here, the ones for all of a goal's blocks in the level. ---------- */
 function openItem(src){
  const inst=src.inst||null,rec=inst?(inst.kind==='hab'?hb(inst.id):inst.kind==='rep'?srs(inst.id):null):(src.rec||null);
@@ -833,13 +1190,13 @@ function openItem(src){
  ${moved?`<p class="from" style="--c:${fcol(inst.f)}"><i class="dot"></i><span>نقلته من «${esc(base.t)}» اللي بيتكرر. اللي بتغيّره هون لهاد الموعد بس.</span></p>`:''}${oldPgBox(lpg)}
  <form id="itf" novalidate>
  <label class="fld"><span>شو بدك تعمل؟</span><input class="in" name="t" maxlength="80" autocomplete="off" value="${esc(inst?inst.t:rec?rec.t:'')}"></label>
- ${moved?'':`${S.core.goals.length?`<div class="fld"><span class="fl">لأيا هدف؟ <small class="mut">(إذا بدك، وبتقدر تختار أكتر من واحد)</small></span>${goalChipsM(gs0)}</div>`:''}
- <div class="fld" id="itF"${gs0.length?' hidden':''}><span class="fl">الجبهة</span>${frontPicker(f0)}</div>
- <div class="fld"><span class="fl">إيمتى؟</span><div class="seg two" id="itR" role="group" aria-label="إيمتى"><button type="button" data-r="o">مرة وحدة</button><button type="button" data-r="w">كل أسبوع</button></div></div>
+ ${moved?'':`<div class="fld"><span class="fl">إيمتى؟</span><div class="seg two" id="itR" role="group" aria-label="إيمتى"><button type="button" data-r="o">مرة وحدة</button><button type="button" data-r="w">كل أسبوع</button></div></div>
  <div id="itW">${dayPicker(days0)}</div>`}
- <label class="fld" id="itD"><span>اليوم</span><input class="in" type="date" name="d" value="${esc(d0)}"></label>
+ <div class="fld" id="itD"><span class="fl">اليوم</span><div class="dquick"><button type="button" class="chip" data-dq="0">اليوم</button><button type="button" class="chip" data-dq="1">بكرا</button><input class="in" type="date" name="d" aria-label="اليوم" value="${esc(d0)}"></div></div>
  <label class="sw" id="itTo"><input type="checkbox" name="tmo"${tOn0?' checked':''}><span>بوقت محدد، بيطلع بالتقويم</span></label>
- <div id="itT"><div class="row2"><label class="fld"><span>من</span><input class="in ltr" type="time" step="900" name="s" value="${s0!=null?hm(s0):''}"></label><label class="fld"><span>لحد</span><input class="in ltr" type="time" step="900" name="e" value="${e0!=null?hmIn(e0):''}"></label></div><p class="hint" id="ovH" hidden></p></div>
+ <div id="itT"><div class="row2"><label class="fld"><span>من</span><input class="in ltr" type="time" step="900" name="s" value="${s0!=null?hm(s0):''}"></label><label class="fld"><span>لحد</span><input class="in ltr" type="time" step="900" name="e" value="${e0!=null?hmIn(e0):''}"></label></div>${durChips('itDur')}<p class="hint" id="ovH" hidden></p></div>
+ ${moved?'':`${S.core.goals.length?`<div class="fld"><span class="fl">لأيا هدف؟ <small class="mut">(إذا بدك، وبتقدر تختار أكتر من واحد)</small></span>${goalChipsM(gs0)}</div>`:''}
+ <div class="fld" id="itF"${gs0.length?' hidden':''}><span class="fl">الجبهة</span>${frontPicker(f0)}</div>`}
  <div id="itK"></div>
  <p class="err" role="alert"></p>
  <div class="acts">${isNew?'':`<button type="button" class="btn danger" id="itDel">${I.trash}امحي</button>`}${moved?'<button type="button" class="btn" id="itBase">اللي بيتكرر</button>':''}<span class="sp"></span><button type="button" class="btn" data-close>إلغاء</button><button class="btn pri">حفظ</button></div></form>`,isNew);
@@ -866,7 +1223,10 @@ function openItem(src){
  const vis=()=>{if(!moved)$$('#itR button',sh).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.r===rep)));
   if($('#itW',sh))$('#itW',sh).hidden=rep!=='w';$('#itD',sh).hidden=rep!=='o';$('#itTo',sh).hidden=rep!=='w';$('#itT',sh).hidden=rep==='w'&&!f.tmo.checked};
  if(!moved)$('#itR',sh).onclick=e=>{const b=e.target.closest('[data-r]');if(b&&b.dataset.r!==rep){rep=b.dataset.r;vis();paintK()}};
- f.tmo.onchange=vis;vis();bindNight(sh,f);
+ f.tmo.onchange=vis;vis();bindNight(sh,f);bindDur($('#itDur',sh),f.s,f.e);
+ /* today and tomorrow are one tap; any other day from the date field */
+ const dq=()=>$$('[data-dq]',sh).forEach(b=>b.setAttribute('aria-pressed',String(f.d.value===add(tk(),+b.dataset.dq))));
+ $$('[data-dq]',sh).forEach(b=>b.onclick=()=>{f.d.value=add(tk(),+b.dataset.dq);dq()});f.d.addEventListener('change',dq);dq();
  if($('#oldPgDel',sh))$('#oldPgDel',sh).onclick=()=>{dropPg=true;$('#oldPg',sh).remove()};
  if(!isNew)$('#itDel',sh).onclick=()=>delItem(inst,rec);
  if(moved)$('#itBase',sh).onclick=()=>openItem({rec:base});
@@ -899,25 +1259,35 @@ function openItem(src){
   Object.assign(rec,{t,f:fv,days:[...days].sort(),gs,g:gs[0]||''});
   if(!tmo){rec.s=null;rec.e=null}else if(scope==='one')detach(inst,{t,d:inst.d,s,e:en});else{rec.s=s;rec.e=en}
   applyTasks(rec.id);done()}}
-/* tapping a block (calendar or Today) shows that day of it: when, its goal, its tasks to tick, and whether it's done */
+/* tapping a block (calendar or Today) shows that day of it: when, its goals, its tasks to tick, and one big button for done */
 function openPeek(it){const sh=sheet('',false);paintPeek(sh,it)}
-function paintPeek(sh,it,keep){const rec=it.kind==='hab'?hb(it.id):it.kind==='rep'?srs(it.id):null,fut=futureLinked(it),pr=it.pr||progOf(it),fn=fname(it.f),gn=gNames(it.gs||[]);
+function paintPeek(sh,it,keep){const rec=it.kind==='hab'?hb(it.id):it.kind==='rep'?srs(it.id):null,fut=futureLinked(it),pr=it.pr||progOf(it),gsl=(it.gs||[]).map(gl).filter(Boolean);
  const rt=rec?(rec.days.length===7?'بيتكرر كل يوم':`بيتكرر كل ${[...rec.days].sort().map(x=>DSH[x]).join('، ')}`):it.h||it.r?'نقلته من بلوك بيتكرر':'';
- const lv=[...new Set(pr.ts.map(t=>t.x))],sg=(it.gs||[]).map(gl).filter(g=>isSteps(g)&&curLv(g)),p=Math.round(pr.fr*100);
- const st=pr.fr>=1?'خلّصته':pr.fr>0?`خلّصت <span class="ltr">${p}%</span>`:fut?'لسا ما إجا يومها':'لسا ما خلّصته',y=sh.scrollTop;
+ const lv=[...new Set(pr.ts.map(t=>t.x))],sg=(it.gs||[]).map(gl).filter(g=>isSteps(g)&&curLv(g)),p=Math.round(pr.fr*100),done=pr.fr>=1,y=sh.scrollTop;
+ const canMove=!done&&it.d===tk()&&it.s!=null&&!it.cont&&it.e<=1440;
  sh.innerHTML=`<div class="peek" style="--c:${fcol(it.f)}"><h2 id="sheetT"><i class="dot"></i><span>${esc(it.t||'بدون اسم')}</span></h2>
- <p class="pk1">${esc(dlong(it.d))} · ${it.s==null?'بأي وقت':`<span class="ltr">${hm(it.s)}–${hmE(it.e)}</span>`}</p>${rt?`<p class="pk2">${esc(rt)}</p>`:''}${fn||gn.length?`<p class="pk2">${esc([fn,...gn].filter(Boolean).join(' · '))}</p>`:''}
+ <p class="pk1">${esc(dlong(it.d))} · ${it.s==null?'بأي وقت':`<span class="ltr">${hm(it.s)}–${hmE(it.e)}</span>`}</p>${rt?`<p class="pk2">${esc(rt)}</p>`:''}
+ ${gsl.length?`<div class="pkg">${gsl.map(g=>`<button type="button" class="chip sm" data-og="${esc(g.id)}"><i class="dot" style="--c:${fcol(g.f)}"></i>${esc(g.t)}</button>`).join('')}</div>`:fr(it.f)?`<p class="pk2">${esc(fname(it.f))}</p>`:''}
  ${pr.n?`<div class="tksec"><div class="tkh"><span>مهام اليوم${lv.length?' · '+esc(lv.map(x=>x.t).join('، ')):''}</span><b class="ltr">${pr.k}/${pr.n}</b></div>${tasksHTML(it,fut)}</div>`
   :sg.length?`<p class="hint">ما في مهام لهالبلوك بـ«${esc(curLv(sg[0]).t)}».</p>`:''}
  ${sg.length?`<button type="button" class="lnk" id="pkLv">${I.edit}<span>${pr.n?'عدّل المهام':'زيد مهام'}</span></button>`:''}
  ${notesHTML(it,false)}
- <div class="pkst"><button type="button" class="chk${pr.fr>=1?' on':pr.fr>0?' part':''}" id="pkChk" style="--p:${p}" aria-pressed="${pr.fr>=1}" aria-label="خلّصت كله: ${esc(it.t)}"${fut?' disabled':''}>${pr.fr>0&&pr.fr<1?`<span class="cf ltr">${p}%</span>`:I.check}</button><span>${st}</span></div>
- <div class="acts"><button type="button" class="btn danger" id="pkDel">${I.trash}امحي</button><span class="sp"></span><button type="button" class="btn" data-close>سكّر</button><button type="button" class="btn pri" id="pkEd">${I.edit}عدّل</button></div></div>`;
+ <button type="button" class="btn big ${done?'isdone':'pri'}" id="pkChk" aria-pressed="${done}"${fut?' disabled':''}>${I.check}<span>${fut?'لسا ما إجا يومها':done?'خلّصته':pr.fr>0?`خلّص الباقي · <span class="ltr">${pr.k}/${pr.n||1}</span>`:pr.n?'خلّصت الكل':'خلّصته'}</span></button>
+ ${done&&!fut?'<p class="hint sm" style="text-align:center;margin-top:8px">دوس كمان مرة لترجّعه مش مخلّص.</p>':''}
+ ${canMove?`<div class="pkmv"><span class="mut">مش هلأ؟</span>${it.e+60<=1440?'<button type="button" class="lnk" data-mv="h">أجّله ساعة</button>':''}<button type="button" class="lnk" data-mv="d">انقله لبكرا</button></div>`:''}
+ <div class="acts"><button type="button" class="btn danger" id="pkDel">${I.trash}امحي</button><span class="sp"></span><button type="button" class="btn" data-close>سكّر</button><button type="button" class="btn" id="pkEd">${I.edit}عدّل</button></div></div>`;
  $$('[data-close]',sh).forEach(b=>b.onclick=closeSheet);
  const again=f=>{const n=findIt(it.kind,it.id,it.d);if(!n){closeSheet();return}paintPeek(sh,n,f)};
  $('#pkEd',sh).onclick=()=>openItem({inst:it});$('#pkDel',sh).onclick=()=>delItem(it);
- $('#pkChk',sh).onclick=()=>{setDone(it,pr.fr<1);render();again('#pkChk')};
- $$('[data-tk]',sh).forEach(b=>b.onclick=()=>{toggleTask(it,b.dataset.tk);render();again(`[data-tk="${b.dataset.tk}"]`)});
+ /* done closes the sheet (that was the point of opening it); taking it back keeps it open */
+ $('#pkChk',sh).onclick=()=>{const on=pr.fr<1;setDone(it,on);render();if(on){buzz(12);closeSheet()}else again('#pkChk')};
+ $$('[data-tk]',sh).forEach(b=>b.onclick=()=>{toggleTask(it,b.dataset.tk);render();again(`[data-tk="${CSS.escape(b.dataset.tk)}"]`)});
+ $$('[data-og]',sh).forEach(b=>b.onclick=()=>{closeSheet();openGoalPage(b.dataset.og)});
+ $$('[data-mv]',sh).forEach(b=>b.onclick=async()=>{const h=b.dataset.mv==='h',v=h?{d:it.d,s:it.s+60,e:it.e+60}:{d:add(it.d,1),s:it.s,e:it.e};
+  try{await ensureWeek(wks(v.d))}catch{toast('ما قدرت أوصل لهاد الأسبوع، جرّب كمان شوي');return}
+  const undo=snap([wks(it.d),wks(v.d)]);
+  if(it.kind==='one'){const o=dropSingle(it.id,it.d);if(o){Object.assign(o,v);putSingle(o)}}else detach(it,v);
+  closeSheet();render();toast(h?`أجّلته للساعة ${hm(v.s)}`:'انتقل لبكرا',undo)});
  if($('#pkLv',sh))$('#pkLv',sh).onclick=()=>{const g=sg[0];openLevel(g,curLv(g),()=>{const n=findIt(it.kind,it.id,it.d);if(n)openPeek(n);else closeSheet()},{b:it.kind==='one'&&!it.h&&!it.r?'':recOf(it)})};
  if(keep){sh.scrollTop=y;const el=$(keep,sh);if(el)el.focus({preventScroll:true})}}
 async function delItem(inst,rec){
@@ -958,8 +1328,8 @@ function openLevel(g,x,back,focus){const isNew=!x,no=isNew?gsteps(g).length+1:gs
  if(isNew)x={id:uid(),t:'مستوى '+no,done:0,ck:[],tk:[]};
  const out=()=>{if(back)back();else closeSheet()},recs=goalRecs(g.id);
  if(x.done){const sh=sheet(`<h2 id="sheetT">${esc(x.t)}</h2><p class="mut">مستوى ${no} · خلّصته${x.at?` ${esc(dlong(x.at))}`:''}</p>
-  ${lvCk(x).length?`<h4 class="ckh">خلّص لما</h4><ul class="tkro done">${lvCk(x).map(y=>`<li>${esc(y.t)}</li>`).join('')}</ul>`:''}
-  ${lvTk(x).length?`<h4 class="ckh">المهام اللي كانت تتكرر</h4><ul class="tkro">${lvTk(x).map(t=>`<li>${esc(t.t)} <small class="mut">· ${esc(recName(t.b))}</small></li>`).join('')}</ul>`:''}
+  ${lvCk(x).length?`<h4 class="fl" style="margin-top:16px">خلّص لما</h4><ul class="tkro done">${lvCk(x).map(y=>`<li>${esc(y.t)}</li>`).join('')}</ul>`:''}
+  ${lvTk(x).length?`<h4 class="fl" style="margin-top:16px">المهام اللي كانت تتكرر</h4><ul class="tkro">${lvTk(x).map(t=>`<li>${esc(t.t)} <small class="mut">· ${esc(recName(t.b))}</small></li>`).join('')}</ul>`:''}
   ${pgOf(x).trim()?`<div class="pgv"><span class="fl">ملاحظات</span><p>${esc(pgOf(x))}</p></div>`:''}
   <p class="hint">مقفول لأنك خلّصته. إذا بدك تغيّر فيه، رجّعه مش مخلّص.</p>
   <div class="acts"><button type="button" class="btn" id="lvRe">رجّعه مش مخلّص</button><span class="sp"></span><button type="button" class="btn pri" data-close>سكّر</button></div>`,false);
@@ -967,98 +1337,123 @@ function openLevel(g,x,back,focus){const isNew=!x,no=isNew?gsteps(g).length+1:gs
   $('#lvRe',sh).onclick=async()=>{const c=await ask('ترجّع المستوى؟','بيرجع المستوى الحالي، ومهامه بترجع على البلوكات.',[['y','رجّعه','pri']]);if(c!=='y')return;
    x.done=0;delete x.at;const last=lvCk(x).filter(y=>y.done).sort((a,b)=>(a.at||'')<(b.at||'')?-1:(a.at||'')>(b.at||'')?1:0).pop();if(last){last.done=0;delete last.at}saveCore();render();openLevel(g,x,back)};
   return}
- const opt=b=>`<option value="">كل البلوكات</option>${recs.map(r=>`<option value="${esc(r.id)}"${r.id===b?' selected':''}>${esc(r.t)} · ${esc(daysTxt(r.days))}</option>`).join('')}${b&&!recs.some(r=>r.id===b)?`<option value="${esc(b)}" selected>${esc(recName(b))}</option>`:''}`;
- const ckRow=y=>`<div class="addrow srow" data-id="${esc(y.id||'')}"><button type="button" class="ib sgrip" data-grip aria-label="رتّب: اسحب لفوق أو لتحت" title="اسحب لترتّب">${I.grip}</button><input class="in" maxlength="140" autocomplete="off" value="${esc(y.t||'')}" placeholder="شرط، مثلاً: 600 كلمة" aria-label="شرط"><button type="button" class="ib" data-rm aria-label="شيل الشرط">${I.x}</button></div>`;
- const tkRow=y=>`<div class="srow tkrow" data-id="${esc(y.id||'')}"><div class="addrow"><button type="button" class="ib sgrip" data-grip aria-label="رتّب: اسحب لفوق أو لتحت" title="اسحب لترتّب">${I.grip}</button><input class="in" maxlength="140" autocomplete="off" value="${esc(y.t||'')}" placeholder="مهمة، مثلاً: حلقة بودكاست" aria-label="مهمة"><button type="button" class="ib" data-rm aria-label="شيل المهمة">${I.x}</button></div><select class="in" aria-label="بأيا بلوك">${opt(y.b||'')}</select></div>`;
+ const grip=`<button type="button" class="ib sgrip" data-grip aria-label="رتّب: اسحب لفوق أو لتحت" title="اسحب لترتّب">${I.grip}</button>`;
+ const ckRow=y=>`<div class="addrow srow" data-id="${esc(y.id||'')}">${grip}<input class="in" maxlength="140" autocomplete="off" value="${esc(y.t||'')}" placeholder="شرط، مثلاً: 600 كلمة" aria-label="شرط"><button type="button" class="ib" data-rm aria-label="شيل الشرط">${I.x}</button></div>`;
+ const tkRow=y=>`<div class="addrow srow" data-id="${esc(y.id||'')}">${grip}<input class="in" maxlength="140" autocomplete="off" value="${esc(y.t||'')}" placeholder="مهمة، مثلاً: حلقة بودكاست" aria-label="مهمة"><button type="button" class="ib" data-rm aria-label="شيل المهمة">${I.x}</button></div>`;
+ /* the level's tasks, one group per weekly block of the goal, one for all of its blocks, and one for each block that no longer exists (so nothing is lost on save) */
+ const T=lvTk(x),gone=[...new Set(T.filter(k=>k.b&&!recs.some(r=>r.id===k.b)).map(k=>k.b))],forAll=recs.length!==1||T.some(k=>!k.b)||!!(focus&&focus.b==='');
+ const grp=(b,label,sub)=>`<div class="tkgrp" data-b="${esc(b)}"><span class="fl">${esc(label)}${sub?` <small>· ${esc(sub)}</small>`:''}</span><div class="slist">${T.filter(k=>(k.b||'')===b).map(tkRow).join('')}</div><button type="button" class="btn sm" data-addtk>${I.plus}مهمة</button></div>`;
  const sh=sheet(`<h2 id="sheetT">${isNew?'مستوى جديد':'المستوى '+no}</h2>${isNew?`<p class="mut">مستوى ${no} بهدف «${esc(g.t)}».</p>`:''}<form id="lvf" novalidate>
  <label class="fld"><span>اسم المستوى</span><input class="in" name="t" maxlength="120" autocomplete="off" value="${esc(x.t)}"></label>
- <div class="fld"><span class="fl">بتخلّص المستوى لما</span><p class="hint sm">بيطلعوا مربعات على كرت الهدف. لما تعلّم عليهم كلهم، بتطلع للمستوى اللي بعده لحالك. إذا ما كتبت إشي، المستوى نفسه هو المربع.</p><div class="slist" id="ckList">${lvCk(x).map(ckRow).join('')}</div><button type="button" class="btn sm" id="addCk">${I.plus}شرط</button></div>
- <div class="fld"><span class="fl">المهام اللي بتتكرر</span><p class="hint sm">شو بتعمل بكل بلوك. بتطلع بالبلوك بالتقويم وبصفحة اليوم، وبتعلّم عليها كل مرة.</p>${recs.length?'':'<p class="hint sm warn">لسا ما في بلوكات بتتكرر لهالهدف. المهام بتطلع لما تزيد بلوك.</p>'}<div class="slist" id="tkList">${lvTk(x).map(tkRow).join('')}</div><button type="button" class="btn sm" id="addTk">${I.plus}مهمة</button></div>
+ <div class="fld"><span class="fl">بتخلّص المستوى لما</span><p class="hint sm">شروط بتعلّم عليها من صفحة الهدف. لما تخلّصهم كلهم، بتطلع للمستوى اللي بعده لحالك. إذا ما كتبت إشي، المستوى نفسه هو الشرط.</p><div class="slist" id="ckList">${lvCk(x).map(ckRow).join('')}</div><button type="button" class="btn sm" id="addCk">${I.plus}شرط</button></div>
+ <div class="fld" id="tkBox"><span class="fl">شو بتعمل بكل بلوك</span><p class="hint sm">مهام بتطلع جوّا البلوك بالتقويم وبصفحة اليوم، وبتعلّم عليها كل مرة. لما تطلع مستوى بتتبدّل بمهام المستوى اللي بعده.</p>
+  ${recs.length?'':'<p class="hint sm warn">لسا ما في بلوكات بتتكرر لهالهدف. زيد بلوك للسيستم، وبترجع تكتب مهامه هون.</p>'}
+  ${recs.map(r=>grp(r.id,r.t,daysTxt(r.days))).join('')}${forAll?grp('','كل بلوكات الهدف',''):''}${gone.map(b=>grp(b,recName(b),'')).join('')}</div>
  <label class="fld"><span>ملاحظات (إذا بدك)</span><textarea class="in" name="pg" maxlength="3000" placeholder="مصادر، تفاصيل، أي إشي بدك ترجعله">${esc(pgOf(x))}</textarea></label>
  <p class="err" role="alert"></p>
  <div class="acts">${isNew?'':`<button type="button" class="btn danger" id="lvDel">${I.trash}امحي</button>`}<span class="sp"></span><button type="button" class="btn" data-close>إلغاء</button><button class="btn pri">حفظ</button></div></form>`,isNew);
- const f=$('#lvf',sh),ckL=$('#ckList',sh),tkL=$('#tkList',sh);if(back)$$('[data-close]',sh).forEach(b=>b.onclick=out);
- bindReorder(ckL,sh);bindReorder(tkL,sh);
- const addCk=fo=>{ckL.insertAdjacentHTML('beforeend',ckRow({}));if(fo)ckL.lastElementChild.querySelector('input').focus()};
- const addTk=(b,fo)=>{tkL.insertAdjacentHTML('beforeend',tkRow({b}));const r=tkL.lastElementChild;if(fo){r.scrollIntoView({block:'center'});r.querySelector('input').focus()}};
- $('#addCk',sh).onclick=()=>addCk(true);$('#addTk',sh).onclick=()=>addTk(recs.length===1?recs[0].id:'',true);
- for(const l of[ckL,tkL]){l.addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b)b.closest('.srow').remove()});
+ const f=$('#lvf',sh),ckL=$('#ckList',sh),box=$('#tkBox',sh);if(back)$$('[data-close]',sh).forEach(b=>b.onclick=out);
+ bindReorder(ckL,sh);$$('.slist',box).forEach(l=>bindReorder(l,sh));
+ const addRow=(l,html,fo)=>{l.insertAdjacentHTML('beforeend',html);const r=l.lastElementChild;if(fo){r.scrollIntoView({block:'center'});r.querySelector('input').focus()}};
+ $('#addCk',sh).onclick=()=>addRow(ckL,ckRow({}),true);
+ box.addEventListener('click',e=>{const a=e.target.closest('[data-addtk]');if(a)addRow($('.slist',a.closest('.tkgrp')),tkRow({}),true)});
+ for(const l of[ckL,...$$('.slist',box)]){l.addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b)b.closest('.srow').remove()});
   l.addEventListener('keydown',e=>{if(e.key!=='Enter'||!e.target.matches('input'))return;e.preventDefault();const r=e.target.closest('.srow');
-   if(r===l.lastElementChild){if(l===ckL)addCk(true);else addTk($('select',r).value,true)}else r.nextElementSibling.querySelector('input').focus()})}
- if(focus&&focus.b!=null)setTimeout(()=>addTk(recs.some(r=>r.id===focus.b)?focus.b:'',true),80);
+   if(r===l.lastElementChild)addRow(l,l===ckL?ckRow({}):tkRow({}),true);else r.nextElementSibling.querySelector('input').focus()})}
+ if(focus&&focus.b!=null)setTimeout(()=>{const gs=$$('.tkgrp',box),ge=gs.find(el=>el.dataset.b===focus.b)||gs.find(el=>el.dataset.b==='')||gs[0];if(ge)addRow($('.slist',ge),tkRow({}),true)},80);
  if(!isNew)$('#lvDel',sh).onclick=async()=>{const c=await ask('تمحي المستوى؟','بينمحى المستوى ببرنامجه: الشروط والمهام والملاحظات.',[['del','امحي','danger']]);if(c!=='del')return;
   const undo=snap();g.steps=gsteps(g).filter(y=>y!==x);saveCore();render();out();toast('انمحى المستوى',undo)};
  f.onsubmit=e=>{e.preventDefault();const t=f.t.value.trim().slice(0,120);if(!t)return formErr(f,'اكتب اسم المستوى');const undo=snap();
   const oc=new Map(lvCk(x).map(y=>[y.id,y]));
   const ck=$$('.srow',ckL).map(r=>{const v=$('input',r).value.trim().slice(0,140);if(!v)return null;const o=oc.get(r.dataset.id);return o?{...o,t:v}:{id:uid(),t:v,done:0}}).filter(Boolean);
-  const tkl=$$('.srow',tkL).map(r=>{const v=$('input',r).value.trim().slice(0,140);return v?{id:r.dataset.id||uid(),t:v,b:$('select',r).value}:null}).filter(Boolean);
+  const tkl=$$('.tkgrp',box).flatMap(ge=>$$('.srow',ge).map(r=>{const v=$('input',r).value.trim().slice(0,140);return v?{id:r.dataset.id||uid(),t:v,b:ge.dataset.b}:null})).filter(Boolean);
   x.t=t;x.ck=ck;x.tk=tkl;withPg(x,normPg(f.pg.value));if(isNew)g.steps=gsteps(g).concat(x);
   if(ck.length&&ck.every(y=>y.done)&&x===curLv(g)){x.done=1;x.at=tk();out();lvUp(g,undo);return}
   saveCore();render();out()}}
 
 /* ---------- goals: the list, and one page per goal ---------- */
-function goTab(t){S.tab=t;if(t!=='goals')S.goal=null;render();window.scrollTo(0,0)}
+function goTab(t){S.tab=t;if(t!=='goals')S.goal=null;if(t==='today')S.tday=tk();render();window.scrollTo(0,0);
+ const m=$('#main');m.classList.remove('enter');void m.offsetWidth;m.classList.add('enter');setTimeout(()=>m.classList.remove('enter'),260)}
 function openGoalPage(id){S.goal=id;goTab('goals')}
 /* one weekly block of a goal, with this week's days: done, part done, not done, not its day */
 function gRecRow(r,week,t){const st=isHab(r)?streak(r):0;
  return `<button type="button" class="ghab" data-rec="${esc(r.id)}"><span class="nm"><b>${esc(r.t)}</b><small>${esc(daysTxt(r.days))} · ${timed(r)?`<span class="ltr">${hm(r.s)}–${hmE(r.e)}</span>`:'بأي وقت'}${st>1?` · <span class="fl-ic">${I.flame}${streakTxt(st)}</span>`:''}</small></span>
  <span class="cells" aria-hidden="true">${week.map(d=>{const it=recInst(r,d);return `<i class="${!it?'n':d>t?'u':it.fr>=1?'f':it.fr>0?'h':''}${d===t?' td':''}"></i>`}).join('')}</span></button>`}
-function goalCard(g){const p=Math.round(gpct(g)),st=isSteps(g),ss=gsteps(g),x=st?curLv(g):null;
+/* the same seven squares for all of a goal's blocks together (x is the goal's week from pStats) */
+const weekCells=(x,week,t)=>`<span class="cells" aria-hidden="true">${week.map(d=>{const c=cellOf(x,d,t)[0];return `<i class="${c==='z'?'':c}${d===t?' td':''}"></i>`}).join('')}</span>`;
+/* a goal's card: where it stands, the boxes of its current level, and how its system ran this week. A goal with no system says so */
+function goalCard(g,W,week,t){const p=Math.round(gpct(g)),st=isSteps(g),ss=gsteps(g),x=st?curLv(g):null,recs=goalRecs(g.id),w=W[g.id];
  return `<article class="card gcard${S.lvup===g.id?' lvup':''}" style="--c:${fcol(g.f)}">
- <button type="button" class="gopen" data-og="${esc(g.id)}"><span class="gtx">${g.dl?`<span class="gm">${leftTxt(g)}</span>`:''}<span class="gt">${esc(g.t)}</span>
+ <button type="button" class="gopen" data-og="${esc(g.id)}"><span class="gtx"><span class="gt">${esc(g.t)}</span>
   ${st?(ss.length?`<span class="lvl"><span class="lvb">${lvTag(g)}</span>${x&&lvCk(x).length?`<span class="lvn">${esc(x.t)}</span>`:''}</span>`:'<span class="lvl">ما في مستويات لسا</span>')
-   :`<span class="lvl"><span>هلأ <b class="ltr">${fmtN(g.c)}</b> ${esc(g.unit||'')}</span><span>الهدف <b class="ltr">${fmtN(g.b)}</b></span></span>`}</span>
+   :`<span class="lvl"><span>هلأ <b class="ltr">${fmtN(g.c)}</b> ${esc(g.unit||'')}</span><span>الهدف <b class="ltr">${fmtN(g.b)}</b></span></span>`}
+  ${g.dl?`<span class="gleft">${leftTxt(g)}</span>`:''}</span>
   <span class="gring${p>=100?' full':''}" style="--p:${p}"><span class="pct ltr">${p}%</span></span></button>
- ${st?lvBar(g):''}${x?ckHTML(g,x):''}${st?'':`<div class="gact"><button type="button" class="btn sm" data-lg="${esc(g.id)}">${I.plus}سجّل رقم</button></div>`}</article>`}
+ ${x?ckHTML(g,x):''}
+ ${recs.length?`<div class="gsys"><span>السيستم${w&&w.n?` · <span class="ltr">${w.full}/${w.n}</span> هالأسبوع`:` · ${nBlocks(recs.length)}`}</span>${weekCells(w,week,t)}</div>`
+  :`<button type="button" class="nosys" data-sys="${esc(g.id)}">${I.plus}<span>بدون سيستم. زيدله بلوك بيتكرر</span></button>`}
+ ${st?'':`<div class="gsys"><span>آخر رقم ${g.log&&g.log.length?esc(dshort(g.log[g.log.length-1][0])):'—'}</span><button type="button" class="btn sm" data-lg="${esc(g.id)}">${I.plus}سجّل رقم</button></div>`}</article>`}
 function rGoals(){const g=gl(S.goal);if(g)return rGoal(g);S.goal=null;
- const t=tk(),cw=wks(t),p=need([cw],weekMonths(cw));if(p)return loadThen(p,'goals','ما قدرت أحمّل الأهداف');
- const gs=[...S.core.goals].sort((a,b)=>(a.dl||'9999').localeCompare(b.dl||'9999'));
+ const t=tk(),cw=wks(t),week=weekDays(cw),w0=S.weeks[cw],odM=w0?w0.b.filter(b=>b.od).map(b=>mon(b.od)):[];
+ const p=need([cw],weekMonths(cw).concat(odM));if(p)return loadThen(p,'goals','ما قدرت أحمّل الأهداف');
+ const gs=[...S.core.goals].sort((a,b)=>(a.dl||'9999').localeCompare(b.dl||'9999')),W=pStats(week).G;
  /* each front is the big goal; the goals under it are the results that show it is happening */
  const groups=[...S.core.fronts.map(f=>[f.id,gs.filter(g=>g.f===f.id)]),['',gs.filter(g=>!fr(g.f))]].filter(([,l])=>l.length);
  const live=r=>!(r.until&&r.until<t),loose=S.core.habits.filter(h=>!hgs(h).length&&live(h)).concat(S.core.series.filter(s=>!sGs(s).length&&live(s)));
  $('#main').innerHTML=`${setupHTML()}<div class="sec"><h2>الأهداف</h2><button type="button" class="btn pri" id="addG">${I.plus}<span>هدف</span></button></div>
- ${gs.length?groups.map(([fid,l])=>`<div class="fgrp" style="--c:${fcol(fid)}"><h3><i class="dot"></i>${esc(fname(fid))}</h3><span class="mut">${nGoals(l.length)} · <span class="ltr">${Math.round(l.reduce((a,g)=>a+gpct(g),0)/l.length)}%</span></span>${fid?`<button type="button" class="btn ghost" data-addg="${esc(fid)}" aria-label="هدف جديد بـ${esc(fname(fid))}">${I.plus}<span>هدف</span></button>`:''}</div><div class="cards">${l.map(goalCard).join('')}</div>`).join('')
-  :`<div class="empty"><b>لسا ما في أهداف</b>حط هدف، قسّمه لمستويات، وحطله بلوكات بالتقويم.<div class="acts c"><button type="button" class="btn pri" id="addG2">${I.plus}<span>زيد هدف</span></button></div></div>`}
+ ${gs.length?groups.map(([fid,l])=>`<div class="fgrp" style="--c:${fcol(fid)}"><h3><i class="dot"></i>${esc(fname(fid))}</h3><span class="mut">${nGoals(l.length)} · <span class="ltr">${Math.round(l.reduce((a,g)=>a+gpct(g),0)/l.length)}%</span></span></div><div class="cards">${l.map(g=>goalCard(g,W,week,t)).join('')}</div>`).join('')
+  :`<div class="empty"><b>لسا ما في أهداف</b>حط هدف، وحطله سيستم: شو بتعمل كل أسبوع عشان توصل. السيستم بينزل لحاله بالتقويم وبصفحة اليوم.<div class="acts c"><button type="button" class="btn pri" id="addG2">${I.plus}<span>زيد هدف</span></button></div></div>`}
  <div class="sec rsec"><h2>قوانيني</h2><button type="button" class="btn" id="addR">${I.plus}<span>قانون</span></button></div>
  ${S.core.rules.length?`<ol class="rules">${S.core.rules.map(r=>`<li><span>${esc(r.t)}</span><button type="button" class="ib" data-r="${esc(r.id)}" aria-label="عدّل القانون">${I.edit}</button></li>`).join('')}</ol>`:'<p class="mut">لسا ما كتبت قوانين.</p>'}
  ${loose.length?`<details class="lblk"><summary>بلوكات بتتكرر بدون هدف (<span class="ltr">${loose.length}</span>)</summary><div class="ghabs">${loose.map(r=>gRecRow(r,weekDays(cw),t)).join('')}</div></details>`:''}`;
- bindSetup();$('#addG').onclick=()=>openGoal(null);$$('[data-addg]').forEach(b=>b.onclick=()=>openGoal(null,{f:b.dataset.addg}));if($('#addG2'))$('#addG2').onclick=()=>openGoal(null);
+ bindSetup();$('#addG').onclick=()=>openGoal(null);if($('#addG2'))$('#addG2').onclick=()=>openGoal(null);
  $$('[data-og]').forEach(el=>el.onclick=()=>openGoalPage(el.dataset.og));
  $$('[data-lg]').forEach(b=>b.onclick=()=>openLog(gl(b.dataset.lg)));
+ $$('[data-sys]').forEach(b=>b.onclick=()=>{const x=gl(b.dataset.sys);if(x)openItem({g:x.id,f:x.f,rep:true})});
  $('#addR').onclick=()=>openRule(null);$$('[data-r]').forEach(b=>b.onclick=()=>openRule(S.core.rules.find(r=>r.id===b.dataset.r)));
  $$('[data-rec]').forEach(b=>b.onclick=()=>{const r=findRec(b.dataset.rec);if(r)openItem({rec:r})});
  bindCk($('#main'))}
-/* the current level: its boxes to tick, the tasks it puts in each block, and its notes */
-function curLvHTML(g,x){const recs=goalRecs(g.id),T=lvTk(x),ck=lvCk(x);
- const groups=[['',T.filter(t=>!t.b)],...recs.map(r=>[r.id,T.filter(t=>t.b===r.id)]),...[...new Set(T.filter(t=>t.b&&!recs.some(r=>r.id===t.b)).map(t=>t.b))].map(b=>[b,T.filter(t=>t.b===b)])].filter(([,l])=>l.length);
- return `<section class="gsec gcur"><div class="sh"><h3>البرنامج هلأ</h3><button type="button" class="btn sm" data-lv="${esc(x.id)}">${I.edit}عدّل</button></div><p class="sub">${esc(x.t)}</p>
- <h4 class="ckh">${ck.length?`بتخلّص المستوى لما · <span class="ltr">${ck.filter(y=>y.done).length}/${ck.length}</span>`:'بتخلّص المستوى لما تعلّم عليه'}</h4>${ckHTML(g,x)}
- <h4 class="ckh">المهام اللي بتتكرر</h4>${groups.length?groups.map(([b,l])=>`<div class="tgrp"><b>${esc(recName(b))}</b><ul>${l.map(t=>`<li>${esc(t.t)}</li>`).join('')}</ul></div>`).join(''):'<p class="mut sm">لسا ما في مهام. زيدهن من «عدّل»، وبيطلعوا بالبلوكات كل مرة.</p>'}
- ${pgOf(x).trim()?pgBox(pgOf(x),'s:'+x.id,false,'ملاحظات'):''}</section>`}
+/* the system: what gets done every week for this goal. One row per weekly block with this week's squares; under it the tasks the current level puts in it,
+   added and removed right here. Tasks for all of the goal's blocks are said once, on top */
+function sysHTML(g,recs,week,t,w){const x=isSteps(g)?curLv(g):null,T=x?lvTk(x):[],all=T.filter(k=>!k.b);
+ return `<section class="gsec"><div class="sh"><h3>السيستم</h3><button type="button" class="btn sm" id="gAddR">${I.plus}بلوك</button></div>
+ <p class="sub">شو بتعمل كل أسبوع عشان توصل.${x?' المهام تحت كل بلوك بتتبدّل لما تطلع مستوى.':''}</p>
+ ${all.length?`<p class="sysall"><b>بكل بلوك:</b> ${esc(all.map(k=>k.t).join('، '))}</p>`:''}
+ ${recs.map(r=>`<div class="sysb">${gRecRow(r,week,t)}${x?`<ul class="systk">${T.filter(k=>k.b===r.id).map(k=>`<li><span>${esc(k.t)}</span><button type="button" class="ib sm" data-tkx="${esc(k.id)}" aria-label="شيل المهمة: ${esc(k.t)}">${I.x}</button></li>`).join('')}</ul>
+  <form class="tkadd" data-rec="${esc(r.id)}"><input class="in" maxlength="140" autocomplete="off" placeholder="زيد مهمة لهالبلوك" aria-label="مهمة جديدة لـ${esc(r.t)}"><button class="ib" aria-label="زيد المهمة">${I.plus}</button></form>`:''}</div>`).join('')}
+ ${w&&w.n?`<p class="sysum">هالأسبوع خلّصت <b class="ltr">${w.full}/${w.n}</b> من بلوكاته لحد هلأ</p>`:''}</section>`}
+/* levels in order: done ones ticked, the current one open with its boxes to tick, the rest waiting */
 function lvListHTML(g){const ss=gsteps(g),c=curLv(g);
  return `<section class="gsec"><div class="sh"><h3>المستويات</h3><button type="button" class="btn sm" id="gAddLv">${I.plus}مستوى</button></div>
- ${ss.length?`<ol class="lvls">${ss.map((y,i)=>{const ck=lvCk(y),n=lvTk(y).length;return `<li class="${y.done?'f':y===c?'c':''}"><button type="button" class="lvi" data-lv="${esc(y.id)}"><span class="lvno">${y.done?I.check:`<span class="ltr">${i+1}</span>`}</span><span class="lvt"><b>${esc(y.t)}</b><small>${y.done?(y.at?`خلّصته ${esc(dshort(y.at))}`:'خلّصته'):[y===c?'هلأ':'',ck.length?`<span class="ltr">${ck.filter(z=>z.done).length}/${ck.length}</span> شروط`:'',n?nTasks(n):''].filter(Boolean).join(' · ')}</small></span>${I.chevL}</button></li>`}).join('')}</ol>`:'<p class="mut">لسا ما في مستويات. كل مستوى إله شروط بتخلّصه، ومهام بتتكرر بالبلوكات.</p>'}</section>`}
+ ${ss.length?`<ol class="lvls">${ss.map((y,i)=>{const ck=lvCk(y),n=lvTk(y).length,cur=y===c;
+  return `<li class="${y.done?'f':cur?'c':''}"><span class="lvno">${y.done?I.check:`<span class="ltr">${i+1}</span>`}</span>
+  <button type="button" class="lvi" data-lv="${esc(y.id)}"><span class="lvt"><b>${esc(y.t)}</b><small>${y.done?(y.at?`خلّصته ${esc(dshort(y.at))}`:'خلّصته'):[cur?'هلأ':'',ck.length?`<span class="ltr">${ck.filter(z=>z.done).length}/${ck.length}</span> شروط`:'',n?nTasks(n):''].filter(Boolean).join(' · ')}</small></span>${cur?I.edit:I.chevL}</button>
+  ${cur?`${ck.length?ckHTML(g,y):`<ul class="ckl" data-g="${esc(g.id)}" data-x="${esc(y.id)}"><li><button type="button" class="ckb" data-c="" aria-pressed="false"><i>${I.check}</i><span>خلّصت هالمستوى</span></button></li></ul>`}${pgOf(y).trim()?pgBox(pgOf(y),'s:'+y.id,false,'ملاحظات'):''}`:''}</li>`}).join('')}</ol>`
+  :'<p class="mut">لسا ما في مستويات. كل مستوى إله شروط بتخلّصه، ومهام بتتبدّل معه بالبلوكات.</p>'}</section>`}
 function rGoal(g){
- const t=tk(),cw=wks(t),week=weekDays(cw);
- const p0=need([cw],weekMonths(cw));if(p0)return loadThen(p0,'goals','ما قدرت أحمّل الهدف');
- const p=Math.round(gpct(g)),st=isSteps(g),ss=gsteps(g),x=st?curLv(g):null,recs=goalRecs(g.id);
+ const t=tk(),cw=wks(t),week=weekDays(cw),w0=S.weeks[cw],odM=w0?w0.b.filter(b=>b.od).map(b=>mon(b.od)):[];
+ const p0=need([cw],weekMonths(cw).concat(odM));if(p0)return loadThen(p0,'goals','ما قدرت أحمّل الهدف');
+ const p=Math.round(gpct(g)),st=isSteps(g),ss=gsteps(g),x=st?curLv(g):null,recs=goalRecs(g.id),w=pStats(week).G[g.id];
  $('#main').innerHTML=`<div class="gpage${S.lvup===g.id?' lvup':''}" style="--c:${fcol(g.f)}">
  <div class="ptop"><button type="button" class="btn ghost back" id="gBack">${I.chevR}<span>الأهداف</span></button><span class="sp"></span><button type="button" class="ib" id="gEdit" aria-label="عدّل الهدف">${I.edit}</button></div>
  <div class="gm"><span class="chip sm"><i class="dot"></i>${esc(fname(g.f))}</span>${leftTxt(g)}${g.dl?`<span>لحد ${esc(dshort(g.dl))}</span>`:''}</div>
  <h2 class="gtitle">${esc(g.t)}</h2>${g.why?`<p class="quote">${esc(g.why)}</p>`:''}
  <section class="ghero"><div class="gring${p>=100?' full':''}" style="--p:${p}"><span class="pct ltr">${p}%</span></div><div class="ghx">
-  ${st?(ss.length?`<span class="lvb">${lvTag(g)}</span>${x?`<b>${esc(x.t)}</b>`:`<b class="won">${I.check}وصلت</b>`}${lvBar(g)}`:'<b>ما في مستويات لسا</b><span class="mut">قسّم الهدف لمستويات. كل مستوى إله شروط وبرنامج.</span>')
+  ${st?(ss.length?`<span class="lvb">${lvTag(g)}</span>${x?`<b>${esc(x.t)}</b>`:`<b class="won">${I.check}وصلت</b>`}${lvBar(g)}`:'<b>ما في مستويات لسا</b><span class="mut">قسّم الهدف لمستويات. كل مستوى إله شروط بتخلّصه.</span>')
    :`<span class="lvb">هلأ</span><b><span class="ltr">${fmtN(g.c)}</span> ${esc(g.unit||'')}</b><span class="mut">بلّشت من <span class="ltr">${fmtN(g.a)}</span> · الهدف <span class="ltr">${fmtN(g.b)}</span></span><button type="button" class="btn pri sm" id="gLog">${I.plus}سجّل رقم جديد</button>`}</div></section>
- ${x?curLvHTML(g,x):''}${st?lvListHTML(g):''}
- <section class="gsec"><div class="sh"><h3>البلوكات</h3><button type="button" class="btn sm" id="gAddR">${I.plus}بلوك</button></div><p class="sub">إيمتى بتشتغل على الهدف كل أسبوع. بيطلعوا بالتقويم وبصفحة اليوم.</p>
-  ${recs.length?`<div class="ghabs">${recs.map(r=>gRecRow(r,week,t)).join('')}</div>`:'<p class="mut">لسا ما في بلوكات لهالهدف.</p>'}</section>
+ ${recs.length?sysHTML(g,recs,week,t,w):`<div class="nudge"><div><b>هالهدف بدون سيستم</b><span>الهدف لحاله ما بيتحرك. حطله بلوك أو أكتر كل أسبوع، وبينزلوا بالتقويم وبصفحة اليوم.</span></div><button type="button" class="btn pri" id="gAddR">${I.plus}بلوك</button></div>`}
+ ${st?lvListHTML(g):''}
  <section class="gsec">${msBlock(g)}</section>
  <button type="button" class="btn ghost gprl" id="gProgL">${I.prog}<span>شوف البروجرس تبعه</span></button></div>`;
  $('#gBack').onclick=()=>{S.goal=null;render();window.scrollTo(0,0)};$('#gEdit').onclick=()=>openGoal(g);
  if($('#gLog'))$('#gLog').onclick=()=>openLog(g);if($('#gAddLv'))$('#gAddLv').onclick=()=>openLevel(g,null);
  $$('[data-lv]').forEach(b=>b.onclick=()=>{const y=gsteps(g).find(z=>z.id===b.dataset.lv);if(y)openLevel(g,y)});
  $('#gAddR').onclick=()=>openItem({g:g.id,f:g.f,rep:true});
- $$('[data-rec]').forEach(b=>b.onclick=()=>{const r=findRec(b.dataset.rec);if(r)openItem({rec:r})});
+ $$('[data-rec]').forEach(b=>{if(b.tagName==='BUTTON')b.onclick=()=>{const r=findRec(b.dataset.rec);if(r)openItem({rec:r})}});
+ /* a task typed under a block goes into the current level, for that block; the field keeps the focus for the next one */
+ $$('.tkadd').forEach(fm=>fm.onsubmit=e=>{e.preventDefault();const v=$('input',fm).value.trim().slice(0,140),y=curLv(g);if(!v||!y)return;
+  y.tk=lvTk(y).concat({id:uid(),t:v,b:fm.dataset.rec});saveCore();render();const again=$(`.tkadd[data-rec="${CSS.escape(fm.dataset.rec)}"] input`);if(again)again.focus({preventScroll:true})});
+ $$('[data-tkx]').forEach(b=>b.onclick=()=>{const y=curLv(g);if(!y)return;const undo=snap();y.tk=lvTk(y).filter(k=>k.id!==b.dataset.tkx);saveCore();render();toast('انشالت المهمة',undo)});
  $('#gProgL').onclick=()=>{S.pfocus=g.id;goTab('prog')};
  bindCk($('#main'));bindMs(g)}
 /* ---------- sub-goals: numbers a goal also tracks (waist, body fat, a 100 m time), each with a start and a target ---------- */
@@ -1162,34 +1557,66 @@ function bindReorder(list,scroller){
 function bindNight(sh,f){const h=$('#ovH',sh);if(!h||!f.s||!f.e)return;
  const up=()=>{const a=f.s.value,b=f.e.value,on=!!(a&&b&&tm(b)<tm(a));h.hidden=!on;if(on)h.textContent=b==='00:00'?'بيخلص نص الليل':`بيخلص تاني يوم الساعة ${b}`};
  f.s.addEventListener('input',up);f.e.addEventListener('input',up);f.s.addEventListener('change',up);f.e.addEventListener('change',up);up()}
-const K_HINT={steps:'قسّم الهدف لمستويات. كل مستوى إله شروط بتخلّصه، ولما تخلّصهم بتطلع للي بعده. البرنامج تبع كل مستوى بتكتبه من صفحة الهدف.',num:'لإشي بينعدّ: وزن، كتب، سور، مقابلات.'};
+/* ---------- a goal's form. A new goal is made in two steps in one sheet: the goal, then its system (the weekly blocks that move it),
+   so it lands on the calendar the moment it is saved. Editing a goal is the first step alone; its system is edited on its page. ---------- */
 function openGoal(g,pre={}){const isNew=!g;g=g||{t:'',f:pre.f||'',kind:'steps',steps:[],dl:'',why:''};const k0=isSteps(g)?'steps':'num';
- const sh=sheet(`<h2 id="sheetT">${isNew?'هدف جديد':'تعديل الهدف'}</h2><form id="gf" novalidate>
- <label class="fld"><span>الهدف</span><input class="in" name="t" maxlength="90" autocomplete="off" value="${esc(g.t)}"></label>
+ const now=new Date(),yEnd=now.getMonth()>=10?now.getFullYear()+1:now.getFullYear();
+ const bcard=()=>`<div class="bcard"><div class="addrow"><input class="in bn" maxlength="80" autocomplete="off" placeholder="مثلاً: نادي، درس، قراءة" aria-label="اسم البلوك"><button type="button" class="ib" data-rm aria-label="شيل البلوك">${I.x}</button></div>
+  ${dayGrid([])}<label class="sw"><input type="checkbox" class="btm" checked><span>بوقت محدد</span></label>
+  <div class="row2 bt"><label class="fld"><span>من</span><input class="in ltr bs" type="time" step="900"></label><label class="fld"><span>لحد</span><input class="in ltr be" type="time" step="900"></label></div></div>`;
+ const sh=sheet(`<h2 id="sheetT">${isNew?'هدف جديد':'تعديل الهدف'}</h2>
+ ${isNew?'<ol class="wz" id="wz"><li><b>1</b>الهدف</li><li><b>2</b>السيستم</li></ol>':''}
+ <form id="gf" novalidate><div id="wz1">
+ <label class="fld"><span>شو الهدف؟</span><input class="in" name="t" maxlength="90" autocomplete="off" value="${esc(g.t)}"></label>
  <div class="fld"><span class="fl">الجبهة</span>${frontPicker(g.f)}</div>
- <div class="fld"><span class="fl">كيف بتقيس تقدّمك؟</span><div class="seg two" role="group" aria-label="كيف بتقيس تقدّمك"><button type="button" data-k="steps">بمستويات</button><button type="button" data-k="num">برقم</button></div><p class="hint" id="kHint"></p></div>
- <div id="kSteps"><div id="stepList">${gsteps(g).map(stepRow).join('')}</div><button type="button" class="btn" id="addStep">${I.plus}مستوى</button></div>
+ <div class="fld"><span class="fl">كيف بتقيس تقدّمك؟</span><div class="kinds" role="group" aria-label="كيف بتقيس تقدّمك"><button type="button" data-k="steps"><b>بمستويات</b><small>مراحل بتطلعها وحدة ورا التانية</small></button><button type="button" data-k="num"><b>برقم</b><small>وزن، كتب، سور، مقابلات</small></button></div></div>
+ <div id="kSteps"><p class="hint sm">اكتب المستويات بالترتيب. شروط كل مستوى ومهامه بتزيدها بعدين من صفحة الهدف.</p><div id="stepList">${gsteps(g).map(stepRow).join('')}</div><button type="button" class="btn sm" id="addStep">${I.plus}مستوى</button></div>
  <div id="kNum"><div class="row2"><label class="fld"><span>بلّشت من</span><input class="in ltr" name="a" inputmode="decimal" value="${esc(raw(g.a))}" placeholder="مثلاً 100"></label><label class="fld"><span>بدي أوصل لـ</span><input class="in ltr" name="b" inputmode="decimal" value="${esc(raw(g.b))}" placeholder="مثلاً 80"></label></div>
   <div class="row2"><label class="fld"><span>الوحدة</span><input class="in" name="u" maxlength="20" value="${esc(g.unit||'')}" placeholder="كغ، كتب…"></label>${isNew?'':`<label class="fld"><span>هلأ وين</span><input class="in ltr" name="c" inputmode="decimal" value="${esc(raw(g.c))}"></label>`}</div></div>
- <label class="fld"><span>لحد إيمتى؟ (إذا بدك)</span><input class="in" type="date" name="dl" value="${esc(g.dl||'')}"></label>
- <label class="fld"><span>ليش؟ (إذا بدك)</span><textarea class="in" name="w" maxlength="400">${esc(g.why||'')}</textarea></label>
- <p class="err" role="alert"></p><div class="acts">${isNew?'':`<button type="button" class="btn danger" id="delG">${I.trash}امحي</button>`}<span class="sp"></span><button type="button" class="btn" data-close>إلغاء</button><button class="btn pri">حفظ</button></div></form>`,isNew);
- const f=$('#gf',sh),fp=bindFP(sh),list=$('#stepList',sh);let k=k0;bindReorder(list,sh);
+ <div class="fld"><span class="fl">لحد إيمتى؟ (إذا بدك)</span><input class="in" type="date" name="dl" aria-label="لحد إيمتى" value="${esc(g.dl||'')}"><div class="durs" id="dlQ" style="margin-top:8px"><button type="button" data-dl="90">3 شهور</button><button type="button" data-dl="180">6 شهور</button><button type="button" data-dl="365">سنة</button><button type="button" data-dl="eoy">آخر <span class="ltr">${yEnd}</span></button></div></div>
+ <label class="fld"><span>ليش؟ (إذا بدك)</span><textarea class="in" name="w" maxlength="400">${esc(g.why||'')}</textarea></label></div>
+ ${isNew?`<div id="wz2" hidden><p class="hint" id="wzH"></p><div id="wzB"></div><button type="button" class="btn" id="wzAdd" style="margin-top:10px">${I.plus}بلوك</button>
+  <p class="hint sm" style="margin-top:12px">بتقدر تخلّيها فاضية وتزيد البلوكات بعدين من صفحة الهدف.</p></div>`:''}
+ <p class="err" role="alert"></p><div class="acts">${isNew?'<button type="button" class="btn" id="wzBack" hidden>رجوع</button>':`<button type="button" class="btn danger" id="delG">${I.trash}امحي</button>`}<span class="sp"></span><button type="button" class="btn" data-close>إلغاء</button><button class="btn pri" id="gSave">حفظ</button></div></form>`,isNew);
+ const f=$('#gf',sh),fp=bindFP(sh),list=$('#stepList',sh);let k=k0,step=1;bindReorder(list,sh);
  const addRow=focus=>{list.insertAdjacentHTML('beforeend',stepRow({}));if(focus)list.lastElementChild.querySelector('input').focus()};
- const setK=v=>{k=v;$$('.seg.two button',sh).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===v)));$('#kSteps',sh).hidden=v!=='steps';$('#kNum',sh).hidden=v!=='num';$('#kHint',sh).textContent=K_HINT[v];if(v==='steps'&&!list.children.length)addRow(false)};
- $('.seg.two',sh).onclick=e=>{const b=e.target.closest('[data-k]');if(b)setK(b.dataset.k)};
+ const setK=v=>{k=v;$$('.kinds button',sh).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===v)));$('#kSteps',sh).hidden=v!=='steps';$('#kNum',sh).hidden=v!=='num';if(v==='steps'&&!list.children.length)addRow(false)};
+ $('.kinds',sh).onclick=e=>{const b=e.target.closest('[data-k]');if(b)setK(b.dataset.k)};
  $('#addStep',sh).onclick=()=>addRow(true);
  list.onclick=e=>{const b=e.target.closest('[data-rm]');if(b)b.closest('.srow').remove()};
  list.onkeydown=e=>{if(e.key!=='Enter'||!e.target.matches('input'))return;e.preventDefault();const r=e.target.closest('.srow');if(r===list.lastElementChild)addRow(true);else r.nextElementSibling.querySelector('input').focus()};
  setK(k0);
+ $('#dlQ',sh).onclick=e=>{const b=e.target.closest('[data-dl]');if(b)f.dl.value=b.dataset.dl==='eoy'?`${yEnd}-12-31`:add(tk(),+b.dataset.dl)};
  if(!isNew)$('#delG',sh).onclick=()=>{const undo=snap();for(const h of S.core.habits)if(hasG(h,g.id)){h.gs=hgs(h).filter(x=>x!==g.id);h.g=h.gs[0]||'';if(!h.gs.length)h.f=g.f||''}S.core.goals=S.core.goals.filter(x=>x.id!==g.id);if(S.goal===g.id)S.goal=null;saveCore();closeSheet();render();toast('انمحى الهدف. بلوكاته ضلّت بدون هدف',undo)};
- f.onsubmit=e=>{e.preventDefault();const t=f.t.value.trim();if(!t)return formErr(f,'اكتب الهدف');
+ /* step one's fields, checked */
+ const read=()=>{const t=f.t.value.trim();if(!t){formErr(f,'اكتب الهدف');return null}
   const v={t,f:fp.get(),kind:k,dl:f.dl.value||'',why:f.w.value.trim()};
-  if(k==='num'){const a=num(f.a.value),b=num(f.b.value);if(!Number.isFinite(a)||!Number.isFinite(b))return formErr(f,'اكتب رقم البداية ورقم الهدف');if(a===b)return formErr(f,'رقم البداية لازم يختلف عن رقم الهدف');Object.assign(v,{a,b,unit:f.u.value.trim()})}
+  if(k==='num'){const a=num(f.a.value),b=num(f.b.value);if(!Number.isFinite(a)||!Number.isFinite(b)){formErr(f,'اكتب رقم البداية ورقم الهدف');return null}if(a===b){formErr(f,'رقم البداية لازم يختلف عن رقم الهدف');return null}Object.assign(v,{a,b,unit:f.u.value.trim()})}
   else{const old=new Map(gsteps(g).map(x=>[x.id,x]));v.steps=$$('.srow',list).map(r=>{const tx=$('input',r).value.trim().slice(0,120);if(!tx)return null;const o=old.get(r.dataset.sid);return o?{...o,t:tx}:{id:uid(),t:tx,done:0}}).filter(Boolean)}
-  if(isNew){const id=uid();S.core.goals.push({id,...v,...(k==='num'?{c:v.a,log:[[tk(),v.a]]}:{})});S.goal=id;S.tab='goals'}
-  else{Object.assign(g,v);if(k==='num'){const c=f.c?num(f.c.value):NaN;if(Number.isFinite(c)&&c!==Number(g.c)){g.c=c;logVal(g,tk(),c)}else if(g.c===''||g.c==null||!Number.isFinite(Number(g.c))){g.c=g.a;g.log=[[tk(),g.a]]}}}
-  saveCore();closeSheet();render();if(isNew)window.scrollTo(0,0)}}
+  return v};
+ /* step two: each card is one weekly block. A card left empty is skipped; a card with a name needs its days, and its times when it has a set time */
+ const wzB=$('#wzB',sh),addB=focus=>{wzB.insertAdjacentHTML('beforeend',bcard());if(focus){const c=wzB.lastElementChild;c.scrollIntoView({block:'center'});$('.bn',c).focus()}};
+ const blocks=()=>{const out=[];for(const c of $$('.bcard',wzB)){const t=$('.bn',c).value.trim().slice(0,80),days=$$('[data-w][aria-pressed=true]',c).map(b=>+b.dataset.w),tmo=$('.btm',c).checked,a=$('.bs',c).value,b=$('.be',c).value;
+   if(!t){if(!days.length&&!a&&!b)continue;formErr(f,'في بلوك بدون اسم. اكتب اسمه أو شيله');$('.bn',c).focus();return null}
+   if(!days.length){formErr(f,`اختار أيام «${t}»`);return null}
+   let s=null,en=null;if(tmo){if(!a||!b){formErr(f,`اختار وقت «${t}»، أو شيل «بوقت محدد»`);return null}s=tm(a);en=tm(b);if(en===s){formErr(f,`«${t}»: البداية والنهاية نفس الوقت`);return null}if(en<s)en+=1440}
+   out.push({t,days:days.sort(),s,e:en})}return out};
+ const paint=()=>{if(!isNew)return;$('#wz1',sh).hidden=step!==1;$('#wz2',sh).hidden=step!==2;$('#wzBack',sh).hidden=step!==2;$('#gSave',sh).textContent=step===1?'التالي':'حفظ الهدف';
+  $$('#wz li',sh).forEach((li,i)=>{li.className=i+1===step?'on':i+1<step?'dn':''});
+  if(step===2){$('#wzH',sh).textContent=`شو رح تعمل كل أسبوع عشان «${f.t.value.trim()}»؟ كل بلوك بينزل بالتقويم وبصفحة اليوم.`;if(!wzB.children.length)addB(true);sh.scrollTop=0}};
+ if(isNew){$('#wzAdd',sh).onclick=()=>addB(true);$('#wzBack',sh).onclick=()=>{step=1;formErr(f,'');paint()};
+  wzB.addEventListener('click',e=>{if(dayTap(e))return;const b=e.target.closest('[data-rm]');if(b)b.closest('.bcard').remove()});
+  wzB.addEventListener('change',e=>{const c=e.target.closest('.bcard');if(!c)return;if(e.target.classList.contains('btm'))$('.bt',c).hidden=!e.target.checked;
+   /* a start with no end yet gets an hour */
+   if(e.target.classList.contains('bs')&&e.target.value&&!$('.be',c).value)$('.be',c).value=hm((tm(e.target.value)+60)%1440)})}
+ paint();
+ f.onsubmit=e=>{e.preventDefault();formErr(f,'');const v=read();if(!v)return;
+  if(isNew&&step===1){step=2;paint();return}
+  if(isNew){const bl=blocks();if(!bl)return;const id=uid();S.core.goals.push({id,...v,...(k==='num'?{c:v.a,log:[[tk(),v.a]]}:{})});
+   for(const b of bl)S.core.habits.push({id:uid(),t:b.t,gs:[id],g:id,f:v.f,days:b.days,s:b.s,e:b.e,from:tk()});
+   S.goal=id;S.tab='goals';saveCore();closeSheet();render();window.scrollTo(0,0);if(bl.length)toast(`انحفظ الهدف، و${nBlocks(bl.length)} بالتقويم`);return}
+  Object.assign(g,v);if(k==='num'){const c=f.c?num(f.c.value):NaN;if(Number.isFinite(c)&&c!==Number(g.c)){g.c=c;logVal(g,tk(),c)}else if(g.c===''||g.c==null||!Number.isFinite(Number(g.c))){g.c=g.a;g.log=[[tk(),g.a]]}}
+  saveCore();closeSheet();render()}}
 function logVal(g,d,v){g.log=Array.isArray(g.log)?g.log.filter(x=>x[0]!==d):[];g.log.push([d,v]);g.log.sort((x,y)=>x[0]<y[0]?-1:1);g.c=g.log[g.log.length-1][1]}
 function openLog(g){const ints=[g.a,g.b,g.c].every(x=>Number.isInteger(Number(x))),st=ints?1:.1;
  const sh=sheet(`<h2 id="sheetT">${esc(g.t)}</h2><form id="lf" novalidate><label class="fld"><span>الرقم الجديد${g.unit?` (${esc(g.unit)})`:''}</span>
@@ -1212,8 +1639,9 @@ const daysIn=(a,b)=>{const o=[];for(let d=a;d<=b;d=add(d,1))o.push(d);return o};
 const perW=()=>S.pv==='day'?'بهاليوم':S.pv==='week'?'بهالأسبوع':'بهالشهر';
 /* what counts so far: days gone by in full; today what's done or part done, and what's time has passed; days to come not yet */
 const isDue=(it,t,nm)=>it.d<t||(it.d===t&&(it.fr>0||(it.s!=null&&it.e<=nm)));
-function pStats(days){const t=tk(),nm=nowM(),G={},all={n:0,f:0,full:0,plan:0};const gx=id=>G[id]||(G[id]={n:0,f:0,full:0,plan:0,mins:0,dm:0,by:{}});
- for(const d of days)for(const it of dayAll(d)||[]){const due=isDue(it,t,nm),m=it.s!=null?it.e-it.s:0;all.plan++;if(due){all.n++;all.f+=it.fr;if(it.fr>=1)all.full++}
+function pStats(days){const t=tk(),nm=nowM(),G={},all={n:0,f:0,full:0,plan:0,by:{}};const gx=id=>G[id]||(G[id]={n:0,f:0,full:0,plan:0,mins:0,dm:0,by:{}});
+ for(const d of days)for(const it of dayAll(d)||[]){const due=isDue(it,t,nm),m=it.s!=null?it.e-it.s:0,ab=all.by[d]||(all.by[d]={n:0,due:0,f:0,full:0});all.plan++;ab.n++;
+  if(due){all.n++;all.f+=it.fr;ab.due++;ab.f+=it.fr;if(it.fr>=1){all.full++;ab.full++}}
   for(const id of it.gs&&it.gs.length?it.gs:['']){const x=gx(id),b=x.by[d]||(x.by[d]={n:0,due:0,f:0,full:0,items:[]});x.plan++;b.n++;b.items.push(it);
    if(due){x.n++;x.f+=it.fr;b.due++;b.f+=it.fr;if(it.fr>=1){x.full++;b.full++}if(m){x.mins+=m;x.dm+=m*it.fr}}}}
  return{G,all}}
@@ -1230,18 +1658,20 @@ function cellsHTML(x,a,b,t){const days=daysIn(a,b),cell=(d,num)=>{const[c,tx]=ce
  if(S.pv==='week')return `<div class="hm wk">${days.map(d=>`<div class="hd">${cell(d,false)}<small>${DSH[dow(d)]}</small></div>`).join('')}</div>`;
  const lead=dow(a);return `<div class="hm mo"><div class="hh">${HD.map((h,i)=>`<small title="${DAYS[i]}">${h}</small>`).join('')}</div><div class="hg">${'<i class="hc x"></i>'.repeat(lead)}${days.map(d=>cell(d,true)).join('')}</div></div>`}
 function dayList(x,d){const b=x&&x.by[d];if(!b)return'';return `<ul class="bday">${b.items.map(it=>`<li class="${it.fr>=1?'on':''}"><span class="when ltr">${it.s==null?'—':hm(it.s)}</span><span class="what">${esc(it.t)}</span><span class="v">${it.fr>=1?I.check:`<span class="ltr">${Math.round(it.fr*100)}%</span>`}</span></li>`).join('')}</ul>`}
+/* one goal for the period, as two measures that are each named: how much of its system got done (its blocks), and how far the goal itself has come */
 function briefCard(g,x,a,b,t){const st=g&&isSteps(g),p=g?Math.round(gpct(g)):0,cur=st?curLv(g):null,pc=x&&x.n?Math.round(x.f/x.n*100):null;
  const ups=st?gsteps(g).filter(y=>y.done&&y.at&&y.at>=a&&y.at<=b):[],cks=st?gsteps(g).flatMap(y=>lvCk(y)).filter(c=>c.done&&c.at&&c.at>=a&&c.at<=b).length:0;
  const nm=g&&!st?logMove(g.log,a,b):null,ms=g?gms(g).map(m=>({m,v:logMove(m.log,a,b)})).filter(o=>o.v):[];
  const notes=[...ups.map(y=>`<li class="up">${I.prog}<span>طلعت من «${esc(y.t)}» · ${esc(dshort(y.at))}</span></li>`),cks?`<li>${I.check}<span>علّمت على ${nConds(cks)} من شروط المستوى</span></li>`:'',
   ...ms.map(o=>`<li>${I.goal}<span>${esc(o.m.n)}: <b class="ltr">${fmtN(o.v.v)}</b> ${esc(o.m.u||'')}${o.v.dv?` (${sgn(o.v.dv)} ${perW()})`:''}</span></li>`)].filter(Boolean);
+ const where=g?(st?(gsteps(g).length?`${lvTag(g)}${cur?` · ${esc(cur.t)}`:''}`:'ما في مستويات لسا'):`هلأ <span class="ltr">${fmtN(g.c)}</span> ${esc(g.unit||'')}${nm&&nm.dv?` · ${sgn(nm.dv)} ${perW()}`:''} · الهدف <span class="ltr">${fmtN(g.b)}</span>`):'';
  return `<article class="brief" data-bg="${esc(g?g.id:'')}" style="--c:${g?fcol(g.f):'var(--f0)'}">
- ${g?`<button type="button" class="bhead" data-og="${esc(g.id)}">`:'<div class="bhead">'}<span class="bt"><b>${g?esc(g.t):'بدون هدف'}</b>
-  <small>${g?(st?(gsteps(g).length?`${lvTag(g)}${cur?` · ${esc(cur.t)}`:''}`:'ما في مستويات لسا'):`هلأ <span class="ltr">${fmtN(g.c)}</span> ${esc(g.unit||'')}${nm&&nm.dv?` · ${sgn(nm.dv)} ${perW()}`:''} · الهدف <span class="ltr">${fmtN(g.b)}</span>`):'بلوكات مش تبع أي هدف'}</small></span>
-  ${g?`<span class="gring sm${p>=100?' full':''}" style="--p:${p}"><span class="pct ltr">${p}%</span></span>`:''}${g?'</button>':'</div>'}
- ${x&&x.plan?`<div class="bnum">${x.n?`<b class="ltr">${pctTxt(pc)}</b>`:''}<span>${x.n?doneOf(x.full,x.n):`لسا ما إجا وقت ولا بلوك ${perW()}`}${x.mins?`<br><span class="ltr">${hrs(x.dm)}</span> من <span class="ltr">${hrs(x.mins)}</span> س بالتقويم`:''}</span></div>
-  ${S.pv==='day'?dayList(x,a):cellsHTML(x,a,b,t)}`:`<p class="mut bnone">ما في بلوكات لهالهدف ${perW()}.</p>`}
+ ${g?`<button type="button" class="bhead" data-og="${esc(g.id)}"><b>${esc(g.t)}</b>${I.chevL}</button>`:'<div class="bhead"><b>بدون هدف</b></div>'}
+ ${x&&x.plan?`<div class="pm"><span class="pv ltr">${x.n?pctTxt(pc):'—'}</span><span class="pl">${g?'الالتزام بالسيستم':'بلوكات مش تبع أي هدف'}</span><span class="pt">${x.n?doneOf(x.full,x.n):`لسا ما إجا وقت ولا بلوك ${perW()}`}${x.mins?` · <span class="ltr">${hrs(x.dm)}</span> من <span class="ltr">${hrs(x.mins)}</span> س`:''}</span></div>
+  ${S.pv==='day'?dayList(x,a):cellsHTML(x,a,b,t)}`:`<p class="mut bnone">${!g?'':recsOf(g)?`ما في بلوكات لهالهدف ${perW()}.`:'هالهدف بدون سيستم. زيدله بلوك من صفحته.'}</p>`}
+ ${g?`<div class="pm g2"><span class="pv ltr">${p}%</span><span class="pl">التقدّم للهدف</span><span class="pt">${where}</span><div class="meter"><i style="width:${p}%"></i></div></div>`:''}
  ${notes.length?`<ul class="bnotes">${notes.join('')}</ul>`:''}</article>`}
+const recsOf=g=>!!g&&goalRecs(g.id).length>0;
 let pGen=0;
 async function rProg(){const gen=++pGen,[a,b]=pRange(),t=tk(),days=daysIn(a,b);
  const p0=need(days.map(wks),days.map(mon));
@@ -1253,16 +1683,17 @@ async function rProg(){const gen=++pGen,[a,b]=pRange(),t=tk(),days=daysIn(a,b);
  const ups=gs.flatMap(g=>gsteps(g).filter(y=>y.done&&y.at&&y.at>=a&&y.at<=b)).length,nx=b<t;
  $('#main').innerHTML=`<div class="sec"><h2>البروجرس</h2><div class="seg" role="group" aria-label="شو بدك تشوف">${PV.map(([v,l])=>`<button type="button" data-pv="${v}" aria-pressed="${S.pv===v}">${l}</button>`).join('')}</div></div>
  <div class="pnav"><button type="button" class="ib bd" id="pPrev" aria-label="اللي قبل">${I.chevR}</button><h3>${esc(pLabel(a,b))}</h3><button type="button" class="ib bd" id="pNext" aria-label="اللي بعد"${nx?'':' disabled'}>${I.chevL}</button></div>
- <div class="psum"><div class="ring sm${pc>=100?' full':''}" style="--p:${pc||0}" role="img" aria-label="خلّصت ${pctTxt(pc)} من بلوكاتك"><div><b class="ltr">${pctTxt(pc)}</b></div></div>
+ <div class="psum"><div class="ph"><div class="gring${pc>=100?' full':''}" style="--p:${pc||0}" role="img" aria-label="خلّصت ${pctTxt(pc)} من بلوكاتك"><span class="pct ltr">${pctTxt(pc)}</span></div>
   <div class="psx"><b>${all.n?doneOf(all.full,all.n):all.plan?'لسا ما إجا وقت ولا بلوك':`ما في بلوكات ${perW()}`}</b>${all.n?`<span>من كل بلوكاتك ${perW()} لحد هلأ</span>`:''}${ups?`<span class="up">${I.prog}طلعت ${ups===1?'مستوى':ups===2?'مستويين':ups+' مستويات'} ${perW()}</span>`:''}</div></div>
+  ${S.pv==='day'||!all.plan?'':cellsHTML(all,a,b,t)}</div>
  ${gs.length?`<div class="briefs">${list.map(g=>briefCard(g,G[g.id],a,b,t)).join('')}${G['']&&G[''].plan?briefCard(null,G[''],a,b,t):''}</div>
  ${S.pv==='day'?'':`<div class="key"><span><i class="hc f"></i>خلّصته</span><span><i class="hc h"></i>جزء منه</span><span><i class="hc z"></i>ما انعمل</span><span><i class="hc u"></i>لسا</span><span><i class="hc n"></i>ما في إشي</span></div>`}`
-  :`<div class="empty"><b>لسا ما في أهداف</b>لكل هدف رح يطلع هون ملخّص: قديش خلّصت من بلوكاته، والمستويات اللي طلعتها، وأرقامه.<div class="acts c"><button type="button" class="btn pri" id="pG">${I.plus}<span>زيد هدف</span></button></div></div>`}`;
+  :`<div class="empty"><b>لسا ما في أهداف</b>لكل هدف رح يطلع هون ملخّص: قديش التزمت بالسيستم تبعه، وقديش تقدّم الهدف نفسه.<div class="acts c"><button type="button" class="btn pri" id="pG">${I.plus}<span>زيد هدف</span></button></div></div>`}`;
  $$('[data-pv]').forEach(x=>x.onclick=()=>{if(S.pv===x.dataset.pv)return;S.pv=x.dataset.pv;LS.set('bm:pv',S.pv);if(pRange()[0]>t)S.pa=t;render()});
  $('#pPrev').onclick=()=>{pShift(-1);render()};$('#pNext').onclick=()=>{if(!nx)return;pShift(1);if(pRange()[0]>t)S.pa=t;render()};
  $$('[data-og]').forEach(x=>x.onclick=()=>openGoalPage(x.dataset.og));if($('#pG'))$('#pG').onclick=()=>{goTab('goals');openGoal(null)};
  /* a tap on a day square says what it holds (a mouse gets the same on hover) */
- $$('.brief').forEach(card=>card.addEventListener('click',e=>{const c=e.target.closest('.hc[data-tip]');let tip=$('.tip',card);if(!c){if(tip)tip.hidden=true;return}
+ $$('.brief,.psum').forEach(card=>card.addEventListener('click',e=>{const c=e.target.closest('.hc[data-tip]');let tip=$('.tip',card);if(!c){if(tip)tip.hidden=true;return}
   if(!tip){card.insertAdjacentHTML('beforeend','<div class="tip" hidden></div>');tip=$('.tip',card)}tip.textContent=c.dataset.tip;tip.hidden=false;
   const r=card.getBoundingClientRect(),q=c.getBoundingClientRect();tip.style.top=(q.top-r.top-tip.offsetHeight-6)+'px';tip.style.left=clamp(q.left-r.left+q.width/2-tip.offsetWidth/2,4,r.width-tip.offsetWidth-4)+'px'}));
  if(S.pfocus){const el=$(`.brief[data-bg="${CSS.escape(S.pfocus)}"]`);S.pfocus=null;if(el){el.scrollIntoView({block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}}}
@@ -1273,7 +1704,7 @@ function openSettings(){if(!S.ready)return;const sh=sheet(`<h2 id="sheetT">ال�
  <h3 class="fl" style="margin-top:20px">ساعات التقويم</h3><div class="row2"><label class="fld"><span>من الساعة</span><select class="in ltr" id="h0">${Array.from({length:13},(_,i)=>`<option value="${i}"${i===S.core.set.h0?' selected':''}>${pad(i)}:00</option>`).join('')}</select></label>
  <label class="fld"><span>لحد الساعة</span><select class="in ltr" id="h1">${Array.from({length:12},(_,i)=>i+13).map(i=>`<option value="${i}"${i===S.core.set.h1?' selected':''}>${pad(i)}:00</option>`).join('')}</select></label></div>
  ${window.BM_WEB?`<h3 class="fl" style="margin-top:20px">بياناتك</h3>${Store.mode==='fb'&&FB.user?`<p class="mut" style="margin:0">داخل بـ <span class="ltr">${esc(FB.user.email||'')}</span></p>`:Store.mode==='local'?'<p class="mut" style="margin:0">محفوظة على هالجهاز بس.</p>':''}
- <div class="bk"><button type="button" class="btn" id="bkOut">نزّل نسخة احتياطية</button><button type="button" class="btn" id="bkIn">رجّع من نسخة</button>${Store.mode==='fb'?'<button type="button" class="btn ghost" id="lgOut">اطلع من الحساب</button>':''}</div><input type="file" id="bkFile" accept="application/json,.json" hidden><p class="mut ltr" style="margin:10px 0 0;font-size:12px">v ${esc(String(window.BM_VER||''))}</p>`:''}
+ <div class="bk"><button type="button" class="btn" id="bkOut">نزّل نسخة احتياطية</button><button type="button" class="btn" id="bkIn">رجّع من نسخة</button>${Store.mode==='fb'?'<button type="button" class="btn ghost" id="lgOut">اطلع من الحساب</button>':''}</div><input type="file" id="bkFile" accept="application/json,.json" hidden><p class="mut ltr" style="margin:10px 0 0;font-size:12px">${esc(String(window.BM_VER||''))}</p>`:''}
  <div class="acts"><span class="sp"></span><button type="button" class="btn pri" data-close>خلص</button></div>`);
  if(window.BM_WEB){$('#bkOut',sh).onclick=exportBackup;$('#bkIn',sh).onclick=()=>$('#bkFile',sh).click();$('#bkFile',sh).onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(f)importBackup(f)};if($('#lgOut',sh))$('#lgOut',sh).onclick=()=>FB.au.signOut(FB.auth).then(()=>location.reload())}
  const list=open=>{$('#frs',sh).innerHTML=S.core.fronts.length?S.core.fronts.map(f=>`<div class="frow" data-id="${esc(f.id)}"><div class="addrow"><button type="button" class="swc" style="--c:var(--f${fc(f)})" aria-expanded="${f.id===open}" aria-label="لون ${esc(f.n)}"></button><input class="in" value="${esc(f.n)}" maxlength="30" aria-label="اسم الجبهة"><button type="button" class="ib" data-del aria-label="امحي ${esc(f.n)}">${I.trash}</button></div>
@@ -1299,12 +1730,28 @@ async function importBackup(file){let j=null;try{j=JSON.parse(await file.text())
 
 /* ---------- shell ---------- */
 const TABS=[['today','اليوم',I.today],['goals','الأهداف',I.goal],['cal','التقويم',I.cal],['prog','البروجرس',I.prog]];
-const tabsHTML=TABS.map(([t,l,i])=>`<button type="button" data-t="${t}">${i}<span>${l}</span></button>`).join('');
-$('#tabsTop').innerHTML=tabsHTML;$('#tabsBot').innerHTML=tabsHTML;
-$$('.tabs button').forEach(b=>b.onclick=()=>{const t=b.dataset.t;if(t==='goals'&&S.goal){S.goal=null;goTab(t);return}if(S.tab===t&&t!=='cal')return;goTab(t)});
-function render(){document.body.classList.toggle('calmode',S.tab==='cal');syncSoon();$$('.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.t===S.tab?'page':'false'));
+const tabBtn=([t,l,i])=>`<button type="button" data-t="${t}">${i}<span>${l}</span></button>`;
+$('#tabsTop').innerHTML=TABS.map(tabBtn).join('');
+$('#tabsBot').innerHTML=TABS.slice(0,2).map(tabBtn).join('')+`<button type="button" class="fab" id="newBot" aria-label="جديد">${I.plus}</button>`+TABS.slice(2).map(tabBtn).join('');
+$$('.tabs [data-t]').forEach(b=>b.onclick=()=>{const t=b.dataset.t;if(t==='goals'&&S.goal){S.goal=null;goTab(t);return}
+ if(S.tab===t&&t!=='cal'){if(t==='today'&&S.ready&&S.tday!==tk()){S.tday=tk();render()}return}goTab(t)});
+/* the one + : a block for where you are (the day on screen, the goal on screen), a goal with its system, or a number to log */
+function newBlock(){const t=tk(),{h0,h1}=S.core.set,g=S.tab==='goals'?gl(S.goal):null;if(g)return openItem({g:g.id,f:g.f,rep:true});
+ const cd=S.tab==='cal'?calDays():null,d=cd?(cd.includes(t)?t:cd[0]):S.tab==='today'?S.tday:t;
+ let s=Math.ceil(nowM()/15)*15;if(d!==t||s<h0*60||s>h1*60-60)s=Math.max(h0*60,9*60);openItem({d,s,e:Math.min(s+60,h1*60)})}
+function openNew(){if(!S.ready)return;const nums=[];for(const g of S.core.goals){if(!isSteps(g))nums.push({g});for(const m of gms(g))nums.push({g,m})}
+ const sh=sheet(`<h2 id="sheetT">جديد</h2><div class="newg">
+ <button type="button" class="newc" id="nwB">${I.cal}<b>بلوك</b><small>إشي بتعمله، مرة أو كل أسبوع</small></button>
+ <button type="button" class="newc" id="nwG">${I.goal}<b>هدف</b><small>هدف جديد مع السيستم تبعه</small></button></div>
+ ${nums.length?`<h3 class="sech">سجّل رقم</h3><div class="numl">${nums.map((o,i)=>{const v=o.m?msCur(o.m):Number(o.g.c),u=o.m?o.m.u:o.g.unit;
+  return `<button type="button" class="numr" data-n="${i}" style="--c:${fcol(o.g.f)}"><i class="dot"></i><span class="nm"><b>${esc(o.m?o.m.n:o.g.t)}</b>${o.m?`<small>${esc(o.g.t)}</small>`:''}</span><span class="v"><span class="ltr">${Number.isFinite(v)?esc(fmtN(v)):'—'}</span>${u?` <small>${esc(u)}</small>`:''}</span>${I.plus}</button>`}).join('')}</div>`:''}
+ <div class="acts"><span class="sp"></span><button type="button" class="btn" data-close>سكّر</button></div>`,false);
+ $('#nwB',sh).onclick=newBlock;$('#nwG',sh).onclick=()=>openGoal(null);
+ $$('[data-n]',sh).forEach(b=>b.onclick=()=>{const o=nums[+b.dataset.n];if(o.m)openMsLog(o.g,o.m);else openLog(o.g)})}
+$('#newBot').onclick=openNew;$('#newTop').onclick=openNew;
+function render(){document.body.classList.toggle('calmode',S.tab==='cal');syncSoon();$$('.tabs [data-t]').forEach(b=>b.setAttribute('aria-current',b.dataset.t===S.tab?'page':'false'));
  if(!S.ready)return;({today:rToday,goals:rGoals,cal:rCal,prog:rProg})[S.tab]()}
-$('#todayLbl').textContent=dlong(tk());render();
+render();
 let booting=false;
 async function load(){if(booting)return;booting=true;status('loading');$('#main').innerHTML='<div class="empty"><b>عم بحمّل…</b></div>';
  try{const core=await Store.get('bm/core');S.core=fixCore(core);const cw=wks(tk());await Promise.all([ensureWeek(cw),...weekMonths(cw).map(ensureMonth)]);
@@ -1329,7 +1776,7 @@ async function signIn(){const pv=new FB.au.GoogleAuthProvider();try{await FB.au.
 function gateErr(e){const el=$('#gErr');if(el&&e&&e.code&&e.code!=='auth/popup-closed-by-user')el.textContent=`ما زبط الدخول (${String(e.code).replace('auth/','')}). جرّب كمان مرة.`}
 addEventListener('online',()=>{if(Store.mode==='fb'&&FB.fs&&FB.db)FB.fs.waitForPendingWrites(FB.db).then(()=>{Store.queued=false;if(Store.idle())status('ok')}).catch(()=>{})});
 Store.init().then(()=>Store.mode==='fb'?fbBoot():load());
-setInterval(()=>{const t=tk();if(t!==S.day){if(S.pa===S.day)S.pa=t;if(S.anchor===S.day)S.anchor=t;S.day=t;$('#todayLbl').textContent=dlong(t);if(S.ready&&!drag&&$('#sheet').hidden&&!busyUI())render();return}
+setInterval(()=>{const t=tk();if(t!==S.day){if(S.pa===S.day)S.pa=t;if(S.anchor===S.day)S.anchor=t;if(S.tday===S.day)S.tday=t;S.day=t;if(S.ready&&!drag&&$('#sheet').hidden&&!busyUI())render();return}
  if(S.tab==='cal'&&S.ready){const n=$('.now'),top=nowTop();if(n&&top!=null)n.style.top=top+'px'}
  if(S.tab==='today'&&S.ready&&!drag&&$('#sheet').hidden&&$('#ask').hidden&&nowM()!==painted&&!busyUI())render()},30000);
 /* another device may have changed things while this one sat in the background: re-read when it comes back, never over unsaved edits */

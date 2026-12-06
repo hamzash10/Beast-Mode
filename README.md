@@ -1,11 +1,12 @@
 # Beast Mode
 
-A personal planner: **goals with levels → blocks in the calendar → progress**, with a Today screen for running the day.
+A personal planner: **a goal → its system (the weekly blocks that move it) → the calendar → progress**, with a Today screen for running the day.
 
-- **Today**: only what there is to do today. The day's ring, what is on now or next (with its tasks to tick), the day's blocks in time order, and the blocks for any time of the day. A block with tasks counts as part done (e.g. 1 of 2) until every task is ticked.
-- **Goals**: each goal is split into levels. A level holds a program: the boxes that finish it (shown on the goal's card), the tasks that repeat in the goal's blocks, and notes. Ticking the last box finishes the level and the next one starts by itself. Number goals (weight, say) track a number instead. Each goal's page shows the current program, all levels, its weekly blocks and its sub-goal numbers. Rules live at the bottom of the Goals page.
-- **Calendar**: Google-Calendar-style time blocks (drag, resize, weekly repeat). Pressing a block shows that day's tasks to tick. One editor for every block: one time or every week, at a set time or any time of the day, for goals or not.
-- **Progress**: a briefing per goal for a day, a week or a month, picked in one place: how much of its blocks got done, hours, a square per day, levels finished, and how its numbers moved.
+- **Today**: what is on now, with its tasks and one big button for done, and what comes after it. The week as seven dials (three days back, three ahead): any of them opens that day, to tick what was forgotten or to see what is coming. Then the day in time order and the blocks for any time. A block with tasks counts as part done (1 of 2) until every task is ticked. A block that isn't done can be pushed an hour or to tomorrow from its sheet, for that day only.
+- **The +** (middle of the tab bar; in the top bar on desktop): a block for the day or goal on screen, a new goal, or a number to log, from anywhere.
+- **Goals**: a new goal is made in two steps in one sheet: the goal (levels or a number), then its system, the weekly blocks, which land on the calendar the moment it is saved. A goal's card shows where it stands, the boxes of its current level, and how its system ran this week; a goal with no system says so. A goal's page: where it stands, its system (each weekly block with this week's days and the tasks the current level puts in it, added right there), its levels in order (the current one open with its boxes), and its sub-goal numbers. Ticking a level's last box finishes it and the next one starts by itself. Rules live at the bottom of the Goals page.
+- **Calendar**: Google-Calendar-style time blocks (drag, resize, weekly repeat). Pressing a block shows that day's tasks to tick. One editor for every block: what, then when (one time or every week, start and a length, or any time of the day), then for which goals.
+- **Progress**: per goal for a day, a week or a month, two measures that are each named: how much of its system got done (blocks, hours, a square per day) and how far the goal itself has come (levels, numbers).
 
 Arabic (Levantine), right-to-left, dark theme. Installable on a phone (PWA) and works offline.
 
