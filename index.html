@@ -668,9 +668,8 @@ svg.spk circle{fill:var(--c,var(--brand))}
 :root{--bad:#ff7a6b}
 .sesrow{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:14px;color:var(--mut)}
 .sesrow .in{width:72px;flex:none;text-align:center}
-.srow .ckn{width:56px;flex:none;text-align:center;padding-inline:4px}
 #tkBox #lvCopy{margin:0 0 8px}
-.ckb b,.ckses b{margin-inline-start:auto;font-weight:600;font-size:13px;color:var(--mut);flex:none}
+.ckses b{margin-inline-start:auto;font-weight:600;font-size:13px;color:var(--mut);flex:none}
 .ckses{display:flex;align-items:center;gap:11px;min-height:44px;padding:5px 2px;font-size:15px}
 .ckses i{width:24px;height:24px;display:grid;place-items:center;color:var(--c);flex:none}
 .ckses i svg.i{width:18px;height:18px}
@@ -784,7 +783,7 @@ button.pcard{cursor:pointer}
 <div id="ask" class="sheet-bg ask" hidden><div class="sheet sm" role="alertdialog" aria-modal="true" aria-labelledby="askT"><h2 id="askT"></h2><p id="askP" class="mut"></p><div class="acts stack" id="askB"></div></div></div>
 <div id="toast" class="toast" role="status" hidden></div>
 <script src="firebase-config.js"></script>
-<script>window.BM_WEB=true;window.BM_VER='v4.2.1';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+<script>window.BM_WEB=true;window.BM_VER='v4.3';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 <script>
 {
 'use strict';
@@ -822,7 +821,7 @@ const STR={en:{
  del_rep:'Delete repeating habit',d_one:'Only this day',d_next:'This and later',d_from:'From today on',d_all:'All, including past',
  oldnote:'Old note',gonehab:'Deleted habit',allhabs:'All habits',
  lvof:(a,b)=>`Level ${a} of ${b}`,lvalldone:'All levels done',lvup:t=>`Level up! Now: ${t}`,lvfin:'All levels done. Goal reached.',
- lv_n:n=>`Level ${n}`,lv_new:'New level',lv_donewhen:'Move up when',lv_ck_add:'Something to finish',lv_ck_ph:'e.g. Podcast episodes',lv_tk_ph:'e.g. Podcast episode',lv_nohab:'Add a habit first.',
+ lv_n:n=>`Level ${n}`,lv_new:'New level',lv_donewhen:'Move up when',lv_ck_add:'Something to finish',lv_ck_ph:'e.g. Podcast episodes 1–52',lv_tk_ph:'e.g. Podcast episode',lv_nohab:'Add a habit first.',
  lv_doneon:d=>`Done ${d}`,lv_reopen:'Reopen',lv_reopen_t:'Reopen this level?',lv_del_t:'Delete this level?',lv_deleted:'Level deleted',lv_markdone:'Level done',
  endsmid:'Ends at midnight',endsnext:t=>`Ends next day at ${t}`,
  g_new:'New goal',g_edit:'Edit goal',g_ph:'e.g. Run 5 km',g_num:'Track a number',g_from:'Start',g_to:'Target',g_unit:'Unit',g_now:'Now',g_unit_ph:'kg, pages…',
@@ -840,7 +839,7 @@ const STR={en:{
  e_data:'Couldn’t reach your data',e_data_p:'Nothing is saved until it loads, so nothing gets lost.',
  tagline:'Turn goals into a weekly plan.',gate_in:'Continue with Google',e_signin:c=>`Sign-in failed (${c}). Try again.`,sections:'Sections',
  k_quit:'Quit',q_new:'Quit something',q_ph:'e.g. Smoking',g_when:'When do you work on it?',g_each:'What do you do each time?',tk_add:'Add a task',lv_none_h:'Optional: stages one after another. When one is done, the next starts.',
- lv_ses:'Sessions done',lv_sesq:'sessions, counted by themselves (optional)',lv_ses_of:n=>`sessions of ${n}, counted by themselves (optional)`,lv_q:'When do you move to the next level?',lv_q_h:'Once all of it is done, the next level starts by itself.',lv_ck_ex:'E.g. “Podcast episodes”, count 50: you tap +1 after each one.',lv_tk_q:'What do you do in each session?',lv_name_ph:'e.g. Basic',lv_times:'Count',counted:(k,n)=>`${k} of ${n}`,lv_nextl:n=>`Next: ${n}`,
+ lv_ses:'Sessions done',lv_sesq:'sessions, counted by themselves (optional)',lv_ses_of:n=>`sessions of ${n}, counted by themselves (optional)`,lv_q:'When do you move to the next level?',lv_q_h:'Once all of it is done, the next level starts by itself.',lv_ck_ex:'You tick each line once, when it’s all done.',lv_tk_q:'What do you do in each session?',lv_name_ph:'e.g. Basic',lv_nextl:n=>`Next: ${n}`,
  
  q_day:n=>`Day ${n}`,q_zero:'Slipped today',q_slip:'I slipped',q_what:'What set it off?',q_logged:(c,n)=>`Logged. ${c} of the last ${n} days without a slip.`,
  q_best:'Best run',q_30:'Last 30 days',q_since:'Since',
@@ -877,7 +876,7 @@ ar:{
  del_rep:'حذف عادة متكررة',d_one:'هذا اليوم فقط',d_next:'هذا وما بعده',d_from:'من اليوم فصاعدًا',d_all:'الكل، حتى السابق',
  oldnote:'ملاحظة قديمة',gonehab:'عادة محذوفة',allhabs:'كل العادات',
  lvof:(a,b)=>`المستوى ${a} من ${b}`,lvalldone:'اكتملت كل المستويات',lvup:t=>`مستوى جديد! الآن: ${t}`,lvfin:'اكتملت كل المستويات. تحقق الهدف.',
- lv_n:n=>`المستوى ${n}`,lv_new:'مستوى جديد',lv_donewhen:'تنتقل حين',lv_ck_add:'شيء تنجزه',lv_ck_ph:'مثال: حلقات البودكاست',lv_tk_ph:'مثال: حلقة بودكاست',lv_nohab:'أضف عادة أولًا.',
+ lv_n:n=>`المستوى ${n}`,lv_new:'مستوى جديد',lv_donewhen:'تنتقل حين',lv_ck_add:'شيء تنجزه',lv_ck_ph:'مثال: حلقات البودكاست 1–52',lv_tk_ph:'مثال: حلقة بودكاست',lv_nohab:'أضف عادة أولًا.',
  lv_doneon:d=>`اكتمل ${d}`,lv_reopen:'إعادة فتح',lv_reopen_t:'إعادة فتح هذا المستوى؟',lv_del_t:'حذف هذا المستوى؟',lv_deleted:'تم حذف المستوى',lv_markdone:'اكتمل المستوى',
  endsmid:'ينتهي منتصف الليل',endsnext:t=>`ينتهي في اليوم التالي ${t}`,
  g_new:'هدف جديد',g_edit:'تعديل الهدف',g_ph:'مثال: الجري 5 كم',g_num:'تتبّع رقم',g_from:'البداية',g_to:'الهدف',g_unit:'الوحدة',g_now:'الآن',g_unit_ph:'كغ، صفحات…',
@@ -895,7 +894,7 @@ ar:{
  e_data:'تعذّر الوصول لبياناتك',e_data_p:'لن يُحفظ شيء حتى يكتمل التحميل، حتى لا يضيع شيء.',
  tagline:'حوّل أهدافك إلى خطة أسبوعية.',gate_in:'المتابعة بحساب Google',e_signin:c=>`فشل تسجيل الدخول (${c}). حاول مجددًا.`,sections:'الأقسام',
  k_quit:'إقلاع',q_new:'الإقلاع عن عادة',q_ph:'مثال: التدخين',g_when:'متى تعمل عليه؟',g_each:'ماذا تفعل في كل مرة؟',tk_add:'أضف مهمة',lv_none_h:'اختياري: مراحل متتالية، حين تنتهي واحدة تبدأ التي بعدها.',
- lv_ses:'جلسات مكتملة',lv_sesq:'جلسة، تُعدّ وحدها (اختياري)',lv_ses_of:n=>`جلسة من ${n}، تُعدّ وحدها (اختياري)`,lv_q:'متى تنتقل للمستوى التالي؟',lv_q_h:'حين يكتمل كل ما هنا، يبدأ المستوى التالي وحده.',lv_ck_ex:'مثال: «حلقات البودكاست» والعدد 50، تضغط +1 بعد كل حلقة.',lv_tk_q:'ماذا تفعل في كل جلسة؟',lv_name_ph:'مثال: أساسي',lv_times:'العدد',counted:(k,n)=>`${k} من ${n}`,lv_nextl:n=>`التالي: ${n}`,
+ lv_ses:'جلسات مكتملة',lv_sesq:'جلسة، تُعدّ وحدها (اختياري)',lv_ses_of:n=>`جلسة من ${n}، تُعدّ وحدها (اختياري)`,lv_q:'متى تنتقل للمستوى التالي؟',lv_q_h:'حين يكتمل كل ما هنا، يبدأ المستوى التالي وحده.',lv_ck_ex:'تضع علامة على كل سطر مرة واحدة، حين تنهيه كله.',lv_tk_q:'ماذا تفعل في كل جلسة؟',lv_name_ph:'مثال: أساسي',lv_nextl:n=>`التالي: ${n}`,
  
  q_day:n=>`اليوم ${n}`,q_zero:'تعثّرت اليوم',q_slip:'تعثّرت',q_what:'ما الذي دفعك؟',q_logged:(c,n)=>`تم التسجيل. ${c} من آخر ${n} يومًا بلا تعثّر.`,
  q_best:'أطول مدة',q_30:'آخر 30 يومًا',q_since:'منذ',
@@ -1094,7 +1093,7 @@ const isSteps=g=>!!g&&g.kind==='steps',gsteps=g=>Array.isArray(g&&g.steps)?g.ste
 const lvCk=x=>Array.isArray(x&&x.ck)?x.ck:[],lvTk=x=>Array.isArray(x&&x.tk)?x.tk:[];
 const curLv=g=>gsteps(g).find(x=>!x.done);
 const lvNo=g=>{const ss=gsteps(g),i=ss.findIndex(x=>!x.done);return i<0?ss.length:i+1};
-const ckN=y=>clamp(parseInt(y.n)||1,1,99),ckK=y=>ckN(y)===1?(y.done?1:0):y.done?ckN(y):clamp(parseInt(y.k)||0,0,ckN(y)),lvSes=x=>clamp(parseInt(x&&x.ses)||0,0,999),lvSs=x=>Array.isArray(x&&x.ss)?x.ss.filter(s=>typeof s==='string'):[],lvFrac=x=>{if(x.done)return 1;const c=lvCk(x),n=lvSes(x),m=c.length+(n?1:0);return m?(c.reduce((a,y)=>a+ckK(y)/ckN(y),0)+(n?Math.min(lvSs(x).length,n)/n:0))/m:0};
+const lvSes=x=>clamp(parseInt(x&&x.ses)||0,0,999),lvSs=x=>Array.isArray(x&&x.ss)?x.ss.filter(s=>typeof s==='string'):[],lvFrac=x=>{if(x.done)return 1;const c=lvCk(x),n=lvSes(x),m=c.length+(n?1:0);return m?(c.filter(y=>y.done).length+(n?Math.min(lvSs(x).length,n)/n:0))/m:0};
 function gpct(g){if(isSteps(g)){const ss=gsteps(g);return ss.length?ss.reduce((a,x)=>a+lvFrac(x),0)/ss.length*100:0}
  const a=Number(g.a),b=Number(g.b),c=Number(g.c);if(![a,b,c].every(Number.isFinite))return 0;if(a===b)return c===b?100:0;return clamp((c-a)/(b-a)*100,0,100)}
 /* programs written before levels had boxes: the lines after the old "done when" heading become the level's boxes, once */
@@ -1583,15 +1582,15 @@ function openLevel(g,x,back,focus){const isNew=!x,no=isNew?gsteps(g).length+1:gs
  const out=()=>{if(back)back();else closeSheet()};
  if(x.done){const sh=sheet(`<h2 id="sheetT">${esc(x.t)}</h2><p class="mut">${T('lv_n',no)} · ${x.at?esc(T('lv_doneon',dshort(x.at))):T('done')}</p>
   ${lvSes(x)?`<p class="mut">${T('lv_ses')} · <span class="ltr">${lvSs(x).length}/${lvSes(x)}</span></p>`:''}
-  ${lvCk(x).length?`<h4 class="fl lvh">${T('lv_donewhen')}</h4><ul class="tkro done">${lvCk(x).map(y=>`<li>${esc(y.t)}${ckN(y)>1?` <small class="ltr">×${ckN(y)}</small>`:''}</li>`).join('')}</ul>`:''}
+  ${lvCk(x).length?`<h4 class="fl lvh">${T('lv_donewhen')}</h4><ul class="tkro done">${lvCk(x).map(y=>`<li>${esc(y.t)}</li>`).join('')}</ul>`:''}
   ${lvTk(x).length?`<h4 class="fl lvh">${T('tasks')}</h4><ul class="tkro">${lvTk(x).map(t=>`<li>${esc(t.t)} <small class="mut">· ${esc(recName(t.b))}</small></li>`).join('')}</ul>`:''}
   ${pgOf(x).trim()?`<div class="pgv"><span class="fl">${T('notes')}</span><p>${esc(pgOf(x))}</p></div>`:''}
   <div class="acts"><button type="button" class="btn" id="lvRe">${T('lv_reopen')}</button><span class="sp"></span><button type="button" class="btn pri" data-close>${T('close')}</button></div>`,false);
   if(back)$$('[data-close]',sh).forEach(b=>b.onclick=out);
   $('#lvRe',sh).onclick=async()=>{const c=await ask(T('lv_reopen_t'),'',[['y',T('lv_reopen'),'pri']]);if(c!=='y')return;
-   x.done=0;delete x.at;delete x.by;const last=lvCk(x).filter(y=>y.done).sort((a,b)=>(a.at||'')<(b.at||'')?-1:(a.at||'')>(b.at||'')?1:0).pop();if(last){last.done=0;delete last.at;if(ckN(last)>1)last.k=ckN(last)-1}saveCore();render();openLevel(g,x,back)};
+   x.done=0;delete x.at;delete x.by;const last=lvCk(x).filter(y=>y.done).sort((a,b)=>(a.at||'')<(b.at||'')?-1:(a.at||'')>(b.at||'')?1:0).pop();if(last){last.done=0;delete last.at;delete last.n;delete last.k}saveCore();render();openLevel(g,x,back)};
   return}
- const ckRow=y=>`<div class="addrow srow" data-id="${esc(y.id||'')}"><input class="in" maxlength="140" autocomplete="off" value="${esc(y.t||'')}" placeholder="${T('lv_ck_ph')}" aria-label="${T('lv_q')}"><input class="in ltr ckn" inputmode="numeric" maxlength="2" autocomplete="off" value="${ckN(y)>1?ckN(y):''}" placeholder="${T('lv_times')}" aria-label="${T('lv_times')}"><button type="button" class="ib" data-rm aria-label="${T('remove')}">${I.x}</button></div>`;
+ const ckRow=y=>`<div class="addrow srow" data-id="${esc(y.id||'')}"><input class="in" maxlength="140" autocomplete="off" value="${esc(y.t||'')}" placeholder="${T('lv_ck_ph')}" aria-label="${T('lv_q')}"><button type="button" class="ib" data-rm aria-label="${T('remove')}">${I.x}</button></div>`;
  const tkRow=y=>`<div class="addrow srow" data-id="${esc(y.id||'')}"><input class="in" maxlength="140" autocomplete="off" value="${esc(y.t||'')}" placeholder="${T('lv_tk_ph')}" aria-label="${T('task')}"><button type="button" class="ib" data-rm aria-label="${T('remove')}">${I.x}</button></div>`;
  /* the level's tasks, one group per weekly block of the goal, one for all of its blocks, and one for each block that no longer exists (so nothing is lost on save) */
  const K=lvTk(x),gone=[...new Set(K.filter(k=>k.b&&!recs.some(r=>r.id===k.b)).map(k=>k.b))],forAll=!recs.length||K.some(k=>!k.b)||!!(focus&&focus.b==='');
@@ -1618,8 +1617,9 @@ function openLevel(g,x,back,focus){const isNew=!x,no=isNew?gsteps(g).length+1:gs
   const undo=snap();g.steps=gsteps(g).filter(y=>y!==x);saveCore();render();out();toast(T('lv_deleted'),undo)};
  f.onsubmit=e=>{e.preventDefault();const t=f.t.value.trim().slice(0,120);if(!t)return formErr(f,T('it_e_name'));const undo=snap();
   const oc=new Map(lvCk(x).map(y=>[y.id,y]));
-  const ck=$$('.srow',ckL).map(r=>{const v=$('input',r).value.trim().slice(0,140);if(!v)return null;const o=oc.get(r.dataset.id),n=clamp(parseInt($('.ckn',r).value)||1,1,99),c=o?{...o,t:v}:{id:uid(),t:v,done:0};
-   if(n>1){c.k=o?Math.min(ckK(o),n):0;c.n=n;c.done=c.k>=n?1:0}else{if(o&&ckN(o)>1&&ckK(o)<ckN(o))c.done=0;delete c.n;delete c.k}if(!c.done)delete c.at;return c}).filter(Boolean);
+  /* a line is ticked once, so a count an older version kept on it goes; ticked stays ticked */
+  const ck=$$('.srow',ckL).map(r=>{const v=$('input',r).value.trim().slice(0,140);if(!v)return null;const o=oc.get(r.dataset.id),c=o?{...o,t:v}:{id:uid(),t:v,done:0};
+   delete c.n;delete c.k;if(!c.done)delete c.at;return c}).filter(Boolean);
   const tkl=$$('.tkgrp',box).flatMap(ge=>$$('.srow',ge).map(r=>{const v=$('input',r).value.trim().slice(0,140);return v?{id:r.dataset.id||uid(),t:v,b:ge.dataset.b}:null})).filter(Boolean);
   x.t=t;x.ck=ck;x.tk=tkl;const sn=clamp(parseInt(f.ses.value)||0,0,999);if(sn)x.ses=sn;else delete x.ses;withPg(x,normPg(f.pg.value));if(isNew){g.steps=gsteps(g).concat(x);if(!prev)for(const r of recs)delete r.tk}
   if(lvMet(x)&&x===curLv(g)){x.done=1;x.at=tk();out();lvUp(g,undo);return}
@@ -1627,36 +1627,36 @@ function openLevel(g,x,back,focus){const isNew=!x,no=isNew?gsteps(g).length+1:gs
 
 /* ---------- goals: the list, and one page per goal ---------- */
 /* ---------- levels that move by themselves. A level can ask for a number of finished sessions (a block of the goal that gets done counts, once)
-   and for things to tick or to count. When all of it is there the level is done and the next one starts: its tasks are what the goal's
+   and for things to tick, each with one tap. When all of it is there the level is done and the next one starts: its tasks are what the goal's
    coming blocks show. A block keeps the tasks of the level it was done under, so a past session still shows what was done in it. ---------- */
 const sKey=it=>dayOf(it)+':'+recOf(it);
 /* the level a block belongs to: the one that counted it as a session, else the first one that was not finished before the block's day */
 function lvFor(g,it){const d=dayOf(it),k=sKey(it);return gsteps(g).find(x=>!x.done||lvSs(x).includes(k)||(typeof x.at==='string'&&(x.at>d||(x.at===d&&x.by===k))))}
-const lvMet=x=>{const c=lvCk(x),n=lvSes(x);return(c.length>0||n>0)&&c.every(y=>ckK(y)>=ckN(y))&&lvSs(x).length>=n};
+const lvMet=x=>{const c=lvCk(x),n=lvSes(x);return(c.length>0||n>0)&&c.every(y=>y.done)&&lvSs(x).length>=n};
 /* a block was finished or taken back: its session counts for the level it belongs to. The last one needed finishes the level */
 function lvSync(it,v){const k=sKey(it);let ch=false;
  for(const id of it.gs||[]){const g=gl(id);if(!isSteps(g))continue;const x=lvFor(g,it);if(!x||x.done||!lvSes(x))continue;
   const ss=lvSs(x),has=ss.includes(k);if(!!v===has)continue;x.ss=v?ss.concat(k):ss.filter(y=>y!==k);ch=true;
   if(v&&x===curLv(g)&&lvMet(x)){const undo=snap();x.done=1;x.at=tk();x.by=k;setTimeout(()=>lvUp(g,undo),0)}}
  if(ch)saveCore()}
-/* what the current level still asks for: its sessions (they count by themselves), then what is ticked or counted by hand.
+/* what the current level still asks for: its sessions (they count by themselves), then what is ticked by hand, one tap each.
+   A line stored with a count by an older version is one tap too: its count is not shown and not needed.
    A level that asks for nothing, or that has it all, shows one button to finish it */
 function ckHTML(g,x){const c=lvCk(x),n=lvSes(x),k=Math.min(lvSs(x).length,n);
  return `<ul class="ckl" data-g="${esc(g.id)}" data-x="${esc(x.id)}">${n?`<li class="ckses${k>=n?' on':''}"><i>${I.rep}</i><span>${T('lv_ses')}</span><b class="ltr">${k}/${n}</b></li>`:''}
- ${c.map(y=>{const N=ckN(y),K=ckK(y);return `<li><button type="button" class="ckb${K>=N?' on':''}" data-c="${esc(y.id)}" aria-pressed="${K>=N}"><i>${N>1&&K<N?I.plus:I.check}</i><span>${esc(y.t)}</span>${N>1?`<b class="ltr">${K}/${N}</b>`:''}</button></li>`}).join('')}
+ ${c.map(y=>`<li><button type="button" class="ckb${y.done?' on':''}" data-c="${esc(y.id)}" aria-pressed="${!!y.done}"><i>${I.check}</i><span>${esc(y.t)}</span></button></li>`).join('')}
  ${(!c.length&&!n)||lvMet(x)?`<li><button type="button" class="ckb go" data-c="" aria-pressed="false"><i>${I.up}</i><span>${T('lv_markdone')}</span></button></li>`:''}</ul>`}
 function bindCk(root,after,key){$$('.ckl',root).forEach(u=>u.onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const g=gl(u.dataset.g),x=g&&gsteps(g).find(y=>y.id===u.dataset.x);if(!x)return;tickCk(g,x,b.dataset.c,key);if(after)after()})}
-/* one thing ticked, or counted once more. With the last one the level is finished and the next one starts straight away */
+/* one thing ticked or unticked; an old count on it goes. With the last one the level is finished and the next one starts straight away */
 function tickCk(g,x,cid,key){if(x.done)return;const undo=snap();
- if(cid){const y=lvCk(x).find(z=>z.id===cid);if(!y)return;const N=ckN(y),K=ckK(y);
-  if(N===1)y.done=y.done?0:1;else{y.k=K>=N?N-1:K+1;y.done=y.k>=N?1:0}
+ if(cid){const y=lvCk(x).find(z=>z.id===cid);if(!y)return;y.done=y.done?0:1;delete y.n;delete y.k;
   if(y.done)y.at=tk();else delete y.at;
-  if(!lvMet(x)){saveCore();render();if(N>1&&y.k>0)toast(`${y.t}: ${T('counted',y.k,N)}`,undo);return}}
+  if(!lvMet(x)){saveCore();render();return}}
  else if(!lvMet(x)&&(lvCk(x).length||lvSes(x)))return;
  x.done=1;x.at=tk();if(key)x.by=key;lvUp(g,undo)}
 function lvUp(g,undo){saveCore();S.lvup=g.id;render();buzz(20);setTimeout(()=>{S.lvup=null;$$('.lvup').forEach(e=>e.classList.remove('lvup'))},1900);
  const nx=curLv(g);toast(nx?T('lvup',nx.t):T('lvfin'),undo)}
-/* on a block: the level it belongs to and what that level still asks for, to tick or count right where the work is done */
+/* on a block: the level it belongs to and what that level still asks for, to tick right where the work is done */
 function lvPeekHTML(it){const k=sKey(it);return (it.gs||[]).map(gl).filter(isSteps).map(g=>{const x=lvFor(g,it);if(!x)return'';const ss=gsteps(g),no=ss.indexOf(x)+1,nx=ss[no];
  if(x.done)return x.by===k?`<div class="lvpk" style="--c:${gcol(g)}"><span class="lvb">${I.check} ${esc(x.t)}</span>${nx&&!nx.done?`<small>${esc(T('lv_nextl',nx.t))}</small>`:''}</div>`:'';
  if(!lvCk(x).length&&!lvSes(x))return'';
@@ -2009,11 +2009,11 @@ function numEst(g,t){const L=(Array.isArray(g.log)?g.log:[]).filter(x=>Array.isA
  if(rem&&sl&&Math.sign(sl)===Math.sign(rem)){const d=Math.ceil(rem/sl);if(d<=1825)o.date=add(t,Math.max(1,d))}
  if(rem&&g.dl&&g.dl>t)o.need=rem/(dayDiff(t,g.dl)/7);return o}
 /* levels: the sessions the current level still needs at the pace of the last four weeks. A level without sessions: after a week on it,
-   the pace of what is counted on it so far (20 of 40 in two weeks: two more weeks); else how long the finished levels took.
+   the pace of the lines ticked on it so far (1 of 2 in two weeks: two more weeks); else how long the finished levels took.
    Levels after it take as long as the finished ones did, or, before any is finished, as long as this one is heading to */
 function lvEst(g,a,t){const ss=gsteps(g),x=curLv(g);if(!x)return null;const rate=a.k4/(22+dow(t));
  const D=[];let st=born(ss[0])||born(g);for(const y of ss.filter(z=>z.done&&isDate(z.at)).sort((p,q)=>p.at<q.at?-1:1)){if(st&&y.at>=st)D.push(dayDiff(st,y.at));st=y.at}
- const cl=lvCk(x),un=cl.reduce((p,y)=>p+ckN(y),0),dn=cl.reduce((p,y)=>p+ckK(y),0),el=st&&st<=t?dayDiff(st,t):0,own=!lvSes(x)&&dn>0&&dn<un&&el>=7?el*un/dn:null;
+ const cl=lvCk(x),un=cl.length,dn=cl.filter(y=>y.done).length,el=st&&st<=t?dayDiff(st,t):0,own=!lvSes(x)&&dn>0&&dn<un&&el>=7?el*un/dn:null;
  const avg=D.length?Math.max(1,D.reduce((p,q)=>p+q,0)/D.length):own;
  const need=y=>{const n=lvSes(y);if(n)return rate>0?Math.max(0,n-(y===x?Math.min(lvSs(y).length,n):0))/rate:null;if(y===x&&own)return Math.max(1,own-el);return avg==null?null:y===x&&st?Math.max(1,avg-el):avg};
  const c=need(x);if(c==null)return null;let sum=c,all=true;const i=ss.indexOf(x);for(const y of ss.slice(i+1)){const d=need(y);if(d==null){all=false;break}sum+=d}
