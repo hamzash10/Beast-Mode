@@ -378,8 +378,6 @@ summary{cursor:pointer;color:var(--mut);font-size:14px;min-height:34px}
 .tkadd .in{min-height:40px;padding-block:6px;font-size:15px;border-radius:12px;background:transparent;border-style:dashed}
 .tkadd .in:focus{border-style:solid;background:var(--sf2)}
 .tkadd .ib{border:1px solid var(--line2);height:40px;width:40px}
-.sysall{margin:0 0 6px;font-size:13.5px;color:var(--mut)}
-.sysall b{color:var(--ink);font-weight:600}
 /* levels are a real sequence: numbered, joined by a line, the current one open */
 .lvls{list-style:none;margin:10px 0 0;padding:0}
 .lvls>li{position:relative;padding-inline-start:44px}
@@ -501,11 +499,6 @@ summary{cursor:pointer;color:var(--mut);font-size:14px;min-height:34px}
 .numr .v small{font:500 12.5px/1 "IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--mut)}
 .numr svg.i{width:18px;height:18px;color:var(--dim)}
 /* new goal: the goal, then its system */
-.kinds{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.kinds button{display:flex;flex-direction:column;gap:3px;padding:12px;border-radius:16px;border:1px solid var(--line2);background:var(--sf2);color:var(--ink);text-align:start}
-.kinds button b{font-weight:700}
-.kinds button small{font-size:12.5px;line-height:1.45;color:var(--mut)}
-.kinds button[aria-pressed=true]{border-color:var(--brand);background:rgba(255,45,63,.12);box-shadow:inset 0 0 0 1px var(--brand)}
 
 /* ---------- sign-in ---------- */
 .gated .tabs-bot,.gated .tabs-top,.gated #gear,.gated .save,.gated .newtop{display:none}
@@ -613,8 +606,6 @@ details.systk>summary{display:inline-flex;align-items:center;gap:5px;min-height:
 details.systk>summary::-webkit-details-marker{display:none}
 details.systk>summary svg.i{width:14px;height:14px}
 details.systk ul{list-style:none;margin:6px 0 0;padding:0}
-.sysall{display:flex;align-items:center;gap:6px}
-.sysall svg.i{width:15px;height:15px;flex:none}
 .mst{grid-template-columns:minmax(0,1fr) auto auto}
 .msi{display:flex;flex-direction:column;gap:1px;border:0;background:transparent;color:inherit;text-align:start;padding:0}
 .spk{flex:none;display:block;width:64px;height:24px}
@@ -664,8 +655,9 @@ svg.spk circle{fill:var(--c,var(--brand))}
 .ptab tbody tr:last-child>*{border-bottom:0}
 
 /* sheets */
-.newg{grid-template-columns:repeat(3,minmax(0,1fr))}
-.newc{align-items:center;text-align:center;padding:16px 8px}
+.newg{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.newc{align-items:center;text-align:center;padding:14px 4px;min-width:0}
+.newc b{font-size:13.5px;overflow-wrap:anywhere}
 .numr .tile{width:36px;height:36px;font-size:19px}
 .numr{text-align:start}
 .peek h2{gap:12px}
@@ -678,10 +670,6 @@ svg.spk circle{fill:var(--c,var(--brand))}
 @media(max-width:380px){.how li{padding:8px;font-size:12px}.row2.three{grid-template-columns:1fr 1fr}.gt{font-size:17px}.gcard .gring{width:58px;height:58px;--w:6px}.gcard .gring .pct{font-size:17px}.gcard .tile.lg{width:42px;height:42px;font-size:22px}}
 /* ---- v4: kinds of goal, levels that count, something to quit, one card per goal in Progress ---- */
 :root{--bad:#ff7a6b}
-.kinds{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
-.kinds button{display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 10px;border:1px solid var(--line2);border-radius:12px;background:var(--sf2);color:var(--ink);font:inherit;font-size:14px;text-align:start;line-height:1.25}
-.kinds button span{font-size:20px;flex:none}
-.kinds button[aria-pressed=true]{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 14%,var(--sf2))}
 .sesrow{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:14px;color:var(--mut)}
 .sesrow .in{width:72px;flex:none;text-align:center}
 .srow .ckn{width:56px;flex:none;text-align:center;padding-inline:4px}
@@ -696,7 +684,6 @@ svg.spk circle{fill:var(--c,var(--brand))}
 .lvpk small{display:block;color:var(--mut);margin-top:4px}
 .lvpk .lvb,.lvpk small{overflow-wrap:anywhere}
 .lvpk .ckl{margin-top:2px}
-.lvnew{padding:16px;border:1px dashed var(--line2);border-radius:14px;text-align:center}
 .lvnew h3{margin:0 0 4px}.lvnew p{margin:0 0 12px}
 .plan{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--sf2);font-size:14px;color:var(--mut)}
 .plan b{color:var(--ink);font-weight:500;min-width:0;overflow-wrap:anywhere}
@@ -760,6 +747,21 @@ button.pcard{cursor:pointer}
 .hbl li div .ltr{flex:none}
 .pj{stroke:var(--mut);stroke-width:2;stroke-dasharray:4 5;fill:none}
 .pjd{fill:var(--sf1);stroke:var(--mut);stroke-width:2}
+/* a long message wraps; the button beside it stays one word on one line */
+.toast span{min-width:0}
+.toast button{flex:none;white-space:nowrap}
+/* v4.1: one sheet for a new goal, tasks in plain sight under each habit */
+.gwhen .daypick{margin:2px 0 10px}
+.systk{margin:-4px 0 12px;padding-inline-start:52px}
+.systk ul{list-style:none;margin:0;padding:0}
+.systk li{display:flex;align-items:center;gap:8px;min-height:36px;font-size:14.5px;border-bottom:1px solid var(--line)}
+.systk li span{flex:1;min-width:0;overflow-wrap:anywhere}
+.systk li.all{color:var(--mut)}
+.systk li.all svg.i{width:15px;height:15px;flex:none}
+.systk .tkadd{padding:8px 0 0}
+.systk .tkadd .in{flex:1;min-width:0}
+.tkfor{margin:-6px 0 12px;font-size:14px;overflow-wrap:anywhere}
+.lvnone p{margin:4px 0 0}
 </style>
 </head>
 <body>
@@ -776,7 +778,7 @@ button.pcard{cursor:pointer}
 <div id="ask" class="sheet-bg ask" hidden><div class="sheet sm" role="alertdialog" aria-modal="true" aria-labelledby="askT"><h2 id="askT"></h2><p id="askP" class="mut"></p><div class="acts stack" id="askB"></div></div></div>
 <div id="toast" class="toast" role="status" hidden></div>
 <script src="firebase-config.js"></script>
-<script>window.BM_WEB=true;window.BM_VER='v4.0';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+<script>window.BM_WEB=true;window.BM_VER='v4.1';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 <script>
 {
 'use strict';
@@ -794,7 +796,7 @@ const STR={en:{
  dur:m=>m<60?`${m}m`:`${Math.floor(m/60)}h${m%60?` ${m%60}m`:''}`,left:s=>`${s} left`,
  today:'Today',yesterday:'Yesterday',tomorrow:'Tomorrow',now:'Now',anytime:'Anytime',
  goals:'Goals',goal:'Goal',calendar:'Calendar',progress:'Progress',habits:'Habits',habit:'Habit',event:'Event',levels:'Levels',level:'Level',tasks:'Tasks',task:'Task',numbers:'Numbers',number:'Number',rules:'Rules',rule:'Rule',notes:'Notes',
- add:'Add',save:'Save',cancel:'Cancel',skip:'Skip',edit:'Edit',delete:'Delete',close:'Close',done:'Done',undo:'Undo',retry:'Try again',more:'More',name:'Name',icon:'Icon',auto:'Auto',color:'Color',new:'New',log:'Log',remove:'Remove',reorder:'Drag to reorder',date:'Date',
+ add:'Add',save:'Save',cancel:'Cancel',edit:'Edit',delete:'Delete',close:'Close',done:'Done',undo:'Undo',retry:'Try again',more:'More',name:'Name',icon:'Icon',auto:'Auto',color:'Color',new:'New',log:'Log',remove:'Remove',reorder:'Drag to reorder',date:'Date',
  loading:'Loading…',notyet:'Not yet',noname:'Untitled',deleted:'Deleted',
  days_l:'Days',duration:'Length',from:'From',to:'To',repeat:'Repeat',once:'Once',weekly:'Weekly',timed:'Set a time',everyday:'Every day',
  prev:'Previous',next:'Next',view:'View',v_day:'Day',v_3:'3 days',v_week:'Week',
@@ -807,20 +809,20 @@ const STR={en:{
  w_title:'What’s your first goal?',w1:'Pick a goal',w2:'Plan your week',w3:'Check it off',
  tp_fit:'Get fit',tp_read:'Read more',tp_lang:'Learn a language',tp_save:'Save money',tp_own:'My own',
  th_workout:'Workout',th_reading:'Read',th_practice:'Practice',th_review:'Review budget',
- new_habit:'New habit',new_event:'New event',it_first:'When will you do it?',it_ph:'e.g. Gym',it_moved:t=>`This day only · from “${t}”`,series:'All weeks',
+ new_habit:'New habit',new_event:'New event',it_ph:'e.g. Gym',it_moved:t=>`This day only · from “${t}”`,series:'All weeks',
  it_e_name:'Add a name',it_e_time:'Pick a start and an end time',it_e_same:'Start and end are the same',it_e_day:'Pick a day',it_e_days:'Pick at least one day',
  it_stop_t:'Stop repeating?',it_stop_p:'This day stays. Later ones are removed.',it_stop_y:'Stop',
  pk_moved:'Moved',plus1h:'+1h',moved_to:t=>`Moved to ${t}`,moved_tom:'Moved to tomorrow',
  del_rep:'Delete repeating habit',d_one:'Only this day',d_next:'This and later',d_from:'From today on',d_all:'All, including past',
  oldnote:'Old note',gonehab:'Deleted habit',allhabs:'All habits',
  lvof:(a,b)=>`Level ${a} of ${b}`,lvalldone:'All levels done',lvup:t=>`Level up! Now: ${t}`,lvfin:'All levels done. Goal reached.',
- lv_n:n=>`Level ${n}`,lv_new:'New level',lv_donewhen:'Done when',lv_ck_ph:'e.g. 600 words',lv_tk_ph:'e.g. Podcast episode',lv_nohab:'Add a habit first.',
+ lv_n:n=>`Level ${n}`,lv_new:'New level',lv_donewhen:'Move up when',lv_ck_add:'Requirement',lv_ck_ph:'e.g. 600 words',lv_tk_ph:'e.g. Podcast episode',lv_nohab:'Add a habit first.',
  lv_doneon:d=>`Done ${d}`,lv_reopen:'Reopen',lv_reopen_t:'Reopen this level?',lv_del_t:'Delete this level?',lv_deleted:'Level deleted',lv_markdone:'Level done',
  endsmid:'Ends at midnight',endsnext:t=>`Ends next day at ${t}`,
  g_new:'New goal',g_edit:'Edit goal',g_ph:'e.g. Run 5 km',g_num:'Track a number',g_from:'Start',g_to:'Target',g_unit:'Unit',g_now:'Now',g_unit_ph:'kg, pages…',
  deadline:'Deadline',why:'Why',m3:'3 mo',m6:'6 mo',y1:'1 yr',
  g_e_nums:'Add a start and a target number',g_e_same:'Start and target must differ',g_deleted:'Goal deleted. Its habits stay.',g_reached:'Goal reached',
- dleft:l=>l>1?`${l} days left`:l===1?'1 day left':l===0?'Due today':'Overdue',nohab:'No habits yet',nogoal:'No goal',
+ dleft:l=>l>1?`${l} days left`:l===1?'1 day left':l===0?'Due today':'Overdue',nohab:'Not in your calendar yet',nogoal:'No goal',
  n_e_num:'Enter a number',task_removed:'Task removed',
  ms_new:'New number',ms_ph:'Waist, body fat, 100 m time',ms_unit_ph:'cm, %, sec',ms_logged:'Entries',ms_del_t:'Delete this number?',ms_del_p:n=>`“${n}” and its entries will be removed.`,
  ms_e_start:'Start must be a number',ms_e_target:'Add a target number',ms_e_same:'Start and target are the same',
@@ -831,9 +833,9 @@ const STR={en:{
  bk_done:'Backup downloaded',bk_fail:'Couldn’t make a backup. Try again.',bk_bad:'Not a Beast Mode backup',bk_ask_t:'Restore from backup?',bk_ask_p:n=>`${n} data files will replace what is here.`,bk_y:'Restore',bk_ok:'Data restored',bk_no:'Didn’t work. Try again.',
  e_data:'Couldn’t reach your data',e_data_p:'Nothing is saved until it loads, so nothing gets lost.',
  tagline:'Turn goals into a weekly plan.',gate_in:'Continue with Google',e_signin:c=>`Sign-in failed (${c}). Try again.`,sections:'Sections',
- k_keep:'Habit or hobby',k_up:'Level up',k_num:'Reach a number',k_quit:'Quit',g_kind:'Kind of goal',
- lv_ses:'Sessions done',lv_sesq:'Sessions to move up',lv_times:'Times',counted:(k,n)=>`${k} of ${n}`,lv_copy:n=>`Copy from ${n}`,lv_nextl:n=>`Next: ${n}`,
- lv_first:'Add your first level',lv_first_h:'What you do each session, and when you move up.',
+ k_quit:'Quit',q_new:'Quit something',q_ph:'e.g. Smoking',g_when:'When do you work on it?',g_each:'What do you do each time?',tk_add:'Add a task',lv_none_h:'Optional: stages one after another. When one is done, the next starts.',
+ lv_ses:'Sessions done',lv_sesq:'Sessions to move up',lv_times:'Times',counted:(k,n)=>`${k} of ${n}`,lv_nextl:n=>`Next: ${n}`,
+ 
  q_day:n=>`Day ${n}`,q_zero:'Slipped today',q_slip:'I slipped',q_what:'What set it off?',q_logged:(c,n)=>`Logged. ${c} of the last ${n} days without a slip.`,
  q_best:'Best run',q_30:'Last 30 days',q_since:'Since',q_if:'When does it happen?',q_then:'What will you do instead?',q_if_ph:'After dinner',q_then_ph:'Walk for 10 minutes',
  q_slips:'Slips',q_ms:n=>({1:'1 day',3:'3 days',7:'1 week',14:'2 weeks',30:'1 month',60:'2 months',90:'3 months',180:'6 months',365:'1 year'})[n]||`${n} days`,
@@ -849,7 +851,7 @@ ar:{
  dur:m=>m<60?`${m} د`:`${Math.floor(m/60)} س${m%60?` ${m%60} د`:''}`,left:s=>`باقي ${s}`,
  today:'اليوم',yesterday:'أمس',tomorrow:'غدًا',now:'الآن',anytime:'أي وقت',
  goals:'الأهداف',goal:'هدف',calendar:'التقويم',progress:'التقدّم',habits:'العادات',habit:'عادة',event:'موعد',levels:'المستويات',level:'مستوى',tasks:'المهام',task:'مهمة',numbers:'الأرقام',number:'رقم',rules:'القواعد',rule:'قاعدة',notes:'ملاحظات',
- add:'إضافة',save:'حفظ',cancel:'إلغاء',skip:'تخطٍّ',edit:'تعديل',delete:'حذف',close:'إغلاق',done:'تم',undo:'تراجع',retry:'إعادة المحاولة',more:'المزيد',name:'الاسم',icon:'الأيقونة',auto:'تلقائي',color:'اللون',new:'جديد',log:'تسجيل',remove:'إزالة',reorder:'اسحب للترتيب',date:'التاريخ',
+ add:'إضافة',save:'حفظ',cancel:'إلغاء',edit:'تعديل',delete:'حذف',close:'إغلاق',done:'تم',undo:'تراجع',retry:'إعادة المحاولة',more:'المزيد',name:'الاسم',icon:'الأيقونة',auto:'تلقائي',color:'اللون',new:'جديد',log:'تسجيل',remove:'إزالة',reorder:'اسحب للترتيب',date:'التاريخ',
  loading:'جارٍ التحميل…',notyet:'لم يحن وقته',noname:'بدون اسم',deleted:'تم الحذف',
  days_l:'الأيام',duration:'المدة',from:'من',to:'إلى',repeat:'التكرار',once:'مرة واحدة',weekly:'أسبوعيًا',timed:'بوقت محدد',everyday:'كل يوم',
  prev:'السابق',next:'التالي',view:'العرض',v_day:'يوم',v_3:'3 أيام',v_week:'أسبوع',
@@ -862,20 +864,20 @@ ar:{
  w_title:'ما هدفك الأول؟',w1:'اختر هدفًا',w2:'خطّط أسبوعك',w3:'أنجز وعلّم',
  tp_fit:'لياقة أفضل',tp_read:'قراءة أكثر',tp_lang:'تعلّم لغة',tp_save:'ادخار المال',tp_own:'هدف آخر',
  th_workout:'تمرين',th_reading:'قراءة',th_practice:'تدريب',th_review:'مراجعة الميزانية',
- new_habit:'عادة جديدة',new_event:'موعد جديد',it_first:'متى ستقوم به؟',it_ph:'مثال: النادي',it_moved:t=>`هذا اليوم فقط · من «${t}»`,series:'كل الأسابيع',
+ new_habit:'عادة جديدة',new_event:'موعد جديد',it_ph:'مثال: النادي',it_moved:t=>`هذا اليوم فقط · من «${t}»`,series:'كل الأسابيع',
  it_e_name:'أضف اسمًا',it_e_time:'اختر وقت البداية والنهاية',it_e_same:'البداية والنهاية متطابقتان',it_e_day:'اختر يومًا',it_e_days:'اختر يومًا واحدًا على الأقل',
  it_stop_t:'إيقاف التكرار؟',it_stop_p:'يبقى هذا اليوم، وتُزال المواعيد التالية.',it_stop_y:'إيقاف',
  pk_moved:'منقول',plus1h:'+ساعة',moved_to:t=>`نُقل إلى ${t}`,moved_tom:'نُقل إلى الغد',
  del_rep:'حذف عادة متكررة',d_one:'هذا اليوم فقط',d_next:'هذا وما بعده',d_from:'من اليوم فصاعدًا',d_all:'الكل، حتى السابق',
  oldnote:'ملاحظة قديمة',gonehab:'عادة محذوفة',allhabs:'كل العادات',
  lvof:(a,b)=>`المستوى ${a} من ${b}`,lvalldone:'اكتملت كل المستويات',lvup:t=>`مستوى جديد! الآن: ${t}`,lvfin:'اكتملت كل المستويات. تحقق الهدف.',
- lv_n:n=>`المستوى ${n}`,lv_new:'مستوى جديد',lv_donewhen:'يكتمل عند',lv_ck_ph:'مثال: 600 كلمة',lv_tk_ph:'مثال: حلقة بودكاست',lv_nohab:'أضف عادة أولًا.',
+ lv_n:n=>`المستوى ${n}`,lv_new:'مستوى جديد',lv_donewhen:'تنتقل حين',lv_ck_add:'شرط',lv_ck_ph:'مثال: 600 كلمة',lv_tk_ph:'مثال: حلقة بودكاست',lv_nohab:'أضف عادة أولًا.',
  lv_doneon:d=>`اكتمل ${d}`,lv_reopen:'إعادة فتح',lv_reopen_t:'إعادة فتح هذا المستوى؟',lv_del_t:'حذف هذا المستوى؟',lv_deleted:'تم حذف المستوى',lv_markdone:'اكتمل المستوى',
  endsmid:'ينتهي منتصف الليل',endsnext:t=>`ينتهي في اليوم التالي ${t}`,
  g_new:'هدف جديد',g_edit:'تعديل الهدف',g_ph:'مثال: الجري 5 كم',g_num:'تتبّع رقم',g_from:'البداية',g_to:'الهدف',g_unit:'الوحدة',g_now:'الآن',g_unit_ph:'كغ، صفحات…',
  deadline:'الموعد النهائي',why:'لماذا',m3:'3 أشهر',m6:'6 أشهر',y1:'سنة',
  g_e_nums:'أضف رقم البداية ورقم الهدف',g_e_same:'البداية والهدف يجب أن يختلفا',g_deleted:'تم حذف الهدف. عاداته باقية.',g_reached:'تحقق الهدف',
- dleft:l=>l>10?`باقي ${l} يومًا`:l>2?`باقي ${l} أيام`:l===2?'باقي يومان':l===1?'باقي يوم':l===0?'ينتهي اليوم':'انتهى الوقت',nohab:'لا عادات بعد',nogoal:'بدون هدف',
+ dleft:l=>l>10?`باقي ${l} يومًا`:l>2?`باقي ${l} أيام`:l===2?'باقي يومان':l===1?'باقي يوم':l===0?'ينتهي اليوم':'انتهى الوقت',nohab:'ليس في تقويمك بعد',nogoal:'بدون هدف',
  n_e_num:'أدخل رقمًا',task_removed:'أزيلت المهمة',
  ms_new:'رقم جديد',ms_ph:'الخصر، نسبة الدهون، زمن 100 م',ms_unit_ph:'سم، %، ثانية',ms_logged:'القيم المسجّلة',ms_del_t:'حذف هذا الرقم؟',ms_del_p:n=>`سيُحذف «${n}» وكل قيمه.`,
  ms_e_start:'البداية يجب أن تكون رقمًا',ms_e_target:'أضف رقم الهدف',ms_e_same:'البداية والهدف متطابقان',
@@ -886,9 +888,9 @@ ar:{
  bk_done:'تم تنزيل النسخة',bk_fail:'تعذّر إنشاء النسخة. حاول مجددًا.',bk_bad:'هذا الملف ليس نسخة من Beast Mode',bk_ask_t:'استعادة من النسخة؟',bk_ask_p:n=>`سيُكتب ${n} ملف بيانات فوق الموجود هنا.`,bk_y:'استعادة',bk_ok:'تمت استعادة بياناتك',bk_no:'لم ينجح. حاول مجددًا.',
  e_data:'تعذّر الوصول لبياناتك',e_data_p:'لن يُحفظ شيء حتى يكتمل التحميل، حتى لا يضيع شيء.',
  tagline:'حوّل أهدافك إلى خطة أسبوعية.',gate_in:'المتابعة بحساب Google',e_signin:c=>`فشل تسجيل الدخول (${c}). حاول مجددًا.`,sections:'الأقسام',
- k_keep:'عادة أو هواية',k_up:'مستويات',k_num:'رقم أصل إليه',k_quit:'إقلاع',g_kind:'نوع الهدف',
- lv_ses:'جلسات مكتملة',lv_sesq:'عدد الجلسات للانتقال',lv_times:'عدد المرات',counted:(k,n)=>`${k} من ${n}`,lv_copy:n=>`انسخ من ${n}`,lv_nextl:n=>`التالي: ${n}`,
- lv_first:'أضف أول مستوى',lv_first_h:'ما تفعله في كل جلسة، ومتى تنتقل.',
+ k_quit:'إقلاع',q_new:'الإقلاع عن عادة',q_ph:'مثال: التدخين',g_when:'متى تعمل عليه؟',g_each:'ماذا تفعل في كل مرة؟',tk_add:'أضف مهمة',lv_none_h:'اختياري: مراحل متتالية، حين تنتهي واحدة تبدأ التي بعدها.',
+ lv_ses:'جلسات مكتملة',lv_sesq:'عدد الجلسات للانتقال',lv_times:'عدد المرات',counted:(k,n)=>`${k} من ${n}`,lv_nextl:n=>`التالي: ${n}`,
+ 
  q_day:n=>`اليوم ${n}`,q_zero:'تعثّرت اليوم',q_slip:'تعثّرت',q_what:'ما الذي دفعك؟',q_logged:(c,n)=>`تم التسجيل. ${c} من آخر ${n} يومًا بلا تعثّر.`,
  q_best:'أطول مدة',q_30:'آخر 30 يومًا',q_since:'منذ',q_if:'متى يحدث؟',q_then:'ماذا ستفعل بدلًا منه؟',q_if_ph:'بعد العشاء',q_then_ph:'أمشي 10 دقائق',
  q_slips:'التعثّرات',q_ms:n=>({1:'يوم',3:'3 أيام',7:'أسبوع',14:'أسبوعان',30:'شهر',60:'شهران',90:'3 أشهر',180:'6 أشهر',365:'سنة'})[n]||`${n} يومًا`,
@@ -1097,8 +1099,9 @@ function parseGrad(pg){const L=String(pg||'').split('\n'),i=L.findIndex(l=>/^\s*
 /* ---------- a block's tasks: the current level of each goal it serves gives the tasks meant for this block or for all of the goal's blocks.
    Ticks are kept per day with the day's checks, as {n: how many tasks there were, k: the ones ticked}. All ticked = the block is done. ---------- */
 const recOf=it=>it.h||it.r||it.id,dayOf=it=>it.od||it.d;
-function tasksOf(it){const out=[],rid=recOf(it);
- for(const id of it.gs||[]){const g=gl(id);if(!isSteps(g))continue;const x=lvFor(g,it);if(!x)continue;for(const t of lvTk(x))if(!t.b||t.b===rid)out.push({id:t.id,t:t.t,g:id,x})}
+function tasksOf(it){const out=[],rid=recOf(it);let lv=false;
+ for(const id of it.gs||[]){const g=gl(id);if(!isSteps(g))continue;const x=lvFor(g,it);if(!x)continue;lv=true;for(const t of lvTk(x))if(!t.b||t.b===rid)out.push({id:t.id,t:t.t,g:id,x})}
+ if(!lv)for(const t of ownTk(findRec(rid)))out.push({id:t.id,t:t.t,g:'',x:null});
  return out}
 const tkKey=rid=>'t:'+rid;
 const tchk=(rid,d)=>{const m=S.checks[mon(d)],e=m&&m.d[d]&&m.d[d][tkKey(rid)];return e&&typeof e==='object'&&Array.isArray(e.k)?e:null};
@@ -1150,7 +1153,7 @@ function layout(list){const NEAR=30,len=x=>x.e-x.s,items=[...list].sort((a,b)=>a
  for(const r of rows){const cols=[];for(const it of r.items){let c=cols.findIndex(e=>e<=it.s);if(c<0){c=cols.length;cols.push(it.e)}else cols[c]=it.e;it.col=c}
   for(const it of r.items){it.ncol=cols.length;it.depth=Math.min(r.depth,3);it.lo=r.lo;it.room=r.room}}}
 function snap(weekKeys=[],months=[]){const s={core:clone(S.core),w:{},m:{}};for(const k of weekKeys)if(S.weeks[k])s.w[k]=clone(S.weeks[k]);for(const m of months)if(S.checks[m])s.m[m]=clone(S.checks[m]);
- return()=>{S.core=s.core;saveCore();for(const k in s.w){S.weeks[k]=s.w[k];saveWeek(k)}for(const m in s.m){S.checks[m]=s.m[m];saveMonth(m)}render()}}
+ return()=>{S.core=s.core;saveCore();for(const k in s.w){S.weeks[k]=s.w[k];saveWeek(k)}for(const m in s.m){S.checks[m]=s.m[m];saveMonth(m)}render();if(S.repeek&&!$('#sheet').hidden)S.repeek()}}
 function setCheck(hid,d,v){const m=S.checks[mon(d)];if(!m)return false;m.d[d]=m.d[d]||{};if(v)m.d[d][hid]=v;else delete m.d[d][hid];if(!Object.keys(m.d[d]).length)delete m.d[d];saveMonth(mon(d));return true}
 
 /* the person is typing or choosing on the page itself (not in a sheet): no automatic re-render may wipe that */
@@ -1160,7 +1163,7 @@ function busyUI(){const m=$('#main');if(!m)return false;const a=document.activeE
 /* ---------- sheet, ask, toast ---------- */
 let lastFocus=null,askRes=null,toastT=null;
 const buzz=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch{}};
-function sheet(html,focusInput){lastFocus=document.activeElement;const bg=$('#sheet'),sh=$('.sheet',bg);sh.style.transform='';sh.innerHTML=html;bg.hidden=false;sh.scrollTop=0;
+function sheet(html,focusInput){S.repeek=null;lastFocus=document.activeElement;const bg=$('#sheet'),sh=$('.sheet',bg);sh.style.transform='';sh.innerHTML=html;bg.hidden=false;sh.scrollTop=0;
  $$('[data-close]',sh).forEach(b=>b.onclick=closeSheet);syncSoon();
  setTimeout(()=>{const f=focusInput?$('input.in,textarea.in',sh):$('h2',sh);if(f){if(!focusInput)f.tabIndex=-1;f.focus({preventScroll:true})}},40);return sh}
 function closeSheet(){$('#sheet').hidden=true;if(lastFocus&&lastFocus.isConnected)lastFocus.focus({preventScroll:true});syncSoon()}
@@ -1189,7 +1192,8 @@ Object.assign(I,{
  list:ic('<path d="M9 6.5h11M9 12h11M9 17.5h11"/><path d="M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01" stroke-width="3"/>'),
  up:ic('<path d="M12 19V5M6 11l6-6 6 6"/>'),down:ic('<path d="M12 5v14M6 13l6 6 6-6"/>'),
  clock:ic('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
- smile:ic('<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2M9 10h.01M15 10h.01"/>')});
+ smile:ic('<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2M9 10h.01M15 10h.01"/>'),
+ ban:ic('<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>')});
 /* back and forward follow the reading direction */
 const CHB=RTL?I.chevR:I.chevL,CHF=RTL?I.chevL:I.chevR;
 /* an emoji on a tile in the goal's colour stands for a goal or a block; with no emoji, its first letter */
@@ -1423,7 +1427,8 @@ function rehome(a,b){for(const g of S.core.goals)for(const x of gsteps(g))for(co
 /* ---------- one editor for every block: what, then when (one time or every week, at a set time or at any time that day), then for which goals.
    Its tasks come from the current level of its goals; the ones for this block are edited here, the ones for all of a goal's blocks in the level. ---------- */
 /* ---------- one editor for every block: its name, once or every week, when, and for which goals.
-   Its tasks come from the current level of its goals; the ones for this block are edited here, the ones for all of a goal's blocks in the level. ---------- */
+   Its tasks come from the current level of its goals (the ones for this block are edited here, the ones for all of a goal's blocks in the level);
+   a weekly block of goals with no level has a list of its own. ---------- */
 function openItem(src){
  const inst=src.inst||null,rec=inst?(inst.kind==='hab'?hb(inst.id):inst.kind==='rep'?srs(inst.id):null):(src.rec||null);
  const H=isHab(rec),isNew=!inst&&!rec,one=!!inst&&inst.kind==='one';
@@ -1448,7 +1453,7 @@ function openItem(src){
  ${moved||!S.core.goals.length?'':`<div class="fld"><span class="fl">${T('goal')}</span>${goalChipsM(gs0)}</div>`}
  <div id="itK"></div>
  <p class="err" role="alert"></p>
- <div class="acts">${isNew?'':`<button type="button" class="ib danger" id="itDel" aria-label="${T('delete')}">${I.trash}</button>`}${moved?`<button type="button" class="btn" id="itBase">${I.rep}<span>${T('series')}</span></button>`:''}<span class="sp"></span><button type="button" class="btn" data-close>${src.first?T('skip'):T('cancel')}</button><button class="btn pri">${T('save')}</button></div></form>`,isNew&&!t0);
+ <div class="acts">${isNew?'':`<button type="button" class="ib danger" id="itDel" aria-label="${T('delete')}">${I.trash}</button>`}${moved?`<button type="button" class="btn" id="itBase">${I.rep}<span>${T('series')}</span></button>`:''}<span class="sp"></span><button type="button" class="btn" data-close>${T('cancel')}</button><button class="btn pri">${T('save')}</button></div></form>`,isNew&&!t0);
  const f=$('#itf',sh);let rep=moved?'o':(isNew?!!src.rep:!!rec)?'w':'o',dropPg=false;
  const getD=moved?()=>[]:bindDP(sh),getI=moved?()=>'':bindIco(sh,f.t,i0);
  const tkRow=t=>`<div class="addrow tkrow2" data-id="${esc(t.id||'')}"><input class="in" maxlength="140" autocomplete="off" value="${esc(t.t||'')}" placeholder="${T('task')}" aria-label="${T('task')}"><button type="button" class="ib" data-rm aria-label="${T('remove')}">${I.x}</button></div>`;
@@ -1456,8 +1461,8 @@ function openItem(src){
  /* this block's tasks in the current level of each of its goals that has levels; what was typed stays when the goals or "every week" change.
     Only a weekly block has tasks of its own: a one-time block gets the ones a level gives all of the goal's blocks. */
  function paintK(){$$('.tkg',box).forEach(gb=>{if($('.tkl',gb))edits[gb.dataset.g]=$$('.tkrow2',gb).map(r=>({id:r.dataset.id,t:$('input',r).value}))});
-  const gs=getG().map(gl).filter(isSteps),own=!moved&&rep==='w';
-  box.innerHTML=gs.map(g=>{const x=curLv(g);if(!x)return'';
+  const gs=getG().map(gl).filter(isSteps),own=!moved&&rep==='w',lvd=gs.some(g=>curLv(g));
+  box.innerHTML=(own&&!lvd?`<div class="fld tkg" data-g=""><span class="fl">${T('g_each')}</span><div class="tkl">${(edits['']||ownTk(rec).map(t=>({id:t.id,t:t.t}))).map(tkRow).join('')}</div><button type="button" class="btn sm" data-addtk>${I.plus}${T('task')}</button></div>`:'')+gs.map(g=>{const x=curLv(g);if(!x)return'';
    const mine=edits[g.id]||lvTk(x).filter(t=>t.b===rid).map(t=>({id:t.id,t:t.t})),all=lvTk(x).filter(t=>!t.b);
    if(!own&&!all.length&&!(moved&&mine.length))return'';
    return `<div class="fld tkg" data-g="${esc(g.id)}"><span class="fl">${T('tasks')} · ${esc(x.t)}${gs.length>1?` · ${esc(g.t)}`:''}</span>
@@ -1470,7 +1475,7 @@ function openItem(src){
   if(nx)nx.querySelector('input').focus();else{r.insertAdjacentHTML('afterend',tkRow({}));r.nextElementSibling.querySelector('input').focus()}};
  paintK();
  const vis=()=>{if(!moved)$$('#itR button',sh).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.r===rep)));
-  $('#sheetT',sh).textContent=isNew?(src.first?T('it_first'):rep==='w'?T('new_habit'):T('new_event')):T('edit');
+  $('#sheetT',sh).textContent=isNew?(rep==='w'?T('new_habit'):T('new_event')):T('edit');
   if($('#itW',sh))$('#itW',sh).hidden=rep!=='w';$('#itD',sh).hidden=rep!=='o';$('#itTo',sh).hidden=rep!=='w';$('#itT',sh).hidden=rep==='w'&&!f.tmo.checked};
  if(!moved)$('#itR',sh).onclick=e=>{const b=e.target.closest('[data-r]');if(b&&b.dataset.r!==rep){rep=b.dataset.r;vis();paintK()}};
  f.tmo.onchange=vis;vis();bindNight(sh,f);bindDur($('#itDur',sh),f.s,f.e);
@@ -1480,8 +1485,10 @@ function openItem(src){
  if($('#oldPgDel',sh))$('#oldPgDel',sh).onclick=()=>{dropPg=true;$('#oldPg',sh).remove()};
  if(!isNew)$('#itDel',sh).onclick=()=>delItem(inst,rec);
  if(moved)$('#itBase',sh).onclick=()=>openItem({rec:base});
- const applyTasks=r=>{if(moved||rep!=='w')return;$$('.tkg',box).forEach(gb=>{const g=gl(gb.dataset.g),x=g&&curLv(g);if(!x||!$('.tkl',gb))return;
+ const applyTasks=r=>{if(moved||rep!=='w')return;$$('.tkg',box).forEach(gb=>{if(!$('.tkl',gb))return;
   const rows=$$('.tkrow2',gb).map(rw=>({id:rw.dataset.id||uid(),t:$('input',rw).value.trim().slice(0,140),b:r})).filter(t=>t.t);
+  if(!gb.dataset.g){const R=findRec(r);if(R){if(rows.length)R.tk=rows.map(t=>({id:t.id,t:t.t}));else delete R.tk}return}
+  const g=gl(gb.dataset.g),x=g&&curLv(g);if(!x)return;
   /* the block's tasks go back where they were among the level's others */
   const old=lvTk(x),i=old.findIndex(t=>t.b===rid),rest=old.filter(t=>t.b!==rid);rest.splice(i<0?rest.length:old.slice(0,i).filter(t=>t.b!==rid).length,0,...rows);x.tk=rest})};
  f.onsubmit=async e=>{e.preventDefault();
@@ -1515,19 +1522,19 @@ function openItem(src){
 function openPeek(it){const sh=sheet('',false);paintPeek(sh,it)}
 function paintPeek(sh,it,keep){const rec=it.kind==='hab'?hb(it.id):it.kind==='rep'?srs(it.id):null,fut=futureLinked(it),pr=it.pr||progOf(it),gsl=(it.gs||[]).map(gl).filter(Boolean);
  const rt=rec?daysTxt(rec.days):it.h||it.r?T('pk_moved'):'';
- const sg=(it.gs||[]).map(gl).filter(g=>isSteps(g)&&lvFor(g,it)),done=pr.fr>=1,y=sh.scrollTop;
+ const th=tkHome(recOf(it),it),done=pr.fr>=1,y=sh.scrollTop;
  const canMove=!done&&it.d===tk()&&it.s!=null&&!it.cont&&it.e<=1440;
  sh.innerHTML=`<div class="peek" style="--c:${colOf(it)}"><h2 id="sheetT">${tile(icoIt(it),it.t,'lg')}<span>${esc(it.t||T('noname'))}</span></h2>
  <p class="pk1">${esc(dlong(it.d))} · ${it.s==null?T('anytime'):`<span class="ltr">${hm(it.s)}–${hmE(it.e)}</span>`}</p>${rt?`<p class="pk2">${I.rep}<span>${esc(rt)}</span></p>`:''}
  ${gsl.length?`<div class="pkg">${gsl.map(g=>`<button type="button" class="chip sm" data-og="${esc(g.id)}"><i class="dot" style="--c:${gcol(g)}"></i>${esc(g.t)}</button>`).join('')}</div>`:''}
- ${pr.n?`<div class="tksec"><div class="tkh"><span>${T('tasks')}</span><b class="ltr">${pr.k}/${pr.n}</b>${sg.length?`<button type="button" class="ib sm" id="pkLv" aria-label="${T('edit')}: ${T('tasks')}">${I.edit}</button>`:''}</div>${tasksHTML(it,fut)}</div>`
-  :sg.length?`<button type="button" class="lnk" id="pkLv">${I.plus}<span>${T('tasks')}</span></button>`:''}
+ ${pr.n?`<div class="tksec"><div class="tkh"><span>${T('tasks')}</span><b class="ltr">${pr.k}/${pr.n}</b>${th?`<button type="button" class="ib sm" id="pkLv" aria-label="${T('edit')}: ${T('tasks')}">${I.edit}</button>`:''}</div>${tasksHTML(it,fut)}</div>`
+  :th?`<button type="button" class="lnk" id="pkLv">${I.plus}<span>${T('tk_add')}</span></button>`:''}
  ${gsl.map(planHTML).join('')}${lvPeekHTML(it)}${notesHTML(it,false)}
  <button type="button" class="btn big ${done?'isdone':'pri'}" id="pkChk" aria-pressed="${done}"${fut?' disabled':''}>${I.check}<span>${fut?T('notyet'):T('done')}${!fut&&!done&&pr.fr>0?` · <span class="ltr">${pr.k}/${pr.n||1}</span>`:''}</span></button>
  ${canMove?`<div class="pkmv">${it.e+60<=1440?`<button type="button" class="chip" data-mv="h">${I.clock}<span>${T('plus1h')}</span></button>`:''}<button type="button" class="chip" data-mv="d">${CHF}<span>${T('tomorrow')}</span></button></div>`:''}
  <div class="acts"><button type="button" class="ib danger" id="pkDel" aria-label="${T('delete')}">${I.trash}</button><span class="sp"></span><button type="button" class="btn" data-close>${T('close')}</button><button type="button" class="btn" id="pkEd">${I.edit}${T('edit')}</button></div></div>`;
  $$('[data-close]',sh).forEach(b=>b.onclick=closeSheet);
- const again=f=>{const n=findIt(it.kind,it.id,it.d);if(!n){closeSheet();return}paintPeek(sh,n,f)};
+ const again=f=>{const n=findIt(it.kind,it.id,it.d);if(!n){closeSheet();return}paintPeek(sh,n,f)};S.repeek=()=>again();
  $('#pkEd',sh).onclick=()=>openItem({inst:it});$('#pkDel',sh).onclick=()=>delItem(it);
  /* done closes the sheet (that was the point of opening it); taking it back keeps it open */
  $('#pkChk',sh).onclick=()=>{const on=pr.fr<1;setDone(it,on);render();if(on){buzz(12);closeSheet()}else again('#pkChk')};
@@ -1538,7 +1545,7 @@ function paintPeek(sh,it,keep){const rec=it.kind==='hab'?hb(it.id):it.kind==='re
   const undo=snap([wks(it.d),wks(v.d)]);
   if(it.kind==='one'){const o=dropSingle(it.id,it.d);if(o){Object.assign(o,v);putSingle(o)}}else detach(it,v);
   closeSheet();render();toast(h?T('moved_to',hm(v.s)):T('moved_tom'),undo)});
- if($('#pkLv',sh))$('#pkLv',sh).onclick=()=>{const g=sg[0];openLevel(g,lvFor(g,it),()=>{const n=findIt(it.kind,it.id,it.d);if(n)openPeek(n);else closeSheet()},{b:it.kind==='one'&&!it.h&&!it.r?'':recOf(it)})};
+ if($('#pkLv',sh))$('#pkLv',sh).onclick=()=>openTasks(recOf(it),it,()=>{const n=findIt(it.kind,it.id,it.d);if(n)openPeek(n);else closeSheet()});
  bindCk(sh,()=>again(),sKey(it));
  if(keep){sh.scrollTop=y;const el=$(keep,sh);if(el)el.focus({preventScroll:true})}}
 async function delItem(inst,rec){
@@ -1559,9 +1566,10 @@ const recName=b=>b?(findRec(b)?findRec(b).t:T('gonehab')):T('allhabs');
 function lvBar(g){const ss=gsteps(g),c=curLv(g);return ss.length?`<div class="lvbar" aria-hidden="true">${ss.map(x=>`<i class="${x.done?'f':x===c?'c':''}" style="--q:${Math.round(lvFrac(x)*100)}"></i>`).join('')}</div>`:''}
 const lvTag=g=>{const ss=gsteps(g);return ss.length?curLv(g)?T('lvof',lvNo(g),ss.length):T('lvalldone'):''};
 /* the current level's boxes: its list, or the level itself when it has none */
-function openLevel(g,x,back,focus){const isNew=!x,no=isNew?gsteps(g).length+1:gsteps(g).indexOf(x)+1;
- const prev=isNew?gsteps(g)[gsteps(g).length-1]:null;if(isNew)x={id:uid(),t:T('lv_n',no),done:0,ck:[],tk:[],...(prev&&lvSes(prev)?{ses:lvSes(prev)}:{})};
- const out=()=>{if(back)back();else closeSheet()},recs=goalRecs(g.id);
+function openLevel(g,x,back,focus){const isNew=!x,no=isNew?gsteps(g).length+1:gsteps(g).indexOf(x)+1,recs=goalRecs(g.id);
+ /* a new level starts from the program of the one before it (the first one, from the tasks its habits already had), to change what is different */
+ const prev=isNew?gsteps(g)[gsteps(g).length-1]:null;if(isNew)x={id:uid(),t:T('lv_n',no),done:0,ck:[],tk:prev?lvTk(prev).map(t=>({id:uid(),t:t.t,b:t.b||''})):recs.flatMap(r=>ownTk(r).map(t=>({id:uid(),t:t.t,b:r.id}))),...(prev&&lvSes(prev)?{ses:lvSes(prev)}:{})};
+ const out=()=>{if(back)back();else closeSheet()};
  if(x.done){const sh=sheet(`<h2 id="sheetT">${esc(x.t)}</h2><p class="mut">${T('lv_n',no)} · ${x.at?esc(T('lv_doneon',dshort(x.at))):T('done')}</p>
   ${lvSes(x)?`<p class="mut">${T('lv_ses')} · <span class="ltr">${lvSs(x).length}/${lvSes(x)}</span></p>`:''}
   ${lvCk(x).length?`<h4 class="fl lvh">${T('lv_donewhen')}</h4><ul class="tkro done">${lvCk(x).map(y=>`<li>${esc(y.t)}${ckN(y)>1?` <small class="ltr">×${ckN(y)}</small>`:''}</li>`).join('')}</ul>`:''}
@@ -1576,12 +1584,12 @@ function openLevel(g,x,back,focus){const isNew=!x,no=isNew?gsteps(g).length+1:gs
  const ckRow=y=>`<div class="addrow srow" data-id="${esc(y.id||'')}">${grip}<input class="in" maxlength="140" autocomplete="off" value="${esc(y.t||'')}" placeholder="${T('lv_ck_ph')}" aria-label="${T('lv_donewhen')}"><input class="in ltr ckn" inputmode="numeric" maxlength="2" autocomplete="off" value="${ckN(y)>1?ckN(y):''}" placeholder="×1" aria-label="${T('lv_times')}"><button type="button" class="ib" data-rm aria-label="${T('remove')}">${I.x}</button></div>`;
  const tkRow=y=>`<div class="addrow srow" data-id="${esc(y.id||'')}">${grip}<input class="in" maxlength="140" autocomplete="off" value="${esc(y.t||'')}" placeholder="${T('lv_tk_ph')}" aria-label="${T('task')}"><button type="button" class="ib" data-rm aria-label="${T('remove')}">${I.x}</button></div>`;
  /* the level's tasks, one group per weekly block of the goal, one for all of its blocks, and one for each block that no longer exists (so nothing is lost on save) */
- const K=lvTk(x),gone=[...new Set(K.filter(k=>k.b&&!recs.some(r=>r.id===k.b)).map(k=>k.b))],forAll=recs.length!==1||K.some(k=>!k.b)||!!(focus&&focus.b==='');
+ const K=lvTk(x),gone=[...new Set(K.filter(k=>k.b&&!recs.some(r=>r.id===k.b)).map(k=>k.b))],forAll=!recs.length||K.some(k=>!k.b)||!!(focus&&focus.b==='');
  const grp=(b,label,sub)=>`<div class="tkgrp" data-b="${esc(b)}"><span class="fl">${esc(label)}${sub?` <small>· ${esc(sub)}</small>`:''}</span><div class="slist">${K.filter(k=>(k.b||'')===b).map(tkRow).join('')}</div><button type="button" class="btn sm" data-addtk>${I.plus}${T('task')}</button></div>`;
  const sh=sheet(`<h2 id="sheetT">${isNew?T('lv_new'):T('lv_n',no)}</h2><form id="lvf" novalidate>
  <input class="in" name="t" maxlength="120" autocomplete="off" value="${esc(x.t)}" aria-label="${T('name')}">
- <div class="fld"><span class="fl">${T('lv_donewhen')}</span><label class="sesrow"><input class="in ltr" name="ses" inputmode="numeric" maxlength="3" autocomplete="off" value="${lvSes(x)||''}" placeholder="0" aria-label="${T('lv_sesq')}"><span>${T('lv_sesq')}</span></label><div class="slist" id="ckList">${lvCk(x).map(ckRow).join('')}</div><button type="button" class="btn sm" id="addCk">${I.plus}${T('add')}</button></div>
- <div class="fld" id="tkBox"><span class="fl">${T('tasks')}</span>${prev&&lvTk(prev).length?`<button type="button" class="btn sm" id="lvCopy">${I.list}${esc(T('lv_copy',prev.t))}</button>`:''}
+ <div class="fld"><span class="fl">${T('lv_donewhen')}</span><label class="sesrow"><input class="in ltr" name="ses" inputmode="numeric" maxlength="3" autocomplete="off" value="${lvSes(x)||''}" placeholder="0" aria-label="${T('lv_sesq')}"><span>${T('lv_sesq')}</span></label><div class="slist" id="ckList">${lvCk(x).map(ckRow).join('')}</div><button type="button" class="btn sm" id="addCk">${I.plus}${T('lv_ck_add')}</button></div>
+ <div class="fld" id="tkBox"><span class="fl">${T('tasks')}</span>
   ${recs.length?'':`<p class="hint sm warn">${T('lv_nohab')}</p>`}
   ${recs.map(r=>grp(r.id,r.t,daysTxt(r.days))).join('')}${forAll?grp('',T('allhabs'),''):''}${gone.map(b=>grp(b,recName(b),'')).join('')}</div>
  <details class="more"${pgOf(x).trim()?' open':''}><summary>${T('notes')}</summary><textarea class="in" name="pg" maxlength="3000" aria-label="${T('notes')}">${esc(pgOf(x))}</textarea></details>
@@ -1591,8 +1599,6 @@ function openLevel(g,x,back,focus){const isNew=!x,no=isNew?gsteps(g).length+1:gs
  bindReorder(ckL,sh);$$('.slist',box).forEach(l=>bindReorder(l,sh));
  const addRow=(l,html,fo)=>{l.insertAdjacentHTML('beforeend',html);const r=l.lastElementChild;if(fo){r.scrollIntoView({block:'center'});r.querySelector('input').focus()}};
  $('#addCk',sh).onclick=()=>addRow(ckL,ckRow({}),true);
- /* a new level can start from the tasks of the one before it */
- if($('#lvCopy',sh))$('#lvCopy',sh).onclick=e=>{const gs=$$('.tkgrp',box);for(const k of lvTk(prev)){const ge=gs.find(el=>el.dataset.b===(k.b||''))||gs.find(el=>el.dataset.b==='')||gs[0];if(ge)addRow($('.slist',ge),tkRow({t:k.t}),false)}e.currentTarget.remove()};
  box.addEventListener('click',e=>{const a=e.target.closest('[data-addtk]');if(a)addRow($('.slist',a.closest('.tkgrp')),tkRow({}),true)});
  for(const l of[ckL,...$$('.slist',box)]){l.addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b)b.closest('.srow').remove()});
   l.addEventListener('keydown',e=>{if(e.key!=='Enter'||!e.target.matches('input'))return;e.preventDefault();const r=e.target.closest('.srow');
@@ -1605,7 +1611,7 @@ function openLevel(g,x,back,focus){const isNew=!x,no=isNew?gsteps(g).length+1:gs
   const ck=$$('.srow',ckL).map(r=>{const v=$('input',r).value.trim().slice(0,140);if(!v)return null;const o=oc.get(r.dataset.id),n=clamp(parseInt($('.ckn',r).value)||1,1,99),c=o?{...o,t:v}:{id:uid(),t:v,done:0};
    if(n>1){c.k=o?Math.min(ckK(o),n):0;c.n=n;c.done=c.k>=n?1:0}else{if(o&&ckN(o)>1&&ckK(o)<ckN(o))c.done=0;delete c.n;delete c.k}if(!c.done)delete c.at;return c}).filter(Boolean);
   const tkl=$$('.tkgrp',box).flatMap(ge=>$$('.srow',ge).map(r=>{const v=$('input',r).value.trim().slice(0,140);return v?{id:r.dataset.id||uid(),t:v,b:ge.dataset.b}:null})).filter(Boolean);
-  x.t=t;x.ck=ck;x.tk=tkl;const sn=clamp(parseInt(f.ses.value)||0,0,999);if(sn)x.ses=sn;else delete x.ses;withPg(x,normPg(f.pg.value));if(isNew)g.steps=gsteps(g).concat(x);
+  x.t=t;x.ck=ck;x.tk=tkl;const sn=clamp(parseInt(f.ses.value)||0,0,999);if(sn)x.ses=sn;else delete x.ses;withPg(x,normPg(f.pg.value));if(isNew){g.steps=gsteps(g).concat(x);if(!prev)for(const r of recs)delete r.tk}
   if(lvMet(x)&&x===curLv(g)){x.done=1;x.at=tk();out();lvUp(g,undo);return}
   saveCore();render();out()}}
 
@@ -1645,6 +1651,39 @@ function lvPeekHTML(it){const k=sKey(it);return (it.gs||[]).map(gl).filter(isSte
  if(x.done)return x.by===k?`<div class="lvpk" style="--c:${gcol(g)}"><span class="lvb">${I.check} ${esc(x.t)}</span>${nx&&!nx.done?`<small>${esc(T('lv_nextl',nx.t))}</small>`:''}</div>`:'';
  if(!lvCk(x).length&&!lvSes(x))return'';
  return `<div class="lvpk" style="--c:${gcol(g)}"><span class="lvb">${esc(T('lv_n',no))} · ${esc(x.t)}</span>${ckHTML(g,x)}</div>`}).join('')}
+/* ---------- a block's tasks: one plain list, edited right where it is shown (on the block, on the goal's page).
+   They are kept in the level the block's goal is on, so the next level brings its own program;
+   when none of the block's goals has a level, they are kept on the block itself. ---------- */
+const ownTk=r=>Array.isArray(r&&r.tk)?r.tk.filter(t=>t&&typeof t.id==='string'&&typeof t.t==='string'):[];
+/* where the tasks of block rid are kept: the level of its first goal that has one (for one day's block, the level that day belongs to), else the block */
+function tkHome(rid,it){const r=findRec(rid),gs=r?(isHab(r)?hgs(r):sGs(r)):Array.isArray(it&&it.gs)?it.gs:[];
+ for(const id of gs){const g=gl(id);if(!isSteps(g))continue;const x=it?lvFor(g,it):curLv(g);if(x)return{g,x}}
+ return r?{r}:null}
+const tkOf=(h,rid)=>!h?[]:h.x?lvTk(h.x).filter(t=>t.b===rid):ownTk(h.r);
+/* tasks a level gives all of the goal's blocks: shown with the block's own, changed in the level */
+const tkAll=h=>h&&h.x?lvTk(h.x).filter(t=>!t.b):[];
+function tkPut(h,rid,rows){if(!h)return;
+ if(h.x){const old=lvTk(h.x),i=old.findIndex(t=>t.b===rid),rest=old.filter(t=>t.b!==rid);
+  rest.splice(i<0?rest.length:old.slice(0,i).filter(t=>t.b!==rid).length,0,...rows.map(t=>({id:t.id,t:t.t,b:rid})));h.x.tk=rest}
+ else if(rows.length)h.r.tk=rows.map(t=>({id:t.id,t:t.t}));else delete h.r.tk}
+/* one row of a list of tasks being written */
+const tkIn=t=>`<div class="addrow srow" data-id="${esc(t.id||'')}"><input class="in" maxlength="140" autocomplete="off" value="${esc(t.t||'')}" placeholder="${T('lv_tk_ph')}" aria-label="${T('task')}"><button type="button" class="ib" data-rm aria-label="${T('remove')}">${I.x}</button></div>`;
+/* Enter goes to the next row, or makes one after a filled last row; the cross removes a row; the button adds one */
+function bindTkList(list,addBtn){const add=()=>{list.insertAdjacentHTML('beforeend',tkIn({}));list.lastElementChild.querySelector('input').focus()};
+ if(addBtn)addBtn.onclick=add;
+ list.addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b)b.closest('.srow').remove()});
+ list.addEventListener('keydown',e=>{if(e.key!=='Enter'||!e.target.matches('input'))return;e.preventDefault();const r=e.target.closest('.srow');
+  if(r!==list.lastElementChild)r.nextElementSibling.querySelector('input').focus();else if(e.target.value.trim())add()});
+ return()=>$$('.srow',list).map(r=>({id:r.dataset.id||uid(),t:$('input',r).value.trim().slice(0,140)})).filter(t=>t.t)}
+/* the tasks of one block, in a short sheet of their own */
+function openTasks(rid,it,back){const h=tkHome(rid,it);if(!h)return;const r=findRec(rid),all=tkAll(h),mine=tkOf(h,rid);
+ const sh=sheet(`<h2 id="sheetT">${T('tasks')}</h2><p class="mut tkfor">${esc((r&&r.t)||(it&&it.t)||'')}${h.x?` · ${esc(h.x.t)}`:''}</p><form id="tkf" novalidate>
+ ${all.length?`<ul class="tkro">${all.map(t=>`<li>${esc(t.t)}</li>`).join('')}</ul>`:''}
+ <div class="slist" id="tkList">${(mine.length?mine:[{}]).map(tkIn).join('')}</div><button type="button" class="btn sm" id="tkAdd">${I.plus}${T('task')}</button>
+ <div class="acts"><span class="sp"></span><button type="button" class="btn" data-close>${T('cancel')}</button><button class="btn pri">${T('save')}</button></div></form>`,!mine.length);
+ const out=()=>{if(back)back();else closeSheet()};if(back)$$('[data-close]',sh).forEach(b=>b.onclick=out);
+ const rows=bindTkList($('#tkList',sh),$('#tkAdd',sh));
+ $('#tkf',sh).onsubmit=e=>{e.preventDefault();const h2=tkHome(rid,it);if(h2){tkPut(h2,rid,rows());saveCore();render()}out()}}
 /* ---------- something to quit. A good day needs no tap: only a slip is logged, with what set it off.
    The days in a row are shown, and so is how many of the last 30 days went without a slip, which one slip dents but does not wipe.
    The goal's plan says what to do instead when the moment comes. ---------- */
@@ -1684,7 +1723,6 @@ function paintQuit(sh,g,slip){const t=tk(),q=qStat(g,t),y=add(t,-1);
 function slipsHTML(g){const q=qOf(g),L=q.slips.map((s,i)=>({s,i})).slice(-5).reverse();
  return L.length?`<section class="gsec"><div class="sh"><h3>${T('q_slips')}</h3><span class="mut ltr">${q.slips.length}</span></div><ul class="slips">${L.map(o=>`<li><span>${esc(dshort(o.s[0]))}</span><b>${esc(o.s[1])}</b><button type="button" class="ib sm" data-sx="${o.i}" aria-label="${T('remove')}: ${esc(dshort(o.s[0]))}">${I.x}</button></li>`).join('')}</ul></section>`:''}
 function bindSlips(g){$$('#main [data-sx]').forEach(b=>b.onclick=()=>{const undo=snap(),q=qOf(g);q.slips.splice(+b.dataset.sx,1);g.q={...g.q,from:q.from,slips:q.slips};saveCore();render();toast(T('q_removed'),undo)})}
-S.tko={};
 function goTab(t){S.tab=t;if(t!=='goals')S.goal=null;if(t!=='prog')S.pg=null;if(t==='today')S.tday=tk();render();window.scrollTo(0,0);
  const m=$('#main');m.classList.remove('enter');void m.offsetWidth;m.classList.add('enter');setTimeout(()=>m.classList.remove('enter'),260)}
 function openGoalPage(id){S.goal=id;goTab('goals')}
@@ -1712,12 +1750,11 @@ function rGoals(){const g=gl(S.goal);if(g)return rGoal(g);S.goal=null;
  bindWelcome();if($('#addG'))$('#addG').onclick=()=>openGoal(null);
  $$('[data-og]').forEach(el=>el.onclick=()=>openGoalPage(el.dataset.og));
  $$('[data-rec]').forEach(b=>b.onclick=()=>{const r=findRec(b.dataset.rec);if(r)openItem({rec:r})})}
-/* a goal's habits, one row each; under a habit, folded, the tasks its current level puts in it */
-function sysRows(g,recs,week,t){const x=isSteps(g)?curLv(g):null,K=x?lvTk(x):[],all=K.filter(k=>!k.b);
- return `${all.length?`<p class="sysall">${I.list}<span>${esc(all.map(k=>k.t).join(T('sep')))}</span></p>`:''}
- ${recs.map(r=>{const mine=K.filter(k=>k.b===r.id);return `<div class="sysb">${gRecRow(r,week,t)}${x?`<details class="systk" data-tko="${esc(r.id)}"${S.tko[r.id]?' open':''}><summary>${I.list}<span class="ltr">${mine.length}</span> ${T('tasks')}</summary>
-  <ul>${mine.map(k=>`<li><span>${esc(k.t)}</span><button type="button" class="ib sm" data-tkx="${esc(k.id)}" aria-label="${T('remove')}: ${esc(k.t)}">${I.x}</button></li>`).join('')}</ul>
-  <form class="tkadd" data-rec="${esc(r.id)}"><input class="in" maxlength="140" autocomplete="off" placeholder="${T('task')}" aria-label="${T('task')}: ${esc(r.t)}"><button class="ib" aria-label="${T('add')}">${I.plus}</button></form></details>`:''}</div>`}).join('')}`}
+/* a goal's habits, one row each, and under each one the tasks done in it: crossed off with the cross, a new one typed in the field */
+function sysRows(g,recs,week,t){
+ return recs.map(r=>{const h=tkHome(r.id),all=tkAll(h),mine=tkOf(h,r.id);
+  return `<div class="sysb">${gRecRow(r,week,t)}<div class="systk"><ul>${all.map(k=>`<li class="all">${I.list}<span>${esc(k.t)}</span></li>`).join('')}${mine.map(k=>`<li><span>${esc(k.t)}</span><button type="button" class="ib sm" data-tkx="${esc(k.id)}" data-tkr="${esc(r.id)}" aria-label="${T('remove')}: ${esc(k.t)}">${I.x}</button></li>`).join('')}</ul>
+  <form class="tkadd" data-rec="${esc(r.id)}"><input class="in" maxlength="140" autocomplete="off" placeholder="${T('tk_add')}" aria-label="${T('tk_add')}: ${esc(r.t)}"><button class="ib" aria-label="${T('add')}">${I.plus}</button></form></div></div>`}).join('')}
 /* levels in order: done ones ticked, the current one open with its boxes to tick, the rest waiting */
 function lvListHTML(g){const ss=gsteps(g),c=curLv(g);
  return `<section class="gsec"><div class="sh"><h3>${T('levels')}</h3><button type="button" class="btn sm" id="gAddLv">${I.plus}${T('level')}</button></div>
@@ -1739,19 +1776,18 @@ function rGoal(g){
  ${planHTML(g)}
  ${log.length>1?`<section class="gsec"><div class="fig line" id="gLine"><svg role="img" aria-label="${esc(g.t)}"></svg><div class="tip" hidden></div></div></section>`:''}
  <section class="gsec"><div class="sh"><h3>${qq?T('q_instead'):T('habits')}</h3><button type="button" class="btn sm" id="gAddR">${I.plus}${T('habit')}</button></div>${recs.length?sysRows(g,recs,week,t):`<p class="mut none">${T('nohab')}</p>`}</section>
- ${st&&ss.length?lvListHTML(g):g.ty==='up'&&!qq?`<section class="gsec lvnew"><h3>${T('lv_first')}</h3><p class="mut">${T('lv_first_h')}</p><button type="button" class="btn pri" id="gAddLv">${I.plus}${T('level')}</button></section>`:''}${qq?slipsHTML(g):''}
+ ${st&&ss.length?lvListHTML(g):st&&!qq?`<section class="gsec lvnone"><div class="sh"><h3>${T('levels')}</h3><button type="button" class="btn sm" id="gAddLv">${I.plus}${T('level')}</button></div><p class="mut">${T('lv_none_h')}</p></section>`:''}${qq?slipsHTML(g):''}
  ${ms.length?`<section class="gsec"><div class="sh"><h3>${T('numbers')}</h3><button type="button" class="btn sm" id="msAdd">${I.plus}${T('number')}</button></div><div class="msg">${ms.map(msTile).join('')}</div></section>`:''}
- <div class="gmore">${st&&!ss.length&&!qq&&g.ty!=='up'?`<button type="button" class="chip" id="gAddLv">${I.plus}${T('level')}</button>`:''}${ms.length?'':`<button type="button" class="chip" id="msAdd">${I.plus}${T('number')}</button>`}<button type="button" class="chip" id="gProgL">${I.prog}${T('progress')}</button></div></div>`;
+ <div class="gmore">${ms.length?'':`<button type="button" class="chip" id="msAdd">${I.plus}${T('number')}</button>`}<button type="button" class="chip" id="gProgL">${I.prog}${T('progress')}</button></div></div>`;
  $('#gBack').onclick=()=>{S.goal=null;render();window.scrollTo(0,0)};$('#gEdit').onclick=()=>openGoal(g);
  if($('#gLog'))$('#gLog').onclick=()=>openLog(g);if($('#gAddLv'))$('#gAddLv').onclick=()=>openLevel(g,null);
  $$('[data-lv]').forEach(b=>b.onclick=()=>{const y=gsteps(g).find(z=>z.id===b.dataset.lv);if(y)openLevel(g,y)});
  $('#gAddR').onclick=()=>newBlock(true);
  $$('[data-rec]').forEach(b=>{if(b.tagName==='BUTTON')b.onclick=()=>{const r=findRec(b.dataset.rec);if(r)openItem({rec:r})}});
- $$('details.systk').forEach(d=>d.addEventListener('toggle',()=>{S.tko[d.dataset.tko]=d.open}));
- /* a task typed under a habit goes into the current level, for that habit; the field keeps the focus for the next one */
- $$('.tkadd').forEach(fm=>fm.onsubmit=e=>{e.preventDefault();const v=$('input',fm).value.trim().slice(0,140),y=curLv(g);if(!v||!y)return;
-  y.tk=lvTk(y).concat({id:uid(),t:v,b:fm.dataset.rec});S.tko[fm.dataset.rec]=true;saveCore();render();const again=$(`.tkadd[data-rec="${CSS.escape(fm.dataset.rec)}"] input`);if(again)again.focus({preventScroll:true})});
- $$('[data-tkx]').forEach(b=>b.onclick=()=>{const y=curLv(g);if(!y)return;const undo=snap();y.tk=lvTk(y).filter(k=>k.id!==b.dataset.tkx);saveCore();render();toast(T('task_removed'),undo)});
+ /* a task typed under a habit goes where that habit's tasks are kept (its goal's current level, or the habit); the field keeps the focus for the next one */
+ $$('.tkadd').forEach(fm=>fm.onsubmit=e=>{e.preventDefault();const v=$('input',fm).value.trim().slice(0,140),rid=fm.dataset.rec,h=tkHome(rid);if(!v||!h)return;
+  tkPut(h,rid,tkOf(h,rid).concat({id:uid(),t:v}));saveCore();render();const again=$(`.tkadd[data-rec="${CSS.escape(rid)}"] input`);if(again)again.focus({preventScroll:true})});
+ $$('[data-tkx]').forEach(b=>b.onclick=()=>{const rid=b.dataset.tkr,h=tkHome(rid);if(!h)return;const undo=snap();tkPut(h,rid,tkOf(h,rid).filter(k=>k.id!==b.dataset.tkx));saveCore();render();toast(T('task_removed'),undo)});
  $('#gProgL').onclick=()=>{S.pg=g.id;goTab('prog')};if($('#gSlip'))$('#gSlip').onclick=()=>openQuit(g,true);bindSlips(g);
  if($('#gLine'))drawLine($('#gLine'),{pts:log,t0:pd(log[0][0]).getTime(),t1:pd(t).getTime(),target:Number(g.b),unit:g.unit||'',color:gcol(g)});
  bindCk($('#main'));bindMs(g)}
@@ -1876,34 +1912,35 @@ function bindNight(sh,f){const h=$('#ovH',sh);if(!h||!f.s||!f.e)return;
  f.s.addEventListener('input',up);f.e.addEventListener('input',up);f.s.addEventListener('change',up);f.e.addEventListener('change',up);up()}
 /* ---------- a goal's form. A new goal is made in two steps in one sheet: the goal, then its system (the weekly blocks that move it),
    so it lands on the calendar the moment it is saved. Editing a goal is the first step alone; its system is edited on its page. ---------- */
-/* ---------- a goal's form. A new goal first says what kind it is: something to keep doing, something with levels, a number to reach, or something to quit.
-   Then its name and icon. Colour, deadline, the reason and the plan for a bad day are under More. A new goal goes straight on to its first habit
-   (when, on which days); something to quit asks instead what sets it off and what to do then. Levels and extra numbers are added on the goal's page. ---------- */
-const KINDS=()=>[['keep','🔁',T('k_keep')],['up','📶',T('k_up')],['num','🎯',T('k_num')],['quit','🚫',T('k_quit')]];
-function openGoal(g,pre={}){const isNew=!g;g=g||{t:pre.t||'',i:pre.i||'',f:'',col:nextGCol(),kind:'steps',steps:[],dl:'',why:''};
- const ss=gsteps(g),c0=gcolN(g),qz=!isNew&&isQuit(g);let ty='keep';
- const sh=sheet(`<h2 id="sheetT">${isNew?T('g_new'):T('g_edit')}</h2><form id="gf" novalidate>
- ${isNew?`<div class="kinds" id="gKind" role="group" aria-label="${T('g_kind')}">${KINDS().map(([k,e,l])=>`<button type="button" data-ty="${k}" aria-pressed="${k===ty}"><span aria-hidden="true">${e}</span>${l}</button>`).join('')}</div>`:''}
- ${icoField(g.t,T('g_ph'),90)}
- ${isNew||qz?'':`<label class="sw"><input type="checkbox" name="num"${isSteps(g)?'':' checked'}><span>${T('g_num')}</span></label>`}
+/* ---------- a goal's form. A new goal is one short sheet: its name, when you work on it (days and a time put its block in the calendar)
+   and what you do each time. A number to reach, a deadline, the reason and the plan for a bad day are optional, further down.
+   Something to quit has a sheet of its own (from +): since when, what sets it off and what to do then. Levels are added on the goal's page. ---------- */
+function openGoal(g,pre={}){const isNew=!g,qNew=isNew&&!!pre.quit;g=g||{t:pre.t||'',i:pre.i||'',f:'',col:nextGCol(),kind:'steps',steps:[],dl:'',why:''};
+ const ss=gsteps(g),c0=gcolN(g),qz=qNew||(!isNew&&isQuit(g)),plain=isNew&&!qNew,hb0=pre.hab||{},sl=slot(tk()),s0=hb0.s!=null?hb0.s:sl.s,e0=hb0.e!=null?hb0.e:sl.e;
+ const sh=sheet(`<h2 id="sheetT">${qNew?T('q_new'):isNew?T('g_new'):T('g_edit')}</h2><form id="gf" novalidate>
+ ${icoField(g.t,qz?T('q_ph'):T('g_ph'),90)}
+ ${plain?`<div class="fld gwhen"><span class="fl">${T('g_when')}</span>${dayPicker(Array.isArray(hb0.days)?hb0.days:[])}
+  <div id="gT"><div class="row2"><label class="fld"><span>${T('from')}</span><input class="in ltr" type="time" step="900" name="s" value="${hm(s0)}"></label><label class="fld"><span>${T('to')}</span><input class="in ltr" type="time" step="900" name="e" value="${hmIn(e0)}"></label></div>${durChips('gDur')}<p class="hint" id="ovH" hidden></p></div></div>
+  <div class="fld" id="gTk"><span class="fl">${T('g_each')}</span><div class="slist" id="gTkL">${tkIn({})}</div><button type="button" class="btn sm" id="gTkA">${I.plus}${T('task')}</button></div>`:''}
+ ${qz?'':`<label class="sw"><input type="checkbox" name="num"${isSteps(g)?'':' checked'}><span>${T('g_num')}</span></label>`}
  <div id="kNum"><div class="row2"><label class="fld"><span>${T('g_from')}</span><input class="in ltr" name="a" inputmode="decimal" value="${esc(raw(g.a))}" placeholder="92"></label><label class="fld"><span>${T('g_to')}</span><input class="in ltr" name="b" inputmode="decimal" value="${esc(raw(g.b))}" placeholder="80"></label></div>
   <div class="row2"><label class="fld"><span>${T('g_unit')}</span><input class="in" name="u" maxlength="20" autocomplete="off" value="${esc(g.unit||'')}" placeholder="${T('g_unit_ph')}"></label>${isNew?'':`<label class="fld"><span>${T('g_now')}</span><input class="in ltr" name="c" inputmode="decimal" value="${esc(raw(g.c))}"></label>`}</div></div>
- <div id="kQuit"><label class="fld"><span>${T('q_since')}</span><input class="in" type="date" name="qf" max="${tk()}" value="${esc(qz?qOf(g).from:tk())}"></label></div>
+ <div id="kQuit"><label class="fld"><span>${T('q_since')}</span><input class="in" type="date" name="qf" max="${tk()}" value="${esc(qz&&!qNew?qOf(g).from:tk())}"></label></div>
  <div id="kPlan"><label class="fld"><span id="obL"></span><input class="in" name="ob" maxlength="120" autocomplete="off" value="${esc(typeof g.ob==='string'?g.ob:'')}"></label><label class="fld"><span id="plL"></span><input class="in" name="pl" maxlength="120" autocomplete="off" value="${esc(typeof g.pl==='string'?g.pl:'')}"></label></div>
  <details class="more"${g.dl||g.why||(!qz&&(g.ob||g.pl))?' open':''}><summary>${T('more')}</summary>
   <div class="fld"><span class="fl">${T('color')}</span><div class="pal" id="gPal" role="group" aria-label="${T('color')}">${Array.from({length:8},(_,i)=>i+1).map(c=>`<button type="button" style="--c:var(--f${c})" data-c="${c}" aria-pressed="${c0===c}" aria-label="${T('color')} ${c}"></button>`).join('')}</div></div>
   <div class="fld" id="dlF"><span class="fl">${T('deadline')}</span><input class="in" type="date" name="dl" aria-label="${T('deadline')}" value="${esc(g.dl||'')}"><div class="durs" id="dlQ"><button type="button" data-dl="90">${T('m3')}</button><button type="button" data-dl="180">${T('m6')}</button><button type="button" data-dl="365">${T('y1')}</button></div></div>
   <label class="fld"><span>${T('why')}</span><textarea class="in" name="w" maxlength="400">${esc(g.why||'')}</textarea></label>
   ${!isNew&&ss.length?`<div class="fld" id="kSteps"><span class="fl">${T('levels')}</span><div id="stepList">${ss.map(stepRow).join('')}</div></div>`:''}</details>
- <p class="err" role="alert"></p><div class="acts">${isNew?'':`<button type="button" class="ib danger" id="delG" aria-label="${T('delete')}">${I.trash}</button>`}<span class="sp"></span><button type="button" class="btn" data-close>${T('cancel')}</button><button class="btn pri" id="gSave">${isNew?T('next'):T('save')}</button></div></form>`,isNew&&!g.t);
+ <p class="err" role="alert"></p><div class="acts">${isNew?'':`<button type="button" class="ib danger" id="delG" aria-label="${T('delete')}">${I.trash}</button>`}<span class="sp"></span><button type="button" class="btn" data-close>${T('cancel')}</button><button class="btn pri" id="gSave">${T('save')}</button></div></form>`,isNew&&!g.t);
  const f=$('#gf',sh),list=$('#stepList',sh),getI=bindIco(sh,f.t,g.i),more=$('details.more',sh),plan=$('#kPlan',sh);let col=c0,colSet=false;
- const kind=()=>isNew?ty:qz?'quit':f.num.checked?'num':'steps';
- /* the plan sits up front for something to quit, where it is the point, and under More for the rest */
+ const getD=plain?bindDP(sh):()=>[],getTk=plain?bindTkList($('#gTkL',sh),$('#gTkA',sh)):()=>[];
+ const kind=()=>qz?'quit':f.num.checked?'num':'steps';
+ /* the plan sits up front for something to quit, where it is the point, and under More for the rest. The time and the tasks show once a day is picked */
  const vis=()=>{const k=kind(),q=k==='quit';$('#kNum',sh).hidden=k!=='num';$('#kQuit',sh).hidden=!q;$('#dlF',sh).hidden=q;if(q)more.before(plan);else more.append(plan);
   $('#obL',sh).textContent=q?T('q_if'):T('g_if');$('#plL',sh).textContent=q?T('q_then'):T('g_then');f.ob.placeholder=q?T('q_if_ph'):T('g_if_ph');f.pl.placeholder=q?T('q_then_ph'):T('g_then_ph');
-  if(isNew)$('#gSave',sh).textContent=q?T('save'):T('next')};
- if(f.num)f.num.onchange=vis;vis();
- if(isNew)$('#gKind',sh).onclick=e=>{const b=e.target.closest('[data-ty]');if(!b)return;ty=b.dataset.ty;$$('#gKind [data-ty]',sh).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));vis()};
+  if(plain){const on=getD().length>0;$('#gT',sh).hidden=!on;$('#gTk',sh).hidden=!on}};
+ if(f.num)f.num.onchange=vis;if(plain){$('.daypick',sh).addEventListener('click',()=>vis());bindNight(sh,f);bindDur($('#gDur',sh),f.s,f.e)}vis();
  $('#gPal',sh).onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;col=+b.dataset.c;colSet=true;$$('#gPal [data-c]',sh).forEach(x=>x.setAttribute('aria-pressed',String(x===b)))};
  $('#dlQ',sh).onclick=e=>{const b=e.target.closest('[data-dl]');if(b)f.dl.value=add(tk(),+b.dataset.dl)};
  /* an existing goal's levels can be renamed, put in another order or removed here; new ones are added on its page */
@@ -1914,10 +1951,12 @@ function openGoal(g,pre={}){const isNew=!g;g=g||{t:pre.t||'',i:pre.i||'',f:'',co
   if(k==='num'){const a=num(f.a.value),b=num(f.b.value);if(!Number.isFinite(a)||!Number.isFinite(b))return formErr(f,T('g_e_nums'));if(a===b)return formErr(f,T('g_e_same'));Object.assign(v,{a,b,unit:f.u.value.trim()})}
   else if(list){const old=new Map(ss.map(x=>[x.id,x]));v.steps=$$('.srow',list).map(r=>{const tx=$('input',r).value.trim().slice(0,120);if(!tx)return null;const o=old.get(r.dataset.sid);return o?{...o,t:tx}:null}).filter(Boolean)}
   else if(!Array.isArray(g.steps))v.steps=[];
-  if(isNew){const id=uid();S.core.goals.push({id,f:'',col,...(ico?{i:ico}:{}),...v,...(ob?{ob}:{}),...(pl?{pl}:{}),...(k==='num'?{c:v.a,log:[[tk(),v.a]]}:{steps:[]}),...(kd==='up'?{ty:'up'}:{}),...(q?{q:{from:qf||tk(),slips:[]}}:{})});
-   S.goal=id;S.tab='goals';saveCore();closeSheet();render();window.scrollTo(0,0);
-   /* a goal with no habit does not move: the next question is when it gets done. Something to quit has its plan instead */
-   if(!q)openItem({g:id,rep:true,first:true,...slot(tk()),...(pre.hab||{})});return}
+  if(isNew){const id=uid(),days=getD();let s=null,en=null;
+   /* days picked: the goal's block goes in the calendar with it, at that time, with the tasks written for it */
+   if(days.length){if(!f.s.value||!f.e.value)return formErr(f,T('it_e_time'));s=tm(f.s.value);en=tm(f.e.value);if(en===s)return formErr(f,T('it_e_same'));if(en<s)en+=1440}
+   S.core.goals.push({id,f:'',col,...(ico?{i:ico}:{}),...v,...(ob?{ob}:{}),...(pl?{pl}:{}),...(k==='num'?{c:v.a,log:[[tk(),v.a]]}:{steps:[]}),...(q?{q:{from:qf||tk(),slips:[]}}:{})});
+   if(days.length){const tks=getTk();S.core.habits.push({id:uid(),t:String(hb0.t||t).slice(0,80),gs:[id],g:id,f:gfront([id]),days:[...days].sort(),s,e:en,from:tk(),...(ico?{i:ico}:{}),...(tks.length?{tk:tks}:{})})}
+   S.goal=id;S.tab='goals';saveCore();closeSheet();render();window.scrollTo(0,0);return}
   Object.assign(g,v);if(ico)g.i=ico;else delete g.i;if(colSet)g.col=col;if(ob)g.ob=ob;else delete g.ob;if(pl)g.pl=pl;else delete g.pl;if(qz&&qf)g.q={...g.q,from:qf};
   if(k==='num'){const c=f.c?num(f.c.value):NaN;if(Number.isFinite(c)&&c!==Number(g.c)){g.c=c;logVal(g,tk(),c)}else if(g.c===''||g.c==null||!Number.isFinite(Number(g.c))){g.c=g.a;g.log=[[tk(),g.a]]}}
   saveCore();closeSheet();render()}}
@@ -1955,11 +1994,14 @@ function numEst(g,t){const L=(Array.isArray(g.log)?g.log:[]).filter(x=>Array.isA
  const sl=sxy/sxx,rem=b-c,o={perWk:sl*7,date:null,need:null};
  if(rem&&sl&&Math.sign(sl)===Math.sign(rem)){const d=Math.ceil(rem/sl);if(d<=1825)o.date=add(t,Math.max(1,d))}
  if(rem&&g.dl&&g.dl>t)o.need=rem/(dayDiff(t,g.dl)/7);return o}
-/* levels: the sessions the current level still needs at the pace of the last four weeks; without sessions, how long the finished levels took */
+/* levels: the sessions the current level still needs at the pace of the last four weeks. A level without sessions: after a week on it,
+   the pace of what is counted on it so far (20 of 40 in two weeks: two more weeks); else how long the finished levels took.
+   Levels after it take as long as the finished ones did, or, before any is finished, as long as this one is heading to */
 function lvEst(g,a,t){const ss=gsteps(g),x=curLv(g);if(!x)return null;const rate=a.k4/(22+dow(t));
  const D=[];let st=born(ss[0])||born(g);for(const y of ss.filter(z=>z.done&&isDate(z.at)).sort((p,q)=>p.at<q.at?-1:1)){if(st&&y.at>=st)D.push(dayDiff(st,y.at));st=y.at}
- const avg=D.length?Math.max(1,D.reduce((p,q)=>p+q,0)/D.length):null;
- const need=y=>{const n=lvSes(y);if(n)return rate>0?Math.max(0,n-(y===x?Math.min(lvSs(y).length,n):0))/rate:null;return avg==null?null:y===x&&st?Math.max(1,avg-dayDiff(st,t)):avg};
+ const cl=lvCk(x),un=cl.reduce((p,y)=>p+ckN(y),0),dn=cl.reduce((p,y)=>p+ckK(y),0),el=st&&st<=t?dayDiff(st,t):0,own=!lvSes(x)&&dn>0&&dn<un&&el>=7?el*un/dn:null;
+ const avg=D.length?Math.max(1,D.reduce((p,q)=>p+q,0)/D.length):own;
+ const need=y=>{const n=lvSes(y);if(n)return rate>0?Math.max(0,n-(y===x?Math.min(lvSs(y).length,n):0))/rate:null;if(y===x&&own)return Math.max(1,own-el);return avg==null?null:y===x&&st?Math.max(1,avg-el):avg};
  const c=need(x);if(c==null)return null;let sum=c,all=true;const i=ss.indexOf(x);for(const y of ss.slice(i+1)){const d=need(y);if(d==null){all=false;break}sum+=d}
  const at=d=>d<=1825?add(t,Math.max(1,Math.ceil(d))):null;return{next:at(c),all:all?at(sum):null,nx:ss[i+1]||null}}
 /* one word for where a goal stands. On track means four weeks at 80% or more, so one missed block does not turn it */
@@ -2077,6 +2119,7 @@ function openSettings(){if(!S.ready)return;const sh=sheet(`<h2 id="sheetT">${T('
  <div class="bk"><button type="button" class="btn" id="bkOut">${T('backup_out')}</button><button type="button" class="btn" id="bkIn">${T('backup_in')}</button>${Store.mode==='fb'?`<button type="button" class="btn ghost" id="lgOut">${T('signout')}</button>`:''}</div><input type="file" id="bkFile" accept="application/json,.json" hidden><p class="mut ltr ver">${esc(String(window.BM_VER||''))}</p>`:''}
  <div class="acts"><span class="sp"></span><button type="button" class="btn pri" data-close>${T('close')}</button></div>`);
  if(window.BM_WEB){$('#bkOut',sh).onclick=exportBackup;$('#bkIn',sh).onclick=()=>$('#bkFile',sh).click();$('#bkFile',sh).onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(f)importBackup(f)};if($('#lgOut',sh))$('#lgOut',sh).onclick=()=>FB.au.signOut(FB.auth).then(()=>location.reload())}
+ S.repeek=openSettings;
  $('#lgS',sh).onclick=e=>{const b=e.target.closest('[data-l]');if(b)setLang(b.dataset.l)};
  $('#addR',sh).onclick=()=>openRule(null);$$('[data-r]',sh).forEach(b=>b.onclick=()=>openRule(S.core.rules.find(r=>r.id===b.dataset.r)));
  $('#h0',sh).onchange=e=>{S.core.set.h0=+e.target.value;S.scroll=null;saveCore();render()};$('#h1',sh).onchange=e=>{S.core.set.h1=+e.target.value;saveCore();render()}}
@@ -2112,13 +2155,13 @@ $$('.tabs [data-t]').forEach(b=>b.onclick=()=>{const t=b.dataset.t;if(t==='goals
 function slot(d){const t=tk(),{h0,h1}=S.core.set;let s=Math.ceil(nowM()/15)*15;if(d!==t||s<h0*60||s>h1*60-60)s=Math.max(h0*60,9*60);return{d,s,e:Math.min(s+60,h1*60)}}
 function newBlock(rep){const t=tk(),g=S.tab==='goals'?gl(S.goal):null,cd=S.tab==='cal'?calDays():null,d=cd?(cd.includes(t)?t:cd[0]):S.tab==='today'?S.tday:t;
  openItem({...slot(d),rep:!!rep,...(g?{g:g.id,f:g.f}:{})})}
-/* the one + : a habit, an event, a goal, or a number to log */
+/* the one + : a goal, a habit, an event, something to quit, or a number to log */
 function openNew(){if(!S.ready)return;const nums=[];for(const g of S.core.goals){if(isQuit(g))nums.push({g,q:qStat(g)});else if(!isSteps(g))nums.push({g});for(const m of gms(g))nums.push({g,m})}
  const sh=sheet(`<h2 id="sheetT">${T('new')}</h2><button type="button" class="ib shx" data-close aria-label="${T('close')}">${I.x}</button><div class="newg">
- <button type="button" class="newc" id="nwH">${I.rep}<b>${T('habit')}</b></button><button type="button" class="newc" id="nwB">${I.cal}<b>${T('event')}</b></button><button type="button" class="newc" id="nwG">${I.goal}<b>${T('goal')}</b></button></div>
+ <button type="button" class="newc" id="nwG">${I.goal}<b>${T('goal')}</b></button><button type="button" class="newc" id="nwH">${I.rep}<b>${T('habit')}</b></button><button type="button" class="newc" id="nwB">${I.cal}<b>${T('event')}</b></button><button type="button" class="newc" id="nwQ">${I.ban}<b>${T('k_quit')}</b></button></div>
  ${nums.length?`<h3 class="sech">${T('log')}</h3><div class="numl">${nums.map((o,i)=>{const v=o.m?msCur(o.m):Number(o.g.c),u=o.m?o.m.u:o.g.unit;
   return `<button type="button" class="numr" data-n="${i}" style="--c:${gcol(o.g)}">${tile(icoG(o.g),o.g.t)}<span class="nm"><b>${esc(o.m?o.m.n:o.g.t)}</b>${o.m?`<small>${esc(o.g.t)}</small>`:''}</span><span class="v">${o.q?esc(qHead(o.q)):`<span class="ltr">${Number.isFinite(v)?esc(fmtN(v)):'—'}</span>${u?` <small>${esc(u)}</small>`:''}`}</span>${I.plus}</button>`}).join('')}</div>`:''}`,false);
- $('#nwH',sh).onclick=()=>newBlock(true);$('#nwB',sh).onclick=()=>newBlock(false);$('#nwG',sh).onclick=()=>openGoal(null);
+ $('#nwH',sh).onclick=()=>newBlock(true);$('#nwB',sh).onclick=()=>newBlock(false);$('#nwG',sh).onclick=()=>openGoal(null);$('#nwQ',sh).onclick=()=>openGoal(null,{quit:true});
  $$('[data-n]',sh).forEach(b=>b.onclick=()=>{const o=nums[+b.dataset.n];if(o.q)openQuit(o.g,true);else if(o.m)openMsLog(o.g,o.m);else openLog(o.g)})}
 $('#newBot').onclick=openNew;$('#newTop').onclick=openNew;
 function render(){document.body.classList.toggle('calmode',S.tab==='cal');syncSoon();$$('.tabs [data-t]').forEach(b=>b.setAttribute('aria-current',b.dataset.t===S.tab?'page':'false'));
