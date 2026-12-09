@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Beast Mode</title>
+<title>Ascend</title>
 <meta name="description" content="Turn goals into a weekly plan, check off your day, and watch your progress.">
 <meta name="theme-color" content="#0a0a0c">
 <link rel="manifest" href="manifest.webmanifest">
@@ -48,7 +48,9 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 /* ---------- shell ---------- */
 .top{position:sticky;top:0;z-index:30;flex:none;display:flex;align-items:center;gap:10px;min-height:54px;padding:6px max(4vw,14px);padding-top:max(6px,env(safe-area-inset-top));background:rgba(10,10,12,.84);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
 .brand{flex:none;font:italic 800 24px/1 var(--numf);color:var(--ink);white-space:nowrap}
-.brand span{color:var(--brand)}
+.bmk{width:.92em;height:.92em;vertical-align:-.1em;margin-inline-end:.18em;fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.bmk path:first-child{stroke:var(--ink)}
+.bmk path:last-child{stroke:var(--brand)}
 .save{margin-inline-start:auto;display:flex;align-items:center;gap:7px;font-size:12.5px;line-height:1.25;color:var(--mut)}
 .save i{width:8px;height:8px;border-radius:50%;background:var(--dim);flex:none}
 .save.is-ok i{background:var(--good)}
@@ -771,7 +773,7 @@ button.pcard{cursor:pointer}
 </head>
 <body>
 <header class="top">
-  <div class="brand">Beast <span>Mode</span></div>
+  <div class="brand" dir="ltr"><svg class="bmk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 19 12 12.8l6.5 6.2"/><path d="M5.5 11.6 12 5.4l6.5 6.2"/></svg>Ascend</div>
   <nav class="tabs tabs-top" id="tabsTop"></nav>
   <div class="save" id="save" aria-live="polite"><i></i><span></span></div>
   <button class="btn pri sm newtop" id="newTop" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span></span></button>
@@ -783,7 +785,7 @@ button.pcard{cursor:pointer}
 <div id="ask" class="sheet-bg ask" hidden><div class="sheet sm" role="alertdialog" aria-modal="true" aria-labelledby="askT"><h2 id="askT"></h2><p id="askP" class="mut"></p><div class="acts stack" id="askB"></div></div></div>
 <div id="toast" class="toast" role="status" hidden></div>
 <script src="firebase-config.js"></script>
-<script>window.BM_WEB=true;window.BM_VER='v4.3';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+<script>window.BM_WEB=true;window.BM_VER='v4.3.1';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 <script>
 {
 'use strict';
@@ -835,7 +837,7 @@ const STR={en:{
  weekof:d=>`Week of ${d}`,nodata:'No data',p_empty:'Check off a few days to see your progress.',
  settings:'Settings',language:'Language',cal_hours:'Calendar hours',data:'Data',signed:e=>`Signed in as ${e}`,backup_out:'Download backup',backup_in:'Restore backup',signout:'Sign out',
  r_new:'New rule',r_edit:'Edit rule',r_e:'Write the rule',
- bk_done:'Backup downloaded',bk_fail:'Couldn’t make a backup. Try again.',bk_bad:'Not a Beast Mode backup',bk_ask_t:'Restore from backup?',bk_ask_p:n=>`${n} data files will replace what is here.`,bk_y:'Restore',bk_ok:'Data restored',bk_no:'Didn’t work. Try again.',
+ bk_done:'Backup downloaded',bk_fail:'Couldn’t make a backup. Try again.',bk_bad:'Not an Ascend backup',bk_ask_t:'Restore from backup?',bk_ask_p:n=>`${n} data files will replace what is here.`,bk_y:'Restore',bk_ok:'Data restored',bk_no:'Didn’t work. Try again.',
  e_data:'Couldn’t reach your data',e_data_p:'Nothing is saved until it loads, so nothing gets lost.',
  tagline:'Turn goals into a weekly plan.',gate_in:'Continue with Google',e_signin:c=>`Sign-in failed (${c}). Try again.`,sections:'Sections',
  k_quit:'Quit',q_new:'Quit something',q_ph:'e.g. Smoking',g_when:'When do you work on it?',g_each:'What do you do each time?',tk_add:'Add a task',lv_none_h:'Optional: stages one after another. When one is done, the next starts.',
@@ -890,7 +892,7 @@ ar:{
  weekof:d=>`أسبوع ${d}`,nodata:'لا بيانات',p_empty:'أنجز بضعة أيام ليظهر تقدّمك.',
  settings:'الإعدادات',language:'اللغة',cal_hours:'ساعات التقويم',data:'البيانات',signed:e=>`الحساب: ${e}`,backup_out:'تنزيل نسخة احتياطية',backup_in:'استعادة نسخة',signout:'تسجيل الخروج',
  r_new:'قاعدة جديدة',r_edit:'تعديل القاعدة',r_e:'اكتب القاعدة',
- bk_done:'تم تنزيل النسخة',bk_fail:'تعذّر إنشاء النسخة. حاول مجددًا.',bk_bad:'هذا الملف ليس نسخة من Beast Mode',bk_ask_t:'استعادة من النسخة؟',bk_ask_p:n=>`سيُكتب ${n} ملف بيانات فوق الموجود هنا.`,bk_y:'استعادة',bk_ok:'تمت استعادة بياناتك',bk_no:'لم ينجح. حاول مجددًا.',
+ bk_done:'تم تنزيل النسخة',bk_fail:'تعذّر إنشاء النسخة. حاول مجددًا.',bk_bad:'هذا الملف ليس نسخة احتياطية من التطبيق',bk_ask_t:'استعادة من النسخة؟',bk_ask_p:n=>`سيُكتب ${n} ملف بيانات فوق الموجود هنا.`,bk_y:'استعادة',bk_ok:'تمت استعادة بياناتك',bk_no:'لم ينجح. حاول مجددًا.',
  e_data:'تعذّر الوصول لبياناتك',e_data_p:'لن يُحفظ شيء حتى يكتمل التحميل، حتى لا يضيع شيء.',
  tagline:'حوّل أهدافك إلى خطة أسبوعية.',gate_in:'المتابعة بحساب Google',e_signin:c=>`فشل تسجيل الدخول (${c}). حاول مجددًا.`,sections:'الأقسام',
  k_quit:'إقلاع',q_new:'الإقلاع عن عادة',q_ph:'مثال: التدخين',g_when:'متى تعمل عليه؟',g_each:'ماذا تفعل في كل مرة؟',tk_add:'أضف مهمة',lv_none_h:'اختياري: مراحل متتالية، حين تنتهي واحدة تبدأ التي بعدها.',
@@ -2147,7 +2149,7 @@ $('#gear').onclick=openSettings;
 /* backups: every document in one JSON file, and back again */
 async function exportBackup(){try{Store.flushAll();await sleep(700);const docs=Object.fromEntries(await Store.list());
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'beast-mode',v:1,at:new Date().toISOString(),docs})],{type:'application/json'}));
- a.download=`beast-mode-${tk()}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},3000);toast(T('bk_done'))}catch{toast(T('bk_fail'))}}
+ a.download=`ascend-${tk()}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},3000);toast(T('bk_done'))}catch{toast(T('bk_fail'))}}
 async function importBackup(file){let j=null;try{j=JSON.parse(await file.text())}catch{}
  const docs=j&&j.docs&&typeof j.docs==='object'?Object.entries(j.docs).filter(([p,d])=>/^bm\/(core|w-\d{4}-\d\d-\d\d|c-\d{4}-\d\d)$/.test(p)&&d&&typeof d==='object'&&!Array.isArray(d)):[];
  if(!docs.some(([p])=>p==='bm/core'))return toast(T('bk_bad'));
@@ -2183,7 +2185,7 @@ function render(){document.body.classList.toggle('calmode',S.tab==='cal');syncSo
 render();
 /* signing in: the name, one line of what it is, one button, and the other language */
 function showGate(failed){document.body.classList.add('gated');
- $('#main').innerHTML=`<div class="gate"><div class="card"><h2 class="ltr">Beast <span>Mode</span></h2><p>${failed?T('e_load'):T('tagline')}</p>
+ $('#main').innerHTML=`<div class="gate"><div class="card"><h2 class="ltr" dir="ltr"><svg class="bmk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 19 12 12.8l6.5 6.2"/><path d="M5.5 11.6 12 5.4l6.5 6.2"/></svg>Ascend</h2><p>${failed?T('e_load'):T('tagline')}</p>
  ${failed?`<button type="button" class="btn pri" id="gRe">${T('retry')}</button>`:`<button type="button" class="btn pri big" id="gIn">${I.google}<span>${T('gate_in')}</span></button>`}<p class="err" id="gErr"></p>
  <button type="button" class="lnk" id="gLang">${LNAME[LANG==='ar'?'en':'ar']}</button></div></div>`;
  if(failed)$('#gRe').onclick=()=>location.reload();else $('#gIn').onclick=signIn;
