@@ -48,6 +48,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 /* ---------- shell ---------- */
 .top{position:sticky;top:0;z-index:30;flex:none;display:flex;align-items:center;gap:10px;min-height:54px;padding:6px max(4vw,14px);padding-top:max(6px,env(safe-area-inset-top));background:rgba(10,10,12,.84);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
 .brand{flex:none;font:italic 800 24px/1 var(--numf);color:var(--ink);white-space:nowrap}
+bdi{unicode-bidi:isolate}
 .bmk{width:.92em;height:.92em;vertical-align:-.1em;margin-inline-end:.18em;fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
 .bmk path:first-child{stroke:var(--ink)}
 .bmk path:last-child{stroke:var(--brand)}
@@ -785,7 +786,7 @@ button.pcard{cursor:pointer}
 <div id="ask" class="sheet-bg ask" hidden><div class="sheet sm" role="alertdialog" aria-modal="true" aria-labelledby="askT"><h2 id="askT"></h2><p id="askP" class="mut"></p><div class="acts stack" id="askB"></div></div></div>
 <div id="toast" class="toast" role="status" hidden></div>
 <script src="firebase-config.js"></script>
-<script>window.BM_WEB=true;window.BM_VER='v4.3.1';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+<script>window.BM_WEB=true;window.BM_VER='v4.3.2';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 <script>
 {
 'use strict';
@@ -907,7 +908,7 @@ ar:{
  est_at:d=>`بهذه الوتيرة: ${d}`,est_none:'لا بيانات كافية للتقدير بعد',est_need:n=>`المطلوب: ${n} أسبوعيًا`,est_pace:n=>`الآن: ${n} أسبوعيًا`,est_lv:(n,d)=>`${n}: نحو ${d}`,
  i_cons:'الالتزام',i_4w:'4 أسابيع',i_hours:'ساعات منجزة',i_sessions:'جلسات منجزة',i_byday:'حسب اليوم',i_byhab:'حسب العادة',i_weak:(n,k,m)=>`${n}: ${k} من ${m}`,
  attn:'يحتاج انتباهًا',best:'الأفضل',i_open:'افتح الهدف',i_clean:'أيام بلا تعثّر كل أسبوع',i_lvtime:'المستويات عبر الوقت',rv_ph:'تغيير واحد للأسبوع القادم',rv_last:'كتبت الأسبوع الماضي'}};
-const T=(k,...a)=>{const v=STR[LANG][k]??STR.en[k]??k;return typeof v==='function'?v(...a):v};
+const T=(k,...a)=>{const v=STR[LANG][k]??STR.en[k]??k;return typeof v==='function'?v(...a.map(x=>typeof x==='string'&&/\p{L}/u.test(x)?'\u2068'+x+'\u2069':x)):v};
 /* a name suggests its icon, in either language; the person can always pick another */
 const EMO=[[/gym|workout|lift|strength|نادي|تمرين|مقاومة|حديد/,'🏋️'],[/\brun|jog|ركض|جري/,'🏃'],[/swim|سباح|سبح/,'🏊'],[/walk|hike|مشي/,'🚶'],[/bike|cycl|دراج/,'🚴'],[/yoga|stretch|meditat|يوغا|تأمل|إطالة/,'🧘'],
  [/weight|\bkg\b|\bfat\b|diet|lose|slim|وزن|دهون|أنزل|تنحيف|رجيم|كغ/,'⚖️'],[/quran|قرآن|قران|سورة/,'📖'],[/pray|صلاة/,'🤲'],[/\bread|book|قراءة|قرأ|كتاب|كتب/,'📚'],
@@ -924,6 +925,10 @@ const HH=52;
 document.documentElement.style.setProperty('--hh',HH+'px');
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* text the person wrote is shown in its own direction: English and numbers read left to right inside the Arabic app, Arabic right to left
+   inside the English one, and each line stays on the page's side. A note is done line by line. As plain text (a toast, a sentence), it is isolated */
+const ut=s=>{const v=String(s??'');return v?`<bdi dir="auto">${esc(v)}</bdi>`:''};
+const utL=s=>String(s??'').split('\n').map(ut).join('\n');
 const clone=o=>JSON.parse(JSON.stringify(o));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
@@ -1220,7 +1225,7 @@ const daysTxt=ds=>{const a=[...new Set(ds||[])].sort();return a.length===7?T('ev
 const leftTxt=g=>g.dl?T('dleft',Math.round((pd(g.dl)-pd(tk()))/864e5)):'';
 const loadingHTML=()=>`<div class="empty quiet"><b>${T('loading')}</b></div>`;
 /* the name of a goal or a block, with the icon it will carry in front: tapping the icon opens the choices */
-const icoField=(val,ph,max)=>`<div class="namerow"><button type="button" class="icob" id="icoB" aria-label="${T('icon')}" aria-expanded="false"></button><input class="in" name="t" maxlength="${max}" autocomplete="off" value="${esc(val)}" placeholder="${esc(ph)}" aria-label="${T('name')}"></div>
+const icoField=(val,ph,max)=>`<div class="namerow"><button type="button" class="icob" id="icoB" aria-label="${T('icon')}" aria-expanded="false"></button><input dir="auto" class="in" name="t" maxlength="${max}" autocomplete="off" value="${esc(val)}" placeholder="${esc(ph)}" aria-label="${T('name')}"></div>
  <div class="icog" id="icoG" hidden>${EMOS.map(e=>`<button type="button" data-e="${e}">${e}</button>`).join('')}<button type="button" class="auto" data-e="">${T('auto')}</button></div>`;
 function bindIco(root,inp,init){let v=okIco(init);const b=$('#icoB',root),g=$('#icoG',root);
  const paint=()=>{const e=v||guessIco(inp.value);b.innerHTML=e?esc(e):I.smile};
@@ -1228,7 +1233,7 @@ function bindIco(root,inp,init){let v=okIco(init);const b=$('#icoB',root),g=$('#
  g.onclick=e=>{const x=e.target.closest('[data-e]');if(!x)return;v=x.dataset.e;g.hidden=true;b.setAttribute('aria-expanded','false');paint()};
  inp.addEventListener('input',()=>{if(!v)paint()});paint();return()=>v}
 /* several goals at once, in the order they were picked (the first one is the habit's home) */
-const goalChipsM=sel=>`<div class="chips gsel">${S.core.goals.map(g=>`<button type="button" class="chip" data-g="${esc(g.id)}" aria-pressed="${sel.includes(g.id)}"><i class="dot" style="--c:${gcol(g)}"></i>${esc(g.t)}</button>`).join('')}</div>`;
+const goalChipsM=sel=>`<div class="chips gsel">${S.core.goals.map(g=>`<button type="button" class="chip" data-g="${esc(g.id)}" aria-pressed="${sel.includes(g.id)}"><i class="dot" style="--c:${gcol(g)}"></i>${ut(g.t)}</button>`).join('')}</div>`;
 function bindGCM(root,sel,onChange){const box=$('.gsel',root);let order=[...sel];if(!box)return()=>[];
  box.onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));
   order=on?order.filter(x=>x!==b.dataset.g).concat(b.dataset.g):order.filter(x=>x!==b.dataset.g);if(onChange)onChange(order)};
@@ -1274,18 +1279,18 @@ const futureLinked=it=>!!it.h&&(it.od||it.d)>tk();
 function chkBtn(it,fut){const p=Math.round(it.fr*100),part=it.fr>0&&it.fr<1,miss=it.fr<1&&isMiss(it);
  return `<button type="button" class="chk${it.fr>=1?' on':part?' part':miss?' miss':''}" ${agAttr(it)} style="--p:${p}" aria-pressed="${it.fr>=1}" aria-label="${miss?T('miss'):T('done')}: ${esc(it.t)}"${fut?' disabled':''}>${part&&it.pr.n?`<span class="cf ltr">${it.pr.k}/${it.pr.n}</span>`:part?`<span class="cf ltr">${p}%</span>`:miss?I.x:I.check}</button>`}
 function tasksHTML(it,fut){const pr=it.pr;
- return `<ul class="tks" ${agAttr(it)}>${pr.ts.map(t=>`<li><button type="button" class="tkb${pr.on.has(t.id)?' on':''}" data-tk="${esc(t.id)}" aria-pressed="${pr.on.has(t.id)}"${fut?' disabled':''}><i>${I.check}</i><span>${esc(t.t)}</span></button></li>`).join('')}</ul>`}
+ return `<ul class="tks" ${agAttr(it)}>${pr.ts.map(t=>`<li><button type="button" class="tkb${pr.on.has(t.id)?' on':''}" data-tk="${esc(t.id)}" aria-pressed="${pr.on.has(t.id)}"${fut?' disabled':''}><i>${I.check}</i><span>${ut(t.t)}</span></button></li>`).join('')}</ul>`}
 /* a level's notes, folded, on the blocks of its goal */
 function notesHTML(it,open){return (it.gs||[]).map(gl).filter(isSteps).map(g=>lvFor(g,it)).filter(x=>x&&pgOf(x).trim()).map(x=>pgBox(pgOf(x),'n:'+x.id+'@'+it.d,open,T('notes'))).join('')}
 /* nm is the minute the row is judged against: now for today, past the end of the day for a day gone by, before its start for a day to come */
 function agRow(it,nm){const miss=it.fr<1&&isMiss(it),late=!miss&&it.s!=null&&it.e<=nm&&it.fr<1,pr=it.pr;
  return `<li class="arow${it.fr>=1?' on':''}${miss?' miss':''}${late?' late':''}${it.s==null?' any':''}" style="--c:${colOf(it)}">${it.s==null?'':`<span class="when ltr">${hm(it.cont?it.ds:it.s)}<small>${hmE(it.cont?it.de:it.e)}</small></span>`}
- <button type="button" class="ain" ${agAttr(it)}>${tile(icoIt(it),it.t)}<b>${esc(it.t)}</b>${pr.n?`<small class="tkc">${I.list}<span class="ltr">${pr.k}/${pr.n}</span></small>`:''}</button>
+ <button type="button" class="ain" ${agAttr(it)}>${tile(icoIt(it),it.t)}<b>${ut(it.t)}</b>${pr.n?`<small class="tkc">${I.list}<span class="ltr">${pr.k}/${pr.n}</span></small>`:''}</button>
  ${chkBtn(it,futureLinked(it))}</li>`}
 /* what is on now: its name, how long is left, its tasks and one big button */
 function nowCard(it,nm){const pr=it.pr;
  return `<section class="nowc" style="--c:${colOf(it)}"><div class="st"><span class="live on"><i></i>${T('now')}</span><span class="cd">${T('left',T('dur',Math.max(1,it.e-nm)))}</span></div>
- <button type="button" class="nh ain" ${agAttr(it)}>${tile(icoIt(it),it.t,'lg')}<h3>${esc(it.t)}</h3></button>
+ <button type="button" class="nh ain" ${agAttr(it)}>${tile(icoIt(it),it.t,'lg')}<h3>${ut(it.t)}</h3></button>
  ${pr.n?tasksHTML(it,false):''}
  <button type="button" class="btn big pri nowdone" ${agAttr(it)}>${I.check}<span>${T('done')}</span></button></section>`}
 function dialsHTML(t,sel){return `<nav class="wk" aria-label="${T('days_l')}">${Array.from({length:7},(_,i)=>add(t,i-3)).map(d=>{const a=dayAll(d)||[],n=a.length,p=n?Math.round(a.reduce((s,x)=>s+x.fr,0)/n*100):0;
@@ -1338,7 +1343,7 @@ function blocksHTML(d){const own=instances(d);if(!own)return'';
  return list.map(it=>{const s=Math.max(it.s,lo),e=Math.min(it.e,hi);if(e<=s)return'';const top=(s-lo)*HH/60,h=Math.max((e-s)*HH/60-2,16),d0=it.depth||0,lo0=it.lo||'0px',room=`(${it.room||'100%'})`,tp=pushOf(it,lo,hi,h),pr=it.pr,part=it.fr>0&&it.fr<1;
   const cls='blk'+(it.fr>=1?' done':part?' part':isMiss(it)?' miss':'')+(h<36?' sm':'')+(h<22?' xs':'')+(d0?' nest':'')+(it.e>1440?' ov1':'')+(it.cont?' ov2':'')+(tp?' bpush':'');
   return `<div class="${cls}" tabindex="0" data-k="${it.kind}" data-id="${esc(it.id)}" data-d="${esc(it.d)}" style="--c:${colOf(it)};--p:${Math.round(it.fr*100)};${tp?`--tp:${tp}px;`:''}top:${top}px;height:${h}px;z-index:${2+d0};inset-inline-start:calc(${lo0} + ${room} * ${it.col} / ${it.ncol} + 2px);width:calc(${room} / ${it.ncol} - 4px)" title="${esc(it.t)} ${hm(it.cont?it.ds:it.s)}–${hmE(it.cont?it.de:it.e)}${pr.n?` · ${pr.k}/${pr.n}`:''}">`+
-  `<span class="t">${esc((icoIt(it)?icoIt(it)+' ':'')+(it.t||T('noname')))}</span><span class="tm"><span class="ltr">${hm(it.cont?it.ds:it.s)}–${hmE(it.cont?it.de:it.e)}</span>${pr.n?` · <span class="ltr">${pr.k}/${pr.n}</span>`:''}</span>`+
+  `<span class="t">${ut((icoIt(it)?icoIt(it)+' ':'')+(it.t||T('noname')))}</span><span class="tm"><span class="ltr">${hm(it.cont?it.ds:it.s)}–${hmE(it.cont?it.de:it.e)}</span>${pr.n?` · <span class="ltr">${pr.k}/${pr.n}</span>`:''}</span>`+
   `<button type="button" class="ok" aria-label="${T('done')}: ${esc(it.t)}" aria-pressed="${it.fr>=1}">${I.check}</button><span class="rs" aria-hidden="true"></span></div>`}).join('')}
 function nowTop(){const lo=S.core.set.h0*60,hi=S.core.set.h1*60,m=nowM();return m<lo||m>hi?null:(m-lo)*HH/60}
 function rCal(){
@@ -1454,7 +1459,7 @@ function openItem(src){
  const sh=sheet(`<h2 id="sheetT"></h2>
  ${moved?`<p class="from" style="--c:${colOf(inst)}"><i class="dot"></i><span>${esc(T('it_moved',base.t))}</span></p>`:''}${oldPgBox(lpg)}
  <form id="itf" novalidate>
- ${moved?`<input class="in" name="t" maxlength="80" autocomplete="off" value="${esc(t0)}" aria-label="${T('name')}">`:icoField(t0,T('it_ph'),80)}
+ ${moved?`<input dir="auto" class="in" name="t" maxlength="80" autocomplete="off" value="${esc(t0)}" aria-label="${T('name')}">`:icoField(t0,T('it_ph'),80)}
  ${moved?'':`<div class="seg two" id="itR" role="group" aria-label="${T('repeat')}"><button type="button" data-r="o">${T('once')}</button><button type="button" data-r="w">${T('weekly')}</button></div>
  <div id="itW">${dayPicker(days0)}</div>`}
  <div id="itD" class="dquick"><button type="button" class="chip" data-dq="0">${T('today')}</button><button type="button" class="chip" data-dq="1">${T('tomorrow')}</button><input class="in" type="date" name="d" aria-label="${T('date')}" value="${esc(d0)}"></div>
@@ -1466,7 +1471,7 @@ function openItem(src){
  <div class="acts">${isNew?'':`<button type="button" class="ib danger" id="itDel" aria-label="${T('delete')}">${I.trash}</button>`}${moved?`<button type="button" class="btn" id="itBase">${I.rep}<span>${T('series')}</span></button>`:''}<span class="sp"></span><button type="button" class="btn" data-close>${T('cancel')}</button><button class="btn pri">${T('save')}</button></div></form>`,isNew&&!t0);
  const f=$('#itf',sh);let rep=moved?'o':(isNew?!!src.rep:!!rec)?'w':'o',dropPg=false;
  const getD=moved?()=>[]:bindDP(sh),getI=moved?()=>'':bindIco(sh,f.t,i0);
- const tkRow=t=>`<div class="addrow tkrow2" data-id="${esc(t.id||'')}"><input class="in" maxlength="140" autocomplete="off" value="${esc(t.t||'')}" placeholder="${T('task')}" aria-label="${T('task')}"><button type="button" class="ib" data-rm aria-label="${T('remove')}">${I.x}</button></div>`;
+ const tkRow=t=>`<div class="addrow tkrow2" data-id="${esc(t.id||'')}"><input dir="auto" class="in" maxlength="140" autocomplete="off" value="${esc(t.t||'')}" placeholder="${T('task')}" aria-label="${T('task')}"><button type="button" class="ib" data-rm aria-label="${T('remove')}">${I.x}</button></div>`;
  const box=$('#itK',sh);
  /* this block's tasks in the current level of each of its goals that has levels; what was typed stays when the goals or "every week" change.
     Only a weekly block has tasks of its own: a one-time block gets the ones a level gives all of the goal's blocks. */
@@ -1475,9 +1480,9 @@ function openItem(src){
   box.innerHTML=(own&&!lvd?`<div class="fld tkg" data-g=""><span class="fl">${T('g_each')}</span><div class="tkl">${(edits['']||ownTk(rec).map(t=>({id:t.id,t:t.t}))).map(tkRow).join('')}</div><button type="button" class="btn sm" data-addtk>${I.plus}${T('task')}</button></div>`:'')+gs.map(g=>{const x=curLv(g);if(!x)return'';
    const mine=edits[g.id]||lvTk(x).filter(t=>t.b===rid).map(t=>({id:t.id,t:t.t})),all=lvTk(x).filter(t=>!t.b);
    if(!own&&!all.length&&!(moved&&mine.length))return'';
-   return `<div class="fld tkg" data-g="${esc(g.id)}"><span class="fl">${T('tasks')} · ${esc(x.t)}${gs.length>1?` · ${esc(g.t)}`:''}</span>
-   ${all.length?`<ul class="tkro">${all.map(t=>`<li>${esc(t.t)}</li>`).join('')}</ul>`:''}
-   ${own?`<div class="tkl">${mine.map(tkRow).join('')}</div><button type="button" class="btn sm" data-addtk>${I.plus}${T('task')}</button>`:moved&&mine.length?`<ul class="tkro">${mine.map(t=>`<li>${esc(t.t)}</li>`).join('')}</ul>`:''}</div>`}).join('')}
+   return `<div class="fld tkg" data-g="${esc(g.id)}"><span class="fl">${T('tasks')} · ${ut(x.t)}${gs.length>1?` · ${ut(g.t)}`:''}</span>
+   ${all.length?`<ul class="tkro">${all.map(t=>`<li>${ut(t.t)}</li>`).join('')}</ul>`:''}
+   ${own?`<div class="tkl">${mine.map(tkRow).join('')}</div><button type="button" class="btn sm" data-addtk>${I.plus}${T('task')}</button>`:moved&&mine.length?`<ul class="tkro">${mine.map(t=>`<li>${ut(t.t)}</li>`).join('')}</ul>`:''}</div>`}).join('')}
  const getG=moved?()=>gs0:bindGCM(sh,gs0,()=>paintK());
  box.onclick=e=>{const a=e.target.closest('[data-addtk]');if(a){const l=$('.tkl',a.closest('.tkg'));l.insertAdjacentHTML('beforeend',tkRow({}));l.lastElementChild.querySelector('input').focus();return}
   const r=e.target.closest('[data-rm]');if(r)r.closest('.tkrow2').remove()};
@@ -1534,9 +1539,9 @@ function paintPeek(sh,it,keep){const rec=it.kind==='hab'?hb(it.id):it.kind==='re
  const rt=rec?daysTxt(rec.days):it.h||it.r?T('pk_moved'):'';
  const th=tkHome(recOf(it),it),done=pr.fr>=1,miss=!done&&isMiss(it),y=sh.scrollTop;
  const canMove=!done&&it.d===tk()&&it.s!=null&&!it.cont&&it.e<=1440;
- sh.innerHTML=`<div class="peek" style="--c:${colOf(it)}"><h2 id="sheetT">${tile(icoIt(it),it.t,'lg')}<span>${esc(it.t||T('noname'))}</span></h2>
+ sh.innerHTML=`<div class="peek" style="--c:${colOf(it)}"><h2 id="sheetT">${tile(icoIt(it),it.t,'lg')}<span>${ut(it.t||T('noname'))}</span></h2>
  <p class="pk1">${esc(dlong(it.d))} · ${it.s==null?T('anytime'):`<span class="ltr">${hm(it.s)}–${hmE(it.e)}</span>`}</p>${rt?`<p class="pk2">${I.rep}<span>${esc(rt)}</span></p>`:''}
- ${gsl.length?`<div class="pkg">${gsl.map(g=>`<button type="button" class="chip sm" data-og="${esc(g.id)}"><i class="dot" style="--c:${gcol(g)}"></i>${esc(g.t)}</button>`).join('')}</div>`:''}
+ ${gsl.length?`<div class="pkg">${gsl.map(g=>`<button type="button" class="chip sm" data-og="${esc(g.id)}"><i class="dot" style="--c:${gcol(g)}"></i>${ut(g.t)}</button>`).join('')}</div>`:''}
  ${pr.n?`<div class="tksec"><div class="tkh"><span>${T('tasks')}</span><b class="ltr">${pr.k}/${pr.n}</b>${th?`<button type="button" class="ib sm" id="pkLv" aria-label="${T('edit')}: ${T('tasks')}">${I.edit}</button>`:''}</div>${tasksHTML(it,fut)}</div>`
   :th?`<button type="button" class="lnk" id="pkLv">${I.plus}<span>${T('tk_add')}</span></button>`:''}
  ${lvPeekHTML(it)}${notesHTML(it,false)}
@@ -1568,9 +1573,9 @@ async function delItem(inst,rec){
  if(c==='one')skipRep(inst);else{if(c==='next')stopRec(rec,inst?inst.d:tk());else dropRec(rec);saveCore()}
  closeSheet();render();toast(T('deleted'),undo)}
 const pgOf=h=>h&&typeof h.pg==='string'?h.pg:'',normPg=v=>String(v||'').replace(/\s+$/,'').replace(/^\s*\n/,''),withPg=(o,pg)=>{if(pg)o.pg=pg;else delete o.pg;return o};
-function pgBox(txt,k,open,label){const o=k in S.pgx?S.pgx[k]:open;return `<details class="pgm" data-pg="${esc(k)}"${o?' open':''}><summary>${esc(label||T('notes'))}</summary><p>${esc(txt)}</p></details>`}
+function pgBox(txt,k,open,label){const o=k in S.pgx?S.pgx[k]:open;return `<details class="pgm" data-pg="${esc(k)}"${o?' open':''}><summary>${ut(label||T('notes'))}</summary><p>${utL(txt)}</p></details>`}
 /* text written in the old program field of a block, kept until the user deletes it */
-const oldPgBox=t=>t.trim()?`<div class="pgv old" id="oldPg"><span class="fl">${T('oldnote')}</span><p>${esc(t)}</p><button type="button" class="btn sm" id="oldPgDel">${I.trash}${T('delete')}</button></div>`:'';
+const oldPgBox=t=>t.trim()?`<div class="pgv old" id="oldPg"><span class="fl">${T('oldnote')}</span><p>${utL(t)}</p><button type="button" class="btn sm" id="oldPgDel">${I.trash}${T('delete')}</button></div>`:'';
 
 /* ---------- levels: the boxes on the goal's card, and the editor of one level's program ---------- */
 const goalRecs=gid=>{const t=tk(),live=r=>!(r.until&&r.until<t);return S.core.habits.filter(h=>hasG(h,gid)&&live(h)).concat(S.core.series.filter(s=>sGs(s).includes(gid)&&live(s)))};
@@ -1582,29 +1587,29 @@ function openLevel(g,x,back,focus){const isNew=!x,no=isNew?gsteps(g).length+1:gs
  /* a new level starts from the program of the one before it (the first one, from the tasks its habits already had), to change what is different */
  const prev=isNew?gsteps(g)[gsteps(g).length-1]:null;if(isNew)x={id:uid(),t:T('lv_n',no),done:0,ck:[],tk:prev?lvTk(prev).map(t=>({id:uid(),t:t.t,b:t.b||''})):recs.flatMap(r=>ownTk(r).map(t=>({id:uid(),t:t.t,b:r.id}))),...(prev&&lvSes(prev)?{ses:lvSes(prev)}:{})};
  const out=()=>{if(back)back();else closeSheet()};
- if(x.done){const sh=sheet(`<h2 id="sheetT">${esc(x.t)}</h2><p class="mut">${T('lv_n',no)} · ${x.at?esc(T('lv_doneon',dshort(x.at))):T('done')}</p>
+ if(x.done){const sh=sheet(`<h2 id="sheetT">${ut(x.t)}</h2><p class="mut">${T('lv_n',no)} · ${x.at?esc(T('lv_doneon',dshort(x.at))):T('done')}</p>
   ${lvSes(x)?`<p class="mut">${T('lv_ses')} · <span class="ltr">${lvSs(x).length}/${lvSes(x)}</span></p>`:''}
-  ${lvCk(x).length?`<h4 class="fl lvh">${T('lv_donewhen')}</h4><ul class="tkro done">${lvCk(x).map(y=>`<li>${esc(y.t)}</li>`).join('')}</ul>`:''}
-  ${lvTk(x).length?`<h4 class="fl lvh">${T('tasks')}</h4><ul class="tkro">${lvTk(x).map(t=>`<li>${esc(t.t)} <small class="mut">· ${esc(recName(t.b))}</small></li>`).join('')}</ul>`:''}
-  ${pgOf(x).trim()?`<div class="pgv"><span class="fl">${T('notes')}</span><p>${esc(pgOf(x))}</p></div>`:''}
+  ${lvCk(x).length?`<h4 class="fl lvh">${T('lv_donewhen')}</h4><ul class="tkro done">${lvCk(x).map(y=>`<li>${ut(y.t)}</li>`).join('')}</ul>`:''}
+  ${lvTk(x).length?`<h4 class="fl lvh">${T('tasks')}</h4><ul class="tkro">${lvTk(x).map(t=>`<li>${ut(t.t)} <small class="mut">· ${ut(recName(t.b))}</small></li>`).join('')}</ul>`:''}
+  ${pgOf(x).trim()?`<div class="pgv"><span class="fl">${T('notes')}</span><p>${utL(pgOf(x))}</p></div>`:''}
   <div class="acts"><button type="button" class="btn" id="lvRe">${T('lv_reopen')}</button><span class="sp"></span><button type="button" class="btn pri" data-close>${T('close')}</button></div>`,false);
   if(back)$$('[data-close]',sh).forEach(b=>b.onclick=out);
   $('#lvRe',sh).onclick=async()=>{const c=await ask(T('lv_reopen_t'),'',[['y',T('lv_reopen'),'pri']]);if(c!=='y')return;
    x.done=0;delete x.at;delete x.by;const last=lvCk(x).filter(y=>y.done).sort((a,b)=>(a.at||'')<(b.at||'')?-1:(a.at||'')>(b.at||'')?1:0).pop();if(last){last.done=0;delete last.at;delete last.n;delete last.k}saveCore();render();openLevel(g,x,back)};
   return}
- const ckRow=y=>`<div class="addrow srow" data-id="${esc(y.id||'')}"><input class="in" maxlength="140" autocomplete="off" value="${esc(y.t||'')}" placeholder="${T('lv_ck_ph')}" aria-label="${T('lv_q')}"><button type="button" class="ib" data-rm aria-label="${T('remove')}">${I.x}</button></div>`;
- const tkRow=y=>`<div class="addrow srow" data-id="${esc(y.id||'')}"><input class="in" maxlength="140" autocomplete="off" value="${esc(y.t||'')}" placeholder="${T('lv_tk_ph')}" aria-label="${T('task')}"><button type="button" class="ib" data-rm aria-label="${T('remove')}">${I.x}</button></div>`;
+ const ckRow=y=>`<div class="addrow srow" data-id="${esc(y.id||'')}"><input dir="auto" class="in" maxlength="140" autocomplete="off" value="${esc(y.t||'')}" placeholder="${T('lv_ck_ph')}" aria-label="${T('lv_q')}"><button type="button" class="ib" data-rm aria-label="${T('remove')}">${I.x}</button></div>`;
+ const tkRow=y=>`<div class="addrow srow" data-id="${esc(y.id||'')}"><input dir="auto" class="in" maxlength="140" autocomplete="off" value="${esc(y.t||'')}" placeholder="${T('lv_tk_ph')}" aria-label="${T('task')}"><button type="button" class="ib" data-rm aria-label="${T('remove')}">${I.x}</button></div>`;
  /* the level's tasks, one group per weekly block of the goal, one for all of its blocks, and one for each block that no longer exists (so nothing is lost on save) */
  const K=lvTk(x),gone=[...new Set(K.filter(k=>k.b&&!recs.some(r=>r.id===k.b)).map(k=>k.b))],forAll=!recs.length||K.some(k=>!k.b)||!!(focus&&focus.b==='');
- const grp=(b,label,sub)=>`<div class="tkgrp" data-b="${esc(b)}"><span class="fl">${esc(label)}${sub?` <small>· ${esc(sub)}</small>`:''}</span><div class="slist">${K.filter(k=>(k.b||'')===b).map(tkRow).join('')}</div><button type="button" class="btn sm" data-addtk>${I.plus}${T('task')}</button></div>`;
+ const grp=(b,label,sub)=>`<div class="tkgrp" data-b="${esc(b)}"><span class="fl">${ut(label)}${sub?` <small>· ${esc(sub)}</small>`:''}</span><div class="slist">${K.filter(k=>(k.b||'')===b).map(tkRow).join('')}</div><button type="button" class="btn sm" data-addtk>${I.plus}${T('task')}</button></div>`;
  const sh=sheet(`<h2 id="sheetT">${isNew?T('lv_new'):T('lv_n',no)}</h2><form id="lvf" novalidate>
- <input class="in" name="t" maxlength="120" autocomplete="off" value="${esc(x.t)}" placeholder="${T('lv_name_ph')}" aria-label="${T('name')}">
+ <input dir="auto" class="in" name="t" maxlength="120" autocomplete="off" value="${esc(x.t)}" placeholder="${T('lv_name_ph')}" aria-label="${T('name')}">
  <div class="fld"><span class="fl">${T('lv_q')}</span><p class="hint sm">${T('lv_q_h')}</p><div class="slist" id="ckList">${lvCk(x).map(ckRow).join('')}</div><button type="button" class="btn sm" id="addCk">${I.plus}${T('lv_ck_add')}</button><p class="hint">${T('lv_ck_ex')}</p>
   <label class="sesrow"><input class="in ltr" name="ses" inputmode="numeric" maxlength="3" autocomplete="off" value="${lvSes(x)||''}" placeholder="–" aria-label="${T('lv_sesq')}"><span>${recs.length===1?esc(T('lv_ses_of',recs[0].t)):T('lv_sesq')}</span></label></div>
  <div class="fld" id="tkBox"><span class="fl">${T('lv_tk_q')}</span>
   ${recs.length?'':`<p class="hint sm warn">${T('lv_nohab')}</p>`}
   ${recs.map(r=>grp(r.id,r.t,daysTxt(r.days))).join('')}${forAll?grp('',T('allhabs'),''):''}${gone.map(b=>grp(b,recName(b),'')).join('')}</div>
- <details class="more"${pgOf(x).trim()?' open':''}><summary>${T('notes')}</summary><textarea class="in" name="pg" maxlength="3000" aria-label="${T('notes')}">${esc(pgOf(x))}</textarea></details>
+ <details class="more"${pgOf(x).trim()?' open':''}><summary>${T('notes')}</summary><textarea dir="auto" class="in" name="pg" maxlength="3000" aria-label="${T('notes')}">${esc(pgOf(x))}</textarea></details>
  <p class="err" role="alert"></p>
  <div class="acts">${isNew?'':`<button type="button" class="ib danger" id="lvDel" aria-label="${T('delete')}">${I.trash}</button>`}<span class="sp"></span><button type="button" class="btn" data-close>${T('cancel')}</button><button class="btn pri">${T('save')}</button></div></form>`,isNew);
  const f=$('#lvf',sh),ckL=$('#ckList',sh),box=$('#tkBox',sh);if(back)$$('[data-close]',sh).forEach(b=>b.onclick=out);
@@ -1646,7 +1651,7 @@ function lvSync(it,v){const k=sKey(it);let ch=false;
    A level that asks for nothing, or that has it all, shows one button to finish it */
 function ckHTML(g,x){const c=lvCk(x),n=lvSes(x),k=Math.min(lvSs(x).length,n);
  return `<ul class="ckl" data-g="${esc(g.id)}" data-x="${esc(x.id)}">${n?`<li class="ckses${k>=n?' on':''}"><i>${I.rep}</i><span>${T('lv_ses')}</span><b class="ltr">${k}/${n}</b></li>`:''}
- ${c.map(y=>`<li><button type="button" class="ckb${y.done?' on':''}" data-c="${esc(y.id)}" aria-pressed="${!!y.done}"><i>${I.check}</i><span>${esc(y.t)}</span></button></li>`).join('')}
+ ${c.map(y=>`<li><button type="button" class="ckb${y.done?' on':''}" data-c="${esc(y.id)}" aria-pressed="${!!y.done}"><i>${I.check}</i><span>${ut(y.t)}</span></button></li>`).join('')}
  ${(!c.length&&!n)||lvMet(x)?`<li><button type="button" class="ckb go" data-c="" aria-pressed="false"><i>${I.up}</i><span>${T('lv_markdone')}</span></button></li>`:''}</ul>`}
 function bindCk(root,after,key){$$('.ckl',root).forEach(u=>u.onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const g=gl(u.dataset.g),x=g&&gsteps(g).find(y=>y.id===u.dataset.x);if(!x)return;tickCk(g,x,b.dataset.c,key);if(after)after()})}
 /* one thing ticked or unticked; an old count on it goes. With the last one the level is finished and the next one starts straight away */
@@ -1660,9 +1665,9 @@ function lvUp(g,undo){saveCore();S.lvup=g.id;render();buzz(20);setTimeout(()=>{S
  const nx=curLv(g);toast(nx?T('lvup',nx.t):T('lvfin'),undo)}
 /* on a block: the level it belongs to and what that level still asks for, to tick right where the work is done */
 function lvPeekHTML(it){const k=sKey(it);return (it.gs||[]).map(gl).filter(isSteps).map(g=>{const x=lvFor(g,it);if(!x)return'';const ss=gsteps(g),no=ss.indexOf(x)+1,nx=ss[no];
- if(x.done)return x.by===k?`<div class="lvpk" style="--c:${gcol(g)}"><span class="lvb">${I.check} ${esc(x.t)}</span>${nx&&!nx.done?`<small>${esc(T('lv_nextl',nx.t))}</small>`:''}</div>`:'';
+ if(x.done)return x.by===k?`<div class="lvpk" style="--c:${gcol(g)}"><span class="lvb">${I.check} ${ut(x.t)}</span>${nx&&!nx.done?`<small>${esc(T('lv_nextl',nx.t))}</small>`:''}</div>`:'';
  if(!lvCk(x).length&&!lvSes(x))return'';
- return `<div class="lvpk" style="--c:${gcol(g)}"><span class="lvb">${esc(T('lv_n',no))} · ${esc(x.t)}</span>${ckHTML(g,x)}</div>`}).join('')}
+ return `<div class="lvpk" style="--c:${gcol(g)}"><span class="lvb">${esc(T('lv_n',no))} · ${ut(x.t)}</span>${ckHTML(g,x)}</div>`}).join('')}
 /* ---------- a block's tasks: one plain list, edited right where it is shown (on the block, on the goal's page).
    They are kept in the level the block's goal is on, so the next level brings its own program;
    when none of the block's goals has a level, they are kept on the block itself. ---------- */
@@ -1679,7 +1684,7 @@ function tkPut(h,rid,rows){if(!h)return;
   rest.splice(i<0?rest.length:old.slice(0,i).filter(t=>t.b!==rid).length,0,...rows.map(t=>({id:t.id,t:t.t,b:rid})));h.x.tk=rest}
  else if(rows.length)h.r.tk=rows.map(t=>({id:t.id,t:t.t}));else delete h.r.tk}
 /* one row of a list of tasks being written */
-const tkIn=t=>`<div class="addrow srow" data-id="${esc(t.id||'')}"><input class="in" maxlength="140" autocomplete="off" value="${esc(t.t||'')}" placeholder="${T('lv_tk_ph')}" aria-label="${T('task')}"><button type="button" class="ib" data-rm aria-label="${T('remove')}">${I.x}</button></div>`;
+const tkIn=t=>`<div class="addrow srow" data-id="${esc(t.id||'')}"><input dir="auto" class="in" maxlength="140" autocomplete="off" value="${esc(t.t||'')}" placeholder="${T('lv_tk_ph')}" aria-label="${T('task')}"><button type="button" class="ib" data-rm aria-label="${T('remove')}">${I.x}</button></div>`;
 /* Enter goes to the next row, or makes one after a filled last row; the cross removes a row; the button adds one */
 function bindTkList(list,addBtn){const add=()=>{list.insertAdjacentHTML('beforeend',tkIn({}));list.lastElementChild.querySelector('input').focus()};
  if(addBtn)addBtn.onclick=add;
@@ -1689,8 +1694,8 @@ function bindTkList(list,addBtn){const add=()=>{list.insertAdjacentHTML('beforee
  return()=>$$('.srow',list).map(r=>({id:r.dataset.id||uid(),t:$('input',r).value.trim().slice(0,140)})).filter(t=>t.t)}
 /* the tasks of one block, in a short sheet of their own */
 function openTasks(rid,it,back){const h=tkHome(rid,it);if(!h)return;const r=findRec(rid),all=tkAll(h),mine=tkOf(h,rid);
- const sh=sheet(`<h2 id="sheetT">${T('tasks')}</h2><p class="mut tkfor">${esc((r&&r.t)||(it&&it.t)||'')}${h.x?` · ${esc(h.x.t)}`:''}</p><form id="tkf" novalidate>
- ${all.length?`<ul class="tkro">${all.map(t=>`<li>${esc(t.t)}</li>`).join('')}</ul>`:''}
+ const sh=sheet(`<h2 id="sheetT">${T('tasks')}</h2><p class="mut tkfor">${ut((r&&r.t)||(it&&it.t)||'')}${h.x?` · ${ut(h.x.t)}`:''}</p><form id="tkf" novalidate>
+ ${all.length?`<ul class="tkro">${all.map(t=>`<li>${ut(t.t)}</li>`).join('')}</ul>`:''}
  <div class="slist" id="tkList">${(mine.length?mine:[{}]).map(tkIn).join('')}</div><button type="button" class="btn sm" id="tkAdd">${I.plus}${T('task')}</button>
  <div class="acts"><span class="sp"></span><button type="button" class="btn" data-close>${T('cancel')}</button><button class="btn pri">${T('save')}</button></div></form>`,!mine.length);
  const out=()=>{if(back)back();else closeSheet()};if(back)$$('[data-close]',sh).forEach(b=>b.onclick=out);
@@ -1727,14 +1732,14 @@ function qStat(g,t=tk()){const{from,slips}=qOf(g),D=[...new Set(slips.map(s=>s[0
 const qPct=q=>q.nx?Math.round((q.run-q.pv)/(q.nx-q.pv)*100):100;
 const qHead=q=>q.run?T('q_day',q.run):T('q_zero');
 function addSlip(g,d,note){const undo=snap(),q=qOf(g);g.q={...g.q,from:q.from,slips:q.slips.concat([[d,note]])};saveCore();render();const s=qStat(g);toast(T('q_logged',s.c30,s.n30),undo)}
-const qRow=g=>{const q=qStat(g);return `<li class="arow any qrow" style="--c:${gcol(g)}"><button type="button" class="ain" data-q="${esc(g.id)}">${tile(icoG(g),g.t)}<b>${esc(g.t)}</b></button><span class="qday">${esc(qHead(q))}</span></li>`};
+const qRow=g=>{const q=qStat(g);return `<li class="arow any qrow" style="--c:${gcol(g)}"><button type="button" class="ain" data-q="${esc(g.id)}">${tile(icoG(g),g.t)}<b>${ut(g.t)}</b></button><span class="qday">${esc(qHead(q))}</span></li>`};
 function openQuit(g,slip){paintQuit(sheet('',false),g,slip)}
 function paintQuit(sh,g,slip){const t=tk(),q=qStat(g,t),y=add(t,-1);
- sh.innerHTML=`<div class="peek" style="--c:${gcol(g)}"><h2 id="sheetT">${tile(icoG(g),g.t,'lg')}<span>${esc(g.t)}</span></h2>
+ sh.innerHTML=`<div class="peek" style="--c:${gcol(g)}"><h2 id="sheetT">${tile(icoG(g),g.t,'lg')}<span>${ut(g.t)}</span></h2>
  <div class="qhero"><b class="num">${esc(qHead(q))}</b>${q.nx?`<span class="pbar"><i style="width:${qPct(q)}%"></i></span><small>${esc(T('lv_nextl',T('q_ms',q.nx)))} · ${esc(T('q_left',q.nx-q.run))}</small>`:''}</div>
  <div class="qst"><div><small>${T('q_best')}</small><b>${esc(T('q_days',q.best))}</b></div><div><small>${T('q_30')}</small><b class="ltr">${q.c30}/${q.n30}</b></div></div>
  ${slip?`<form id="qf" novalidate><div class="durs" id="qD"><button type="button" data-d="${t}" aria-pressed="true">${T('today')}</button>${y>=q.from?`<button type="button" data-d="${y}" aria-pressed="false">${T('yesterday')}</button>`:''}</div>
-  <input class="in" name="n" maxlength="80" autocomplete="off" placeholder="${T('q_what')}" aria-label="${T('q_what')}">
+  <input dir="auto" class="in" name="n" maxlength="80" autocomplete="off" placeholder="${T('q_what')}" aria-label="${T('q_what')}">
   <div class="acts"><span class="sp"></span><button type="button" class="btn" id="qNo">${T('cancel')}</button><button class="btn pri">${T('save')}</button></div></form>`
  :`<button type="button" class="btn big" id="qSlip">${T('q_slip')}</button>
  <div class="acts"><span class="sp"></span><button type="button" class="btn" data-close>${T('close')}</button><button type="button" class="btn" id="qOpen">${T('i_open')}</button></div>`}</div>`;
@@ -1745,7 +1750,7 @@ function paintQuit(sh,g,slip){const t=tk(),q=qStat(g,t),y=add(t,-1);
  f.onsubmit=e=>{e.preventDefault();const n=f.n.value.trim().slice(0,80);f.n.value='';closeSheet();addSlip(g,d,n)};f.n.focus({preventScroll:true})}
 /* the last slips on the goal's page, each with what set it off; one logged by mistake can be taken out */
 function slipsHTML(g){const q=qOf(g),L=q.slips.map((s,i)=>({s,i})).slice(-5).reverse();
- return L.length?`<section class="gsec"><div class="sh"><h3>${T('q_slips')}</h3><span class="mut ltr">${q.slips.length}</span></div><ul class="slips">${L.map(o=>`<li><span>${esc(dshort(o.s[0]))}</span><b>${esc(o.s[1])}</b><button type="button" class="ib sm" data-sx="${o.i}" aria-label="${T('remove')}: ${esc(dshort(o.s[0]))}">${I.x}</button></li>`).join('')}</ul></section>`:''}
+ return L.length?`<section class="gsec"><div class="sh"><h3>${T('q_slips')}</h3><span class="mut ltr">${q.slips.length}</span></div><ul class="slips">${L.map(o=>`<li><span>${esc(dshort(o.s[0]))}</span><b>${ut(o.s[1])}</b><button type="button" class="ib sm" data-sx="${o.i}" aria-label="${T('remove')}: ${esc(dshort(o.s[0]))}">${I.x}</button></li>`).join('')}</ul></section>`:''}
 function bindSlips(g){$$('#main [data-sx]').forEach(b=>b.onclick=()=>{const undo=snap(),q=qOf(g);q.slips.splice(+b.dataset.sx,1);g.q={...g.q,from:q.from,slips:q.slips};saveCore();render();toast(T('q_removed'),undo)})}
 function goTab(t){S.tab=t;if(t!=='goals')S.goal=null;if(t!=='prog')S.pg=null;if(t==='today')S.tday=tk();render();window.scrollTo(0,0);
  const m=$('#main');m.classList.remove('enter');void m.offsetWidth;m.classList.add('enter');setTimeout(()=>m.classList.remove('enter'),260)}
@@ -1756,12 +1761,12 @@ const weekCells=(x,week,t)=>`<span class="cells" aria-hidden="true">${week.map(d
 /* one weekly time in the calendar: its days and hours (its own name too when it differs from the goal's), and this week in words */
 function gRecRow(r,week,t,g){const st=isHab(r)?streak(r):0,its=week.filter(d=>d<=t).map(d=>recInst(r,d)).filter(Boolean),n=week.map(d=>recInst(r,d)).filter(Boolean).length,k=its.filter(x=>x.fr>=1).length,x=its.filter(y=>y.fr<1&&isMiss(y)).length;
  const when=`${esc(daysTxt(r.days))}${timed(r)?` · <span class="ltr">${hm(r.s)}–${hmE(r.e)}</span>`:''}`,same=!!g&&String(r.t).trim()===String(g.t).trim();
- return `<button type="button" class="ghab" data-rec="${esc(r.id)}">${tile(icoR(r),r.t)}<span class="nm">${same?`<b>${when}</b>`:`<b>${esc(r.t)}</b><small>${when}</small>`}<small>${n?esc(T('wk_of',k,n)):''}${x?` · ${esc(T('wk_miss',x))}`:''}${st>1?` · <span class="fl-ic">${I.flame}<span class="ltr">${st}</span></span>`:''}</small></span></button>`}
+ return `<button type="button" class="ghab" data-rec="${esc(r.id)}">${tile(icoR(r),r.t)}<span class="nm">${same?`<b>${when}</b>`:`<b>${ut(r.t)}</b><small>${when}</small>`}<small>${n?esc(T('wk_of',k,n)):''}${x?` · ${esc(T('wk_miss',x))}`:''}${st>1?` · <span class="fl-ic">${I.flame}<span class="ltr">${st}</span></span>`:''}</small></span></button>`}
 /* a goal with a number or with levels shows how far it has come; a goal with neither shows how its week is going */
 const goalPct=(g,w)=>isQuit(g)?qPct(qStat(g)):!isSteps(g)||gsteps(g).length?Math.round(gpct(g)):w&&w.n?Math.round(w.full/w.n*100):0;
 function goalCard(g,W,week,t){const st=isSteps(g),ss=gsteps(g),w=W[g.id],p=goalPct(g,w);
  return `<article class="card gcard${S.lvup===g.id?' lvup':''}" style="--c:${gcol(g)}"><button type="button" class="gopen" data-og="${esc(g.id)}">${tile(icoG(g),g.t,'lg')}
-  <span class="gtx"><span class="gt">${esc(g.t)}</span><span class="lvl">${isQuit(g)?esc(qHead(qStat(g))):st?(ss.length?esc(lvTag(g)):''):`<span class="ltr"><b>${fmtN(g.c)}</b> → ${fmtN(g.b)}</span> ${esc(g.unit||'')}`}</span>${weekCells(w,week,t)}</span>
+  <span class="gtx"><span class="gt">${ut(g.t)}</span><span class="lvl">${isQuit(g)?esc(qHead(qStat(g))):st?(ss.length?esc(lvTag(g)):''):`<span class="ltr"><b>${fmtN(g.c)}</b> → ${fmtN(g.b)}</span> ${ut(g.unit||'')}`}</span>${weekCells(w,week,t)}</span>
   <span class="gring${p>=100?' full':''}" style="--p:${p}"><span class="pct ltr">${p}%</span></span></button></article>`}
 function rGoals(){const g=gl(S.goal);if(g)return rGoal(g);S.goal=null;
  const t=tk(),cw=wks(t),week=weekDays(cw),w0=S.weeks[cw],odM=w0?w0.b.filter(b=>b.od).map(b=>mon(b.od)):[];
@@ -1777,13 +1782,13 @@ function rGoals(){const g=gl(S.goal);if(g)return rGoal(g);S.goal=null;
 /* a goal's times in the calendar, one row each, and under each one what is done in it, changed in a short sheet of its own */
 function sysRows(g,recs,week,t){
  return recs.map(r=>{const h=tkHome(r.id),list=tkAll(h).concat(tkOf(h,r.id));
-  return `<div class="sysb">${gRecRow(r,week,t,g)}<div class="systk">${list.length?`<ul>${list.map(k=>`<li><span>${esc(k.t)}</span></li>`).join('')}</ul>`:''}<button type="button" class="lnk" data-tke="${esc(r.id)}">${list.length?`${I.edit}<span>${T('tk_edit')}</span>`:`${I.plus}<span>${T('g_each')}</span>`}</button></div></div>`}).join('')}
+  return `<div class="sysb">${gRecRow(r,week,t,g)}<div class="systk">${list.length?`<ul>${list.map(k=>`<li><span>${ut(k.t)}</span></li>`).join('')}</ul>`:''}<button type="button" class="lnk" data-tke="${esc(r.id)}">${list.length?`${I.edit}<span>${T('tk_edit')}</span>`:`${I.plus}<span>${T('g_each')}</span>`}</button></div></div>`}).join('')}
 /* levels in order: done ones ticked, the current one open with its boxes to tick, the rest waiting */
 function lvListHTML(g){const ss=gsteps(g),c=curLv(g);
  return `<section class="gsec"><div class="sh"><h3>${T('levels')}</h3><button type="button" class="btn sm" id="gAddLv">${I.plus}${T('level')}</button></div>
  <ol class="lvls">${ss.map((y,i)=>{const ck=lvCk(y),cur=y===c;
   return `<li class="${y.done?'f':cur?'c':''}"><span class="lvno">${y.done?I.check:`<span class="ltr">${i+1}</span>`}</span>
-  <button type="button" class="lvi" data-lv="${esc(y.id)}"><span class="lvt"><b>${esc(y.t)}</b>${y.done&&y.at?`<small>${esc(dshort(y.at))}</small>`:cur&&(ck.length||lvSes(y))?`<small class="ltr">${Math.round(lvFrac(y)*100)}%</small>`:''}</span>${cur?I.edit:CHF}</button>
+  <button type="button" class="lvi" data-lv="${esc(y.id)}"><span class="lvt"><b>${ut(y.t)}</b>${y.done&&y.at?`<small>${esc(dshort(y.at))}</small>`:cur&&(ck.length||lvSes(y))?`<small class="ltr">${Math.round(lvFrac(y)*100)}%</small>`:''}</span>${cur?I.edit:CHF}</button>
   ${cur?`${ckHTML(g,y)}${pgOf(y).trim()?pgBox(pgOf(y),'s:'+y.id,false,T('notes')):''}`:''}</li>`}).join('')}</ol></section>`}
 function rGoal(g){
  const t=tk(),cw=wks(t),week=weekDays(cw),w0=S.weeks[cw],odM=w0?w0.b.filter(b=>b.od).map(b=>mon(b.od)):[];
@@ -1791,10 +1796,10 @@ function rGoal(g){
  const st=isSteps(g),ss=gsteps(g),x=st?curLv(g):null,qq=isQuit(g)?qStat(g,t):null,recs=goalRecs(g.id),w=pStats(week).G[g.id],p=goalPct(g,w),ms=gms(g),log=!st&&Array.isArray(g.log)?g.log:[];
  $('#main').innerHTML=`<div class="gpage${S.lvup===g.id?' lvup':''}" style="--c:${gcol(g)}">
  <div class="ptop"><button type="button" class="btn ghost back" id="gBack">${CHB}<span>${T('goals')}</span></button><span class="sp"></span><button type="button" class="ib" id="gEdit" aria-label="${T('g_edit')}">${I.edit}</button></div>
- <div class="ghd">${tile(icoG(g),g.t,'xl')}<div><h2 class="gtitle">${esc(g.t)}</h2>${g.dl?`<span class="gleft">${esc(leftTxt(g))}</span>`:''}</div></div>
+ <div class="ghd">${tile(icoG(g),g.t,'xl')}<div><h2 class="gtitle">${ut(g.t)}</h2>${g.dl?`<span class="gleft">${esc(leftTxt(g))}</span>`:''}</div></div>
  <section class="ghero"><div class="gring${p>=100?' full':''}" style="--p:${p}"><span class="pct ltr">${p}%</span></div><div class="ghx">
-  ${qq?`<b class="big">${esc(qHead(qq))}</b>${qq.nx?`<span class="mut">${esc(T('lv_nextl',T('q_ms',qq.nx)))} · ${esc(T('q_left',qq.nx-qq.run))}</span>`:''}<button type="button" class="btn sm" id="gSlip">${T('q_slip')}</button>`:st?(ss.length?`<span class="lvb">${esc(lvTag(g))}</span>${x?`<b>${esc(x.t)}</b>`:`<b class="won">${I.check}${T('done')}</b>`}${lvBar(g)}`:`<span class="lvb">${T('thisweek')}</span><b class="ltr">${w&&w.n?`${w.full}/${w.n}`:'—'}</b>`)
-   :`<b class="big"><span class="ltr">${fmtN(g.c)}</span> <small>${esc(g.unit||'')}</small></b><span class="mut ltr">${fmtN(g.a)} → ${fmtN(g.b)}</span><button type="button" class="btn pri sm" id="gLog">${I.plus}${T('log')}</button>`}</div></section>
+  ${qq?`<b class="big">${esc(qHead(qq))}</b>${qq.nx?`<span class="mut">${esc(T('lv_nextl',T('q_ms',qq.nx)))} · ${esc(T('q_left',qq.nx-qq.run))}</span>`:''}<button type="button" class="btn sm" id="gSlip">${T('q_slip')}</button>`:st?(ss.length?`<span class="lvb">${esc(lvTag(g))}</span>${x?`<b>${ut(x.t)}</b>`:`<b class="won">${I.check}${T('done')}</b>`}${lvBar(g)}`:`<span class="lvb">${T('thisweek')}</span><b class="ltr">${w&&w.n?`${w.full}/${w.n}`:'—'}</b>`)
+   :`<b class="big"><span class="ltr">${fmtN(g.c)}</span> <small>${ut(g.unit||'')}</small></b><span class="mut ltr">${fmtN(g.a)} → ${fmtN(g.b)}</span><button type="button" class="btn pri sm" id="gLog">${I.plus}${T('log')}</button>`}</div></section>
  ${log.length>1?`<section class="gsec"><div class="fig line" id="gLine"><svg role="img" aria-label="${esc(g.t)}"></svg><div class="tip" hidden></div></div></section>`:''}
  <section class="gsec"><div class="sh"><h3>${T('g_cal')}</h3><button type="button" class="btn sm" id="gAddR">${I.plus}${T('g_cal_add')}</button></div>${recs.length?sysRows(g,recs,week,t):`<p class="mut none">${T('nohab')}</p>`}</section>
  ${st&&ss.length?lvListHTML(g):st&&!qq?`<section class="gsec lvnone"><div class="sh"><h3>${T('levels')}</h3><button type="button" class="btn sm" id="gAddLv">${I.plus}${T('level')}</button></div><p class="mut">${T('lv_none_h')}</p></section>`:''}${qq?slipsHTML(g):''}
@@ -1823,7 +1828,7 @@ const pctOf=(a,b,v)=>Number.isFinite(a)&&Number.isFinite(b)&&Number.isFinite(v)&
 function niceTicks(lo,hi,n=4){if(lo===hi){lo-=1;hi+=1}const raw=(hi-lo)/(n-1),mag=10**Math.floor(Math.log10(raw)),st=[1,2,2.5,5,10].map(m=>m*mag).find(s=>s>=raw)||10*mag,out=[];
  for(let v=Math.floor(lo/st)*st;v<hi+st*.999;v+=st)out.push(Math.round(v*1e6)/1e6);return out}
 /* a tooltip's lines are data: they go in as text, never as markup */
-function showTip(box,tip,x,lines){tip.textContent='';lines.forEach((l,i)=>{const e=document.createElement(i?'span':'b');e.textContent=l;tip.appendChild(e)});tip.hidden=false;
+function showTip(box,tip,x,lines){tip.textContent='';lines.forEach((l,i)=>{const e=document.createElement(i?'span':'b');e.dir='auto';e.textContent=l;tip.appendChild(e)});tip.hidden=false;
  const w=tip.offsetWidth;tip.style.left=clamp(x-w/2,0,Math.max(0,box.clientWidth-w))+'px'}
 /* one column per week, 0-100%. rows: [{w: the week's Sunday, v: % or null, k, n}]; the last one is the week still running */
 function drawBars(box,o){const svg=$('svg',box),tip=$('.tip',box),R=o.rows,n=R.length;let ro;if(!n)return;
@@ -1872,17 +1877,17 @@ function spark(L){const P=L.map(x=>Number(x[1])).filter(Number.isFinite);if(P.le
  return `<svg class="spk" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><path d="${P.map((v,i)=>(i?'L':'M')+f(x(i))+' '+f(y(v))).join('')}"/><circle cx="${f(x(P.length-1))}" cy="${f(y(P[P.length-1]))}" r="3"/></svg>`}
 /* one extra number: what it is, where it stands, where it is headed, its trend, and a + to log it */
 function msTile(m){const a=msStart(m),b=numOr(m.b),z=msCur(m);
- return `<div class="mst"><button type="button" class="msi" data-mse="${esc(m.id)}" aria-label="${T('edit')}: ${esc(m.n)}"><span class="msn">${esc(m.n)}</span><span class="msv">${Number.isFinite(z)?`<b class="ltr">${esc(fmtN(z))}</b>`:'<b>—</b>'}${m.u?`<small>${esc(m.u)}</small>`:''}</span>
+ return `<div class="mst"><button type="button" class="msi" data-mse="${esc(m.id)}" aria-label="${T('edit')}: ${esc(m.n)}"><span class="msn">${ut(m.n)}</span><span class="msv">${Number.isFinite(z)?`<b class="ltr">${esc(fmtN(z))}</b>`:'<b>—</b>'}${m.u?`<small>${ut(m.u)}</small>`:''}</span>
   ${Number.isFinite(b)?`<small class="mr ltr">${Number.isFinite(a)?esc(fmtN(a))+' ':''}→ ${esc(fmtN(b))}</small>`:''}</button>${spark((m.log||[]).slice(-12))}
  <button type="button" class="ib sm mslog" data-msl="${esc(m.id)}" aria-label="${T('log')}: ${esc(m.n)}">${I.plus}</button></div>`}
 function bindMs(g){const find=id=>gms(g).find(x=>x.id===id);if($('#msAdd'))$('#msAdd').onclick=()=>openMs(g,null);
  $$('[data-msl]').forEach(b=>b.onclick=()=>{const m=find(b.dataset.msl);if(m)openMsLog(g,m)});
  $$('[data-mse]').forEach(b=>b.onclick=()=>{const m=find(b.dataset.mse);if(m)openMs(g,m)})}
 function openMs(g,m){const isNew=!m;m=m||{id:uid(),n:'',u:'',a:null,b:null,log:[]};const L=m.log||[],drop=new Set();
- const sh=sheet(`<h2 id="sheetT">${isNew?T('ms_new'):esc(m.n)}</h2><form id="msf" novalidate>
- <input class="in" name="n" maxlength="40" autocomplete="off" value="${esc(m.n)}" placeholder="${T('ms_ph')}" aria-label="${T('name')}">
+ const sh=sheet(`<h2 id="sheetT">${isNew?T('ms_new'):ut(m.n)}</h2><form id="msf" novalidate>
+ <input dir="auto" class="in" name="n" maxlength="40" autocomplete="off" value="${esc(m.n)}" placeholder="${T('ms_ph')}" aria-label="${T('name')}">
  <div class="row2 three"><label class="fld"><span>${T('g_from')}</span><input class="in ltr" name="a" inputmode="decimal" value="${esc(raw(m.a))}"></label><label class="fld"><span>${T('g_to')}</span><input class="in ltr" name="b" inputmode="decimal" value="${esc(raw(m.b))}"></label>
-  <label class="fld"><span>${T('g_unit')}</span><input class="in" name="u" maxlength="12" autocomplete="off" value="${esc(m.u||'')}" placeholder="${T('ms_unit_ph')}"></label></div>
+  <label class="fld"><span>${T('g_unit')}</span><input dir="auto" class="in" name="u" maxlength="12" autocomplete="off" value="${esc(m.u||'')}" placeholder="${T('ms_unit_ph')}"></label></div>
  ${L.length?`<details class="more"><summary>${T('ms_logged')} · <span class="ltr">${L.length}</span></summary><ul class="mslist">${[...L].reverse().map(x=>`<li><span>${esc(dlong(x[0]))}</span><b class="ltr">${esc(fmtN(Number(x[1])))}</b><button type="button" class="ib" data-mx="${esc(x[0])}" aria-label="${T('delete')}: ${esc(dshort(x[0]))}">${I.x}</button></li>`).join('')}</ul></details>`:''}
  <p class="err" role="alert"></p>
  <div class="acts">${isNew?'':`<button type="button" class="ib danger" id="msDel" aria-label="${T('delete')}">${I.trash}</button>`}<span class="sp"></span><button type="button" class="btn" data-close>${T('cancel')}</button><button class="btn pri">${T('save')}</button></div></form>`,isNew);
@@ -1895,9 +1900,9 @@ function openMs(g,m){const isNew=!m;m=m||{id:uid(),n:'',u:'',a:null,b:null,log:[
   if(isNew)openMsLog(g,m);else closeSheet()}}
 /* logging a number, the goal's own or an extra one: the value with − and +, and the day */
 function logSheet(title,unit,v0,step,onSave){
- const sh=sheet(`<h2 id="sheetT">${esc(title)}</h2><form id="lf" novalidate>
+ const sh=sheet(`<h2 id="sheetT">${ut(title)}</h2><form id="lf" novalidate>
  <div class="stepper"><button type="button" class="btn" data-st="-1" aria-label="−">−</button><input class="in ltr" name="v" inputmode="decimal" value="${esc(raw(v0))}" aria-label="${esc(unit||T('number'))}"><button type="button" class="btn" data-st="1" aria-label="+">+</button></div>
- ${unit?`<p class="unit">${esc(unit)}</p>`:''}
+ ${unit?`<p class="unit">${ut(unit)}</p>`:''}
  <input class="in" type="date" name="d" value="${tk()}" aria-label="${T('date')}"><p class="err" role="alert"></p>
  <div class="acts"><span class="sp"></span><button type="button" class="btn" data-close>${T('cancel')}</button><button class="btn pri">${T('save')}</button></div></form>`,true);
  const f=$('#lf',sh);$$('[data-st]',sh).forEach(b=>b.onclick=()=>{const v=num(f.v.value);f.v.value=fmtN((Number.isFinite(v)?v:Number(v0)||0)+step*+b.dataset.st)});
@@ -1905,7 +1910,7 @@ function logSheet(title,unit,v0,step,onSave){
 function openMsLog(g,m){const L=m.log||[],z=L[L.length-1];
  logSheet(m.n,m.u,z?z[1]:m.a,L.some(x=>!Number.isInteger(Number(x[1])))?.1:1,(v,d)=>{msLog(m,d,v);saveCore();closeSheet();render()})}
 function openLog(g){logSheet(g.t,g.unit,g.c,[g.a,g.b,g.c].every(x=>Number.isInteger(Number(x)))?1:.1,(v,d)=>{logVal(g,d,v);saveCore();closeSheet();render();if(gpct(g)>=100)toast(T('g_reached'))})}
-const stepRow=x=>`<div class="addrow srow" data-sid="${esc(x.id||'')}"><button type="button" class="ib sgrip" data-grip aria-label="${T('reorder')}" title="${T('reorder')}">${I.grip}</button><input class="in" maxlength="120" autocomplete="off" value="${esc(x.t||'')}" placeholder="${T('level')}" aria-label="${T('level')}"><button type="button" class="ib" data-rm aria-label="${T('remove')}">${I.x}</button></div>`;
+const stepRow=x=>`<div class="addrow srow" data-sid="${esc(x.id||'')}"><button type="button" class="ib sgrip" data-grip aria-label="${T('reorder')}" title="${T('reorder')}">${I.grip}</button><input dir="auto" class="in" maxlength="120" autocomplete="off" value="${esc(x.t||'')}" placeholder="${T('level')}" aria-label="${T('level')}"><button type="button" class="ib" data-rm aria-label="${T('remove')}">${I.x}</button></div>`;
 /* steps change order by holding the grip and dragging (the sheet scrolls near its edges; typing stays open), or with the arrow keys on the grip */
 function bindReorder(list,scroller){
  const vib=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch{}};
@@ -1943,7 +1948,7 @@ function openGoal(g,pre={}){const isNew=!g,qNew=isNew&&!!pre.quit;g=g||{t:pre.t|
   <div class="fld" id="gTk"><span class="fl">${T('g_each')}</span><div class="slist" id="gTkL">${tkIn({})}</div><button type="button" class="btn sm" id="gTkA">${I.plus}${T('task')}</button></div>`:''}
  ${qz?'':`<label class="sw"><input type="checkbox" name="num"${isSteps(g)?'':' checked'}><span>${T('g_num')}</span></label>`}
  <div id="kNum"><div class="row2"><label class="fld"><span>${T('g_from')}</span><input class="in ltr" name="a" inputmode="decimal" value="${esc(raw(g.a))}" placeholder="92"></label><label class="fld"><span>${T('g_to')}</span><input class="in ltr" name="b" inputmode="decimal" value="${esc(raw(g.b))}" placeholder="80"></label></div>
-  <div class="row2"><label class="fld"><span>${T('g_unit')}</span><input class="in" name="u" maxlength="20" autocomplete="off" value="${esc(g.unit||'')}" placeholder="${T('g_unit_ph')}"></label>${isNew?'':`<label class="fld"><span>${T('g_now')}</span><input class="in ltr" name="c" inputmode="decimal" value="${esc(raw(g.c))}"></label>`}</div></div>
+  <div class="row2"><label class="fld"><span>${T('g_unit')}</span><input dir="auto" class="in" name="u" maxlength="20" autocomplete="off" value="${esc(g.unit||'')}" placeholder="${T('g_unit_ph')}"></label>${isNew?'':`<label class="fld"><span>${T('g_now')}</span><input class="in ltr" name="c" inputmode="decimal" value="${esc(raw(g.c))}"></label>`}</div></div>
  <div id="kQuit"><label class="fld"><span>${T('q_since')}</span><input class="in" type="date" name="qf" max="${tk()}" value="${esc(qz&&!qNew?qOf(g).from:tk())}"></label></div>
  <details class="more"${g.dl?' open':''}><summary>${T('more')}</summary>
   <div class="fld"><span class="fl">${T('color')}</span><div class="pal" id="gPal" role="group" aria-label="${T('color')}">${Array.from({length:8},(_,i)=>i+1).map(c=>`<button type="button" style="--c:var(--f${c})" data-c="${c}" aria-pressed="${c0===c}" aria-label="${T('color')} ${c}"></button>`).join('')}</div></div>
@@ -2047,15 +2052,15 @@ function rInsight(g,ctx){const{t,weeks,i0}=ctx,a=gAgg(g,ctx),stp=isSteps(g),ss=g
  const qRows=q?weeks.map(w=>{const ds=weekDays(w).filter(d=>d>=q.from&&d<=t),k=ds.filter(d=>!q.days.includes(d)).length;return{w,v:ds.length?Math.round(k/ds.length*100):null,k,n:ds.length,plan:ds.length}}):[],q0=Math.max(0,Math.min(qRows.findIndex(r=>r.n>0),qRows.length-4));
  $('#main').innerHTML=`<div class="prog ins" style="--c:${gcol(g)}">
  <div class="ptop"><button type="button" class="btn ghost back" id="iBack">${CHB}<span>${T('progress')}</span></button><span class="sp"></span><button type="button" class="btn sm" id="iOpen">${T('i_open')}</button></div>
- <div class="ghd">${tile(icoG(g),g.t,'xl')}<div><h2 class="gtitle">${esc(g.t)}</h2>${stHTML(s)}</div></div>
+ <div class="ghd">${tile(icoG(g),g.t,'xl')}<div><h2 class="gtitle">${ut(g.t)}</h2>${stHTML(s)}</div></div>
  ${est.length?`<ul class="est card">${est.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:''}
  <div class="itiles">${tiles.map(([l,v])=>`<div class="itile"><small>${esc(l)}</small><b class="num${/^[\d\s.,/%+−—-]+$/.test(v)?' ltr':''}">${esc(v)}</b></div>`).join('')}</div>
- ${(stp?lvP:log).length>1?`<section class="card"><h3 class="ct">${stp?T('i_lvtime'):esc(g.unit||T('number'))}<small class="ltr">${stp?`${ss.filter(y=>y.done).length}/${ss.length}`:`${fmtN(g.c)} → ${fmtN(g.b)}`}</small></h3><div class="fig line" id="iLine"><svg role="img" aria-label="${esc(g.t)}"></svg><div class="tip" hidden></div></div></section>`:''}
+ ${(stp?lvP:log).length>1?`<section class="card"><h3 class="ct">${stp?T('i_lvtime'):ut(g.unit||T('number'))}<small class="ltr">${stp?`${ss.filter(y=>y.done).length}/${ss.length}`:`${fmtN(g.c)} → ${fmtN(g.b)}`}</small></h3><div class="fig line" id="iLine"><svg role="img" aria-label="${esc(g.t)}"></svg><div class="tip" hidden></div></div></section>`:''}
  ${q?`<section class="card"><h3 class="ct">${T('i_clean')}</h3><div class="fig bars" id="iQ"><svg role="img" aria-label="${T('i_clean')}"></svg><div class="tip" hidden></div></div></section>`:''}
  ${rows.some(r=>r.plan)?`<section class="card"><h3 class="ct">${T('g_cal')}<small>${T('pct_week')}</small></h3><div class="fig bars" id="iBars"><svg role="img" aria-label="${esc(g.t)}: ${T('habits')}"></svg><div class="tip" hidden></div></div>
   ${wk?`<p class="attn"><span>${T('attn')}</span><b>${esc(T('i_weak',wk.t,wk.k,wk.n))}</b></p>`:''}</section>
  <section class="card"><h3 class="ct">${T('i_byday')}</h3><div class="wdb">${a.wd.map((d,i)=>`<div><span class="wb"><i style="height:${d.n?Math.round(d.k/d.n*100):0}%"></i></span><small>${DSH[i]}</small><small class="ltr">${d.n?`${d.k}/${d.n}`:'—'}</small></div>`).join('')}</div></section>
- ${a.habs.length>1?`<section class="card"><h3 class="ct">${T('i_byhab')}</h3><ul class="hbl">${a.habs.sort((p,r)=>r.k/r.n-p.k/p.n).map(h=>`<li><div><span>${esc(h.t)}</span><span class="ltr">${h.k}/${h.n}</span></div><span class="pbar"><i style="width:${Math.round(h.k/h.n*100)}%"></i></span></li>`).join('')}</ul></section>`:''}`:''}
+ ${a.habs.length>1?`<section class="card"><h3 class="ct">${T('i_byhab')}</h3><ul class="hbl">${a.habs.sort((p,r)=>r.k/r.n-p.k/p.n).map(h=>`<li><div><span>${ut(h.t)}</span><span class="ltr">${h.k}/${h.n}</span></div><span class="pbar"><i style="width:${Math.round(h.k/h.n*100)}%"></i></span></li>`).join('')}</ul></section>`:''}`:''}
  ${ms.length?`<div class="pms">${ms.map(m=>statTile(m,a0,t)).join('')}</div>`:''}</div>`;
  if($('#iLine'))drawLine($('#iLine'),stp?{pts:lvP,t0:pd(lvP[0][0]).getTime(),t1:pd(t).getTime(),target:ss.length,unit:'',color:gcol(g),proj:pj}:{pts:log,t0:pd(log[0][0]<a0?log[0][0]:a0).getTime(),t1:pd(t).getTime(),target:Number(g.b),unit:g.unit||'',color:gcol(g),proj:pj});
  if($('#iQ'))drawBars($('#iQ'),{rows:qRows.slice(q0),color:gcol(g)});
@@ -2070,24 +2075,24 @@ S.pr=[4,12,26].includes(+LS.get('bm:pr'))?+LS.get('bm:pr'):12;S.pg=null;
 const pcOf=x=>x&&x.n?Math.round(x.full/x.n*100):null;
 /* one extra number in the period: its value, how it moved (green when toward its target), and its trend */
 function statTile(m,a,b){const mv=logMove(m.log,a,b),tg=numOr(m.b),s0=msStart(m),good=!!(mv&&mv.dv&&Number.isFinite(tg)&&Number.isFinite(s0)&&Math.sign(mv.dv)===Math.sign(tg-s0));
- return `<div class="stt"><span class="sl">${esc(m.n)}</span><span class="sv"><b class="num ltr">${mv?esc(fmtN(mv.v)):'—'}</b>${m.u?`<small>${esc(m.u)}</small>`:''}</span>
+ return `<div class="stt"><span class="sl">${ut(m.n)}</span><span class="sv"><b class="num ltr">${mv?esc(fmtN(mv.v)):'—'}</b>${m.u?`<small>${ut(m.u)}</small>`:''}</span>
  ${mv&&mv.dv?`<span class="dl${good?' up':''}"><span class="ltr">${mv.dv>0?'+':'−'}${esc(fmtN(Math.abs(mv.dv)))}</span></span>`:''}${spark((m.log||[]).filter(x=>x[0]>=a).slice(-12))}</div>`}
 /* one goal in two lines: where it stands, a bar, what comes next and one word on how it is going */
 function pCard(g,ctx){const t=ctx.t,a=gAgg(g,ctx),st=isSteps(g),ss=gsteps(g),q=isQuit(g)?qStat(g,t):null,e=q?null:!st?numEst(g,t):ss.length?lvEst(g,a,t):null,s=gStatus(g,a,e,t),x=st?curLv(g):null;
  let head,pc,sub='';
  if(q){head=esc(qHead(q));pc=qPct(q);sub=q.nx?T('lv_nextl',T('q_ms',q.nx)):''}
- else if(!st){head=`<span class="ltr">${fmtN(g.c)} → ${fmtN(g.b)}</span> ${esc(g.unit||'')}`;pc=Math.round(gpct(g));sub=e&&e.date&&pc<100?T('est_at',dshort(e.date)):''}
+ else if(!st){head=`<span class="ltr">${fmtN(g.c)} → ${fmtN(g.b)}</span> ${ut(g.unit||'')}`;pc=Math.round(gpct(g));sub=e&&e.date&&pc<100?T('est_at',dshort(e.date)):''}
  else if(ss.length){head=esc(lvTag(g));pc=Math.round(gpct(g));sub=x?x.t+(lvSes(x)?' · '+LRI(`${Math.min(lvSs(x).length,lvSes(x))}/${lvSes(x)}`):''):''}
  else{head=a.c4==null?'—':`<span class="ltr">${a.c4}%</span>`;pc=a.c4||0;sub=a.n4?`${LRI(`${a.k4}/${a.n4}`)} · ${T('i_4w')}`:''}
- return `<button type="button" class="card pcard" data-pg="${esc(g.id)}" style="--c:${gcol(g)}">${tile(icoG(g),g.t)}<span class="pcx"><span class="pc1"><b>${esc(g.t)}</b><span class="ph">${head}</span></span>
- <span class="pbar" aria-hidden="true"><i style="width:${clamp(pc,0,100)}%"></i></span><span class="pc2"><small>${esc(sub)}</small>${stHTML(s)}</span></span>${CHF}</button>`}
+ return `<button type="button" class="card pcard" data-pg="${esc(g.id)}" style="--c:${gcol(g)}">${tile(icoG(g),g.t)}<span class="pcx"><span class="pc1"><b>${ut(g.t)}</b><span class="ph">${head}</span></span>
+ <span class="pbar" aria-hidden="true"><i style="width:${clamp(pc,0,100)}%"></i></span><span class="pc2"><small>${ut(sub)}</small>${stHTML(s)}</span></span>${CHF}</button>`}
 /* this week in a few words: what went best, what needs attention, and one line to write for next week */
 function reviewHTML(ctx,gs,G){const cw=ctx.cw,wk=S.weeks[cw],pw=S.weeks[add(cw,-7)],txt=w=>w&&w.rv&&typeof w.rv.t==='string'?w.rv.t:'';
  const R=gs.map(g=>({g,r:G[g.id][G[g.id].length-1]})).filter(o=>o.r.n>0).sort((x,y)=>y.r.k/y.r.n-x.r.k/x.r.n),best=R[0],low=R.length>1?R[R.length-1]:null;
- const line=(l,o)=>`<p class="rvl"><span>${l}</span><b>${esc(o.g.t)}</b><span class="ltr">${o.r.k}/${o.r.n}</span></p>`;
+ const line=(l,o)=>`<p class="rvl"><span>${l}</span><b>${ut(o.g.t)}</b><span class="ltr">${o.r.k}/${o.r.n}</span></p>`;
  return `<section class="card rvw">${best?line(T('best'),best):''}${low&&low.r.k<low.r.n&&low.r.k/low.r.n<best.r.k/best.r.n?line(T('attn'),low):''}
- ${txt(pw)?`<p class="rvp"><small>${T('rv_last')}</small>${esc(txt(pw))}</p>`:''}
- <input class="in" id="rvIn" maxlength="140" autocomplete="off" placeholder="${T('rv_ph')}" aria-label="${T('rv_ph')}" value="${esc(txt(wk))}"></section>`}
+ ${txt(pw)?`<p class="rvp"><small>${T('rv_last')}</small>${ut(txt(pw))}</p>`:''}
+ <input dir="auto" class="in" id="rvIn" maxlength="140" autocomplete="off" placeholder="${T('rv_ph')}" aria-label="${T('rv_ph')}" value="${esc(txt(wk))}"></section>`}
 let pGen=0;
 async function rProg(){const gen=++pGen,t=tk(),cw=wks(t),n=S.pr,weeks=Array.from({length:n},(_,i)=>add(cw,-7*(n-1-i))),days=weeks.flatMap(weekDays),old=$('#main .prog');
  const p0=need(weeks,days.map(mon));
@@ -2114,7 +2119,7 @@ async function rProg(){const gen=++pGen,t=tk(),cw=wks(t),n=S.pr,weeks=Array.from
  ${reviewHTML(ctx,gs,G)}
  <div class="pgoals">${gs.map(g=>pCard(g,ctx)).join('')}${other.some(r=>r.plan)?`<div class="card pcard" style="--c:var(--f0)">${tile('',T('other'))}<span class="pcx"><span class="pc1"><b>${T('other')}</b><span class="ph ltr">${on?Math.round(ok/on*100)+'%':'—'}</span></span>
   <span class="pbar" aria-hidden="true"><i style="width:${on?Math.round(ok/on*100):0}%"></i></span><span class="pc2"><small>${on?`${LRI(`${ok}/${on}`)} · ${T('i_4w')}`:''}</small></span></span></div>`:''}</div>
- <details class="ptab"><summary>${T('table')}</summary><div class="tw"><table><thead><tr><th>${T('week')}</th><th>${T('all')}</th>${gs.map(g=>`<th>${esc(g.t)}</th>`).join('')}</tr></thead>
+ <details class="ptab"><summary>${T('table')}</summary><div class="tw"><table><thead><tr><th>${T('week')}</th><th>${T('all')}</th>${gs.map(g=>`<th>${ut(g.t)}</th>`).join('')}</tr></thead>
   <tbody>${A.map((r,i)=>`<tr><th class="ltr">${esc(wkLabel(r.w))}</th><td class="ltr">${pctTxt(r.v)}</td>${gs.map(g=>`<td class="ltr">${pctTxt(G[g.id][i].v)}</td>`).join('')}</tr>`).reverse().join('')}</tbody></table></div></details>`}</div>`;
  if($('#pAll'))drawBars($('#pAll'),{rows:A,color:'var(--brand)'});
  $$('[data-pr]').forEach(x=>x.onclick=()=>{if(S.pr===+x.dataset.pr)return;S.pr=+x.dataset.pr;LS.set('bm:pr',String(S.pr));render()});
@@ -2130,7 +2135,7 @@ function openSettings(){if(!S.ready)return;const sh=sheet(`<h2 id="sheetT">${T('
  <h3 class="fl sth">${T('language')}</h3><div class="seg two" id="lgS" role="group" aria-label="${T('language')}">${['en','ar'].map(l=>`<button type="button" data-l="${l}" aria-pressed="${LANG===l}">${LNAME[l]}</button>`).join('')}</div>
  <h3 class="fl sth">${T('cal_hours')}</h3><div class="row2"><label class="fld"><span>${T('from')}</span><select class="in ltr" id="h0">${Array.from({length:13},(_,i)=>`<option value="${i}"${i===S.core.set.h0?' selected':''}>${pad(i)}:00</option>`).join('')}</select></label>
  <label class="fld"><span>${T('to')}</span><select class="in ltr" id="h1">${Array.from({length:12},(_,i)=>i+13).map(i=>`<option value="${i}"${i===S.core.set.h1?' selected':''}>${pad(i)}:00</option>`).join('')}</select></label></div>
- <h3 class="fl sth">${T('rules')}</h3>${S.core.rules.length?`<ol class="rules">${S.core.rules.map(r=>`<li><span>${esc(r.t)}</span><button type="button" class="ib" data-r="${esc(r.id)}" aria-label="${T('edit')}">${I.edit}</button></li>`).join('')}</ol>`:''}<button type="button" class="btn sm" id="addR">${I.plus}${T('rule')}</button>
+ <h3 class="fl sth">${T('rules')}</h3>${S.core.rules.length?`<ol class="rules">${S.core.rules.map(r=>`<li><span>${ut(r.t)}</span><button type="button" class="ib" data-r="${esc(r.id)}" aria-label="${T('edit')}">${I.edit}</button></li>`).join('')}</ol>`:''}<button type="button" class="btn sm" id="addR">${I.plus}${T('rule')}</button>
  ${window.BM_WEB?`<h3 class="fl sth">${T('data')}</h3>${Store.mode==='fb'&&FB.user?`<p class="mut sm">${esc(T('signed',FB.user.email||''))}</p>`:Store.mode==='local'?`<p class="mut sm">${T('st_local')}</p>`:''}
  <div class="bk"><button type="button" class="btn" id="bkOut">${T('backup_out')}</button><button type="button" class="btn" id="bkIn">${T('backup_in')}</button>${Store.mode==='fb'?`<button type="button" class="btn ghost" id="lgOut">${T('signout')}</button>`:''}</div><input type="file" id="bkFile" accept="application/json,.json" hidden><p class="mut ltr ver">${esc(String(window.BM_VER||''))}</p>`:''}
  <div class="acts"><span class="sp"></span><button type="button" class="btn pri" data-close>${T('close')}</button></div>`);
@@ -2140,7 +2145,7 @@ function openSettings(){if(!S.ready)return;const sh=sheet(`<h2 id="sheetT">${T('
  $('#addR',sh).onclick=()=>openRule(null);$$('[data-r]',sh).forEach(b=>b.onclick=()=>openRule(S.core.rules.find(r=>r.id===b.dataset.r)));
  $('#h0',sh).onchange=e=>{S.core.set.h0=+e.target.value;S.scroll=null;saveCore();render()};$('#h1',sh).onchange=e=>{S.core.set.h1=+e.target.value;saveCore();render()}}
 function openRule(r){const isNew=!r;const sh=sheet(`<h2 id="sheetT">${isNew?T('r_new'):T('r_edit')}</h2><form id="rf" novalidate>
- <textarea class="in" name="t" maxlength="300" aria-label="${T('rule')}">${esc(r?r.t:'')}</textarea><p class="err" role="alert"></p>
+ <textarea dir="auto" class="in" name="t" maxlength="300" aria-label="${T('rule')}">${esc(r?r.t:'')}</textarea><p class="err" role="alert"></p>
  <div class="acts">${isNew?'':`<button type="button" class="ib danger" id="delR" aria-label="${T('delete')}">${I.trash}</button>`}<span class="sp"></span><button type="button" class="btn" id="rBack">${T('cancel')}</button><button class="btn pri">${T('save')}</button></div></form>`,true);
  const f=$('#rf',sh);$('#rBack',sh).onclick=openSettings;
  if(!isNew)$('#delR',sh).onclick=()=>{const undo=snap();S.core.rules=S.core.rules.filter(x=>x!==r);saveCore();openSettings();toast(T('deleted'),undo)};
@@ -2176,7 +2181,7 @@ function openNew(){if(!S.ready)return;const nums=[];for(const g of S.core.goals)
  const sh=sheet(`<h2 id="sheetT">${T('new')}</h2><button type="button" class="ib shx" data-close aria-label="${T('close')}">${I.x}</button><div class="newg">
  <button type="button" class="newc" id="nwG">${I.goal}<b>${T('goal')}</b></button><button type="button" class="newc" id="nwH">${I.rep}<b>${T('habit')}</b></button><button type="button" class="newc" id="nwB">${I.cal}<b>${T('event')}</b></button><button type="button" class="newc" id="nwQ">${I.ban}<b>${T('k_quit')}</b></button></div>
  ${nums.length?`<h3 class="sech">${T('log')}</h3><div class="numl">${nums.map((o,i)=>{const v=o.m?msCur(o.m):Number(o.g.c),u=o.m?o.m.u:o.g.unit;
-  return `<button type="button" class="numr" data-n="${i}" style="--c:${gcol(o.g)}">${tile(icoG(o.g),o.g.t)}<span class="nm"><b>${esc(o.m?o.m.n:o.g.t)}</b>${o.m?`<small>${esc(o.g.t)}</small>`:''}</span><span class="v">${o.q?esc(qHead(o.q)):`<span class="ltr">${Number.isFinite(v)?esc(fmtN(v)):'—'}</span>${u?` <small>${esc(u)}</small>`:''}`}</span>${I.plus}</button>`}).join('')}</div>`:''}`,false);
+  return `<button type="button" class="numr" data-n="${i}" style="--c:${gcol(o.g)}">${tile(icoG(o.g),o.g.t)}<span class="nm"><b>${ut(o.m?o.m.n:o.g.t)}</b>${o.m?`<small>${ut(o.g.t)}</small>`:''}</span><span class="v">${o.q?esc(qHead(o.q)):`<span class="ltr">${Number.isFinite(v)?esc(fmtN(v)):'—'}</span>${u?` <small>${ut(u)}</small>`:''}`}</span>${I.plus}</button>`}).join('')}</div>`:''}`,false);
  $('#nwH',sh).onclick=()=>newBlock(true);$('#nwB',sh).onclick=()=>newBlock(false);$('#nwG',sh).onclick=()=>openGoal(null);$('#nwQ',sh).onclick=()=>openGoal(null,{quit:true});
  $$('[data-n]',sh).forEach(b=>b.onclick=()=>{const o=nums[+b.dataset.n];if(o.q)openQuit(o.g,true);else if(o.m)openMsLog(o.g,o.m);else openLog(o.g)})}
 $('#newBot').onclick=openNew;$('#newTop').onclick=openNew;
