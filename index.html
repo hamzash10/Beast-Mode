@@ -786,7 +786,7 @@ button.pcard{cursor:pointer}
 <div id="ask" class="sheet-bg ask" hidden><div class="sheet sm" role="alertdialog" aria-modal="true" aria-labelledby="askT"><h2 id="askT"></h2><p id="askP" class="mut"></p><div class="acts stack" id="askB"></div></div></div>
 <div id="toast" class="toast" role="status" hidden></div>
 <script src="firebase-config.js"></script>
-<script>window.BM_WEB=true;window.BM_VER='v4.3.2';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+<script>window.BM_WEB=true;window.BM_VER='v4.3.3';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 <script>
 {
 'use strict';
@@ -822,7 +822,7 @@ const STR={en:{
  it_stop_t:'Stop repeating?',it_stop_p:'This day stays. Later ones are removed.',it_stop_y:'Stop',
  pk_moved:'Moved',plus1h:'+1h',moved_to:t=>`Moved to ${t}`,moved_tom:'Moved to tomorrow',
  del_rep:'Delete repeating habit',d_one:'Only this day',d_next:'This and later',d_from:'From today on',d_all:'All, including past',
- oldnote:'Old note',gonehab:'Deleted habit',allhabs:'All habits',
+ oldnote:'Old note',discard_t:'Discard your changes?',discard_p:'What you changed here is not saved yet.',discard:'Discard',gonehab:'Deleted habit',allhabs:'All habits',
  lvof:(a,b)=>`Level ${a} of ${b}`,lvalldone:'All levels done',lvup:t=>`Level up! Now: ${t}`,lvfin:'All levels done. Goal reached.',
  lv_n:n=>`Level ${n}`,lv_new:'New level',lv_donewhen:'Move up when',lv_ck_add:'Something to finish',lv_ck_ph:'e.g. Podcast episodes 1–52',lv_tk_ph:'e.g. Podcast episode',lv_nohab:'Add a habit first.',
  lv_doneon:d=>`Done ${d}`,lv_reopen:'Reopen',lv_reopen_t:'Reopen this level?',lv_del_t:'Delete this level?',lv_deleted:'Level deleted',lv_markdone:'Level done',
@@ -877,7 +877,7 @@ ar:{
  it_stop_t:'إيقاف التكرار؟',it_stop_p:'يبقى هذا اليوم، وتُزال المواعيد التالية.',it_stop_y:'إيقاف',
  pk_moved:'منقول',plus1h:'+ساعة',moved_to:t=>`نُقل إلى ${t}`,moved_tom:'نُقل إلى الغد',
  del_rep:'حذف عادة متكررة',d_one:'هذا اليوم فقط',d_next:'هذا وما بعده',d_from:'من اليوم فصاعدًا',d_all:'الكل، حتى السابق',
- oldnote:'ملاحظة قديمة',gonehab:'عادة محذوفة',allhabs:'كل العادات',
+ oldnote:'ملاحظة قديمة',discard_t:'تجاهل التعديلات؟',discard_p:'ما غيّرته هنا لم يُحفظ بعد.',discard:'تجاهل',gonehab:'عادة محذوفة',allhabs:'كل العادات',
  lvof:(a,b)=>`المستوى ${a} من ${b}`,lvalldone:'اكتملت كل المستويات',lvup:t=>`مستوى جديد! الآن: ${t}`,lvfin:'اكتملت كل المستويات. تحقق الهدف.',
  lv_n:n=>`المستوى ${n}`,lv_new:'مستوى جديد',lv_donewhen:'تنتقل حين',lv_ck_add:'شيء تنجزه',lv_ck_ph:'مثال: حلقات البودكاست 1–52',lv_tk_ph:'مثال: حلقة بودكاست',lv_nohab:'أضف عادة أولًا.',
  lv_doneon:d=>`اكتمل ${d}`,lv_reopen:'إعادة فتح',lv_reopen_t:'إعادة فتح هذا المستوى؟',lv_del_t:'حذف هذا المستوى؟',lv_deleted:'تم حذف المستوى',lv_markdone:'اكتمل المستوى',
@@ -1176,23 +1176,35 @@ function busyUI(){const m=$('#main');if(!m)return false;const a=document.activeE
 let lastFocus=null,askRes=null,toastT=null;
 const buzz=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch{}};
 function sheet(html,focusInput){S.repeek=null;lastFocus=document.activeElement;const bg=$('#sheet'),sh=$('.sheet',bg);sh.style.transform='';sh.innerHTML=html;bg.hidden=false;sh.scrollTop=0;
+ sheetSig=null;setTimeout(()=>{if(!bg.hidden&&$('.sheet',bg)===sh)sheetSig=formSig(sh)},0);
  $$('[data-close]',sh).forEach(b=>b.onclick=closeSheet);syncSoon();
  setTimeout(()=>{const f=focusInput?$('input.in,textarea.in',sh):$('h2',sh);if(f){if(!focusInput)f.tabIndex=-1;f.focus({preventScroll:true})}},40);return sh}
-function closeSheet(){$('#sheet').hidden=true;if(lastFocus&&lastFocus.isConnected)lastFocus.focus({preventScroll:true});syncSoon()}
-$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+/* a sheet with a form keeps what was typed in it: a tap outside that did not start outside, pulling it down, Escape or Back
+   ask before throwing changes away. Cancel and Save are the only ways that don't ask */
+let sheetSig=null,bgDown=false;
+const formSig=sh=>{const f=$('form',sh);if(!f)return null;
+ return [...f.querySelectorAll('input,textarea,select')].map(e=>e.type==='checkbox'||e.type==='radio'?(e.checked?'1':'0'):e.value).join('\u0001')+'\u0002'+
+  [...f.querySelectorAll('[aria-pressed],[aria-checked],[aria-selected]')].map(e=>(e.getAttribute('aria-pressed')||'')+(e.getAttribute('aria-checked')||'')+(e.getAttribute('aria-selected')||'')).join(',')};
+const sheetDirty=()=>{const bg=$('#sheet');if(bg.hidden||sheetSig==null)return false;const s=formSig($('.sheet',bg));return s!=null&&s!==sheetSig};
+async function softClose(){if(!sheetDirty()){closeSheet();return true}
+ const c=await ask(T('discard_t'),T('discard_p'),[['d',T('discard'),'danger']]);
+ if(c==='d'){closeSheet();return true}syncSoon();return false}
+function closeSheet(){sheetSig=null;$('#sheet').hidden=true;if(lastFocus&&lastFocus.isConnected)lastFocus.focus({preventScroll:true});syncSoon()}
+$('#sheet').addEventListener('pointerdown',e=>{bgDown=e.target.id==='sheet'});
+$('#sheet').addEventListener('click',e=>{const out=e.target.id==='sheet'&&bgDown;bgDown=false;if(out)softClose()});
 /* on a phone a sheet closes by pulling its top edge down */
 {const sh=$('#sheet .sheet');let p=null;
  sh.addEventListener('touchstart',e=>{const y=e.touches[0].clientY;p=e.touches.length===1&&y-sh.getBoundingClientRect().top<56&&sh.scrollTop<=0?{y,dy:0}:null},{passive:true});
  sh.addEventListener('touchmove',e=>{if(!p)return;p.dy=Math.max(0,e.touches[0].clientY-p.y);if(p.dy>6){sh.classList.add('pull');sh.style.transform=`translateY(${p.dy}px)`}},{passive:true});
  const end=()=>{if(!p)return;const dy=p.dy;p=null;sh.classList.remove('pull');
-  if(dy>110){sh.style.transform='translateY(100%)';setTimeout(()=>{closeSheet();sh.style.transform=''},170)}else sh.style.transform=''};
+  if(dy>110&&!sheetDirty()){sh.style.transform='translateY(100%)';setTimeout(()=>{closeSheet();sh.style.transform=''},170)}else{sh.style.transform='';if(dy>110)softClose()}};
  sh.addEventListener('touchend',end);sh.addEventListener('touchcancel',end)}
 function ask(title,text,opts){return new Promise(r=>{askRes=r;$('#askT').textContent=title;$('#askP').textContent=text||'';
  $('#askB').innerHTML=opts.map(([v,l,c])=>`<button type="button" class="btn ${c||''}" data-v="${v}">${esc(l)}</button>`).join('')+`<button type="button" class="btn ghost" data-v="">${T('cancel')}</button>`;
  $('#ask').hidden=false;$$('#askB button').forEach(b=>b.onclick=()=>askDone(b.dataset.v||null));$('#askB button').focus();syncSoon()})}
 function askDone(v){$('#ask').hidden=true;const r=askRes;askRes=null;if(r)r(v);syncSoon()}
 $('#ask').addEventListener('click',e=>{if(e.target.id==='ask')askDone(null)});
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#ask').hidden)askDone(null);else if(!$('#sheet').hidden)closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#ask').hidden)askDone(null);else if(!$('#sheet').hidden)softClose()});
 function toast(msg,undo){const el=$('#toast');el.innerHTML='<span></span>'+(undo?`<button type="button">${T('undo')}</button>`:'');$('span',el).textContent=msg;el.hidden=false;
  if(undo)$('button',el).onclick=()=>{el.hidden=true;undo()};clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,undo?6500:3200)}
 
@@ -2237,7 +2249,7 @@ function syncBack(){if(!window.BM_WEB)return;const home=document.body.classList.
  if(home){if(bkG){bkG=false;bkIgn=true;history.back()}}else if(!bkG){history.pushState({bm:1},'');bkG=true}}
 function syncSoon(){clearTimeout(bkT);bkT=setTimeout(syncBack,0)}
 if(window.BM_WEB)addEventListener('popstate',()=>{if(bkIgn){bkIgn=false;return}bkG=false;
- if(!$('#ask').hidden)askDone(null);else if(!$('#sheet').hidden)closeSheet();
+ if(!$('#ask').hidden)askDone(null);else if(!$('#sheet').hidden)softClose();
  else if(!drag){if(S.tab==='goals'&&S.goal){S.goal=null;render();window.scrollTo(0,0)}else if(S.tab!=='today')goTab('today')}
  syncSoon()});
 }
