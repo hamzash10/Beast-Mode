@@ -60,51 +60,59 @@ async function token() {
 async function ask(path, again = true) {
   const r = await fetch(BASE + path, { headers: { Authorization: 'Bearer ' + await token(), Accept: 'application/json' }, redirect: 'error', signal: AbortSignal.timeout(2e4) });
   if (r.status === 401 && again) { pass = null; return ask(path, false); }
-  if (r.status === 429) throw new Say(502, 'busy'); if (r.status === 404 || r.status === 204 || r.status === 400) return null; if (!r.ok) throw new Say(502, 'garmin');
+  if (r.status === 429) throw new Say(502, 'busy'); if (r.status >= 500) { if (!again) return DOWN; await nap(700); return ask(path, false); } if (!r.ok || r.status === 204) return null;
   const s = await r.text(); try { return s ? JSON.parse(s) : null; } catch { return null; }
 }
+const DOWN = Symbol('down'), nap = ms => new Promise(r => setTimeout(r, ms));
 
-/* ---------- what is read. Every name here was seen by people who use this API; where two are known both are tried, and what is missing stays missing ---------- */
+/* ===== shared =====
+   what is asked for and what is made of it. The app holds a copy of this part, for the helper that runs on Apps Script and only passes Garmin's answers on.
+   Every name here was seen by people who use this API; where two are known both are tried, and what is missing stays missing */
 const at = (o, p) => p.split('.').reduce((v, k) => (v == null ? undefined : v[k]), o);
 const num = (o, ...ps) => { for (const p of ps) { const v = at(o, p); if (typeof v === 'number' && Number.isFinite(v)) return v; } return null; };
 const rows = (x, k) => (Array.isArray(x) ? x : x && typeof x === 'object' ? (Array.isArray(x[k]) ? x[k] : Object.values(x).find(Array.isArray) || []) : []);
 const dayOf = o => { const v = o && (typeof o.calendarDate === 'object' && o.calendarDate ? o.calendarDate.localDate : o.calendarDate || o.summaryDate || o.date); return /^\d{4}-\d\d-\d\d/.test(v || '') ? v.slice(0, 10) : null; };
-const plus = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * DAY).toISOString().slice(0, 10);
+const plus = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
 /* a local time, as text or as milliseconds that already hold the local clock: minutes from the midnight that opens day d */
 const mins = (v, d) => { const t = typeof v === 'number' ? v : typeof v === 'string' ? Date.parse(v.replace(' ', 'T').replace(/(\.\d+)?(Z)?$/, 'Z')) : NaN; return Number.isFinite(t) ? Math.round((t - Date.parse(d + 'T00:00:00Z')) / 6e4) : null; };
 const spans = (a, b, n) => { const o = []; for (let s = a; s <= b; s = plus(s, n)) { const e = plus(s, n - 1); o.push([s, e < b ? e : b]); } return o; };
-const some = async (list, f, n = 3) => { const q = list.slice(), out = []; await Promise.all(Array.from({ length: n }, async () => { while (q.length) out.push(await f(q.shift())); })); return out; };
-const KIND = k => (/swim/.test(k) ? 'swim' : /strength|training|fitness|gym|hiit|cardio/.test(k) ? 'str' : /walk|hik/.test(k) ? 'walk' : /run/.test(k) ? 'run' : /cycl|bik/.test(k) ? 'bike' : 'other');
+const kindOf = k => (/swim/.test(k) ? 'swim' : /strength|training|fitness|gym|hiit|cardio/.test(k) ? 'str' : /walk|hik/.test(k) ? 'walk' : /run/.test(k) ? 'run' : /cycl|bik/.test(k) ? 'bike' : 'other');
 const put = (D, d) => D[d] || (D[d] = {}), set = (o, k, v, r = 0) => { if (v != null) o[k] = +v.toFixed(r); };
-
-async function read(a, b) {
-  const D = {}, A = new Map(), W = {}, q = [];
+/* O.D: the days, O.A: the workouts, O.W: the weights. A job is a path p and what to do with its answer f; it may give one more job */
+function jobs(a, b, O) {
+  const { D, A, W } = O, q = [];
   for (const [s, e] of spans(a, b, 28)) {
-    q.push(async () => { for (const x of rows(await ask(`/usersummary-service/v2/dailysummaries?startDate=${s}&endDate=${e}`), 'data')) { const d = dayOf(x); if (!d) continue; const o = put(D, d);
+    q.push({ p: `/usersummary-service/v2/dailysummaries?startDate=${s}&endDate=${e}`, f: y => { for (const x of rows(y, 'data')) { const d = dayOf(x); if (!d) continue; const o = put(D, d);
       set(o, 'st', num(x, 'movement.steps.value', 'movement.steps', 'totalSteps')); const im = [num(x, 'intensityMinutes.moderate', 'moderateIntensityMinutes'), num(x, 'intensityMinutes.vigorous', 'vigorousIntensityMinutes')]; if (im.some(v => v != null)) o.im = (im[0] || 0) + 2 * (im[1] || 0);
-      set(o, 'sv', num(x, 'stress.avgLevel', 'averageStressLevel')); set(o, 'bn', num(x, 'bodyBattery.latestValue', 'bodyBatteryMostRecentValue')); set(o, 'bh', num(x, 'bodyBattery.maxValue', 'bodyBatteryHighestValue')); set(o, 'bl', num(x, 'bodyBattery.minValue', 'bodyBatteryLowestValue')); } });
-    q.push(async () => { for (const y of rows(await ask(`/sleep-service/sleep/dailySleepSummariesByDate?startDate=${s}&endDate=${e}`))) { const x = y.dailySleepDTO || y, d = dayOf(x) || dayOf(y), m = num(x, 'sleepTimeSeconds'); if (!d || !m) continue; const o = put(D, d), t = [x.sleepStartTimestampLocal, x.sleepEndTimestampLocal].map(v => mins(v, d));
-      o.mn = Math.round(m / 60); if (t[0] != null && t[1] != null) { o.a = t[0]; o.z = t[1]; } else { const g = [x.sleepStartTimestampGMT, x.sleepEndTimestampGMT].map(v => (typeof v === 'number' ? Math.round(v / 6e4) : mins(v, '1970-01-01'))); if (g[0] != null && g[1] != null) { o.ga = g[0]; o.gz = g[1]; } /* minutes since 1970: the app knows the local clock */ } const g = ['deep', 'light', 'rem', 'awake'].map(k => num(x, k + 'SleepSeconds')); if (g.some(v => v != null)) o.sg = g.map(v => Math.round((v || 0) / 60));
-      set(o, 'sc', num(x, 'sleepScores.overall.value', 'sleepScores.overall')); set(o, 'nd', num(x, 'sleepNeed.actual', 'sleepNeed.baseline')); set(o, 'ss', num(x, 'avgSleepStress')); set(o, 'br', num(x, 'averageRespirationValue', 'averageRespiration'), 1); set(o, 'ox', num(x, 'averageSpO2Value', 'averageSpO2')); } });
-    q.push(async () => { for (const x of rows(await ask(`/hrv-service/hrv/daily/${s}/${e}`), 'hrvSummaries')) { const d = dayOf(x); if (d) set(put(D, d), 'hv', num(x, 'lastNightAvg')); } });
-    q.push(async () => { for (const x of rows(await ask(`/wellness-service/wellness/bodyBattery/reports/daily?startDate=${s}&endDate=${e}`))) { const d = dayOf(x), V = Array.isArray(x.bodyBatteryValuesArray) ? x.bodyBatteryValuesArray : []; if (!d || !V.length) continue; const J = x.bodyBatteryValueDescriptorDTOList || x.bodyBatteryValueDescriptors || [], ix = (re, i) => { const j = J.find(k => re.test(k.bodyBatteryValueDescriptorKey || k.key || '')); return j ? j.bodyBatteryValueDescriptorIndex ?? j.index ?? i : i; }, it = ix(/timestamp/i, 0), il = ix(/level/i, V[0].length > 2 ? 2 : 1);
+      set(o, 'sv', num(x, 'stress.avgLevel', 'averageStressLevel')); set(o, 'bn', num(x, 'bodyBattery.latestValue', 'bodyBatteryMostRecentValue')); set(o, 'bh', num(x, 'bodyBattery.maxValue', 'bodyBatteryHighestValue')); set(o, 'bl', num(x, 'bodyBattery.minValue', 'bodyBatteryLowestValue')); } } });
+    q.push({ p: `/sleep-service/sleep/dailySleepSummariesByDate?startDate=${s}&endDate=${e}`, f: r => { for (const y of rows(r)) { const x = y.dailySleepDTO || y, d = dayOf(x) || dayOf(y), m = num(x, 'sleepTimeSeconds'); if (!d || !m) continue; const o = put(D, d), t = [x.sleepStartTimestampLocal, x.sleepEndTimestampLocal].map(v => mins(v, d));
+      o.mn = Math.round(m / 60); if (t[0] != null && t[1] != null) { o.a = t[0]; o.z = t[1]; } else { const g = [x.sleepStartTimestampGMT, x.sleepEndTimestampGMT].map(v => (typeof v === 'number' ? Math.round(v / 6e4) : mins(v, '1970-01-01'))); if (g[0] != null && g[1] != null) { o.ga = g[0]; o.gz = g[1]; } /* minutes since 1970: the app knows the local clock */ }
+      const g = ['deep', 'light', 'rem', 'awake'].map(k => num(x, k + 'SleepSeconds')); if (g.some(v => v != null)) o.sg = g.map(v => Math.round((v || 0) / 60));
+      set(o, 'sc', num(x, 'sleepScores.overall.value', 'sleepScores.overall')); set(o, 'nd', num(x, 'sleepNeed.actual', 'sleepNeed.baseline')); set(o, 'ss', num(x, 'avgSleepStress')); set(o, 'br', num(x, 'averageRespirationValue', 'averageRespiration'), 1); set(o, 'ox', num(x, 'averageSpO2Value', 'averageSpO2')); } } });
+    q.push({ p: `/hrv-service/hrv/daily/${s}/${e}`, f: r => { for (const x of rows(r, 'hrvSummaries')) { const d = dayOf(x); if (d) set(put(D, d), 'hv', num(x, 'lastNightAvg')); } } });
+    q.push({ p: `/wellness-service/wellness/bodyBattery/reports/daily?startDate=${s}&endDate=${e}`, f: r => { for (const x of rows(r)) { const d = dayOf(x), V = Array.isArray(x.bodyBatteryValuesArray) ? x.bodyBatteryValuesArray : []; if (!d || !V.length) continue; const J = x.bodyBatteryValueDescriptorDTOList || x.bodyBatteryValueDescriptors || [], ix = (re, i) => { const j = J.find(k => re.test(k.bodyBatteryValueDescriptorKey || k.key || '')) || {}; return j.bodyBatteryValueDescriptorIndex != null ? j.bodyBatteryValueDescriptorIndex : j.index != null ? j.index : i; }, it = ix(/timestamp/i, 0), il = ix(/level/i, V[0].length > 2 ? 2 : 1);
       /* one point each quarter of an hour is all a line needs: [minutes since 1970, level] */
-      const L = []; for (const p of V) { const m = typeof p[it] === 'number' ? Math.round(p[it] / 6e4) : Math.round(Date.parse(p[it]) / 6e4), v = Number(p[il]); if (!Number.isFinite(m) || !(v >= 0 && v <= 100) || p[il] == null) continue; const z = L[L.length - 1]; if (!z || m - z[0] >= 15) L.push([m, v]); else if (p === V[V.length - 1]) z[1] = v; } if (L.length) put(D, d).b = L; } });
-    q.push(async () => { for (const x of rows(await ask(`/weight-service/weight/range/${s}/${e}?includeAll=true`), 'dailyWeightSummaries')) { const d = dayOf(x), g = num(x, 'latestWeight.weight', 'weight', 'allWeightMetrics.0.weight', 'maxWeight'); if (d && g > 2e4 && g < 4e5) W[d] = +(g / 1e3).toFixed(1); } });
+      const L = []; for (const p of V) { const m = typeof p[it] === 'number' ? Math.round(p[it] / 6e4) : Math.round(Date.parse(p[it]) / 6e4), v = Number(p[il]); if (!Number.isFinite(m) || !(v >= 0 && v <= 100) || p[il] == null) continue; const z = L[L.length - 1]; if (!z || m - z[0] >= 15) L.push([m, v]); else if (p === V[V.length - 1]) z[1] = v; } if (L.length) put(D, d).b = L; } } });
+    q.push({ p: `/weight-service/weight/range/${s}/${e}?includeAll=true`, f: r => { for (const x of rows(r, 'dailyWeightSummaries')) { const d = dayOf(x), g = num(x, 'latestWeight.weight', 'weight', 'allWeightMetrics.0.weight', 'maxWeight'); if (d && g > 2e4 && g < 4e5) W[d] = +(g / 1e3).toFixed(1); } } });
   }
   /* the resting heart rate has a request of its own for each day */
-  for (let d = a; d <= b; d = plus(d, 1)) { const k = d; q.push(async () => { const v = num(await ask(`/wellness-service/wellness/dailyHeartRate?date=${k}`) || {}, 'restingHeartRate'); if (v > 20 && v < 150) put(D, k).rh = v; }); }
-  q.push(async () => { for (let s = 0; s < 400; s += 100) { const L = rows(await ask(`/activitylist-service/activities/search/activities?start=${s}&limit=100&startDate=${a}&endDate=${b}`)); for (const x of L) { const t = String(x.startTimeLocal || ''), d = t.slice(0, 10), sec = num(x, 'elapsedDuration', 'duration'), id = String(x.activityId || ''); if (!/^\d{4}-\d\d-\d\d$/.test(d) || !sec || !id) continue; const m = mins(t, d), o = { i: id, d, s: m, e: m + Math.max(1, Math.round(sec / 60)), k: KIND(String(at(x, 'activityType.typeKey') || '')) };
-      set(o, 'm', num(x, 'distance')); set(o, 'hr', num(x, 'averageHR')); set(o, 'hx', num(x, 'maxHR')); if (typeof x.activityName === 'string') o.n = x.activityName.slice(0, 60); A.set(id, o); } if (L.length < 100) break; } });
-  await some(q, f => f(), 4);
-  return { v: 1, cal: E.CALENDAR ? 1 : 0, at: Date.now(), from: a, to: b, d: D, a: [...A.values()].sort((x, y) => (x.d + String(x.s).padStart(5, '0') < y.d + String(y.s).padStart(5, '0') ? -1 : 1)), w: W };
+  for (let d = a; d <= b; d = plus(d, 1)) { const k = d; q.push({ p: `/wellness-service/wellness/dailyHeartRate?date=${k}`, f: x => { const v = num(x || {}, 'restingHeartRate'); if (v > 20 && v < 150) put(D, k).rh = v; } }); }
+  const page = s => ({ p: `/activitylist-service/activities/search/activities?start=${s}&limit=100&startDate=${a}&endDate=${b}`, f: r => { const L = rows(r); for (const x of L) { const t = String(x.startTimeLocal || ''), d = t.slice(0, 10), sec = num(x, 'elapsedDuration', 'duration'), id = String(x.activityId || ''); if (!/^\d{4}-\d\d-\d\d$/.test(d) || !sec || !id) continue; const m = mins(t, d), o = { i: id, d, s: m, e: m + Math.max(1, Math.round(sec / 60)), k: kindOf(String(at(x, 'activityType.typeKey') || '')) };
+    set(o, 'm', num(x, 'distance')); set(o, 'hr', num(x, 'averageHR')); set(o, 'hx', num(x, 'maxHR')); if (typeof x.activityName === 'string') o.n = x.activityName.slice(0, 60); A[id] = o; } return L.length === 100 && s < 300 ? page(s + 100) : null; } }); q.push(page(0));
+  return q;
 }
+const tidy = (O, a, b) => ({ v: 1, at: Date.now(), from: a, to: b, d: O.D, a: Object.values(O.A).sort((x, y) => (x.d + String(x.s).padStart(5, '0') < y.d + String(y.s).padStart(5, '0') ? -1 : 1)), w: O.W });
 /* names and kinds, no values: enough to see where a field went */
 const shape = (v, n = 0) => (v === null ? 'null' : Array.isArray(v) ? (v.length ? [shape(v[0], n + 1), 'x' + v.length] : []) : typeof v === 'object' ? (n > 5 ? '…' : Object.fromEntries(Object.keys(v).sort().map(k => [k, shape(v[k], n + 1)]))) : typeof v);
-async function shapes() {
-  const t = new Date().toISOString().slice(0, 10), a = plus(t, -6), P = { summaries: `/usersummary-service/v2/dailysummaries?startDate=${a}&endDate=${t}`, sleep: `/sleep-service/sleep/dailySleepSummariesByDate?startDate=${a}&endDate=${t}`, hrv: `/hrv-service/hrv/daily/${a}/${t}`, battery: `/wellness-service/wellness/bodyBattery/reports/daily?startDate=${a}&endDate=${t}`, heart: `/wellness-service/wellness/dailyHeartRate?date=${plus(t, -1)}`, weight: `/weight-service/weight/range/${plus(t, -27)}/${t}?includeAll=true`, workouts: '/activitylist-service/activities/search/activities?start=0&limit=3' };
-  return Object.fromEntries(await some(Object.entries(P), async ([k, p]) => [k, shape(await ask(p))]));
+const peek = t => { const a = plus(t, -6); return { summaries: `/usersummary-service/v2/dailysummaries?startDate=${a}&endDate=${t}`, sleep: `/sleep-service/sleep/dailySleepSummariesByDate?startDate=${a}&endDate=${t}`, hrv: `/hrv-service/hrv/daily/${a}/${t}`, battery: `/wellness-service/wellness/bodyBattery/reports/daily?startDate=${a}&endDate=${t}`, heart: `/wellness-service/wellness/dailyHeartRate?date=${plus(t, -1)}`, weight: `/weight-service/weight/range/${plus(t, -27)}/${t}?includeAll=true`, workouts: '/activitylist-service/activities/search/activities?start=0&limit=3' }; };
+/* ===== end of shared ===== */
+const some = async (list, f, n = 3) => { const q = list.slice(), out = []; await Promise.all(Array.from({ length: n }, async () => { while (q.length) out.push(await f(q.shift())); })); return out; };
+async function read(a, b) {
+  const O = { D: {}, A: {}, W: {} }, q = jobs(a, b, O); let all = 0, down = 0;
+  await Promise.all(Array.from({ length: 4 }, async () => { while (q.length) { const j = q.shift(), x = await ask(j.p); all++; if (x === DOWN) { down++; continue; } const m = j.f(x); if (m) q.push(m); } }));
+  if (down === all) throw new Say(502, 'garmin'); return { ...tidy(O, a, b), cal: E.CALENDAR ? 1 : 0 };
 }
+const shapes = async () => Object.fromEntries(await some(Object.entries(peek(new Date().toISOString().slice(0, 10))), async ([k, p]) => { const x = await ask(p); return [k, x === DOWN ? 'down' : shape(x)]; }));
 
 /* ---------- the plan, on its way to the watch: one calendar is made to match it. Only events this program made are ever read or changed, and one that has begun is left as it is ---------- */
 const CAL = E.CAL_BASE || 'https://www.googleapis.com/calendar/v3', META = E.META || 'http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token';
@@ -114,7 +122,6 @@ async function google() {
   const r = await fetch(META + '?scopes=' + encodeURIComponent('https://www.googleapis.com/auth/calendar.events'), { headers: { 'Metadata-Flavor': 'Google' }, signal: AbortSignal.timeout(8e3) }).catch(() => null); if (!r || !r.ok) throw new Say(502, 'google');
   const j = await r.json(); gpass = { t: j.access_token, exp: Date.now() + (j.expires_in || 600) * 1e3 }; return gpass.t;
 }
-const nap = ms => new Promise(r => setTimeout(r, ms));
 async function cal(method, path, body, n = 0) {
   const r = await fetch(`${CAL}/calendars/${encodeURIComponent(E.CALENDAR)}/events${path}`, { method, headers: { Authorization: 'Bearer ' + await google(), ...(body ? { 'Content-Type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(2e4) });
   if (r.ok) return r.status === 204 ? {} : r.json(); const why = await r.text().catch(() => '');

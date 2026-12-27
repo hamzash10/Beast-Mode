@@ -7,7 +7,7 @@ Goals, turned into a weekly plan you check off: **a goal → its habits (the wee
 - **Today**: the day as a mountain: a trail with one stop for every block, the last one on the summit, and a climber who walks one stop up with each block done, under the sky of the hour it is. Then the days in one row that scrolls both ways, by finger, by dragging it with the mouse, by its arrows or from the keyboard: seven in sight with today in the middle, each with a ring for how much of it was done. Any day opens the same way, back to tick what was forgotten or ahead to see what is coming; away from today the row says which month it is, and **Today** brings it back. Then what is on now with one big **Done** and **Focus** beside it, then the day in order. Every goal and block is an emoji on a tile in its goal's colour, so the screen is read at a glance. A block with tasks counts as part done (1/2) until every task is ticked; from its sheet it can be pushed an hour or to tomorrow.
 - **One sky**: behind every page is the sky of this very hour: dawn, noon, sunset, stars, and the moon in its real phase. The pages take their light from it, white cards in the day, warm paper at dusk, deep glass at night, and a goal's page tints it with the goal's colour. With one switch (asked for once on Today, and always in Settings) it is also the weather outside: clouds, rain, snow, the temperature, and the real sunrise of where you are.
 - **You, in glass**: a small figure at the top of every page is as full as today's plan is done. A tap opens his own page: he stands under the sky, filled to the same height, with the day as one line, what is on now, the row of days, and a few numbers around him (sessions for your goals, days in a row, training, sleep, the week, and your weight when one of your numbers is a weight). A number opens its last eight weeks. He turns under a finger, the liquid in him leans with the phone, he walks when it is time to walk and sleeps when it is time to sleep.
-- **Your watch** (optional, Garmin): with it he is filled by your real energy instead of the plan, and the numbers around him are your sleep, resting heart, breathing, workouts, steps and weight. Each opens its own page: the night by its stages and the last fourteen, a sign held against your own last four weeks, eight weeks of training, the whole day's energy as one line, and what a short night does to the day after it. A workout ticks the time it was done in, a night as long as you planned ticks your sleep, both with Undo and only once: what you untick stays unticked. A day the watch did not see is told by the plan, as before. And the other way round: the times of your next two weeks go to one Google calendar of yours whenever the plan changes, so the watch shows them and reminds you. [How to connect it](#the-watch).
+- **Your watch** (optional, Garmin): with it he is filled by your real energy instead of the plan, and the numbers around him are your sleep, resting heart, breathing, workouts, steps and weight. Each opens its own page: the night by its stages and the last fourteen, a sign held against your own last four weeks, eight weeks of training, the whole day's energy as one line, and what a short night does to the day after it. A workout ticks the time it was done in, a night as long as you planned ticks your sleep, both with Undo and only once: what you untick stays unticked. A day the watch did not see is told by the plan, as before. And the other way round: the times of your coming week go to a Google calendar of their own whenever the plan changes, so the watch shows them and reminds you. [How to connect it](#the-watch).
 - **Focus**: one of today's blocks (up to four hours long) on the whole screen, from the card of what is on now or from the block's sheet: its goal's mountain under the sky of the hour, the time left, its tasks and **I'm done**. The climber takes a step every second and is on the summit when the time is up; being done brings him there at once, and the day's own climber one stop up. A block in its own hour runs to its end, one started at another hour runs its full length. The screen is kept on while it is open (where the browser can), a phone vibrates at the end, and it rings too when the bell is on; nothing can ring while the phone is locked. If the phone closed the app in the background, it opens on the same minute.
 - **The +**: three things can be made, each with a small picture of it: a goal, a time in the calendar (every week, or once), and something to quit. The numbers to log wait under them.
 - **A new goal** is a road of four questions on the whole screen, one at a time, under its own mountain, which takes shape while they are answered. *Where are you headed?* Its name, icon and colour, or a ready program, which fills in all the rest. *What's the finish line?* Levels (written one under the other, each a stop on the trail with its name), a number to reach, two numbers to stay between, or simply every week; and by when. *When do you work on it?* On the week board, with as many times as it needs. *What do you do each time?* A list for each time. Back goes one question back, **Save it like this** stops early, and at the end the questions leave and the goal's page is there, with the same mountain in the same place.
@@ -43,7 +43,7 @@ Light by day and dark by night, with the sky. Left-to-right or right-to-left wit
 - `sw.js`: service worker. Pages are fetched network-first (updates show up), other files cache-first. Firebase traffic is never cached.
 - `firestore.rules`: each signed-in user can read and write only their own documents.
 - The sky and the figure are drawn with WebGL in one canvas behind the pages, with no library. It rests when it is not seen, when nothing was touched for a while, and between two frames; a device that asks for less motion gets a still picture, and a browser without WebGL a simpler one. The figure's shape is made from the open MakeHuman base mesh (CC0).
-- The watch's data comes through `watch/`, a small Node program with no packages that you run in your own Google Cloud project: Garmin gives a person his own data with a key, but does not answer web pages. It holds the key, answers one Google account, keeps nothing, and can write to one calendar if you give it one.
+- The watch's data comes through a small helper of your own (`watch/`), because Garmin gives a person his own data with a key but does not answer web pages. The usual one is a Google Apps Script that lives in your own Google account, free and without a card (`watch/Code.gs`); the other is a Node program for a Google Cloud project (`watch/index.js`). It holds the key, answers one Google account, and keeps nothing. What Garmin's field names mean is known in one place, the shared part of `watch/index.js`, which the page holds word for word.
 - The weather comes from [Open-Meteo](https://open-meteo.com/) (CC BY 4.0), only when it is switched on. The one thing sent is a location rounded to a tenth of a degree, about ten kilometres.
 
 Updating the app never touches the data: the data lives in Firestore, the code lives here.
@@ -67,7 +67,7 @@ v5.1 stores nothing new: it is a new look. The top of Today is the day as a moun
 
 v5.2 stores nothing new. Every day and every goal has a mountain of its own (its shape comes from the date or from the goal's id, so it is the same each time), with a climber who walks when a block, a task or a level is done, a light on his head after dark, mist between the ranges, more snow in winter, and layers that part as the page scrolls. The last block of the day brings the page up to the summit with him. The pictures rest while they are off the screen or under a sheet, and stand still for anyone whose device asks for less motion.
 
-v7.1 adds the `bm/g-…` documents and, in the settings inside `bm/core`, `wa` (`{u, p}`: the address of your own helper, and `p: 0` when the plan should not go to the calendar). In them `t: 1` marks a workout or a night that was already looked at, so it ticks something once. Older versions ignore both and keep `wa` when they save. A backup holds the watch's months too, and brings them back. On the device (`localStorage`): `bm:wc` (whether the helper has a calendar) and `bm:wp` (which plan was sent last, as a short fingerprint).
+v7.2 stores nothing new. v7.1 adds the `bm/g-…` documents and, in the settings inside `bm/core`, `wa` (`{u, p}`: the address of your own helper, and `p: 0` when the plan should not go to the calendar). In them `t: 1` marks a workout or a night that was already looked at, so it ticks something once. Older versions ignore both and keep `wa` when they save. A backup holds the watch's months too, and brings them back. On the device (`localStorage`): `bm:wc` (whether the helper has a calendar) and `bm:wp` (which plan was sent last, as a short fingerprint).
 
 v7.0 stores nothing new in the data: the new look and the figure's page read what is already there. Three things stay on the device (`localStorage`): `bm:wx` (the rounded location and the last forecast, only while the weather is on), `bm:wxq` (that the question was answered), and `bm:sk` (the page's last colours, so it opens in the right light).
 
@@ -81,31 +81,42 @@ The language is a choice kept on each device (`localStorage`, `bm:lang`), not in
 
 ## The watch
 
-What you need: a Garmin watch that syncs with Garmin Connect, and a Google Cloud project with billing turned on. One person's use stays far inside Cloud Run's monthly free tier.
+It costs nothing and asks for no card. What you need: a Garmin watch that syncs with Garmin Connect, the Google account you sign in to Ascend with, and ten quiet minutes on a computer. The same steps, with buttons, are in Ascend under **Settings → Watch → Connect your watch**.
 
-1. **Create your key** on [Garmin Connect, Personal API Key](https://connect.garmin.com/app/settings/personalApiToken). You choose how long it lasts, up to one year. It is shown once, so keep that page open.
-2. **Start the helper.** In [Cloud Shell](https://shell.cloud.google.com/) or any terminal with `gcloud`:
+1. **Create your key** on [Garmin Connect, Personal API Key](https://connect.garmin.com/app/settings/personalApiToken). Let it last a year. It is shown once, so keep that page open.
+2. **Put the script in your Google account.**
+   - Open a [new Apps Script project](https://script.new) in the account you sign in to Ascend with, paste [`watch/Code.gs`](watch/Code.gs) over what is there, and save.
+   - **Deploy → New deployment**, the wheel beside *Select type*, **Web app**. *Execute as*: **Me**. *Who has access*: **Anyone**. **Deploy**.
+   - **Authorize access**, choose your account, and tick every permission. Google warns that it has not verified this app, because the app is yours: **Advanced → Go to …**.
+   - Copy the **Web app URL**, the one that ends in `/exec`.
+3. **Paste the address and the key** in Ascend and press **Connect**. The first time brings the last six weeks; after that it looks again every quarter of an hour while the app is open.
 
-   ```bash
-   gcloud config set project YOUR_PROJECT
-   git clone https://github.com/hamzash10/Beast-Mode && bash Beast-Mode/watch/setup.sh
-   ```
+*Anyone* means that the address answers without a Google sign-in page in between, which a web page needs. The script itself answers nobody but you: every question carries your sign-in to Ascend, the script asks Google whether it is genuine, and compares its address with the account the script belongs to. The key goes from Ascend straight into the script's own properties; it is not in this repository and not in the app's data.
 
-   It asks for the Google address you sign in to Ascend with and for the key, puts the key in Secret Manager, starts the helper on Cloud Run under an account that may read that one secret, and prints its address. When it asks for a Calendar ID, press Enter, or see below.
-3. **Paste the address** in Ascend: Settings → Watch → Connect. The first time brings the last six weeks; after that it looks again every quarter of an hour while the app is open.
-
-The key goes from your keyboard to your own Secret Manager. It is not in this repository, not in the app, and nobody else needs it. When it expires (Garmin writes to you about a week before), create a new one and run step 2 again; the address stays the same.
+What it asks permission for: your address (to know you), connecting to an external service (Garmin), and your calendars (to make one of its own).
 
 ### Your plan on the watch
 
-Your key can only read, so nothing is written to the watch itself. But a watch shows the phone's calendar and the phone's reminders: the plan goes to a calendar, and the watch has it from there.
+Your key can only read, so nothing is written to the watch itself. But a watch shows the phone's calendar and the phone's reminders: the script keeps a calendar called **Ascend** in your Google account, the phone has it within moments, and the watch has it from the phone. Every time in the coming week is in it, with a reminder ten minutes before (`REMIND` at the top of the script). What has no hour, and anything longer than four hours except sleep, stays out. Add, move, rename or finish something, and the calendar follows within seconds.
 
-1. In [Google Calendar](https://calendar.google.com/) on a computer, create a calendar for it. In its settings, add a notification under **Event notifications** (0 minutes, or as early as you like): that is the reminder that reaches your wrist.
-2. In the same settings, share it with the address the script shows (`ascend-watch@YOUR_PROJECT.iam.gserviceaccount.com`) and choose **Make changes to events**.
-3. Copy its **Calendar ID** (under **Integrate calendar**), run `bash Beast-Mode/watch/setup.sh` again, press Enter at the first two questions and paste the ID at the third.
-4. On the phone, let Garmin Connect read the calendar and the notifications.
+On the phone, let Garmin Connect read the calendar and the notifications. The switch **Your plan on the watch**, in the watch's sheet, turns it off and takes the calendar away.
 
-From then on every time you add, move, rename or finish something in the next two weeks, the calendar follows within seconds. What has no hour, and anything longer than four hours except sleep, stays out. The helper reads and changes only events it made itself. The switch **Your plan on the watch**, in the watch's sheet, stops it and takes the coming times out again.
+### Later
+
+- **The key ran out** (Garmin writes to you about a week before): create a new one and paste it in the watch's sheet in Ascend. Nothing else changes.
+- **A new version of the script**: paste it over the old one, then **Deploy → Manage deployments**, the pencil, *Version*: **New version**, **Deploy**. The address stays the same. This is rarely needed: what Garmin's fields mean is known by the app, not by the script.
+- **It says a permission is missing**: in the script choose `allow` at the top, press **Run**, and tick them all.
+
+### With a Google Cloud project
+
+The same thing as a small program on Cloud Run, for somebody who already has a project there. Google Cloud asks for a billing account, that is a card, even for what is free; one person's use stays far inside Cloud Run's monthly free tier.
+
+```bash
+gcloud config set project YOUR_PROJECT
+git clone https://github.com/hamzash10/Beast-Mode && bash Beast-Mode/watch/setup.sh
+```
+
+It asks for the Google address you sign in to Ascend with and for the key, puts the key in Secret Manager, starts the program under an account that may read that one secret, and prints its address: paste that in Ascend and leave the key empty. For the plan on the watch, create a calendar in [Google Calendar](https://calendar.google.com/), give it a notification under **Event notifications**, share it with the address the script shows (**Make changes to events**), and give its **Calendar ID** when `setup.sh` asks for it. Run it again to change any of these; Enter keeps what is there.
 
 ### When a number is missing
 

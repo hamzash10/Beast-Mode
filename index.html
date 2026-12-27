@@ -2485,6 +2485,28 @@ html.ntz,.stage{--g1:#7b86ff;--g2:#5ccdf5;--g3:#b65be8;--g4:#eba93c}
 .toast button{color:#4fe3ae}
 .dyz .figmode .toast button{color:#066a48}
 .ntz .figmode .toast button{color:#8ff5c8}
+/* connecting the watch: three steps, each with its own buttons under its words, and Google's own words in a row of their own, left to right */
+.wst li{align-items:flex-start}
+.wst li>div{flex:1;min-width:0;padding-top:4px}
+.wst li>div>span{display:block;font-weight:600;font-size:16.5px}
+.wst li>div>small{display:block;margin-top:8px;font-size:14px;line-height:1.5;color:var(--mut)}
+.wst small b{font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+.wsb{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.wsb .btn{flex:none;text-decoration:none;display:inline-flex;align-items:center;gap:7px}
+.wsb .btn svg.i{width:18px;height:18px}
+.wsd{margin-top:12px;padding:13px 15px 14px;border-radius:16px;background:var(--sf2)}
+.wsd p{margin:0;font-size:14.5px;line-height:1.55;color:var(--mut)}
+.wsd p+.wsl{margin-top:8px}
+.wsd .wsl+p{margin-top:12px}
+.wsd .wsl{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;justify-content:flex-start;margin-top:6px;color:var(--ink)}
+.wsl b{padding:3px 9px 4px;border-radius:8px;background:var(--sf1);font:600 13.5px/1.35 var(--numf);white-space:nowrap}
+.wsl i{font-style:normal;color:var(--mut)}
+#wsF .fl,.wsr .fl{margin-top:14px}
+#wsF .in,.wsr .in{width:100%}
+#wsF .wsp{margin-top:16px}
+#wsF .lnk{display:block;margin-top:10px;padding-inline:2px;text-align:start}
+.wsr .wsb{margin-top:12px}
+.wsc{width:100%;margin-top:10px;font-size:12px}
 </style>
 </head>
 <body>
@@ -2504,7 +2526,7 @@ html.ntz,.stage{--g1:#7b86ff;--g2:#5ccdf5;--g3:#b65be8;--g4:#eba93c}
 <div id="ask" class="sheet-bg ask" hidden><div class="sheet sm" role="alertdialog" aria-modal="true" aria-labelledby="askT"><h2 id="askT"></h2><p id="askP" class="mut"></p><div class="acts stack" id="askB"></div></div></div>
 <div id="toast" class="toast" role="status" hidden></div>
 <script src="firebase-config.js"></script>
-<script>window.BM_WEB=true;window.BM_VER='v7.1';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+<script>window.BM_WEB=true;window.BM_VER='v7.2';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 <script>
 {
 'use strict';
@@ -2619,12 +2641,12 @@ const STR={en:{
  ws_t:'Watch',
  ws_add:'Connect your watch',
  ws_add_h:'Your sleep, heart, energy, steps and workouts',
- ws_why:'Garmin gives you your own data with a key that only you hold. A small program of your own keeps that key and passes the data to this app.',
+ ws_why:'Free, and no card. Garmin gives you your data with a key, and a small script inside your own Google account carries it here. It is easier on a computer.',
  ws_1:'Create your key at Garmin',
  ws_1b:'Open Garmin',
- ws_2:'Start the small program with it',
+ ws_2:'Put the script in your Google account',
  ws_2b:'How to',
- ws_3:'Paste the address it gives you',
+ ws_3:'Paste the two here',
  ws_join:'Connect',
  ws_ing:'One moment',
  ws_ok:'Connected',
@@ -2656,7 +2678,7 @@ const STR={en:{
  we_goo:'The calendar is not answering now. It will be tried again soon',
  wp_t:'Your plan on the watch',
  wp_h:'Every time you set here reaches your phone\'s calendar, and the watch reminds you of it',
- wp_on:'Your next two weeks are in the calendar',
+ wp_on:'Your coming week is in the calendar',
  wp_off:'Stopped. The coming times were taken out of the calendar',
  nrg:'Energy',
  u_mt:'m',
@@ -2718,7 +2740,28 @@ const STR={en:{
  pn_steps:'Your movement',
  pn_weight:'Your weight',
  pn_en:'Your energy',
- pn_from:(a,b)=>`from ${a} to ${b}`},
+ pn_from:(a,b)=>`from ${a} to ${b}`,
+ ws_2c:'Copy the code',
+ ws_2o:'Open Apps Script',
+ ws_2a:'In the account you sign in with here:',
+ ws_cc:'The code is copied',
+ ws_2p:'Paste it over what is there and save. Then:',
+ ws_2w:'Tick every permission. If Google warns that it has not verified the app, it is because the app is yours:',
+ ws_2e:'Then copy the address it shows:',
+ ws_1h:'Let it last a year. It is shown once, so keep that page open.',
+ ws_adr:'The address',
+ ws_key:'The key from Garmin',
+ ws_keep:'Save it',
+ ws_alt:'Have a Google Cloud project? There is another way',
+ wp_h10:'Every time you set here reaches your phone\'s calendar, and the watch reminds you ten minutes before',
+ we_exec:'That is not the address to use. It ends in /exec, and it comes after you press Deploy',
+ we_any:'Nothing answered. Check that the address ends in /exec, and that Who has access is set to Anyone',
+ we_acc:'The script is in another Google account. Put it in the one you sign in with here',
+ we_in:'Your sign-in was not accepted. Close the app, open it and try again',
+ we_kg:'Garmin did not accept this key. Create a new one and paste it here',
+ we_nk:'Paste the key from Garmin too',
+ we_perm:'The script is missing a permission. In Apps Script choose allow at the top, press Run, and tick them all',
+ we_scr:'The script stopped on something. Copy the code again and deploy it as a new version'},
 ar:{
  days:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],dsh:['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'],hd:['ح','ن','ث','ر','خ','ج','س'],
  mon:LEV?['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول']:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],comma:'،',sep:'، ',
@@ -2822,12 +2865,12 @@ ar:{
  ws_t:'الساعة',
  ws_add:'اربط ساعتك',
  ws_add_h:'نومك ونبضك وطاقتك وخطواتك وتمارينك',
- ws_why:'شركة ⁦Garmin⁩ بتعطيك بياناتك بمفتاح بيضل معك لحالك. برنامج صغير إلك بيحفظ هالمفتاح وبيوصّل البيانات للتطبيق.',
+ ws_why:'مجاني وبلا بطاقة. شركة ⁦Garmin⁩ بتعطيك بياناتك بمفتاح، وبرنامج صغير جوّا حسابك على ⁦Google⁩ بيوصّلها لهون. أسهل تعملها عالكمبيوتر.',
  ws_1:'اعمل مفتاحك عند ⁦Garmin⁩',
  ws_1b:'افتح ⁦Garmin⁩',
- ws_2:'شغّل البرنامج الصغير وحط المفتاح فيه',
+ ws_2:'حط البرنامج بحسابك على ⁦Google⁩',
  ws_2b:'كيف؟',
- ws_3:'الصق العنوان اللي بيعطيك ياه',
+ ws_3:'الصقهم التنين هون',
  ws_join:'اربطها',
  ws_ing:'لحظة',
  ws_ok:'موصولة',
@@ -2859,7 +2902,7 @@ ar:{
  we_goo:'التقويم مش عم يرد هلأ. برجع بجرّب لحالي',
  wp_t:'خطتك عالساعة',
  wp_h:'كل وقت بتحطه هون بيوصل لتقويم تلفونك، والساعة بتذكّرك فيه',
- wp_on:'أسبوعينك الجايين صاروا بالتقويم',
+ wp_on:'أسبوعك الجاي صار بالتقويم',
  wp_off:'وقفت، والأوقات الجاية انشالت من التقويم',
  nrg:'طاقة',
  u_mt:'متر',
@@ -2921,7 +2964,28 @@ ar:{
  pn_steps:'حركتك',
  pn_weight:'وزنك',
  pn_en:'طاقتك',
- pn_from:(a,b)=>`من ${a} لـ ${b}`}};
+ pn_from:(a,b)=>`من ${a} لـ ${b}`,
+ ws_2c:'انسخ الكود',
+ ws_2o:'افتح ⁦Apps Script⁩',
+ ws_2a:'بنفس الحساب اللي بتدخل فيه هون:',
+ ws_cc:'انتسخ الكود',
+ ws_2p:'الصقه مكان اللي هناك واحفظ، وبعدين:',
+ ws_2w:'وافق على كل الصلاحيات. إذا ⁦Google⁩ حذّرتك إنها ما بتعرف التطبيق، فهاد لأنه برنامجك إنت:',
+ ws_2e:'بالآخر انسخ العنوان اللي بيعطيك ياه:',
+ ws_1h:'خليه لسنة. بينعرض مرة وحدة، فخلّي الصفحة مفتوحة.',
+ ws_adr:'العنوان',
+ ws_key:'المفتاح من ⁦Garmin⁩',
+ ws_keep:'احفظه',
+ ws_alt:'عندك مشروع على ⁦Google Cloud⁩؟ في طريقة تانية',
+ wp_h10:'كل وقت بتحطه هون بيوصل لتقويم تلفونك، والساعة بتذكّرك قبله بعشر دقايق',
+ we_exec:'مش هاد العنوان. بدنا اللي بيخلص بـ ⁦/exec⁩، وبيطلعلك بعد ما تكبس ⁦Deploy⁩',
+ we_any:'ما حدا ردّ. افحص إنه العنوان بيخلص بـ ⁦/exec⁩، وإنك اخترت ⁦Anyone⁩',
+ we_acc:'البرنامج موجود بحساب ⁦Google⁩ تاني. حطه بالحساب اللي بتدخل فيه هون',
+ we_in:'ما انقبل دخولك. سكّر التطبيق وافتحه وجرّب كمان مرة',
+ we_kg:'شركة ⁦Garmin⁩ ما قبلت هالمفتاح. اعمل واحد جديد والصقه هون',
+ we_nk:'الصق المفتاح من ⁦Garmin⁩ كمان',
+ we_perm:'البرنامج ناقصه صلاحية. بصفحته اختار ⁦allow⁩ من فوق، اكبس ⁦Run⁩، ووافق على الكل',
+ we_scr:'البرنامج وقف على إشي. انسخ الكود من جديد، وانشره نسخة جديدة'}};
 const T=(k,...a)=>{const v=STR[LANG][k]??STR.en[k]??k;return typeof v==='function'?v(...a.map(x=>typeof x==='string'&&/\p{L}/u.test(x)?'\u2068'+x+'\u2069':x)):v};
 /* a name suggests its icon, in either language; the person can always pick another */
 const EMO=[[/gym|workout|lift|strength|نادي|تمرين|مقاومة|حديد/,'🏋️'],[/\brun|jog|ركض|جري/,'🏃'],[/swim|سباح|سبح/,'🏊'],[/walk|hike|مشي/,'🚶'],[/bike|cycl|دراج/,'🚴'],[/yoga|stretch|meditat|يوغا|تأمل|إطالة/,'🧘'],
@@ -4154,7 +4218,51 @@ function figure2d(cv,o){let M=null;const c=cv.getContext('2d'),s={...FIG0,...o.f
 Object.assign(I,{watch:ic('<circle cx="12" cy="12" r="5.7"/><path d="M9.1 6.9 9.8 3h4.4l.7 3.9M9.1 17.1l.7 3.9h4.4l.7-3.9M12 9.4V12l1.7 1.2"/>'),heart:ic('<path d="M12 19.6S4.4 15.1 4.4 9.6A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.6 2c0 5.5-7.6 10-7.6 10z"/>'),lungs:ic('<circle cx="12" cy="12" r="3.4"/><circle cx="12" cy="12" r="7.6" opacity=".5"/>'),
  steps:ic('<path d="M8.1 3.8c1.7 0 2.6 1.7 2.6 3.9 0 1.7-.7 2.6-.7 4H6.5c0-1.6-1.1-2.7-1.1-4.7 0-1.9 1.1-3.2 2.7-3.2zM6.6 14h3.3v.9a1.65 1.65 0 0 1-3.3 0zM15.9 7.9c-1.7 0-2.6 1.7-2.6 3.9 0 1.7.7 2.6.7 4h3.5c0-1.6 1.1-2.7 1.1-4.7 0-1.9-1.1-3.2-2.7-3.2zM14.1 18.1h3.3v.9a1.65 1.65 0 0 1-3.3 0z"/>')});
 S.wa={m:{},nt:{},sg:{},dy:{},ln:{},acts:[],wt:[],at:0,nx:0,busy:false,err:''};S.wmd=S.wmE=false;
-const waUrl=()=>{const w=S.core&&S.core.set&&S.core.set.wa;return w&&typeof w.u==='string'&&/^https:\/\/[\w.-]+/.test(w.u)?w.u.replace(/\/+$/,''):''};
+/* Garmin's names and what is made of them. This is the shared part of watch/index.js, word for word */
+const GR=(()=>{
+const at = (o, p) => p.split('.').reduce((v, k) => (v == null ? undefined : v[k]), o);
+const num = (o, ...ps) => { for (const p of ps) { const v = at(o, p); if (typeof v === 'number' && Number.isFinite(v)) return v; } return null; };
+const rows = (x, k) => (Array.isArray(x) ? x : x && typeof x === 'object' ? (Array.isArray(x[k]) ? x[k] : Object.values(x).find(Array.isArray) || []) : []);
+const dayOf = o => { const v = o && (typeof o.calendarDate === 'object' && o.calendarDate ? o.calendarDate.localDate : o.calendarDate || o.summaryDate || o.date); return /^\d{4}-\d\d-\d\d/.test(v || '') ? v.slice(0, 10) : null; };
+const plus = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+/* a local time, as text or as milliseconds that already hold the local clock: minutes from the midnight that opens day d */
+const mins = (v, d) => { const t = typeof v === 'number' ? v : typeof v === 'string' ? Date.parse(v.replace(' ', 'T').replace(/(\.\d+)?(Z)?$/, 'Z')) : NaN; return Number.isFinite(t) ? Math.round((t - Date.parse(d + 'T00:00:00Z')) / 6e4) : null; };
+const spans = (a, b, n) => { const o = []; for (let s = a; s <= b; s = plus(s, n)) { const e = plus(s, n - 1); o.push([s, e < b ? e : b]); } return o; };
+const kindOf = k => (/swim/.test(k) ? 'swim' : /strength|training|fitness|gym|hiit|cardio/.test(k) ? 'str' : /walk|hik/.test(k) ? 'walk' : /run/.test(k) ? 'run' : /cycl|bik/.test(k) ? 'bike' : 'other');
+const put = (D, d) => D[d] || (D[d] = {}), set = (o, k, v, r = 0) => { if (v != null) o[k] = +v.toFixed(r); };
+/* O.D: the days, O.A: the workouts, O.W: the weights. A job is a path p and what to do with its answer f; it may give one more job */
+function jobs(a, b, O) {
+  const { D, A, W } = O, q = [];
+  for (const [s, e] of spans(a, b, 28)) {
+    q.push({ p: `/usersummary-service/v2/dailysummaries?startDate=${s}&endDate=${e}`, f: y => { for (const x of rows(y, 'data')) { const d = dayOf(x); if (!d) continue; const o = put(D, d);
+      set(o, 'st', num(x, 'movement.steps.value', 'movement.steps', 'totalSteps')); const im = [num(x, 'intensityMinutes.moderate', 'moderateIntensityMinutes'), num(x, 'intensityMinutes.vigorous', 'vigorousIntensityMinutes')]; if (im.some(v => v != null)) o.im = (im[0] || 0) + 2 * (im[1] || 0);
+      set(o, 'sv', num(x, 'stress.avgLevel', 'averageStressLevel')); set(o, 'bn', num(x, 'bodyBattery.latestValue', 'bodyBatteryMostRecentValue')); set(o, 'bh', num(x, 'bodyBattery.maxValue', 'bodyBatteryHighestValue')); set(o, 'bl', num(x, 'bodyBattery.minValue', 'bodyBatteryLowestValue')); } } });
+    q.push({ p: `/sleep-service/sleep/dailySleepSummariesByDate?startDate=${s}&endDate=${e}`, f: r => { for (const y of rows(r)) { const x = y.dailySleepDTO || y, d = dayOf(x) || dayOf(y), m = num(x, 'sleepTimeSeconds'); if (!d || !m) continue; const o = put(D, d), t = [x.sleepStartTimestampLocal, x.sleepEndTimestampLocal].map(v => mins(v, d));
+      o.mn = Math.round(m / 60); if (t[0] != null && t[1] != null) { o.a = t[0]; o.z = t[1]; } else { const g = [x.sleepStartTimestampGMT, x.sleepEndTimestampGMT].map(v => (typeof v === 'number' ? Math.round(v / 6e4) : mins(v, '1970-01-01'))); if (g[0] != null && g[1] != null) { o.ga = g[0]; o.gz = g[1]; } /* minutes since 1970: the app knows the local clock */ }
+      const g = ['deep', 'light', 'rem', 'awake'].map(k => num(x, k + 'SleepSeconds')); if (g.some(v => v != null)) o.sg = g.map(v => Math.round((v || 0) / 60));
+      set(o, 'sc', num(x, 'sleepScores.overall.value', 'sleepScores.overall')); set(o, 'nd', num(x, 'sleepNeed.actual', 'sleepNeed.baseline')); set(o, 'ss', num(x, 'avgSleepStress')); set(o, 'br', num(x, 'averageRespirationValue', 'averageRespiration'), 1); set(o, 'ox', num(x, 'averageSpO2Value', 'averageSpO2')); } } });
+    q.push({ p: `/hrv-service/hrv/daily/${s}/${e}`, f: r => { for (const x of rows(r, 'hrvSummaries')) { const d = dayOf(x); if (d) set(put(D, d), 'hv', num(x, 'lastNightAvg')); } } });
+    q.push({ p: `/wellness-service/wellness/bodyBattery/reports/daily?startDate=${s}&endDate=${e}`, f: r => { for (const x of rows(r)) { const d = dayOf(x), V = Array.isArray(x.bodyBatteryValuesArray) ? x.bodyBatteryValuesArray : []; if (!d || !V.length) continue; const J = x.bodyBatteryValueDescriptorDTOList || x.bodyBatteryValueDescriptors || [], ix = (re, i) => { const j = J.find(k => re.test(k.bodyBatteryValueDescriptorKey || k.key || '')) || {}; return j.bodyBatteryValueDescriptorIndex != null ? j.bodyBatteryValueDescriptorIndex : j.index != null ? j.index : i; }, it = ix(/timestamp/i, 0), il = ix(/level/i, V[0].length > 2 ? 2 : 1);
+      /* one point each quarter of an hour is all a line needs: [minutes since 1970, level] */
+      const L = []; for (const p of V) { const m = typeof p[it] === 'number' ? Math.round(p[it] / 6e4) : Math.round(Date.parse(p[it]) / 6e4), v = Number(p[il]); if (!Number.isFinite(m) || !(v >= 0 && v <= 100) || p[il] == null) continue; const z = L[L.length - 1]; if (!z || m - z[0] >= 15) L.push([m, v]); else if (p === V[V.length - 1]) z[1] = v; } if (L.length) put(D, d).b = L; } } });
+    q.push({ p: `/weight-service/weight/range/${s}/${e}?includeAll=true`, f: r => { for (const x of rows(r, 'dailyWeightSummaries')) { const d = dayOf(x), g = num(x, 'latestWeight.weight', 'weight', 'allWeightMetrics.0.weight', 'maxWeight'); if (d && g > 2e4 && g < 4e5) W[d] = +(g / 1e3).toFixed(1); } } });
+  }
+  /* the resting heart rate has a request of its own for each day */
+  for (let d = a; d <= b; d = plus(d, 1)) { const k = d; q.push({ p: `/wellness-service/wellness/dailyHeartRate?date=${k}`, f: x => { const v = num(x || {}, 'restingHeartRate'); if (v > 20 && v < 150) put(D, k).rh = v; } }); }
+  const page = s => ({ p: `/activitylist-service/activities/search/activities?start=${s}&limit=100&startDate=${a}&endDate=${b}`, f: r => { const L = rows(r); for (const x of L) { const t = String(x.startTimeLocal || ''), d = t.slice(0, 10), sec = num(x, 'elapsedDuration', 'duration'), id = String(x.activityId || ''); if (!/^\d{4}-\d\d-\d\d$/.test(d) || !sec || !id) continue; const m = mins(t, d), o = { i: id, d, s: m, e: m + Math.max(1, Math.round(sec / 60)), k: kindOf(String(at(x, 'activityType.typeKey') || '')) };
+    set(o, 'm', num(x, 'distance')); set(o, 'hr', num(x, 'averageHR')); set(o, 'hx', num(x, 'maxHR')); if (typeof x.activityName === 'string') o.n = x.activityName.slice(0, 60); A[id] = o; } return L.length === 100 && s < 300 ? page(s + 100) : null; } }); q.push(page(0));
+  return q;
+}
+const tidy = (O, a, b) => ({ v: 1, at: Date.now(), from: a, to: b, d: O.D, a: Object.values(O.A).sort((x, y) => (x.d + String(x.s).padStart(5, '0') < y.d + String(y.s).padStart(5, '0') ? -1 : 1)), w: O.W });
+/* names and kinds, no values: enough to see where a field went */
+const shape = (v, n = 0) => (v === null ? 'null' : Array.isArray(v) ? (v.length ? [shape(v[0], n + 1), 'x' + v.length] : []) : typeof v === 'object' ? (n > 5 ? '…' : Object.fromEntries(Object.keys(v).sort().map(k => [k, shape(v[k], n + 1)]))) : typeof v);
+const peek = t => { const a = plus(t, -6); return { summaries: `/usersummary-service/v2/dailysummaries?startDate=${a}&endDate=${t}`, sleep: `/sleep-service/sleep/dailySleepSummariesByDate?startDate=${a}&endDate=${t}`, hrv: `/hrv-service/hrv/daily/${a}/${t}`, battery: `/wellness-service/wellness/bodyBattery/reports/daily?startDate=${a}&endDate=${t}`, heart: `/wellness-service/wellness/dailyHeartRate?date=${plus(t, -1)}`, weight: `/weight-service/weight/range/${plus(t, -27)}/${t}?includeAll=true`, workouts: '/activitylist-service/activities/search/activities?start=0&limit=3' }; };
+return{jobs,tidy,shape,peek}})();
+const waUrl=()=>{const w=S.core&&S.core.set&&S.core.set.wa;return w&&typeof w.u==='string'?waAddr(w.u):''};
+/* the address he pasted, as it is used: a script's own address in its plain form, or the first part of any other. Nothing when it is neither */
+function waAddr(v){let u;try{u=new URL(String(v).trim())}catch{return''}if(u.protocol!=='https:'||u.username||u.password)return'';if(u.hostname!=='script.google.com')return u.search||!/^[\w.-]+$/.test(u.hostname)?'':u.origin;
+ const m=/^\/(?:a\/macros\/([\w.-]+)|a\/([\w.-]+)\/macros|macros)(?:\/u\/\d+)?\/s\/([\w-]{16,})\/exec\/?$/.exec(u.pathname);return m?`https://script.google.com/${m[1]||m[2]?`a/macros/${m[1]||m[2]}`:'macros'}/s/${m[3]}/exec`:''}
+const waGs=(u=waUrl())=>u.startsWith('https://script.google.com/');
 const nf=n=>Math.round(n).toLocaleString('en-US'),hd=m=>`${Math.floor(Math.round(m)/60)}:${pad(Math.round(m)%60)}`,hmX=m=>hm(((Math.round(m)%1440)+1440)%1440);
 /* a line of [minute, value]: what it says at minute m */
 const lineAt=(P,m)=>{if(!P||!P.length||m<P[0][0]||m>P[P.length-1][0])return null;let i=1;while(i<P.length-1&&P[i][0]<m)i++;const a=P[i-1],b=P[i]||a;return lerp(a[1],b[1],clamp((m-a[0])/(b[0]-a[0]||1),0,1))};
@@ -4173,17 +4281,25 @@ const waDay=d=>!!waUrl()&&waHas(d);
 const fixG=c=>({d:c&&c.d&&typeof c.d==='object'?c.d:{},a:Array.isArray(c&&c.a)?c.a:[],w:c&&c.w&&typeof c.w==='object'?c.w:{},at:Number(c&&c.at)||0});
 /* the last three months, from this device's copy of his documents; then whatever is newer */
 async function waLoad(force){if(!waUrl())return false;const W=S.wa,M=recentMonths(3);try{const D=await Promise.all(M.map(m=>W.m[m]||Store.get('bm/g-'+m)));M.forEach((m,i)=>{if(!W.m[m])W.m[m]=fixG(D[i])});W.at=Math.max(0,...M.map(m=>W.m[m].at));waBuild();waShow()}catch{}return waPull(force)}
-async function waAsk(p,u=waUrl(),body){let r;try{const t=await FB.user.getIdToken();r=await fetch(u+p,{...(body?{method:'POST',body,keepalive:body.length<6e4}:{}),headers:{Authorization:'Bearer '+t,...(body?{'Content-Type':'application/json'}:{})},credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:AbortSignal.timeout?AbortSignal.timeout(6e4):undefined})}catch{throw{code:'net'}}
- let j=null;try{j=await r.json()}catch{}if(!r.ok||!j)throw{code:j&&j.e||'net'};if(j.cal!=null)LS.set('bm:wc',j.cal?'1':'0');return j}
+/* one question. A script can neither read a header nor answer the browser's question before the question, so there everything travels in the body, as plain text */
+async function waAsk(p,u=waUrl(),b){let r;const g=waGs(u);try{const t=await FB.user.getIdToken(),s=g?JSON.stringify({t,p,b}):b?JSON.stringify(b):'';
+  r=await fetch(g?u:u+p,{...(s?{method:'POST',body:s,keepalive:document.hidden&&s.length<6e4}:{}),...(g?{}:{headers:{Authorization:'Bearer '+t,...(s?{'Content-Type':'application/json'}:{})}}),credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:AbortSignal.timeout?AbortSignal.timeout(7e4):undefined})}catch{throw{code:'net'}}
+ let j=null;try{j=await r.json()}catch{}if(!r.ok||!j||j.e)throw{code:j&&j.e||'net'};if(j.cal!=null)LS.set('bm:wc',j.cal?'1':'0');return j}
+/* the days from a to b. The program reads Garmin's answers itself; the script passes them on, and they are read here. What was down is asked once more, at the end */
+async function waRead(a,b){if(!waGs())return waAsk(`/?from=${a}&to=${b}`);const O={D:{},A:{},W:{}},q=GR.jobs(a,b,O),u=waUrl();let ok=0;
+ while(q.length){const L=q.splice(0,24),r=await waAsk('/ask',u,{p:L.map(j=>j.p)});L.forEach((j,i)=>{const[c,x]=r.r[i]||[599,null];if(c===429)throw{code:'busy'};if(c>=500){if(!j.n){j.n=1;q.push(j)}return}ok++;const m=j.f(c===200?x:null);if(m)q.push(m)})}
+ if(!ok)throw{code:'garmin'};return GR.tidy(O,a,b)}
+/* names and kinds of what Garmin sends, none of the values */
+async function waShape(){if(!waGs())return waAsk('/shape');const P=GR.peek(tk()),K=Object.keys(P),r=await waAsk('/ask',waUrl(),{p:K.map(k=>P[k])});return Object.fromEntries(K.map((k,i)=>[k,r.r[i][0]===200?GR.shape(r.r[i][1]):r.r[i][0]]))}
 /* what is new since the last time: two days back are read again, because a day and its night go on filling up. The first time it is six weeks. When it fails it is tried again after a while,
    and much later when it is he who has to do something about it */
 async function waPull(force){const W=S.wa,now=Date.now();if(!S.ready||S.blocked||!waUrl()||Store.mode!=='fb'||!FB.user||W.busy||navigator.onLine===false||!force&&(now-W.at<9e5||now<W.nx))return false;W.busy=true;
- try{const t=tk(),D=[...Object.keys(W.dy),...Object.keys(W.nt)].sort(),last=D[D.length-1],f0=add(t,-41),f1=last?add(last<t?last:t,-2):f0,from=f1<f0?f0:f1,r=await waAsk(`/?from=${from}&to=${t}`);
+ try{const t=tk(),D=[...Object.keys(W.dy),...Object.keys(W.nt)].sort(),last=D[D.length-1],f0=add(t,-41),f1=last?add(last<t?last:t,-2):f0,from=f1<f0?f0:f1,r=await waRead(from,t);
   /* another of his devices may have written these months since they were read here: its copy comes first, so nothing it knows is lost */
   for(const m of new Set(Array.from({length:43},(_,i)=>add(t,-i)).filter(k=>k>=from).map(mon))){const p='bm/g-'+m;if(!Store.pend[p]&&!Store.busy[p]){const c=await Store.get(p);if(c)W.m[m]=fixG(c)}}
   /* the app may be reading its own documents again just now; it lets go of them when something is being saved, so this waits for it */
   for(let i=0;i<60&&refreshing;i++)await sleep(100);if(!waUrl())return false;waMerge(r);W.err='';W.nx=0;W.at=Date.now();waBuild();waShow();waSoon(700);planSoon(2500);return true}
- catch(e){W.err=e&&e.code||'net';W.nx=Date.now()+(['key','owner','setup','signin'].includes(W.err)?36e5:3e5);if(S.tab==='me'&&$('#fg'))waDot();return false}finally{W.busy=false}}
+ catch(e){W.err=e&&e.code||'net';W.nx=Date.now()+(['key','nokey','perm','script','owner','setup','signin'].includes(W.err)?36e5:3e5);if(S.tab==='me'&&$('#fg'))waDot();return false}finally{W.busy=false}}
 function waMerge(r){const M=S.wa.m,dirty=new Set(),mo=d=>{const m=mon(d);return M[m]||(M[m]=fixG(null))},same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  for(const d in r.d||{})if(isDate(d)){const m=mo(d),v={...(m.d[d]||{}),...r.d[d]};if(!same(m.d[d],v)){m.d[d]=v;dirty.add(mon(d))}}
  for(const a of r.a||[])if(a&&isDate(a.d)&&a.i){const m=mo(a.d),i=m.a.findIndex(x=>x.i===a.i),v=i<0?a:{...m.a[i],...a};if(i<0)m.a.push(v);else if(!same(m.a[i],v))m.a[i]=v;else continue;dirty.add(mon(a.d))}
@@ -4309,35 +4425,58 @@ const WPN={
  en(d){const n=S.wa.nt[d],t=d===tk(),z=enEnd(d);return{t:T('pn_en'),h:`<div class="pnr">${t&&z?`<div class="pnn"><b class="ltr" style="color:var(--en)">${Math.round(z[1])}</b><small>${esc(T('en_at',LRI(hm(z[0]%1440))))}</small></div>`:''}${n&&n.en!=null?pnN(Math.round(n.en),T('en_wk'),(t?' sm':'')+(n.en<40?' lo':'')):''}</div>${pnG('enF',T('nrg'),'enf')}<p class="ntl">${T('en_h')}</p>`,go(sh){drawDay($('#enF',sh),d)}}}};
 function openAct(a){const it=(instances(a.d)||[]).find(x=>actFor(x)===a);if(it)return openPeek(it);sheet(`<h2 id="sheetT">${esc(T('spl')[SPT.indexOf(a.k)]||a.n||'')}</h2><button type="button" class="ib shx" data-close aria-label="${T('close')}">${I.x}</button><p class="from">${esc(dlong(a.d))}</p>${actBox(a)}`,false)}
 
-/* ---------- to the watch. The key can only read, but a watch shows the phone's calendar and the phone's reminders. So the times of the coming two weeks go to one calendar of his,
+/* ---------- to the watch. The key can only read, but a watch shows the phone's calendar and the phone's reminders. So the times of the coming week go to one calendar of his,
    through the same small program, whenever the plan changes. Work and other long stretches stay out: they are where he is, not something to be reminded of ---------- */
-const PDAYS=14,waCan=()=>!!waUrl()&&LS.get('bm:wc')==='1',waSends=()=>waCan()&&S.core.set.wa.p!==0;let wpT=0,wpBusy=false;
+const PDAYS=8,waCan=()=>!!waUrl()&&LS.get('bm:wc')==='1',waSends=()=>waCan()&&S.core.set.wa.p!==0;let wpT=0,wpBusy=false;
 function planOf(){const t=tk(),D=Array.from({length:PDAYS},(_,i)=>add(t,i)),L=[];for(const d of D)for(const it of instances(d)||[]){if(it.s==null||it.cont||!String(it.t||'').trim()||it.e-it.s>240&&!isSleep(it))continue;const gone=d===t&&it.s<=nowM();if(!gone&&(it.fr>=1||isMiss(it)))continue;
   L.push({k:`${it.kind}:${it.id}:${d}`,d,s:Math.round(it.s),e:Math.round(it.e),t:it.t.trim(),n:it.pr&&it.pr.ts?it.pr.ts.map(x=>x.t).join('\n'):''})}return{from:t,to:D[PDAYS-1],tz:Intl.DateTimeFormat().resolvedOptions().timeZone,items:L}}
 /* asked for by every change that is kept; it goes when he has been still for a moment, or when he leaves */
 function planSoon(ms=8e3){if(!S.ready||!waSends())return;clearTimeout(wpT);wpT=setTimeout(()=>planGo().catch(()=>{}),ms)}
-async function planGo(o={}){clearTimeout(wpT);wpT=0;if(!S.ready||S.blocked||Store.mode!=='fb'||!FB.user||navigator.onLine===false||!(o.none?waCan():waSends()))return false;if(wpBusy){planSoon(4e3);return false}
- const t=tk(),D=[t,add(t,6),add(t,PDAYS-1)],p=need(D.map(wks),D.map(mon));if(p)await p;const b=o.none?{...planOf(),items:[]}:planOf(),s=JSON.stringify(b);let w={};try{w=JSON.parse(LS.get('bm:wp')||'{}')||{}}catch{}
+async function planGo(o={}){clearTimeout(wpT);wpT=0;if(!S.ready||S.blocked||Store.mode!=='fb'||!FB.user||navigator.onLine===false||!(o.none?waCan():waSends()))return false;for(let i=0;i<400&&wpBusy&&o.force;i++)await sleep(250);if(wpBusy){planSoon(4e3);return false}
+ const t=tk(),D=[t,add(t,PDAYS-1)],p=need(D.map(wks),D.map(mon));if(p)await p;const b=o.none?{...planOf(),items:[]}:planOf(),s=JSON.stringify(b);let w={};try{w=JSON.parse(LS.get('bm:wp')||'{}')||{}}catch{}
  /* the same again is sent only once in a while, in case another device had an older plan */
  if(!o.force&&w.s===hashOf(s)&&Date.now()-w.at<216e5)return true;wpBusy=true;
- try{await waAsk('/plan',waUrl(),s);LS.set('bm:wp',JSON.stringify({s:hashOf(s),at:Date.now()}));S.wa.perr='';return true}catch(e){S.wa.perr=e&&e.code||'net';clearTimeout(wpT);if(!o.none)wpT=setTimeout(()=>planGo().catch(()=>{}),['calendar','nocal','owner','signin','setup'].includes(S.wa.perr)?36e5:3e5);return false}finally{wpBusy=false}}
+ try{const u=waUrl();let r=await waAsk('/plan',u,o.none?{...b,off:1}:b);for(let i=0;r.left>0&&i<20&&waUrl()===u&&waSends();i++)r=await waAsk('/plan',u,b);LS.set('bm:wp',JSON.stringify({s:hashOf(s),at:Date.now()}));S.wa.perr='';return true}catch(e){S.wa.perr=e&&e.code||'net';clearTimeout(wpT);if(!o.none)wpT=setTimeout(()=>planGo().catch(()=>{}),['calendar','nocal','perm','script','owner','signin','setup'].includes(S.wa.perr)?36e5:3e5);return false}finally{wpBusy=false}}
 const hashOf=s=>{let a=5381,b=52711;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=a*33^c;b=b*31^c}return`${(a>>>0).toString(36)}.${(b>>>0).toString(36)}.${s.length}`};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&wpT)planGo().catch(()=>{})});
 
 /* ---------- in the settings: connecting it, and how it is ---------- */
-const WAH='https://github.com/hamzash10/Beast-Mode#the-watch',WAC='https://github.com/hamzash10/Beast-Mode#your-plan-on-the-watch',WAK='https://connect.garmin.com/app/settings/personalApiToken';
+const WAH='https://github.com/hamzash10/Beast-Mode#with-a-google-cloud-project',WAG='https://github.com/hamzash10/Beast-Mode/blob/main/watch/Code.gs',WAN='https://script.new',WAC='https://github.com/hamzash10/Beast-Mode#your-plan-on-the-watch',WAK='https://connect.garmin.com/app/settings/personalApiToken';
 const waRow=()=>window.BM_WEB&&Store.mode==='fb'?`<h3 class="fl sth">${T('ws_t')}</h3><button type="button" class="wxs" id="waB">${I.watch}<span>${waUrl()?`${T(S.wa.err?'ws_bad':'ws_ok')}<small>${S.wa.at?esc(T('ws_at',waAgo())):''}</small>`:`${T('ws_add')}<small>${T('ws_add_h')}</small>`}</span>${CHF}</button>`:'';
 const waAgo=()=>{const m=Math.round((Date.now()-S.wa.at)/6e4),d=new Date(S.wa.at);return m<1?T('ws_nowt'):m<60?T('ws_min',m):key(d)===tk()?LRI(hm(d.getHours()*60+d.getMinutes())):dshort(key(d))};
-const waErr=c=>T({signin:'we_sign',owner:'we_own',key:'we_key',busy:'we_busy',garmin:'we_gar',setup:'we_set',net:'we_net',calendar:'we_cal',nocal:'we_cal',google:'we_goo'}[c]||'we_net');
-function openWatch(){const on=waUrl(),W=S.wa,n=Object.keys(W.dy).length,sh=sheet(on?`<h2 id="sheetT">${T('ws_t')}</h2><button type="button" class="ib shx" data-close aria-label="${T('close')}">${I.x}</button>
- <div class="wsv${W.err?' lo':''}">${I.watch}<span><b>${T(W.err?'ws_bad':'ws_ok')}</b><small id="wsM">${W.err?esc(waErr(W.err)):W.at?esc(T('ws_at',waAgo())):''}</small></span></div><p class="pns">${T('ws_h')}${n?` ${esc(T('ws_n',n))}${LANG==='ar'?'':'.'}`:''}</p>
- ${W.err?'':waCan()?`<button type="button" class="wxs wsp" id="wsP" role="switch" aria-checked="${waSends()}">${I.cal}<span>${T('wp_t')}<small>${W.perr&&waSends()?esc(waErr(W.perr)):T('wp_h')}</small></span><span class="wxw" aria-hidden="true"></span></button>`:`<div class="wxs wsp">${I.cal}<span>${T('wp_t')}<small>${T('wp_h')}</small></span><a class="btn sm" href="${WAC}" target="_blank" rel="noopener">${T('ws_2b')}</a></div>`}${W.err?'':`<button type="button" class="lnk" id="wsS">${T('ws_sh')}</button>`}${W.err==='key'?`<a class="btn wide" href="${WAK}" target="_blank" rel="noopener">${T('ws_1b')}</a>`:''}
- <div class="acts"><button type="button" class="btn" id="wsX">${T('ws_off')}</button><span class="sp"></span><button type="button" class="btn pri" id="wsG">${T('ws_go')}</button></div>`
- :`<h2 id="sheetT">${T('ws_add')}</h2><button type="button" class="ib shx" data-close aria-label="${T('close')}">${I.x}</button><p class="pns">${T('ws_why')}</p><ol class="wst"><li><span>${T('ws_1')}</span><a class="btn sm" href="${WAK}" target="_blank" rel="noopener">${T('ws_1b')}</a></li><li><span>${T('ws_2')}</span><a class="btn sm" href="${WAH}" target="_blank" rel="noopener">${T('ws_2b')}</a></li><li><span>${T('ws_3')}</span></li></ol>
- <form id="wsF" novalidate><input class="in ltr" name="u" type="url" inputmode="url" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" placeholder="https://" aria-label="${T('ws_3')}"><p class="err" role="alert"></p><div class="acts"><span class="sp"></span><button class="btn pri" id="wsG">${T('ws_join')}</button></div></form>`,false),g=$('#wsG',sh);S.repeek=openWatch;
- if(on){g.onclick=async()=>{g.disabled=true;$('#wsM',sh).textContent=T('ws_ing');for(let i=0;i<240&&S.wa.busy;i++)await sleep(250);await waPull(true);if($('#wsG')===g)openWatch()};if($('#wsP',sh))$('#wsP',sh).onclick=async()=>{const b=$('#wsP',sh),off=waSends(),w=S.core.set.wa;b.disabled=true;if(off){w.p=0;saveCore();LS.del('bm:wp');await planGo({none:true,force:true})}else{delete w.p;saveCore();await planGo({force:true})}if($('#wsP')===b)openWatch();toast(S.wa.perr?waErr(S.wa.perr):T(off?'wp_off':'wp_on'))};if($('#wsS',sh))$('#wsS',sh).onclick=async e=>{const b=e.currentTarget;b.disabled=true;let s='';try{s=JSON.stringify(await waAsk('/shape'))}catch(x){toast(waErr(x&&x.code));b.disabled=false;return}b.disabled=false;try{await navigator.clipboard.writeText(s);toast(T('ws_shc'))}catch{if($('#wsS')===b){const t=document.createElement('textarea');t.className='in ltr';t.readOnly=true;t.rows=5;t.dir='ltr';t.value=s;b.replaceWith(t);t.select()}}};$('#wsX',sh).onclick=async()=>{if(waSends()){$('#wsX',sh).disabled=true;await planGo({none:true,force:true})}delete S.core.set.wa;LS.del('bm:wc');LS.del('bm:wp');saveCore();S.wa.err='';closeSheet();render();toast(T('ws_gone'))};return}
- const f=$('#wsF',sh);f.onsubmit=async e=>{e.preventDefault();let u;try{u=new URL(f.u.value.trim());if(u.protocol!=='https:'||u.username||u.search)throw 0}catch{return formErr(f,T('we_url'))}u=u.origin;g.disabled=true;g.textContent=T('ws_ing');formErr(f,'');
-  try{await waAsk('/ok',u);S.core.set.wa={u};saveCore();for(let i=0;i<240&&S.wa.busy;i++)await sleep(250);await waLoad(true);if($('#wsF')===f)closeSheet();render();toast(S.wa.err?waErr(S.wa.err):T('ws_yes'))}catch(x){g.disabled=false;g.textContent=T('ws_join');formErr(f,waErr(x&&x.code))}}}
+Object.assign(I,{copy:ic('<rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.6"/><path d="M15.5 5.2A2.4 2.4 0 0 0 13.2 3.5H6A2.5 2.5 0 0 0 3.5 6v7.2a2.4 2.4 0 0 0 1.7 2.3"/>')});
+const waErr=(c,u=waUrl())=>{const g=waGs(u);return T({signin:g?'we_in':'we_sign',owner:g?'we_acc':'we_own',key:g?'we_kg':'we_key',nokey:'we_nk',perm:'we_perm',script:'we_scr',busy:'we_busy',garmin:'we_gar',setup:'we_set',net:g?'we_any':'we_net',calendar:'we_cal',nocal:'we_cal',google:'we_goo'}[c]||(g?'we_any':'we_net'))};
+let waCode='';const waCodeGet=async()=>{if(waCode)return waCode;try{const r=await fetch('./watch/Code.gs?v='+encodeURIComponent(window.BM_VER||''));const s=r.ok?await r.text():'';if(s.includes('function doPost'))waCode=s}catch{}return waCode};
+const shTop=(t,x='')=>`<h2 id="sheetT">${t}</h2><button type="button" class="ib shx" data-close aria-label="${T('close')}">${I.x}</button>${x}`,wsLine=(...L)=>`<p class="wsl" dir="ltr">${L.map(x=>`<b>${x}</b>`).join('<i>›</i>')}</p>`;
+const keyIn=(l=T('ws_key'))=>`<label class="fl" for="wsK">${l}</label><input class="in ltr" id="wsK" name="k" type="password" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="4000">`;
+function openWatch(){return waUrl()?watchOn():watchAdd()}
+/* connected: how it is, the plan's way to the watch, and what to do when something is wrong */
+function watchOn(){const W=S.wa,g=waGs(),n=Object.keys(W.dy).length,bad=W.err==='key'||W.err==='nokey',sh=sheet(`${shTop(T('ws_t'))}
+ <div class="wsv${W.err?' lo':''}">${I.watch}<span><b>${T(W.err?'ws_bad':'ws_ok')}</b><small id="wsM">${W.err?esc(waErr(W.err)):W.at?esc(T('ws_at',waAgo())):''}</small></span></div>
+ ${bad?`${g?`<form id="wsR" class="wsr" novalidate>${keyIn()}<p class="err" role="alert"></p><div class="wsb"><button class="btn pri" id="wsN">${T('ws_keep')}</button><a class="btn" href="${WAK}" target="_blank" rel="noopener">${T('ws_1b')}</a></div></form>`:`<a class="btn wide" href="${WAK}" target="_blank" rel="noopener">${T('ws_1b')}</a>`}`:`<p class="pns">${T('ws_h')}${n?` ${esc(T('ws_n',n))}${LANG==='ar'?'':'.'}`:''}</p>`}
+ ${W.err?'':waCan()?`<button type="button" class="wxs wsp" id="wsP" role="switch" aria-checked="${waSends()}">${I.cal}<span>${T('wp_t')}<small>${W.perr&&waSends()?esc(waErr(W.perr)):T(g?'wp_h10':'wp_h')}</small></span><span class="wxw" aria-hidden="true"></span></button>`:`<div class="wxs wsp">${I.cal}<span>${T('wp_t')}<small>${T('wp_h')}</small></span><a class="btn sm" href="${WAC}" target="_blank" rel="noopener">${T('ws_2b')}</a></div>`}${W.err?'':`<button type="button" class="lnk" id="wsS">${T('ws_sh')}</button>`}
+ <div class="acts"><button type="button" class="btn" id="wsX">${T('ws_off')}</button><span class="sp"></span><button type="button" class="btn pri" id="wsG">${T('ws_go')}</button></div>`,false),go=$('#wsG',sh);S.repeek=openWatch;
+ const sync=async()=>{for(let i=0;i<240&&S.wa.busy;i++)await sleep(250);await waPull(true)};
+ go.onclick=async()=>{go.disabled=true;$('#wsM',sh).textContent=T('ws_ing');await sync();if($('#wsG')===go)openWatch()};
+ const R=$('#wsR',sh);if(R)R.onsubmit=async e=>{e.preventDefault();const b=$('#wsN',sh),k=R.k.value.trim();if(!k)return formErr(R,T('we_nk'));b.disabled=true;b.textContent=T('ws_ing');formErr(R,'');try{await waAsk('/key',waUrl(),{key:k});R.k.value='';S.wa.nx=0;await sync();if($('#wsR')===R)openWatch();toast(S.wa.err?waErr(S.wa.err):T('ws_yes'))}catch(x){b.disabled=false;b.textContent=T('ws_keep');formErr(R,waErr(x&&x.code))}};
+ const P=$('#wsP',sh);if(P)P.onclick=async()=>{const off=waSends(),w=S.core.set.wa;P.disabled=true;P.setAttribute('aria-checked',String(!off));$('small',P).textContent=T('ws_ing');if(off){w.p=0;saveCore();LS.del('bm:wp');await planGo({none:true,force:true})}else{delete w.p;saveCore();await planGo({force:true})}if($('#wsP')===P)openWatch();toast(S.wa.perr?waErr(S.wa.perr):T(off?'wp_off':'wp_on'))};
+ const Q=$('#wsS',sh);if(Q)Q.onclick=async()=>{Q.disabled=true;let s='';try{s=JSON.stringify(await waShape())}catch(x){toast(waErr(x&&x.code));Q.disabled=false;return}Q.disabled=false;copyOr(s,T('ws_shc'),Q)};
+ $('#wsX',sh).onclick=async e=>{const b=e.currentTarget;if(waSends()){b.disabled=true;b.textContent=T('ws_ing');await planGo({none:true,force:true})}delete S.core.set.wa;LS.del('bm:wc');LS.del('bm:wp');saveCore();S.wa.err=S.wa.perr='';closeSheet();render();toast(T('ws_gone'))}}
+/* to the clipboard, or where that is not allowed into a box to copy from by hand */
+async function copyOr(s,m,b){try{await navigator.clipboard.writeText(s);toast(m)}catch{const o=$('.wsc');if(o)o.remove();const t=document.createElement('textarea');t.className='in ltr wsc';t.readOnly=true;t.rows=5;t.dir='ltr';t.value=s;b.closest('.wsb,.lnk').after(t);t.focus();t.select()}}
+/* connecting it: the key, the script in his own Google account, and the two pasted here */
+function watchAdd(){const sh=sheet(`${shTop(T('ws_add'),`<p class="pns">${T('ws_why')}</p>`)}
+ <ol class="wst"><li><div><span>${T('ws_1')}</span><div class="wsb"><a class="btn sm" href="${WAK}" target="_blank" rel="noopener">${T('ws_1b')}</a></div><small>${T('ws_1h')}</small></div></li>
+ <li><div><span>${T('ws_2')}</span><div class="wsb"><button type="button" class="btn sm" id="wsC">${I.copy}${T('ws_2c')}</button><a class="btn sm" href="${WAN}" target="_blank" rel="noopener">${T('ws_2o')}</a></div>${FB.user&&FB.user.email?`<small>${T('ws_2a')} <b class="ltr">${esc(FB.user.email)}</b></small>`:''}
+  <div class="wsd"><p>${T('ws_2p')}</p>${wsLine('Deploy','New deployment')}${wsLine('⚙','Web app')}${wsLine('Who has access','Anyone')}${wsLine('Deploy','Authorize access')}<p>${T('ws_2w')}</p>${wsLine('Advanced','Go to …')}<p>${T('ws_2e')}</p>${wsLine('https://script.google.com/…/exec')}</div></div></li>
+ <li><div><span>${T('ws_3')}</span></div></li></ol>
+ <form id="wsF" novalidate><label class="fl" for="wsU">${T('ws_adr')}</label><input class="in ltr" id="wsU" name="u" type="url" inputmode="url" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="https://script.google.com/…/exec">${keyIn()}
+ <button type="button" class="wxs wsp" id="wsY" role="switch" aria-checked="true">${I.cal}<span>${T('wp_t')}<small>${T('wp_h10')}</small></span><span class="wxw" aria-hidden="true"></span></button><p class="err" role="alert"></p>
+ <a class="lnk" href="${WAH}" target="_blank" rel="noopener">${T('ws_alt')}</a><div class="acts"><span class="sp"></span><button class="btn pri" id="wsG">${T('ws_join')}</button></div></form>`,false),g=$('#wsG',sh),f=$('#wsF',sh),Y=$('#wsY',sh);S.repeek=openWatch;waCodeGet();
+ Y.onclick=()=>{buzz(5);Y.setAttribute('aria-checked',String(Y.getAttribute('aria-checked')!=='true'))};
+ $('#wsC',sh).onclick=async e=>{const b=e.currentTarget,s=waCode||await waCodeGet();if(s)copyOr(s,T('ws_cc'),b);else open(WAG,'_blank','noopener')};
+ f.onsubmit=async e=>{e.preventDefault();const v=f.u.value.trim(),u=waAddr(v),k=f.k.value.trim();if(!u)return formErr(f,T(/script\.google/.test(v)?'we_exec':'we_url'));if(waGs(u)&&k&&k.length<12)return formErr(f,T('we_kg'));g.disabled=true;g.textContent=T('ws_ing');formErr(f,'');
+  try{if(waGs(u)&&k)await waAsk('/key',u,{key:k});else await waAsk('/ok',u);f.k.value='';/* it lives in the script from here on */S.core.set.wa=Y.getAttribute('aria-checked')==='true'?{u}:{u,p:0};saveCore();for(let i=0;i<240&&S.wa.busy;i++)await sleep(250);await waLoad(true);if($('#wsF')===f)closeSheet();render();toast(S.wa.err?waErr(S.wa.err):T('ws_yes'))}catch(x){g.disabled=false;g.textContent=T('ws_join');formErr(f,waErr(x&&x.code,u))}}}
 const waDot=()=>{const b=$('#fgW');if(b)b.classList.toggle('lo',!!waUrl()&&!!S.wa.err)};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')waPull()});setInterval(()=>{if(!document.hidden)waPull()},6e4);addEventListener('online',()=>{S.wa.nx=0;waPull()});
 
