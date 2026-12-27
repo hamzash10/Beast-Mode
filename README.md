@@ -7,6 +7,7 @@ Goals, turned into a weekly plan you check off: **a goal → its habits (the wee
 - **Today**: the day as a mountain: a trail with one stop for every block, the last one on the summit, and a climber who walks one stop up with each block done, under the sky of the hour it is. Then the days in one row that scrolls both ways, by finger, by dragging it with the mouse, by its arrows or from the keyboard: seven in sight with today in the middle, each with a ring for how much of it was done. Any day opens the same way, back to tick what was forgotten or ahead to see what is coming; away from today the row says which month it is, and **Today** brings it back. Then what is on now with one big **Done** and **Focus** beside it, then the day in order. Every goal and block is an emoji on a tile in its goal's colour, so the screen is read at a glance. A block with tasks counts as part done (1/2) until every task is ticked; from its sheet it can be pushed an hour or to tomorrow.
 - **One sky**: behind every page is the sky of this very hour: dawn, noon, sunset, stars, and the moon in its real phase. The pages take their light from it, white cards in the day, warm paper at dusk, deep glass at night, and a goal's page tints it with the goal's colour. With one switch (asked for once on Today, and always in Settings) it is also the weather outside: clouds, rain, snow, the temperature, and the real sunrise of where you are.
 - **You, in glass**: a small figure at the top of every page is as full as today's plan is done. A tap opens his own page: he stands under the sky, filled to the same height, with the day as one line, what is on now, the row of days, and a few numbers around him (sessions for your goals, days in a row, training, sleep, the week, and your weight when one of your numbers is a weight). A number opens its last eight weeks. He turns under a finger, the liquid in him leans with the phone, he walks when it is time to walk and sleeps when it is time to sleep.
+- **Your watch** (optional, Garmin): with it he is filled by your real energy instead of the plan, and the numbers around him are your sleep, resting heart, breathing, workouts, steps and weight. Each opens its own page: the night by its stages and the last fourteen, a sign held against your own last four weeks, eight weeks of training, the whole day's energy as one line, and what a short night does to the day after it. A workout ticks the time it was done in, a night as long as you planned ticks your sleep, both with Undo and only once: what you untick stays unticked. A day the watch did not see is told by the plan, as before. And the other way round: the times of your next two weeks go to one Google calendar of yours whenever the plan changes, so the watch shows them and reminds you. [How to connect it](#the-watch).
 - **Focus**: one of today's blocks (up to four hours long) on the whole screen, from the card of what is on now or from the block's sheet: its goal's mountain under the sky of the hour, the time left, its tasks and **I'm done**. The climber takes a step every second and is on the summit when the time is up; being done brings him there at once, and the day's own climber one stop up. A block in its own hour runs to its end, one started at another hour runs its full length. The screen is kept on while it is open (where the browser can), a phone vibrates at the end, and it rings too when the bell is on; nothing can ring while the phone is locked. If the phone closed the app in the background, it opens on the same minute.
 - **The +**: three things can be made, each with a small picture of it: a goal, a time in the calendar (every week, or once), and something to quit. The numbers to log wait under them.
 - **A new goal** is a road of four questions on the whole screen, one at a time, under its own mountain, which takes shape while they are answered. *Where are you headed?* Its name, icon and colour, or a ready program, which fills in all the rest. *What's the finish line?* Levels (written one under the other, each a stop on the trail with its name), a number to reach, two numbers to stay between, or simply every week; and by when. *When do you work on it?* On the week board, with as many times as it needs. *What do you do each time?* A list for each time. Back goes one question back, **Save it like this** stops early, and at the end the questions leave and the goal's page is there, with the same mountain in the same place.
@@ -18,7 +19,7 @@ Goals, turned into a weekly plan you check off: **a goal → its habits (the wee
 - **Didn't do it**: a block's sheet has it beside **Done**. The block then shows a cross on Today and is struck through in the calendar, with Undo; ticking it done later takes the mark away.
 - **Calendar**: time blocks as in any calendar app (tap an hour, drag, resize, weekly repeat).
 - **Progress**: one period for the whole page (4 weeks, 12 weeks, 6 months). It opens with everything done in it as one climb: each week is a stop, as high as the sessions done by then, and the flag is the next round number, so a slow week is a flat piece of trail and never a way down. Under it two pictures open on the whole screen. **Your week** is a story of four pages: a walk over its seven days, each a mountain as high as the blocks done in it; the highest day; what moved in each goal; and the week that is waiting, with one line to write for it. The arrows go to other weeks. From Saturday evening to Monday it also waits at the top of Today, until it is opened. **Your year** is a ridge for every month, as high on each day as how much of that day's plan was kept, with you standing on today; a tap on a month gives its numbers, and the picture can be saved as a file the size of the screen. Then a chart of weekly consistency; this week's best goal and the one that needs attention, with one line to write for next week; then one short card per goal: where it stands, a bar, and one word (On track, Uneven, Slipping, Behind, Done). A card opens the goal's own page: an estimate (the day a number reaches its target at the pace of the last eight weeks, with a dashed line to it; the day the next level starts, from the sessions it still needs or, for a level of counts, the pace of what is counted on it so far), its number or its levels over time, its habits week by week, by weekday and by habit, and the weakest spot. Every chart has its axes and shows the value on hover or tap.
-- **Settings**: language, the weather in the sky, calendar hours, your rules, backup.
+- **Settings**: language, the weather in the sky, your watch, calendar hours, your rules, backup.
 - A first run starts from three steps (pick a goal, plan your week, check it off) and four ready-made goals.
 
 Light by day and dark by night, with the sky. Left-to-right or right-to-left with the language. Installable on a phone (PWA) and works offline.
@@ -42,6 +43,7 @@ Light by day and dark by night, with the sky. Left-to-right or right-to-left wit
 - `sw.js`: service worker. Pages are fetched network-first (updates show up), other files cache-first. Firebase traffic is never cached.
 - `firestore.rules`: each signed-in user can read and write only their own documents.
 - The sky and the figure are drawn with WebGL in one canvas behind the pages, with no library. It rests when it is not seen, when nothing was touched for a while, and between two frames; a device that asks for less motion gets a still picture, and a browser without WebGL a simpler one. The figure's shape is made from the open MakeHuman base mesh (CC0).
+- The watch's data comes through `watch/`, a small Node program with no packages that you run in your own Google Cloud project: Garmin gives a person his own data with a key, but does not answer web pages. It holds the key, answers one Google account, keeps nothing, and can write to one calendar if you give it one.
 - The weather comes from [Open-Meteo](https://open-meteo.com/) (CC BY 4.0), only when it is switched on. The one thing sent is a location rounded to a tenth of a degree, about ten kilometres.
 
 Updating the app never touches the data: the data lives in Firestore, the code lives here.
@@ -53,6 +55,7 @@ Updating the app never touches the data: the data lives in Firestore, the code l
 | `bm/core` | goals with their levels (boxes `ck`, tasks `tk`, notes `pg`) and extra numbers (`ms`), weekly blocks (`habits`, `series`), rules, settings, and the areas (`fronts`) older versions grouped goals by, which still give those goals their colour |
 | `bm/w-YYYY-MM-DD` | one week (starting Sunday): one-time blocks, skipped and done repeats (and the old weekly review, kept) |
 | `bm/c-YYYY-MM` | one month of check-marks: a block done that day, and which of its tasks were ticked (`t:<block id>`) |
+| `bm/g-YYYY-MM` | one month from the watch (only when one is connected): days `d` (steps, sleep, signs, the energy every quarter of an hour), workouts `a`, weights `w`, and when it was last read `at` |
 
 v3 added two optional fields and changed none: `i` (an emoji picked for a goal or a block; when absent the app finds one from the name) and `col` (a goal's colour, 1-8). Older versions of the app ignore both and keep them when they save.
 
@@ -64,6 +67,8 @@ v5.1 stores nothing new: it is a new look. The top of Today is the day as a moun
 
 v5.2 stores nothing new. Every day and every goal has a mountain of its own (its shape comes from the date or from the goal's id, so it is the same each time), with a climber who walks when a block, a task or a level is done, a light on his head after dark, mist between the ranges, more snow in winter, and layers that part as the page scrolls. The last block of the day brings the page up to the summit with him. The pictures rest while they are off the screen or under a sheet, and stand still for anyone whose device asks for less motion.
 
+v7.1 adds the `bm/g-…` documents and, in the settings inside `bm/core`, `wa` (`{u, p}`: the address of your own helper, and `p: 0` when the plan should not go to the calendar). In them `t: 1` marks a workout or a night that was already looked at, so it ticks something once. Older versions ignore both and keep `wa` when they save. A backup holds the watch's months too, and brings them back. On the device (`localStorage`): `bm:wc` (whether the helper has a calendar) and `bm:wp` (which plan was sent last, as a short fingerprint).
+
 v7.0 stores nothing new in the data: the new look and the figure's page read what is already there. Three things stay on the device (`localStorage`): `bm:wx` (the rounded location and the last forecast, only while the weather is on), `bm:wxq` (that the question was answered), and `bm:sk` (the page's last colours, so it opens in the right light).
 
 v6.2 adds one optional field and changes none: on a task `pl: 1`, for words that only happen to have a ` > ` in them, so they are not read as a ladder. The `{5-8}` of v4.4 is no longer something to type: the ready strength program still brings such tasks, and they show everywhere as the step they are on ("Pull-ups 3×5"). Change the number or the words by hand and the task goes on climbing from there; put another exercise in its place and only that one climbs. A new level starts on the step the one before it reached.
@@ -73,6 +78,38 @@ v6.1 stores nothing new and changes no field: it is a new way to make things (th
 v6.0 stores nothing new in the data: Focus, the week and the year read what is already kept, and the line written in the week's story is the same `rv` as in Progress. Three things stay on the device (`localStorage`): `bm:fo` (the block in focus, when it began and when it ends), `bm:bell` (ring at the end or not) and `bm:sy` (the last week whose story was opened).
 
 The language is a choice kept on each device (`localStorage`, `bm:lang`), not in the data.
+
+## The watch
+
+What you need: a Garmin watch that syncs with Garmin Connect, and a Google Cloud project with billing turned on. One person's use stays far inside Cloud Run's monthly free tier.
+
+1. **Create your key** on [Garmin Connect, Personal API Key](https://connect.garmin.com/app/settings/personalApiToken). You choose how long it lasts, up to one year. It is shown once, so keep that page open.
+2. **Start the helper.** In [Cloud Shell](https://shell.cloud.google.com/) or any terminal with `gcloud`:
+
+   ```bash
+   gcloud config set project YOUR_PROJECT
+   git clone https://github.com/hamzash10/Beast-Mode && bash Beast-Mode/watch/setup.sh
+   ```
+
+   It asks for the Google address you sign in to Ascend with and for the key, puts the key in Secret Manager, starts the helper on Cloud Run under an account that may read that one secret, and prints its address. When it asks for a Calendar ID, press Enter, or see below.
+3. **Paste the address** in Ascend: Settings → Watch → Connect. The first time brings the last six weeks; after that it looks again every quarter of an hour while the app is open.
+
+The key goes from your keyboard to your own Secret Manager. It is not in this repository, not in the app, and nobody else needs it. When it expires (Garmin writes to you about a week before), create a new one and run step 2 again; the address stays the same.
+
+### Your plan on the watch
+
+Your key can only read, so nothing is written to the watch itself. But a watch shows the phone's calendar and the phone's reminders: the plan goes to a calendar, and the watch has it from there.
+
+1. In [Google Calendar](https://calendar.google.com/) on a computer, create a calendar for it. In its settings, add a notification under **Event notifications** (0 minutes, or as early as you like): that is the reminder that reaches your wrist.
+2. In the same settings, share it with the address the script shows (`ascend-watch@YOUR_PROJECT.iam.gserviceaccount.com`) and choose **Make changes to events**.
+3. Copy its **Calendar ID** (under **Integrate calendar**), run `bash Beast-Mode/watch/setup.sh` again, press Enter at the first two questions and paste the ID at the third.
+4. On the phone, let Garmin Connect read the calendar and the notifications.
+
+From then on every time you add, move, rename or finish something in the next two weeks, the calendar follows within seconds. What has no hour, and anything longer than four hours except sleep, stays out. The helper reads and changes only events it made itself. The switch **Your plan on the watch**, in the watch's sheet, stops it and takes the coming times out again.
+
+### When a number is missing
+
+If a number stays empty although Garmin Connect shows it, Garmin may have renamed a field. **A number is missing?** in the watch's sheet copies the names and kinds of what Garmin sends, with none of the values, so it can be shown to somebody who is fixing it.
 
 ## Backup
 

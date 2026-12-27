@@ -1,0 +1,9 @@
+{
+  "name": "ascend-watch",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reads your own Garmin data with your own key and hands it to Ascend",
+  "main": "index.js",
+  "scripts": { "start": "node index.js", "test": "node test.js" },
+  "engines": { "node": ">=20" }
+}
