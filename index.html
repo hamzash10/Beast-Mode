@@ -2566,6 +2566,99 @@ button.note:hover{background:var(--sf2)}
 .fgh .w .ltr{white-space:nowrap}
 @media(max-width:359px){.wxb span{display:none}.wxb,[dir=rtl] .wxb{padding:3px 9px}}
 .note .cuN{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* ---------- v7.5: what comes next, what stands behind the day, and the night ---------- */
+.nxc{margin-bottom:12px;border-radius:var(--r5);background:var(--sf1);box-shadow:var(--cs);overflow:hidden}
+.nxm,.bgs,.bgh,.nib button{display:flex;align-items:center;width:100%;margin:0;border:0;background:none;color:var(--ink);text-align:start;cursor:pointer}
+:is(.nxm,.bgs,.bgh,.nib button):hover{background:color-mix(in srgb,var(--sf2) 60%,transparent)}
+:is(.nxm,.bgs,.bgh,.nib button):focus-visible{outline-offset:-3px}
+.nxm{gap:14px;min-height:92px;padding:14px 16px}
+.nxm .tile{background:color-mix(in srgb,var(--c) 17%,var(--sf1))}
+.ntz .nxm .tile{background:color-mix(in srgb,var(--c) 34%,var(--sf1))}
+.nxx{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.nxx small{font-size:var(--t2);color:var(--mut)}
+.nxx b{max-width:100%;font:700 var(--t5)/1.3 var(--disp);overflow-wrap:break-word}
+.nxx .ltr{margin-top:3px;font:500 var(--t2)/1.35 var(--numf);color:var(--mut)}
+.nxt{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:64px;line-height:1}
+.nxt b{font:700 var(--t6)/1 var(--bigf);letter-spacing:-.01em}
+.nxt small{font-size:var(--t2);color:var(--mut)}
+/* what all of it stands in front of: work with how far along it is, or in the evening the hour to be asleep by */
+.bgs{gap:9px;min-height:46px;padding:7px 16px;border-top:1px solid var(--line);font-size:var(--t2);color:var(--mut)}
+.nxc>.bgs:first-child{min-height:58px;border-top:0}
+.bgs b{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;color:var(--ink)}
+.bgs>i{position:relative;flex:1 1 36px;height:4px;border-radius:999px;background:var(--sf3);overflow:hidden}
+.bgs>i::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:var(--p);border-radius:inherit;background:color-mix(in srgb,var(--c) 70%,var(--mut))}
+.bgs>span:last-child{flex:none}
+.bgs svg.i{flex:none;width:20px;height:20px;color:var(--slp)}
+.bgs.ni>span:last-child{flex:0 1 auto;min-width:0;margin-inline-start:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bgs.ni b{flex:none}
+/* the night */
+.nic{--c:#5b4fd8;padding:0}
+.nic .nwt{width:100%;padding:16px;border:0;background:none;color:inherit;text-align:start;cursor:pointer}
+.nic .nwx{display:flex;flex-direction:column;align-items:flex-start}
+.nic .live svg.i{width:15px;height:15px}
+.nil{margin-top:12px;font-size:var(--t3);line-height:1.4}
+.niv{margin:3px 0 9px;font:700 var(--t7)/1.05 var(--bigf);letter-spacing:-.01em;white-space:nowrap}
+.niv i,.niu i{font-style:normal}
+.niv i{margin-inline-start:4px;font:600 var(--t4)/1 var(--disp);letter-spacing:0;color:rgba(255,255,255,.9)}
+.nis{font-size:var(--t2);line-height:1.55;color:rgba(255,255,255,.92)}
+.nic .rv svg.i{width:30px;height:30px}
+.nim{flex:none;display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,.16)}
+.nim svg.i{width:38px;height:38px}
+@media(max-width:374px){.niv{font-size:var(--t6)}.nxt b{font-size:var(--t5)}}
+/* in the list: a band behind what happens inside it, and the hour to be asleep by */
+.bgz{position:relative;background:color-mix(in srgb,var(--c) 7%,var(--sf1))}
+.ntz .bgz{background:color-mix(in srgb,var(--c) 13%,var(--sf1))}
+.bgz::before{content:"";position:absolute;z-index:1;inset-block:0;inset-inline-start:0;width:3px;background:color-mix(in srgb,var(--c) 60%,transparent)}
+.tlist:has(>.bgz:first-child){padding-top:0}
+.tlist:has(>.bgz:last-child){padding-bottom:0}
+.tlist>.bgz:first-child,.tlist>.bgz:first-child::before{border-start-start-radius:var(--r4)}
+.tlist>.bgz:first-child{border-start-end-radius:var(--r4)}
+.tlist>.bgz:last-child,.tlist>.bgz:last-child::before{border-end-start-radius:var(--r4)}
+.tlist>.bgz:last-child{border-end-end-radius:var(--r4)}
+.bgh{gap:12px;min-height:52px;padding:6px 16px}
+.bgh b{flex:1;min-width:0;font-size:var(--t3);font-weight:600;line-height:1.4;color:var(--mut)}
+:is(.bgh,.nib) .when{display:flex;flex-direction:column;align-items:flex-start;min-width:44px;font:600 var(--t2)/1.35 var(--numf);font-variant-numeric:tabular-nums}
+.bgh .when small{font:500 var(--t1)/1.35 var(--numf);color:var(--dim)}
+.bgh .tile{background:color-mix(in srgb,var(--c) 17%,var(--sf1))}
+.bgz>ul{list-style:none;margin:0;padding:0 0 4px}
+.bgz>ul>.arow:first-child::before,.bgz>ul>.arow:last-child::after,.bgz+.arow::before,.arow:has(+.bgz)::after,.arow:has(+.nib)::after,.nib+.arow::before{display:none}
+.bgz>ul>.nowmark{margin-block:9px 12px}
+.bgz>ul>.nowmark:first-child{margin-top:7px}
+.nib button{gap:12px;min-height:64px;padding:7px 16px}
+.nib:not(:first-child) button{border-top:1px solid var(--line)}
+.nib i{flex:none;display:grid;place-items:center;width:38px;color:var(--slp)}
+.nib i svg.i{width:22px;height:22px}
+.nix{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.nix b{font-size:var(--t3);font-weight:600;line-height:1.4}
+.nix small{font-size:var(--t2);line-height:1.35;color:var(--mut)}
+/* the night, opened */
+.ntt{list-style:none;margin:16px 0 0;padding:0}
+.ntt li{display:flex;align-items:center;gap:12px;min-height:40px}
+.ntt li>span:first-child{flex:none;width:54px;font:600 var(--t3)/1 var(--numf);font-variant-numeric:tabular-nums}
+.ntt li>i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:color-mix(in srgb,var(--slp) 15%,var(--sf1));color:var(--slp)}
+.ntt li>i svg.i{width:22px;height:22px}
+.ntt li>i:has(.tile){background:none}
+.ntt li>b{font-size:var(--t3);font-weight:600}
+.ntt .m{min-height:48px}
+.ntt .m>span:first-child,.ntt .m>b{font-size:var(--t4);font-weight:700}
+.ntt .m>i{background:var(--slp);color:var(--sf1)}
+.ntt .g{min-height:62px}
+.ntt .g>i{align-self:stretch;height:auto;border-radius:0;background:linear-gradient(var(--line2) 3px,transparent 0) 50% 0/2px 8px repeat-y}
+.ntt .g>span b{display:block;font:600 var(--t4)/1.3 var(--numf)}
+.ntt .g>span small{display:block;font-size:var(--t2);line-height:1.45;color:var(--mut)}
+.nst{flex:none;display:flex;gap:6px;margin-inline-start:auto}
+.nst .ib{width:44px;height:44px;border-radius:var(--r3);background:var(--sf2);font-size:var(--t5)}
+.nst .ib:disabled{opacity:.4}
+.ntt~.wxs,.pns~.wxs{margin-top:18px}
+/* the calendar: it stands behind the others there too */
+.blk.bgk,:is(.dyz,.ntz) .blk.bgk{background:color-mix(in srgb,var(--c) 8%,var(--sf1));border-inline-start-color:color-mix(in srgb,var(--c) 45%,var(--sf1));box-shadow:none;color:var(--mut)}
+.ntz .blk.bgk{background:color-mix(in srgb,var(--c) 14%,var(--sf1))}
+/* its name keeps in sight while he scrolls along it */
+.blk.bgk{overflow:clip}
+.blk.bgk .t{position:sticky;top:78px;font-weight:500}
+.blk.bgk .tm{position:sticky;top:96px}
+.wbs>i.bgk{background:color-mix(in srgb,var(--k) 15%,var(--sf1))}
+.wbs>i.bgk>span{color:var(--mut)}
 </style>
 </head>
 <body>
@@ -2585,7 +2678,7 @@ button.note:hover{background:var(--sf2)}
 <div id="ask" class="sheet-bg ask" hidden><div class="sheet sm" role="alertdialog" aria-modal="true" aria-labelledby="askT"><h2 id="askT"></h2><p id="askP" class="mut"></p><div class="acts stack" id="askB"></div></div></div>
 <div id="toast" class="toast" role="status" hidden></div>
 <script src="firebase-config.js"></script>
-<script>window.BM_WEB=true;window.BM_VER='v7.4';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+<script>window.BM_WEB=true;window.BM_VER='v7.5';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 <script>
 {
 'use strict';
@@ -2830,7 +2923,39 @@ const STR={en:{
  cu_y:'Missed yesterday',
  cu_see:'Show them',
  cu_all:'Skip all',
- cu_skall:'Skipped them all. Your streak stays.'},
+ cu_skall:'Skipped them all. Your streak stays.',
+ bg:'In the background',
+ bg_h:'Like work: no tick, and your day is not counted by it.',
+ bg_p:'This one stands in the background: no tick, and your day is not counted by it.',
+ bg_to:t=>`until ${t}`,
+ in_w:'in',
+ wb_in:l=>`During ${l}`,
+ wb_has:l=>`Inside it: ${l}`,
+ bd_t:'Tonight',
+ bd_by:'Be asleep by',
+ bd_now:'Sleep now and you get',
+ bd_free:'You need tonight',
+ bd_need:h=>`You need ${h} of sleep`,
+ bd_tom:(n,t)=>`${n} tomorrow at ${t}`,
+ bd_tod:(n,t)=>`${n} at ${t}`,
+ bd_wk:t=>`Sleep now and you wake at ${t}`,
+ bd_open:'The morning is free',
+ bd_up:'Wake up',
+ bd_src:'what you need tonight, from your watch',
+ bd_ld:'before your first thing',
+ bd_ld_u:'before your first thing, as you usually do',
+ bd_less:'Five minutes less',
+ bd_more:'Five minutes more',
+ bd_own:(t,h)=>`Your plan starts at ${t}, which gives you ${h}.`,
+ bd_if:'If you sleep now',
+ bd_of:h=>`out of the ${h} you need`,
+ bd_free_p:'Nothing is planned for the morning, so there is no hour to keep to.',
+ bd_ls:h=>`Last night you slept ${h}.`,
+ bd_rm:'Remind me on the watch',
+ bd_rm_h:'Ten minutes before, every night that has a morning after it',
+ h_s:'h',
+ m_s:'m',
+ bd_ev:'Time to sleep'},
 ar:{
  days:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],dsh:['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'],hd:['ح','ن','ث','ر','خ','ج','س'],
  mon:LEV?['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول']:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],comma:'،',sep:'، ',
@@ -3064,7 +3189,39 @@ ar:{
  cu_y:'فاتك امبارح',
  cu_see:'شوفهم',
  cu_all:'تخطّي الكل',
- cu_skall:'تخطّيناهم كلهم، والـ 🔥 ما تأثّر.'}};
+ cu_skall:'تخطّيناهم كلهم، والـ 🔥 ما تأثّر.',
+ bg:'بالخلفية',
+ bg_h:'متل الدوام: ما إله علامة، وما بينحسب من يومك.',
+ bg_p:'هاد الوقت بالخلفية: ما إله علامة، وما بينحسب من يومك.',
+ bg_to:t=>`لحد ${t}`,
+ in_w:'بعد',
+ wb_in:l=>`خلال ${l}`,
+ wb_has:l=>`جوّاته: ${l}`,
+ bd_t:'نوم الليلة',
+ bd_by:'نام قبل',
+ bd_now:'إذا نمت هلأ بتنام',
+ bd_free:'لازمك الليلة',
+ bd_need:h=>`لازمك ${h} نوم`,
+ bd_tom:(n,t)=>`بكرا ${n} ${t}`,
+ bd_tod:(n,t)=>`${n} الساعة ${t}`,
+ bd_wk:t=>`إذا نمت هلأ بتصحى ${t}`,
+ bd_open:'الصبح فاضي',
+ bd_up:'اصحى',
+ bd_src:'اللي لازمك الليلة، من ساعتك',
+ bd_ld:'قبل أول إشي',
+ bd_ld_u:'قبل أول إشي، متل عادتك',
+ bd_less:'أقل بخمس دقايق',
+ bd_more:'أكتر بخمس دقايق',
+ bd_own:(t,h)=>`نومك بالخطة من ${t}، وهيك بيطلعلك ${h}.`,
+ bd_if:'إذا نمت هلأ',
+ bd_of:h=>`من ${h} لازمينك`,
+ bd_free_p:'ما عندك إشي الصبح، فما في ساعة محددة.',
+ bd_ls:h=>`امبارح نمت ${h}.`,
+ bd_rm:'ذكّرني عالساعة',
+ bd_rm_h:'قبلها بعشر دقايق، بكل ليلة وراها إشي الصبح',
+ h_s:'س',
+ m_s:'د',
+ bd_ev:'وقت النوم'}};
 const T=(k,...a)=>{const v=STR[LANG][k]??STR.en[k]??k;return typeof v==='function'?v(...a.map(x=>typeof x==='string'&&/\p{L}/u.test(x)?'\u2068'+x+'\u2069':x)):v};
 /* a name suggests its icon, in either language; the person can always pick another */
 const EMO=[[/gym|workout|lift|strength|نادي|تمرين|مقاومة|حديد/,'🏋️'],[/\brun|jog|ركض|جري/,'🏃'],[/swim|سباح|سبح/,'🏊'],[/walk|hike|مشي/,'🚶'],[/bike|cycl|دراج/,'🚴'],[/yoga|stretch|meditat|يوغا|تأمل|إطالة/,'🧘'],
@@ -3086,7 +3243,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
    inside the English one, and each line stays on the page's side. A note is done line by line. As plain text (a toast, a sentence), it is isolated */
 const ut=s=>{const v=String(s??'');return v?`<bdi dir="auto">${esc(v)}</bdi>`:''};
 /* the same for his words inside a line of the app's own, as plain text: "Intermediate" in an Arabic line never pulls the numbers beside it out of place */
-const iso=s=>{const v=String(s??'');return v?'\u2068'+v+'\u2069':''};
+const iso=s=>{const v=String(s??'');return v?'\u2068'+v+'\u2069':''},inRow=s=>(RTL?'\u200f':'')+s;
 const utL=s=>String(s??'').split('\n').map(ut).join('\n');
 const clone=o=>JSON.parse(JSON.stringify(o));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -3353,12 +3510,18 @@ function progOf(it){const ts=tasksOf(it),n=ts.length;if(it.done)return{ts,n,k:n,
  const ids=new Set(ts.map(t=>t.id));if(n&&e.k.every(x=>ids.has(x)))return{ts,n,k:e.k.length,fr:Math.min(1,e.k.length/n),on:new Set(e.k)};
  /* ticked under a level that has since changed: the day keeps what it had */
  const en=Number(e.n)||0;return{ts,n:en,k:e.k.length,fr:en?Math.min(1,e.k.length/en):0,on:new Set(e.k.filter(x=>ids.has(x)))}}
-const fin=it=>{it.pr=progOf(it);it.fr=it.pr.fr;return it};
+/* v7.5: a long stretch such as work is where he is, not something to tick. It stands behind the day: no tick, never counted, never missed, and what he does in the middle of it is what is on now.
+   Four hours or more with no goal and no tasks of its own is taken for one (sleep is not), unless he said otherwise on the time itself (bg: 1 or 0) */
+const BGM=240,isBg=it=>{if(it.s==null)return false;const r=findRec(recOf(it)),v=it.bv!=null?it.bv:r&&r.bg;return v!=null?!!v:it.e-it.s>=BGM&&!(it.gs||[]).length&&!ownTk(r).length&&!isSleep(it)};
+const recBg=r=>timed(r)&&isBg({kind:isHab(r)?'hab':'rep',id:r.id,h:isHab(r)?r.id:'',r:'',t:r.t,gs:isHab(r)?hgs(r):sGs(r),s:+r.s,e:+r.e});
+/* what a day is counted by: not what stands behind it, and an extra only once it is done */
+const counts=x=>!x.bg&&!(x.opt&&x.fr<1);
+const fin=it=>{it.bg=isBg(it);if(it.bg){it.done=false;it.pr={ts:[],n:0,k:0,fr:0,on:new Set()};it.fr=0;return it}it.pr=progOf(it);it.fr=it.pr.fr;return it};
 /* everything timed on a day: one-time blocks, weekly calendar blocks and weekly blocks with a time */
 function instances(d){const w=S.weeks[wks(d)];if(!w)return null;const out=[],wd=dow(d);
  for(const b of w.b){if(b.d!==d)continue;const h=b.h?hb(b.h):null;
   if(h){const c=chk(h.id,b.od||d);out.push({kind:'one',id:b.id,t:b.t,f:hfront(h),g:hg1(h),gs:hgs(h),h:h.id,r:'',od:b.od||'',s:+b.s,e:+b.e,done:isDone(c),d})}
-  else{const gs=(Array.isArray(b.gs)?b.gs:[b.g]).filter(x=>gl(x)),r=b.r&&srs(b.r)?b.r:'';out.push({kind:'one',id:b.id,t:b.t,f:b.f||gfront(gs),g:gs[0]||'',gs,h:'',r,od:r?b.od||'':'',s:+b.s,e:+b.e,done:!!b.done,d})}}
+  else{const gs=(Array.isArray(b.gs)?b.gs:[b.g]).filter(x=>gl(x)),r=b.r&&srs(b.r)?b.r:'';out.push({kind:'one',id:b.id,t:b.t,f:b.f||gfront(gs),g:gs[0]||'',gs,h:'',r,od:r?b.od||'':'',s:+b.s,e:+b.e,done:!!b.done,d,bv:b.bg})}}
  for(const s of S.core.series){const sd=daysAt(s,d);if(!Array.isArray(sd)||!sd.includes(wd)||d<s.from||(s.until&&d>s.until))continue;const k=s.id+'@'+d;if(w.sk[k])continue;
   const gs=sGs(s);out.push({kind:'rep',id:s.id,t:s.t,f:s.f||gfront(gs),g:gs[0]||'',gs,h:'',r:'',s:+s.s,e:+s.e,done:!!w.dn[k],d})}
  for(const h of S.core.habits){if(!timed(h)||!sched(h,d)||w.sk[h.id+'@'+d])continue;
@@ -3554,22 +3717,22 @@ const kindsHTML=(k,L=['lv','num','keep','wk'])=>`<div class="knd${k?' on':''}" i
    W: {rep: 'w' every week or 'o' once, d: the day of a one-time one, list: [{days, s, e, any, set}], cur}. set is true once the time is his own choice ---------- */
 const WBD=[15,30,45,60,90,120],q15=m=>Math.round(m/15)*15,up15=m=>Math.ceil(m/15)*15,dn15=m=>Math.floor(m/15)*15;
 /* what is on a weekday every week, with the end of the night before it; and what is on one day */
-function busyW(wd,skip){const t=tk(),R=S.core.habits.concat(S.core.series).filter(r=>r.id!==skip&&r.s!=null&&Array.isArray(r.days)&&!(r.until&&r.until<t)),o=(r,s,e)=>{const g=gl(isHab(r)?hg1(r):sGs(r)[0]);return{s,e,t:r.t,i:icoR(r),c:g?gcol(g):fcol(r.f)}};
+function busyW(wd,skip){const t=tk(),R=S.core.habits.concat(S.core.series).filter(r=>r.id!==skip&&r.s!=null&&Array.isArray(r.days)&&!(r.until&&r.until<t)),o=(r,s,e)=>{const g=gl(isHab(r)?hg1(r):sGs(r)[0]);return{s,e,t:r.t,i:icoR(r),c:g?gcol(g):fcol(r.f),bg:recBg(r)}};
  return R.filter(r=>r.days.includes(wd)).map(r=>o(r,+r.s,+r.e)).concat(R.filter(r=>+r.e>1440&&r.days.includes((wd+6)%7)).map(r=>o(r,0,+r.e-1440))).sort((a,b)=>a.s-b.s)}
-function busyD(d,skip){const f=(it,s,e)=>({s,e,t:it.t,i:icoIt(it),c:colOf(it)});return(instances(d)||[]).filter(x=>x.id!==skip).map(x=>f(x,x.s,x.e)).concat((instances(add(d,-1))||[]).filter(x=>x.e>1440&&x.id!==skip).map(x=>f(x,0,x.e-1440))).sort((a,b)=>a.s-b.s)}
+function busyD(d,skip){const f=(it,s,e)=>({s,e,t:it.t,i:icoIt(it),c:colOf(it),bg:it.bg});return(instances(d)||[]).filter(x=>x.id!==skip).map(x=>f(x,x.s,x.e)).concat((instances(add(d,-1))||[]).filter(x=>x.e>1440&&x.id!==skip).map(x=>f(x,0,x.e-1440))).sort((a,b)=>a.s-b.s)}
 function whenBoard(box,W,o={}){let lo=0,hi=1440;const cur=()=>W.list[W.cur],once=()=>W.rep==='o',D=()=>once()?[W.d]:cur().days,said=()=>{if(o.change)o.change()},soon=()=>once()&&W.d===tk()?up15(nowM()):0;
  const busy=d=>(once()?busyD(d,o.skip):busyW(d,o.skip)).concat(once()?[]:W.list.filter((x,i)=>i!==W.cur&&x.s!=null&&!x.any&&x.days.includes(d)).map(x=>({s:x.s,e:x.e,t:x.t||'',i:x.i||'',c:'var(--c)',mine:true})));
  const len=()=>{const E=cur();return E.s!=null&&E.e!=null?E.e-E.s:60},span=()=>{const E=cur(),h=S.core.set;lo=h.h0*60;hi=h.h1*60;if(E.s!=null&&!E.any&&D().length){lo=Math.min(lo,Math.floor(E.s/60)*60);hi=Math.max(hi,Math.min(1440,Math.ceil(E.e/60)*60))}};
  /* what it would lie on, and on which days; a night reaches into the morning after */
- const hits=()=>{const E=cur(),C=new Map(),on=(d,s,e)=>{for(const x of busy(d))if(x.s<e&&s<x.e){const k=x.t||T('noname'),l=C.get(k)||[];if(!l.includes(d))C.set(k,l.concat(d))}};for(const d of D()){on(d,E.s,E.e);if(E.e>1440)on(once()?add(d,1):(d+1)%7,0,E.e-1440)}return C};
+ const hits=()=>{const E=cur(),C=new Map(),me=!!(o.bg&&o.bg()),on=(d,s,e)=>{for(const x of busy(d))if(x.s<e&&s<x.e){const M=x.bg||me?C.b:C,k=x.t||T('noname'),l=M.get(k)||[];if(!l.includes(d))M.set(k,l.concat(d))}};C.b=new Map();for(const d of D()){on(d,E.s,E.e);if(E.e>1440)on(once()?add(d,1):(d+1)%7,0,E.e-1440)}return C};
  /* the stretches that are free on every picked day, long enough for it, and good places to start in them */
  const gaps=()=>{const h=S.core.set,n=len();let F=[[Math.max(h.h0*60,soon()),h.h1*60]];for(const d of D())for(const b of busy(d))F=F.flatMap(([a,z])=>b.e<=a||b.s>=z?[[a,z]]:[[a,b.s],[b.e,z]]);return F.map(([a,z])=>[up15(a),dn15(z-n)]).filter(([a,z])=>z>=a)};
  const starts=()=>gaps().flatMap(([a,z])=>{const L=[];for(let s=a;s<=z;s=Math.floor(s/60)*60+120)L.push(s);return L});
  const near=s0=>gaps().map(([a,z])=>clamp(q15(s0),a,z)).sort((p,q)=>Math.abs(p-s0)-Math.abs(q-s0))[0];
  /* a new time keeps to a free one: the closest to six in the evening, or to what the program says; a one-time one for today, to now */
- const place=()=>{const E=cur();if(E.set||E.any||!D().length)return;const n=len(),s0=E.s!=null?E.s:soon()||1080;if(E.s!=null&&E.s>=soon()&&!hits().size)return;E.s=clamp(near(s0)??s0,0,1425);E.e=E.s+n};
+ const place=()=>{const E=cur();if(E.set||E.any||!D().length)return;const n=len(),s0=E.s!=null?E.s:soon()||1080;if(E.s!=null&&E.s>=soon()){const h=hits();if(!h.size&&!h.b.size)return}E.s=clamp(near(s0)??s0,0,1425);E.e=E.s+n};
  const pos=(s,e)=>{const a=clamp(s,lo,hi),z=clamp(e,lo,hi);return z>a?`left:${((a-lo)/(hi-lo)*100).toFixed(2)}%;width:${((z-a)/(hi-lo)*100).toFixed(2)}%`:'display:none'};
- const row=d=>`<div class="wbr">${once()?'':`<button type="button" class="wbd" data-w="${d}" aria-label="${DAYS[d]}" aria-pressed="false">${DSH[d]}</button>`}<div class="wbs" data-s="${d}" aria-hidden="true">${once()&&W.d===tk()?`<s style="${pos(lo,nowM())}"></s>`:''}${busy(d).map(b=>{const w=(Math.min(b.e,hi)-Math.max(b.s,lo))/(hi-lo);return `<i${b.mine?' class="mine"':''} style="--k:${b.c};${pos(b.s,b.e)}">${w>(once()?.16:.26)?`<span dir="auto">${esc(b.t)}</span>`:w>.045&&b.i?`<em>${esc(b.i)}</em>`:''}</i>`}).join('')}<u class="wbn" hidden></u></div></div>`;
+ const row=d=>`<div class="wbr">${once()?'':`<button type="button" class="wbd" data-w="${d}" aria-label="${DAYS[d]}" aria-pressed="false">${DSH[d]}</button>`}<div class="wbs" data-s="${d}" aria-hidden="true">${once()&&W.d===tk()?`<s style="${pos(lo,nowM())}"></s>`:''}${busy(d).map(b=>{const w=(Math.min(b.e,hi)-Math.max(b.s,lo))/(hi-lo);return `<i${b.mine?' class="mine"':b.bg?' class="bgk"':''} style="--k:${b.c};${pos(b.s,b.e)}">${w>(once()?.16:.26)?`<span dir="auto">${esc(b.t)}</span>`:w>.045&&b.i?`<em>${esc(b.i)}</em>`:''}</i>`}).join('')}<u class="wbn" hidden></u></div></div>`;
  const strip=()=>{const t=tk(),L=Array.from({length:14},(_,i)=>add(t,i));if(!L.includes(W.d))L[W.d<t?'unshift':'push'](W.d);return `<div class="dst hs" role="group" aria-label="${T('date')}">${L.map(d=>`<button type="button" data-d1="${d}" aria-pressed="${d===W.d}" aria-label="${esc(dlong(d))}"><small>${d===t?T('today'):DSH[dow(d)]}</small><b class="ltr">${pd(d).getDate()}</b></button>`).join('')}<label class="ovl"><span>${I.cal}</span><input type="date" name="d" aria-label="${T('date')}" value="${W.d}"></label></div>`};
  const time=(n,l)=>`<label class="wbt"><b></b><input type="time" name="${n}" step="300" aria-label="${l}"></label>`;
  function paint(){const miss=once()?[...new Set([wks(W.d),wks(add(W.d,-1))])].filter(k=>!S.weeks[k]):[];
@@ -3587,8 +3750,8 @@ function whenBoard(box,W,o={}){let lo=0,hi=1440;const cur=()=>W.list[W.cur],once
   if(!ds.length){m.textContent=T('wb_pick');return}if(E.any){m.textContent=T('wb_any');return}if(!t)return;
   const[a,b]=$$('.wbt',box),put=(l,x,v)=>{$('b',l).textContent=x;$('input',l).value=v};put(a,hm(E.s),hm(E.s));put(b,hmE(E.e),hmIn(E.e));$$('[data-m]',box).forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.m===E.e-E.s)));
   const C=hits();box.classList.toggle('bad',C.size>0);
-  if(C.size){m.classList.add('bad');m.textContent=T('wb_busy',[...C].slice(0,2).map(([k,l])=>iso(k)+(once()||l.length===ds.length?'':` (${[...l].sort().map(d=>DSH[d]).join(T('sep'))})`)).join(T('sep')))}
-  else m.innerHTML=`${I.check}<span>${T(ds.length>1?'wb_freeall':'wb_free')}${E.e>1440?` · ${esc(T('endsnext',hm(E.e-1440)))}`:''}</span>`;
+  if(C.size){m.classList.add('bad');m.textContent=T('wb_busy',inRow([...C].slice(0,2).map(([k,l])=>iso(k)+(once()||l.length===ds.length?'':` (${[...l].sort().map(d=>DSH[d]).join(T('sep'))})`)).join(T('sep'))))}
+  else m.innerHTML=`${I.check}<span>${C.b.size?esc(T(o.bg&&o.bg()?'wb_has':'wb_in',inRow([...C.b.keys()].slice(0,2).map(iso).join(T('sep'))))):T(ds.length>1?'wb_freeall':'wb_free')}${E.e>1440?` · ${esc(T('endsnext',hm(E.e-1440)))}`:''}</span>`;
   const O=starts().filter(s=>s!==E.s).sort((p,q)=>Math.abs(p-E.s)-Math.abs(q-E.s)).slice(0,C.size?4:3).sort((p,q)=>p-q);
   if(O.length)f.innerHTML=`<small>${T(C.size?'wb_free1':'wb_try')}</small>${O.map(s=>`<button type="button" class="ltr" data-fs="${s}">${hm(s)}</button>`).join('')}`}
  const go=s=>{const E=cur(),n=len();s=clamp(s,0,1425);E.set=true;if(s===E.s)return false;E.s=s;E.e=s+n;again();return true};
@@ -3668,7 +3831,7 @@ function gNext(g){if(isQuit(g)){const q=qStat(g);return q.nx?`${T('q_ms',q.nx)} 
  return g.dl&&gpct(g)<100?leftTxt(g):''}
 /* days in a row with at least one session for a goal done (any block, when no block serves a goal). A day with none planned, or with
    its session skipped, counts neither way; today counts once something is done. Read from the ticks of the months this device holds */
-function runDays(t){const G=S.core.habits.filter(h=>hgs(h).length),H=G.length?G:S.core.habits;let run=0,best=0,cur=0,open=true;if(!H.length)return{run,best};
+function runDays(t){const G=S.core.habits.filter(h=>hgs(h).length),H=G.length?G:S.core.habits.filter(h=>!recBg(h));let run=0,best=0,cur=0,open=true;if(!H.length)return{run,best};
  const first=H.reduce((a,h)=>(h.from||'0000')<a?(h.from||'0000'):a,t);
  for(let d=t,i=0;i<400&&S.checks[mon(d)]&&d>=first;i++,d=add(d,-1)){let hit=false,due=false;
   for(const h of H){if(!sched(h,d))continue;if(isDone(chk(h.id,d))){hit=true;break}if(!h.opt&&!skipped(h,d))due=true}
@@ -3680,7 +3843,7 @@ function timeBy(days,t){const M=new Map();let tot=0;
  return{rows:[...M].map(([id,m])=>({g:gl(id),m})).sort((a,b)=>b.m-a.m),tot}}
 /* a period in one pass: sessions done, hours done, and for each block how many of its due sessions were done */
 function pMore(days,t){const nm=nowM(),H=new Map();let ses=0,mins=0;
- for(const d of days){if(d>t)continue;for(const it of dayAll(d)||[]){if((it.opt&&it.fr<1)||!isDue(it,t,nm))continue;const id=recOf(it),h=H.get(id)||{id,t:it.t,i:icoIt(it),c:colOf(it),n:0,k:0};
+ for(const d of days){if(d>t)continue;for(const it of dayAll(d)||[]){if(!isDue(it,t,nm))continue;const id=recOf(it),h=H.get(id)||{id,t:it.t,i:icoIt(it),c:colOf(it),n:0,k:0};
   h.n++;if(it.fr>=1){h.k++;ses++}if(it.s!=null)mins+=(it.e-it.s)*it.fr;H.set(id,h)}}
  return{ses,mins,habs:[...H.values()]}}
 const hrs1=m=>fmtN(Math.round(m/6)/10);
@@ -4168,11 +4331,11 @@ const SPOT=RTL?{goals:[-1,7.4,[-.62,8.5,1.0],4],run:[1,6.4,[.60,4.72,1.4],2],tra
 const PTI={goals:'goal',run:'flame',train:'dumb',sleep:'moon',week:'wkr',weight:'scale'};
 /* what kind of time a block is, by its icon and its name */
 const SPI=/[🏊🏋💪🏃🚴🚶🧘🤸🥊⚽🏀🎾⛹🤾🧗🚵🏓🏸🏐]/u,SPW=/سباح|\bswim|نادي رياض|جيم|\bgym\b|workout|تمرين قو|تمارين قو|رياض|strength|\brun(ning)?\b|ركض|هرول|\bwalk|مشي|دراج|\bbik(e|ing)\b|cycling|يوغا|\byoga\b/i;
-const isSport=it=>SPI.test(icoIt(it)||'')||SPW.test(it.t||''),isSleep=it=>/^[😴🛌]/u.test(icoIt(it)||'')||/^\s*(ال)?نوم|^\s*sleep\b/i.test(it.t||''),isWalk=it=>/^[🏃🚶]/u.test(icoIt(it)||'')||/مشي|\bwalk|ركض|\brun(ning)?\b/i.test(it.t||'');
+const isSport=it=>SPI.test(icoIt(it)||'')||SPW.test(it.t||''),slWord=(t,i)=>/^[😴🛌]/u.test(i||'')||/^\s*(ال)?نوم|^\s*sleep\b/i.test(t||''),isSleep=it=>slWord(it.t,icoIt(it)),isWalk=it=>/^[🏃🚶]/u.test(icoIt(it)||'')||/مشي|\bwalk|ركض|\brun(ning)?\b/i.test(it.t||'');
 const MEK={goals:it=>!isSport(it)&&!isSleep(it)&&!!(it.g&&gl(it.g)),train:isSport,sleep:isSleep,week:()=>true};
 /* a day's plan: how much of it there is and how much is done; extra times count once they are done */
-const mePlan=d=>{const L=(dayAll(d)||[]).filter(x=>!(x.opt&&x.fr<1)),n=L.length;return{n,k:L.filter(x=>x.fr>=1).length,p:n?L.reduce((a,x)=>a+x.fr,0)/n*100:0}};
-const meWeek=(k,w,to)=>{const L=weekDays(w).filter(d=>!to||d<=to).flatMap(d=>(dayAll(d)||[]).filter(x=>!(x.opt&&x.fr<1)&&MEK[k](x)));return{L,n:L.length,k:L.filter(x=>x.fr>=1).length}};
+const mePlan=d=>{const L=(dayAll(d)||[]).filter(counts),n=L.length;return{n,k:L.filter(x=>x.fr>=1).length,p:n?L.reduce((a,x)=>a+x.fr,0)/n*100:0}};
+const meWeek=(k,w,to)=>{const L=weekDays(w).filter(d=>!to||d<=to).flatMap(d=>(dayAll(d)||[]).filter(x=>counts(x)&&MEK[k](x)));return{L,n:L.length,k:L.filter(x=>x.fr>=1).length}};
 /* his weight, where one of his numbers says it is his: by its name, or in kilos under the scales or with words of getting there. What he lifts is not it */
 const meKg=()=>{const W=/وزن|\bweight\b/i,U=/^\s*(kg|كغ|كيلو|lb)/i,X=/أنزل|أنحف|أضعف|أخس|أسمن|\blose\b|\bcut\b/i,L=/بنش|سكوات|ديدلفت|رفع|\bbench\b|\bsquat|deadlift|\blift/i,is=(t,u,i)=>!L.test(t)&&(W.test(t)||U.test(u||'')&&(/^⚖/u.test(i||'')||X.test(t)));
  for(const g of S.core.goals){if(!isSteps(g)&&!isQuit(g)&&is(g.t,g.unit,icoG(g))&&Number.isFinite(numOr(g.c)))return{g,v:numOr(g.c)};for(const m of gms(g))if(is(m.n,m.u,'')&&Number.isFinite(msCur(m)))return{g,m,v:msCur(m)}}return null};
@@ -4180,7 +4343,7 @@ function partsOf(d){const O={},t=tk(),w=wks(d),kn=q=>`${q.k}<i>/${q.n}</i>`;for(
  const r=runDays(t).run;if(d===t&&r>0)O.run={v:String(r)};const q=meWeek('week',w,t),kg=d===t?meKg():null;if(q.n)O.week={v:Math.round(q.L.reduce((a,x)=>a+x.fr,0)/q.n*100)+'<i>%</i>'};if(kg)O.weight={v:esc(fmtN(kg.v))};return O}
 /* how the day stands, in a few words */
 function sayOf(d){const t=tk(),q=mePlan(d),kn=T('me_kn',q.k,q.n);if(d!==t)return[dlong(d)+yrOf(d),q.n?d<t?kn:T('me_pl',q.n):T('me_none')];if(!q.n)return[T('me_none'),T('me_none_p')];const r=runDays(t).run;return q.k>=q.n?[T('me_all'),kn+(r>1?` · ${T('sd_run',r)}`:'')]:[T('me_left',q.n-q.k),kn]}
-const meCur=d=>{if(d!==tk())return null;const n=nowM();return dayData(d).ag.filter(it=>it.s<=n&&it.e>n&&it.fr<1&&!isMiss(it)).sort((a,b)=>b.s-a.s||a.e-b.e)[0]||null};
+const meCur=d=>d===tk()?topOf().cur:null;
 
 /* one drawing of him is kept and moved from page to page, so he is never made twice */
 let FG=null,fgV='',fgP={},fgT=0,fgU=0;const setH=(e,h)=>{if(e&&e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h;return true}return false};
@@ -4207,7 +4370,7 @@ function fgZoom(p,ms=720){const g=fgBox(),sh=$('#sheet .sheet');if(!g||!sh||!FG)
  const to={goals:Z(-.2,7.9,.5,5.2),run:Z(.05,5.0,.8,8.4),sleep:Z(-.2,7.6,.6,6.2),heart:Z(.05,5.0,.8,8.4),lung:Z(-.2,5.0,.8,8.4)}[p]||all;FG.s.rest=p==='goals'?-.35:0;FG.o.free=p==='train';FG.act({week:'walk',steps:'walk',sleep:'sleep',run:'breathe',lung:'breathe',train:'hero'}[p]||'idle');
  FG.to({...to,ox:g.wide?(RTL?.66:.34):.5,oy:(top+v)/2/g.H,mx:0,pitch:.08,roll:0,ring:to===all?1:0},ms)}
 /* what he does now: he walks when it is time to walk, sleeps when it is time to sleep, and stands tall when the day is done */
-function fgAct(){if(!FG||fgV||S.tab!=='me')return;const d=S.tday,it=meCur(d),q=mePlan(d);FG.act(it&&isSleep(it)?'sleep':it&&isWalk(it)?'walk':q.n&&q.k>=q.n?'hero':'idle',900)}
+function fgAct(){if(!FG||fgV||S.tab!=='me')return;const d=S.tday,z=d===tk()?topOf():{},it=z.cur,q=mePlan(d);FG.act(it&&isSleep(it)||z.night&&z.night.past?'sleep':it&&isWalk(it)?'walk':q.n&&q.k>=q.n?'hero':'idle',900)}
 /* the lines from the numbers to him follow him as he moves */
 function fgTick(px){const g=$('#fgL');if(!g||!g.isConnected||fgV)return;for(const L of g.children){const p=fgP[L.dataset.l],q0=spotOf(L.dataset.l);if(!p)continue;const[x,y,sd]=p,q=px(q0[2],q0[3]),ex=x-sd*Math.min(16,Math.abs(q[0]-x)*.34),[a,b,c]=L.children;a.setAttribute('d',`M${fx(q[0])} ${fx(q[1])}L${fx(ex)} ${fx(y)}H${fx(x)}`);for(const o of[b,c]){o.setAttribute('cx',fx(q[0]));o.setAttribute('cy',fx(q[1]))}L.style.opacity=q[2]<-.5?.15:1}}
 function fgTap(x,y){if(!FG)return;const r=$('#fg').getBoundingClientRect(),X=x-r.left,Y=y-r.top;let b=null,m=54;for(const e of $$('#fg .fgt')){const k=e.dataset.part,q0=spotOf(k),q=FG.px(q0[2],q0[3]),l=Math.hypot(q[0]-X,q[1]-Y);if(l<m){m=l;b=k}}if(b)openPart(b);else{FG.act('joy',420);buzz([12,40,18]);clearTimeout(S.joyT);S.joyT=setTimeout(fgAct,2900)}}
@@ -4215,12 +4378,12 @@ function fgTap(x,y){if(!FG)return;const r=$('#fg').getBoundingClientRect(),X=x-r
 /* the day as one line: each of its times where it stands and in its goal's colour, full when it was done, and the hour it is now */
 function dayLine(d){const W=Math.max(120,($('#fgE .l')||{}).clientWidth||190),H=58,y=41,lv=d===tk(),nm=nowM(),L=(instances(d)||[]).filter(x=>x.s!=null&&!(x.opt&&x.fr<1));if(!L.length)return'';
  const a=Math.min(...L.map(x=>x.s),lv?nm:1440)-15,z=Math.max(...L.map(x=>Math.min(x.e,1620)),lv?nm:0)+15,X=m=>7+(clamp(m,a,z)-a)/(z-a)*(W-14),on=x=>x.fr>=1?1:x.fr>0?.62:.3;
- const bar=L.slice().sort((p,q)=>q.e-q.s-(p.e-p.s)).map(x=>{const u=X(x.s)+3,v=Math.max(u+.1,X(Math.min(x.e,1620))-3);return `<path d="M${fx(u)} ${y}H${fx(v)}" style="stroke:var(--cd)" stroke-width="9" stroke-linecap="round"/><path d="M${fx(u)} ${y}H${fx(v)}" style="stroke:${colOf(x)}" stroke-opacity="${on(x)}" stroke-width="7.5" stroke-linecap="round"/>`}).join('');
+ const bar=L.slice().sort((p,q)=>q.bg-p.bg||q.e-q.s-(p.e-p.s)).map(x=>{const u=X(x.s)+3,v=Math.max(u+.1,X(Math.min(x.e,1620))-3);return x.bg?`<path d="M${fx(u)} ${y}H${fx(v)}" style="stroke:${colOf(x)}" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>`:`<path d="M${fx(u)} ${y}H${fx(v)}" style="stroke:var(--cd)" stroke-width="9" stroke-linecap="round"/><path d="M${fx(u)} ${y}H${fx(v)}" style="stroke:${colOf(x)}" stroke-opacity="${on(x)}" stroke-width="7.5" stroke-linecap="round"/>`}).join('');
  /* an icon for each, as many as there is room for: what is on now first, then what is ahead */
- const at=[],ic=L.slice().sort((p,q)=>lv?(q.s<=nm&&q.e>nm)-(p.s<=nm&&p.e>nm)||(q.s>nm)-(p.s>nm)||p.s-q.s:p.s-q.s).map(x=>{const e=icoIt(x),c=X((x.s+Math.min(x.e,1620))/2);if(!e||at.some(v=>Math.abs(v-c)<20)||c<11||c>W-11)return'';at.push(c);return `<text x="${fx(c)}" y="${y-13}" text-anchor="middle" font-size="15"${x.fr>=1?'':' opacity=".55"'}>${esc(e)}</text>`}).join('');
+ const at=[],ic=L.filter(x=>!x.bg).sort((p,q)=>lv?(q.s<=nm&&q.e>nm)-(p.s<=nm&&p.e>nm)||(q.s>nm)-(p.s>nm)||p.s-q.s:p.s-q.s).map(x=>{const e=icoIt(x),c=X((x.s+Math.min(x.e,1620))/2);if(!e||at.some(v=>Math.abs(v-c)<20)||c<11||c>W-11)return'';at.push(c);return `<text x="${fx(c)}" y="${y-13}" text-anchor="middle" font-size="15"${x.fr>=1?'':' opacity=".55"'}>${esc(e)}</text>`}).join('');
  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><path d="M7 ${y}H${W-7}" stroke="currentColor" stroke-opacity=".16" stroke-width="3" stroke-linecap="round"/>${bar}${ic}${lv?`<circle cx="${fx(X(nm))}" cy="${y}" r="6.6" fill="var(--en)" stroke="var(--cd)" stroke-width="2.8"/>`:''}</svg>`}
 /* the one line under him: what is on now, or what is next */
-function meNow(d){if(d!==tk())return'';const it=meCur(d),nx=(instances(d)||[]).filter(x=>x.fr<1&&!isMiss(x)&&x.s!=null&&x.s>nowM()).sort((a,b)=>a.s-b.s)[0],row=(k,x,m)=>`<button type="button" class="bynw" ${agAttr(x)}>${icoIt(x)?`<i class="em">${esc(icoIt(x))}</i>`:tile('',x.t,'sm')}<span>${T(k)} <b>${ut(x.t)}</b></span><small class="ltr">${m}</small></button>`;return it?row('lv_now',it,`${hm(it.cont?it.ds:it.s)}–${hmE(it.cont?it.de:it.e)}`):nx?row('lv_next',nx,hm(nx.s)):''}
+function meNow(d){if(d!==tk())return'';const{cur:it,nx,bg,night:ni}=topOf(),row=(k,x,m)=>`<button type="button" class="bynw" ${agAttr(x)}>${icoIt(x)?`<i class="em">${esc(icoIt(x))}</i>`:tile('',x.t,'sm')}<span>${T(k)} <b>${ut(x.t)}</b></span><small class="ltr">${m}</small></button>`;return it?row('lv_now',it,`${hm(it.cont?it.ds:it.s)}–${hmE(it.cont?it.de:it.e)}`):ni?`<button type="button" class="bynw" data-ni><i class="em">🌙</i><span>${niMain(ni,nowM())[0]} <b class="niu">${niMain(ni,nowM())[1]}</b></span></button>`:nx?row('lv_next',nx,hm(nx.s)):bg?row('lv_now',bg,T('bg_to',hmE(bg.e))):''}
 const pillIn=(k,o)=>`<small>${T('pt_'+k)}</small><b class="ltr">${o.v}</b>${o.no?`<em>${o.no}</em>`:''}`,pill=(k,o)=>`<button type="button" class="fgt p-${k}${spotOf(k)[0]<0?' lf':''}${o.no?' lo':''}" data-part="${k}"><i>${I[PTI[k]]}</i><span>${pillIn(k,o)}</span></button>`;
 const wxLine=()=>{const x=wxNow(),n=sunAt(new Date()).e<-.07,h=`<span class="ltr">${hm(nowM())}</span>`;return x?`${wxSvg(wxKind(x.c),n)}<b class="ltr">${Math.round(x.t)}°</b>${h}`:/* not known: no sun is promised */`${h}${!S.wx.on&&navigator.geolocation?`<button type="button" class="wxb" id="wxG" aria-label="${T('wx_go')}">${wxSvg('part',n)}<span>${T('wx_go')}</span></button>`:''}`};
 /* only what changed is written again */
@@ -4228,10 +4391,10 @@ function mePaint(ms=260){const f=$('#fg');if(!f||!FG)return;const d=S.tday,t=tk(
  setH($('.fgh .w',f),d===t?wxLine():'');if(setH($('.fgh h2',f),esc(h)))fit=true;if(setH($('.fgh p',f),esc(why)))fit=true;
  const ks=Object.keys(O),kz=(wm?'w,':'')+ks.join();if(kz!==f.dataset.ks){f.dataset.ks=kz;$$('.fgt',f).forEach(b=>b.remove());$('.fgh',f).insertAdjacentHTML('afterend',ks.map(k=>pill(k,O[k])).join(''));$('#fgL').innerHTML=ks.map(k=>`<g data-l="${k}"${O[k].no?' class="lo"':''}><path/><circle r="6.5" class="r"/><circle r="3"/></g>`).join('');$$('.fgt',f).forEach(b=>{b.dataset.v=val(b.dataset.part);b.onclick=()=>openPart(b.dataset.part)});fit=true}
  else for(const k of ks){const b=$(`.fgt[data-part="${k}"]`,f);if(b.dataset.v!==val(k)){b.dataset.v=val(k);$('span',b).innerHTML=pillIn(k,O[k]);b.classList.toggle('lo',!!O[k].no);const l=$(`#fgL [data-l="${k}"]`);if(l)l.classList.toggle('lo',!!O[k].no);fit=true}}
- if(setH($('#fgN',f),meNow(d))){const b=$('#fgN .bynw');if(b)b.onclick=()=>{const it=findIt(b.dataset.k,b.dataset.id,b.dataset.d);if(it)openPeek(it)};fit=true}
+ if(setH($('#fgN',f),meNow(d))){const b=$('#fgN .bynw');if(b)b.onclick=()=>{if('ni'in b.dataset){openNight();return}const it=findIt(b.dataset.k,b.dataset.id,b.dataset.d);if(it)openPeek(it)};fit=true}
  $('#fgE',f).hidden=!en&&!q.n;$('#fgE',f).setAttribute('aria-label',en?T('nrg'):T('today'));if(en){setH($('#fgE .v',f),String(Math.round(en.v)));setH($('#fgE small',f),esc(en.l));setH($('#fgE .l',f),lvLine(d))}else if(q.n){setH($('#fgE .v',f),`${Math.round(q.p)}<i>%</i>`);setH($('#fgE small',f),esc(T('me_day')));setH($('#fgE .l',f),dayLine(d))}waDot();
  const rh=wm?sgAt('rh',d):null,br=wm?sgAt('br',d):null;S.lvE=en?en.v:q.p;FG.to({e:S.lvE,hr:rh||62,br:br||13},ms,v=>1-(1-v)**3);skin();hudPaint();if(fit)fgFit(calm()?0:320);else fgAct()}
-function rMe(){const t=tk(),d=S.tday,W=[...new Set([wks(d),wks(t),wks(add(d,-1))])];S.dp=S.dp==null?DREST:Math.round(S.dp);
+function rMe(){const t=tk(),d=S.tday,W=[...new Set([wks(d),wks(t),wks(add(d,-1)),wks(add(t,-1)),wks(add(t,1))])];S.dp=S.dp==null?DREST:Math.round(S.dp);
  const p0=need(W,[wks(d),wks(t)].flatMap(weekMonths).concat(odMon(weekDays(wks(d)))));if(p0)return loadThen(p0,'me',T('e_load'));
  const wide=innerWidth>=900,had=!!$('#fg'),now=performance.now(),open=S.shEnd&&fgV;if(!open)fgV='';if(!had)fgT=now;const fresh=now-fgT<900;
  $('#main').innerHTML=`<section class="fg${wide?' fgw':''}${fresh?' fgi':''}${S.hud?' fgo':''}" id="fg"${S.hud?` style="--hx:${S.hud[0]}px;--hy:${S.hud[1]}px"`:''}><svg id="fgL" class="fgl" aria-hidden="true"></svg>
@@ -4394,24 +4557,24 @@ function waMerge(r){const M=S.wa.m,dirty=new Set(),mo=d=>{const m=mon(d);return 
  dirty.add(mon(tk()));mo(tk());for(const m of dirty){M[m].at=Date.now();waKeep(m)}}
 const waKeep=m=>Store.save('bm/g-'+m,S.wa.m[m]);
 /* what is on the screen takes the new numbers, never in the middle of something */
-function waShow(){if(!S.ready)return;if(S.tab==='me'){if($('#sheet').hidden&&!S.st)mePaint(900)}else if(S.tab==='today'){if($('#sheet').hidden&&$('#ask').hidden&&!S.st&&!busyUI())render();else hudPaint()}else{hudPaint();if(skin())skyBar()}}
+function waShow(){if(!S.ready)return;if(S.tab==='me'){if($('#sheet').hidden&&!S.st)mePaint(900)}else if(S.tab==='today'){if($('#sheet').hidden&&$('#ask').hidden&&!S.st&&!busyUI())render();else{hudPaint();if($('#sheet').hidden&&!S.st){clearTimeout(S.waL);S.waL=setTimeout(waShow,500)}}}else{hudPaint();if(skin())skyBar()}}
 
 /* ---------- a workout ticks its own time, and a night that was long enough ticks his sleep. Each is looked at once: what he unticks after that stays unticked ---------- */
 const KSP=[['swim',/^🏊|سباح|\bswim/iu],['run',/^🏃|ركض|هرول|\brun/iu],['walk',/^[🚶👟]|مشي|\bwalk/iu],['bike',/^🚴|دراج|\bbik|cycl/iu],['str',/^[🏋💪🤸🧗🥊]|قوة|تمرين|تمارين|جيم|نادي|\bgym|strength|workout/iu]],ovl=(a,s,e)=>Math.min(a.e,e)-Math.max(a.s,s);
 const kindOf=it=>{const x=KSP.find(([,r])=>r.test(icoIt(it)||''))||KSP.find(([,r])=>r.test(it.t||''));return x?x[0]:null};
 /* the time it was done in: the one it lies over, unless that is for another sport; else one of its own kind that day */
-const actOf=(a,L)=>{const C=L.filter(it=>!it.cont&&it.s!=null&&isSport(it));return C.find(it=>{const k=kindOf(it),o=ovl(a,it.s,it.e);return o>=.5*(a.e-a.s)&&o>=.35*(it.e-it.s)&&(!k||k===a.k||a.k==='other')})||(a.k==='walk'?null:C.find(it=>kindOf(it)===a.k))||null},same=(x,y)=>x&&y&&x.id===y.id&&x.kind===y.kind&&x.d===y.d;
+const actOf=(a,L)=>{const C=L.filter(it=>!it.bg&&!it.cont&&it.s!=null&&isSport(it));return C.find(it=>{const k=kindOf(it),o=ovl(a,it.s,it.e);return o>=.5*(a.e-a.s)&&o>=.35*(it.e-it.s)&&(!k||k===a.k||a.k==='other')})||(a.k==='walk'?null:C.find(it=>kindOf(it)===a.k))||null},same=(x,y)=>x&&y&&x.id===y.id&&x.kind===y.kind&&x.d===y.d;
 const actFor=it=>waUrl()&&it.s!=null&&!it.cont?S.wa.acts.find(a=>a.d===it.d&&same(actOf(a,instances(it.d)||[]),it))||null:null;
 /* the morning a planned sleep ends on, and the night the watch saw there */
 const mornOf=it=>it.s==null||it.cont||!isSleep(it)?null:it.e>1440||it.s>=720?add(it.d,1):it.d,nightFor=it=>{const k=waUrl()?mornOf(it):null;return k&&S.wa.nt[k]||null};
 let waT=0;const waSoon=ms=>{clearTimeout(waT);waT=setTimeout(()=>waTicks().catch(()=>{}),ms)};
 async function waTicks(){if(!S.ready||S.blocked||!waUrl())return;const t=tk(),A=S.wa.acts.filter(a=>!a.t&&a.d>=add(t,-2)),N=[t,add(t,-1)].filter(d=>S.wa.nt[d]&&nightOk(S.wa.nt[d])&&!(((S.wa.m[mon(d)]||{}).d||{})[d]||{}).t);if(!A.length&&!N.length)return;
  const D=[...new Set(A.map(a=>a.d).concat(N.flatMap(d=>[d,add(d,-1)])))],p=need(D.map(wks),D.map(mon));if(p)try{await p}catch{return}const q=odMon(D),p2=need([],q);if(p2)try{await p2}catch{return}
- if(S.st||!$('#sheet').hidden||!$('#ask').hidden||drag||busyUI()){waSoon(4e3);return}/* he is in the middle of something: a little later */
+ if(S.st||!$('#sheet').hidden||!$('#ask').hidden||drag||busyUI()){waSoon(dsBusy()&&!dsHold?250:4e3);return}/* he is in the middle of something: a little later */
  const hit=[],u=snap([...new Set(D.map(wks))],[...new Set(D.map(mon).concat(q))]),tick=it=>{if(it&&it.fr<1&&!isMiss(it)&&!hit.some(h=>same(h,it))){setDone(it,true);hit.push(it)}};
  for(const a of A){tick(actOf(a,(instances(a.d)||[]).filter(x=>!hit.some(h=>same(h,x)))));a.t=1;waKeep(mon(a.d))}
  for(const d of N){tick([d,add(d,-1)].flatMap(k=>instances(k)||[]).find(it=>mornOf(it)===d));S.wa.m[mon(d)].d[d].t=1;waKeep(mon(d))}
- if(hit.length){buzz(12);render();toast(T('wa_in',hit.map(x=>x.t).join(T('comma')+' ')),u)}}
+ if(hit.length){buzz(12);render();toast(T('wa_in',inRow(hit.map(x=>iso(x.t)).join(T('sep')))),u)}}
 /* the line under a time that the watch saw */
 const actTxt=a=>[a.m>=50?a.k==='swim'||a.m<1e3?`${nf(a.m)} ${T('u_mt')}`:`${fmtN(Math.round(a.m/10)/100)} ${T('u_km')}`:'',T('dur',a.e-a.s)].filter(Boolean).join(' · ');
 const waSub=it=>{const a=actFor(it),n=a?null:nightFor(it);return a||n?`<span class="was">${I.watch}<span>${a?esc(actTxt(a)):T('ws_sl',LRI(hd(n.mn)))}</span></span>`:''};
@@ -4495,7 +4658,7 @@ function drawDay(box,d){const svg=$('svg',box),tip=$('.tip',box),lv=d===tk();let
   if(n){const m=(Math.max(n.a,BD0)+Math.min(n.z,z[0]))/2,v=lineAt(ser,m);if(v!=null)s+=`<text x="${fx(X(m)-12)}" y="${fx(Y(v)-9)}" font-size="16" text-anchor="middle">😴</text>`}if(lv)s+=`<circle cx="${fx(X(z[0]))}" cy="${fx(Y(z[1]))}" r="6.4" fill="var(--en)" stroke="var(--sf1)" stroke-width="2.6"/>`;s+=`<line class="byc" y1="${pt}" y2="${H-pb}" visibility="hidden"/>`;svg.innerHTML=s;
   const show=e=>{const x=clamp(e.clientX-svg.getBoundingClientRect().left,P[0][0],P[P.length-1][0]),m=BD0+(x-pl)/(W-pl-pr)*(BD1-BD0),v=lineAt(ser,m),u=lineAt(us,m),c=$('.byc',svg);if(v==null)return;c.setAttribute('x1',fx(x));c.setAttribute('x2',fx(x));c.setAttribute('visibility','visible');showTip(box,tip,x,[LRI(hmX(m)),`${T('nrg')} ${Math.round(v)}`].concat(u==null?[]:[`${T('by_us')} ${Math.round(u)}`]))},hide=()=>{tip.hidden=true;const c=$('.byc',svg);if(c)c.setAttribute('visibility','hidden')};svg.onpointermove=e=>{if(e.pointerType==='mouse')show(e)};svg.onpointerleave=e=>{if(e.pointerType==='mouse')hide()};svg.onclick=show};ro=new ResizeObserver(draw);ro.observe(svg);draw()}
 /* the one thing only this app can tell, because the plan is here too: what a short night does to the day after it */
-function relOf(d){const A=[[],[]];for(let i=d===tk()?1:0;i<42;i++){const k=add(d,-i),n=S.wa.nt[k];if(!n)continue;const L=(instances(k)||[]).filter(it=>!isSleep(it)&&!it.opt);if(L.length>2)A[nightOk(n)?0:1].push(L.filter(x=>x.fr>=1).length/L.length)}return A.map(v=>v.length>3?Math.round(v.reduce((s,x)=>s+x,0)/v.length*100):null)}
+function relOf(d){const A=[[],[]];for(let i=d===tk()?1:0;i<42;i++){const k=add(d,-i),n=S.wa.nt[k];if(!n)continue;const L=(instances(k)||[]).filter(it=>!isSleep(it)&&!it.opt&&!it.bg);if(L.length>2)A[nightOk(n)?0:1].push(L.filter(x=>x.fr>=1).length/L.length)}return A.map(v=>v.length>3?Math.round(v.reduce((s,x)=>s+x,0)/v.length*100):null)}
 
 /* ---------- what is behind a number of the watch ---------- */
 const pnG=(id,l,c)=>`<div class="fig ${c}" id="${id}"><svg role="img" aria-label="${l}"></svg><div class="tip" hidden></div></div>`,pnTabs=(L,d)=>{const K=L.filter(k=>signOf(k,d));return K.length?`<div class="pn2" role="group">${K.map((k,i)=>{const x=signOf(k,d);return `<button type="button" data-sg="${k}" aria-pressed="${!i}" class="${x.bad?'lo':''}"><b class="ltr">${sgV(k,x)}</b><small>${T('sg_'+k)}</small></button>`}).join('')}</div>${pnG('sgF',T('sg_'+K[0]),'byf')}<p class="ntl" id="sgT"></p>`:''};
@@ -4517,8 +4680,10 @@ function openAct(a){const it=(instances(a.d)||[]).find(x=>actFor(x)===a);if(it)r
 /* ---------- to the watch. The key can only read, but a watch shows the phone's calendar and the phone's reminders. So the times of the coming week go to one calendar of his,
    through the same small program, whenever the plan changes. Work and other long stretches stay out: they are where he is, not something to be reminded of ---------- */
 const PDAYS=8,waCan=()=>!!waUrl()&&LS.get('bm:wc')==='1',waSends=()=>waCan()&&S.core.set.wa.p!==0;let wpT=0,wpBusy=false;
-function planOf(){const t=tk(),D=Array.from({length:PDAYS},(_,i)=>add(t,i)),L=[];for(const d of D)for(const it of instances(d)||[]){if(it.s==null||it.cont||!String(it.t||'').trim()||it.e-it.s>240&&!isSleep(it))continue;const gone=d===t&&it.s<=nowM();if(!gone&&(it.fr>=1||isMiss(it)))continue;
-  L.push({k:`${it.kind}:${it.id}:${d}`,d,s:Math.round(it.s),e:Math.round(it.e),t:it.t.trim(),n:it.pr&&it.pr.ts?it.pr.ts.map(x=>x.t).join('\n'):''})}return{from:t,to:D[PDAYS-1],tz:Intl.DateTimeFormat().resolvedOptions().timeZone,items:L}}
+function planOf(){const t=tk(),D=Array.from({length:PDAYS},(_,i)=>add(t,i)),L=[];for(const d of D)for(const it of instances(d)||[]){if(it.s==null||it.cont||!String(it.t||'').trim()||it.bg)continue;const gone=d===t&&it.s<=nowM();if(!gone&&(it.fr>=1||isMiss(it)))continue;
+  L.push({k:`${it.kind}:${it.id}:${d}`,d,s:Math.round(it.s),e:Math.round(it.e),t:it.t.trim(),n:it.pr&&it.pr.ts?it.pr.ts.map(x=>x.t).join('\n'):''})}
+ if(S.core.set.nb===1)for(let i=1;i<PDAYS;i++){const b=bedOf(D[i]);if(!b||b.bed==null||b.own)continue;const y=b.bed<0,d=D[y?i-1:i],s=y?b.bed+1440:b.bed;if(d===t&&s<=nowM())continue;L.push({k:'bed::'+D[i],d,s,e:s+b.up-b.bed,t:T('bd_ev'),n:T('bd_need',durL(b.nd)).replace(/[⁦-⁩]/g,'')})}
+ return{from:t,to:D[PDAYS-1],tz:Intl.DateTimeFormat().resolvedOptions().timeZone,items:L}}
 /* asked for by every change that is kept; it goes when he has been still for a moment, or when he leaves */
 function planSoon(ms=8e3){if(!S.ready||!waSends())return;clearTimeout(wpT);wpT=setTimeout(()=>planGo().catch(()=>{}),ms)}
 async function planGo(o={}){clearTimeout(wpT);wpT=0;if(!S.ready||S.blocked||Store.mode!=='fb'||!FB.user||navigator.onLine===false||!(o.none?waCan():waSends()))return false;for(let i=0;i<400&&wpBusy&&o.force;i++)await sleep(250);if(wpBusy){planSoon(4e3);return false}
@@ -4573,10 +4738,30 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 
 /* ---------- today: the climb, the days in a row that scrolls, what is on now with one big button, then the day in order ---------- */
 let painted=-1;
+/* tonight. The watch says how long he needs to sleep and the plan says when the morning begins: between the two is the hour to be asleep by */
+const NLATE=240,NFREE=30,rawDay=d=>((S.wa.m[mon(d)]||{}).d||{})[d]||{};
+/* the need for the night that ends on morning d; until the watch has told it, the last one it told */
+const ndFor=d=>{for(let i=0;i<8;i++){const v=rawDay(add(d,-i)).nd;if(typeof v==='number'&&v>=240&&v<=720)return Math.round(v)}return 0};
+/* the first thing on morning d, work too, but not an extra */
+const firstOf=d=>(instances(d)||[]).find(x=>!x.opt&&!isSleep(x)&&x.s>=NLATE&&x.s<720)||null;
+/* how long before it he gets up: what he chose; else what his nights say (the middle of them, once there are five); else half an hour */
+function upMin(){const c=S.core.set.up;if(typeof c==='number')return[clamp(c,0,240),1];const L=[];for(let i=0;i<28&&L.length<14;i++){const d=add(tk(),-i),n=S.wa.nt[d],f=n&&n.h?firstOf(d):null,m=f?f.s-n.z:0;if(m>=5&&m<=180)L.push(m)}return L.length>4?[Math.round(midOf(L)/5)*5,2]:[30,0]}
+/* the sleep he planned himself for that night */
+const sleepIn=d=>{const y=(instances(add(d,-1))||[]).find(x=>isSleep(x)&&x.e>1440),z=y?null:(instances(d)||[]).find(x=>isSleep(x)&&x.s<300);return y?{a:y.s-1440,z:y.e-1440}:z?{a:z.s,z:z.e}:null};
+/* the night that ends on morning d, in minutes from the midnight that opens it: when to get up and when to be asleep by. A morning that starts late, or with nothing, has no such hour */
+function bedOf(d){const nd=waUrl()?ndFor(d):0;if(!nd||!S.weeks[wks(d)]||!S.weeks[wks(add(d,-1))])return null;const f=firstOf(d),own=sleepIn(d),ld=upMin(),up=own?f?Math.min(own.z,f.s):own.z:f?f.s-ld[0]:null,by=up==null?null:Math.floor((up-nd)/5)*5,bed=by==null?null:own?Math.min(by,own.a):by;
+ return own||bed!=null&&bed<=NFREE?{d,nd,f,own,ld,up,bed}:{d,nd,f,own,ld,up:null,bed:null}}
+/* the same for tonight, in minutes from today's midnight. Until four in the morning tonight is still the night that began yesterday, unless the watch has seen him wake up from it.
+   soon: it is worth a word; get: how long he sleeps if he sleeps now */
+function tonight(){const t=tk(),nm=nowM(),late=nm<NLATE&&!S.wa.nt[t],b=bedOf(late?t:add(t,1));if(!b)return null;const o=late?0:1440,up=b.up==null?null:b.up+o,bed=b.bed==null?null:b.bed+o;if(late&&up!=null&&up-nm<60)return null;
+ return{...b,late,up,bed,past:bed!=null&&nm>=bed,get:up==null?b.nd:up-nm,soon:late||nm>=(bed==null?1260:bed-180)}}
+/* what stands at the top of today, here and on his page: what is on now; else the night, once nothing comes before it; else what comes next. And bg: what all of it stands in front of */
+function topOf(L=dayData(tk()).ag){const nm=nowM(),ni=tonight(),up=L.filter(x=>x.fr<1&&!isMiss(x)&&!(ni&&isSleep(x)&&(x.cont||x.e>1440||x.s>=1080||x.s<300))),bg=L.filter(x=>x.bg&&x.s<=nm&&nm<x.e).sort((a,b)=>b.s-a.s)[0]||null,cur=up.filter(x=>!x.bg&&x.s<=nm&&nm<x.e).sort((a,b)=>b.s-a.s||a.e-b.e)[0]||null,
+ nx=cur?null:up.filter(x=>!x.cont&&x.s>nm).sort((a,b)=>a.s-b.s||a.e-b.e)[0]||null,night=!cur&&ni&&ni.soon&&(ni.late||!nx||ni.bed!=null&&ni.bed<=nx.s)?ni:null;return{cur,bg,nx:night?null:nx,night,ni}}
 function dayData(d){const t=tk(),nm=nowM(),own=instances(d)||[],moved=new Set(own.filter(x=>x.h).map(x=>x.h));
  /* a night that started yesterday and is still running belongs to today's morning */
  const night=d===t?(instances(add(t,-1))||[]).filter(it=>it.e>1440&&nm<it.e-1440).map(it=>({...it,cont:true,ds:it.s,de:it.e,s:0,e:it.e-1440})):[],ag=night.concat(own);
- const loose=untimedOn(d).filter(it=>!moved.has(it.id)),all=own.concat(loose);
+ const loose=untimedOn(d).filter(it=>!moved.has(it.id)),all=own.concat(loose).filter(counts);
  return{ag,loose,n:all.length,dn:all.reduce((a,x)=>a+x.fr,0),full:all.filter(x=>x.fr>=1).length}}
 const agAttr=it=>`data-k="${it.kind}" data-id="${esc(it.id)}" data-d="${esc(it.d)}"`;
 const nowMark=nm=>`<li class="nowmark" aria-hidden="true"><span class="ltr">${hm(nm)}</span></li>`;
@@ -4595,6 +4780,26 @@ function agRow(it,nm){const miss=it.fr<1&&isMiss(it),late=!miss&&!it.opt&&it.s!=
  return `<li class="arow${it.fr>=1?' on':''}${miss?' miss':''}${late?' late':''}${it.s==null?' any':''}" style="--c:${colOf(it)}">${it.s==null?'':`<span class="when ltr">${hm(it.cont?it.ds:it.s)}<small>${hmE(it.cont?it.de:it.e)}</small></span>`}
  <button type="button" class="ain" ${agAttr(it)}>${tile(icoIt(it),it.t)}<span class="atx"><b>${ut(it.t)}</b>${sub?`<span class="asub">${sub}</span>`:''}</span></button>
  ${chkBtn(it,futureLinked(it))}</li>`}
+/* how long until something, or how much is left: 25 and minutes, or 1:50 and hours */
+const lft=m=>m>=100?[`${Math.floor(m/60)}:${pad(m%60)}`,T('hour_w')]:[String(m),T('min_w')],durL=m=>T('dur',Math.round(m)),durB=m=>{m=Math.max(0,Math.round(m));const h=Math.floor(m/60),k=m%60;return(h?`${h}<i>${T('h_s')}</i>`:'')+(k||!h?`${h?' ':''}${k}<i>${T('m_s')}</i>`:'')},clkB=m=>`<span class="ltr">${hmX(m)}</span>`;
+/* what all of it stands in front of: its name, how far along it is, and until when */
+const bgStrip=(it,nm)=>{const a=it.cont?it.ds-1440:it.s;return `<button type="button" class="bgs" data-pk ${agAttr(it)} style="--c:${colOf(it)};--p:${clamp((nm-a)/(it.e-a)*100,0,100).toFixed(1)}%">${tile(icoIt(it),it.t,'xs')}<b>${ut(it.t)}</b><i aria-hidden="true"></i><span>${T('bg_to',LRI(hmE(it.e)))}</span></button>`};
+/* in the evening the hour to be asleep by stands there instead */
+const niStrip=ni=>`<button type="button" class="bgs ni" data-ni>${I.moon}<b>${T('bd_by')} <span class="ltr">${hmX(ni.bed)}</span></b><span>${T('bd_need',durL(ni.nd))}</span></button>`;
+/* nothing is on now: what comes next, and in how long */
+function nextCard({nx:it,bg,ni},nm){const[v,u]=lft(it.s-nm);return `<section class="nxc" style="--c:${colOf(it)}"><button type="button" class="nxm" data-pk ${agAttr(it)}>${tile(icoIt(it),it.t,'lg')}<span class="nxx"><small>${T('lv_next')}</small><b>${ut(it.t)}</b><span class="ltr">${hm(it.s)}–${hmE(it.e)}</span></span><span class="nxt"><small>${T('in_w')}</small><b class="ltr">${v}</b><small>${u}</small></span></button>${bg?bgStrip(bg,nm):ni&&ni.soon&&ni.bed!=null?niStrip(ni):''}</section>`}
+/* the one thing to say about it, and its number: an hour of the clock or a length of time */
+const niMain=(ni,nm)=>ni.bed==null?[T('bd_free'),durB(ni.nd)]:ni.past?[T('bd_now'),durB(ni.get)]:[T('bd_by'),clkB(ni.bed)],niFirst=ni=>ni.f?T(ni.late?'bd_tod':'bd_tom',ut(ni.f.t),LRI(hm(ni.f.s))):T('bd_open');
+/* the day is over: when to be asleep, and once that hour has gone, how much sleep is still in it */
+function nightCard(ni,nm,all){const[l,v]=niMain(ni,nm),free=ni.bed==null,[lv,lu]=free||ni.past?['','']:lft(ni.bed-nm),p=ni.past?ni.get/ni.nd*100:(1-(ni.bed-nm)/180)*100;
+ return `<section class="nowc nic"><button type="button" class="nwt" data-ni><span class="nwx"><span class="live">${all?I.check:I.moon}${T(all?'t_alldone':'bd_t')}</span><span class="nil">${l}</span><b class="niv">${v}</b><span class="nis">${free?T('bd_wk',LRI(hmX(nm+ni.nd))):T('bd_need',durL(ni.nd))}</span><span class="nis">${niFirst(ni)}</span></span>
+ ${free?`<span class="nim" aria-hidden="true">${I.moon}</span>`:`<span class="ring nwr" aria-hidden="true">${ringSVG(clamp(p,0,100))}<span class="rv">${ni.past?I.moon:`<small>${T('left_w')}</small><b class="ltr">${lv}</b><small>${lu}</small>`}</span></span>`}</button></section>`}
+/* the hour to be asleep by has its place in the day's list, and what stands behind the day is a band there: what begins inside it stands in the band. So does the hour it is now */
+const bedRow=ni=>`<li class="nib"><button type="button" data-ni><span class="when ltr">${hmX(ni.bed)}</span><i aria-hidden="true">${I.moon}</i><span class="nix"><b>${T('bd_ev')}</b><small>${T('bd_need',durL(ni.nd))}</small></span></button></li>`;
+const bandRow=(it,h)=>`<li class="bgz" style="--c:${colOf(it)}"><button type="button" class="bgh" data-pk ${agAttr(it)}><span class="when ltr">${hm(it.cont?it.ds:it.s)}<small>${hmE(it.cont?it.de:it.e)}</small></span>${tile(icoIt(it),it.t,'sm')}<b>${ut(it.t)}</b></button>${h?`<ul>${h}</ul>`:''}</li>`;
+function listHTML(L,nm,isT,ni){const M=[],out=new Set();if(isT&&L.length)M.push([nm+.5,nowMark(nm)]);if(ni&&ni.bed!=null&&!ni.own)M.push([ni.bed,bedRow(ni)]);M.sort((a,b)=>a[0]-b[0]);
+ const till=s=>{let h='';while(M.length&&M[0][0]<=s)h+=M.shift()[1];return h},row=it=>till(it.s)+agRow(it,nm);
+ return L.map(it=>{if(out.has(it))return'';if(!it.bg)return row(it);const K=L.filter(x=>!x.bg&&!out.has(x)&&x.s>=it.s&&x.s<it.e);K.forEach(x=>out.add(x));return till(it.s)+bandRow(it,K.map(row).join('')+till(it.e-.5))}).join('')+till(1e6)}
 /* what is on now: its name, how long is left, its tasks and one big button */
 function nowCard(it,nm){const pr=it.pr,left=Math.max(1,it.e-nm),tot=Math.max(1,it.cont?it.de-it.ds:it.e-it.s),big=left>=100;
  return `<section class="nowc" style="--c:${colOf(it)}"><div class="nwt"><div class="nwx"><div class="st"><span class="live on"><i></i>${T('now')}</span><span class="cd">${T('left',T('dur',left))}</span>${goalChip(gl(it.g),it.t)}</div>
@@ -4611,7 +4816,7 @@ const dsBusy=()=>dsHold||performance.now()-dsAt<130,whenStill=f=>dsBusy()?setTim
 /* the months that hold the ticks of what was moved to these days from another one */
 const odMon=ds=>ds.flatMap(k=>{const w=S.weeks[wks(k)];return w?w.b.filter(b=>b.d===k&&b.od).map(b=>mon(b.od)):[]});
 const yrOf=k=>{const y=pd(k).getFullYear();return y===pd(tk()).getFullYear()?'':' '+y};
-const dialHTML=(i,t)=>{const d=add(t,i),a=dayAll(d)||[],n=a.length,p=n?Math.round(a.reduce((s,x)=>s+x.fr,0)/n*100):0,on=d===(S.dw||S.tday),D=pd(d).getDate();
+const dialHTML=(i,t)=>{const d=add(t,i),a=(dayAll(d)||[]).filter(counts),n=a.length,p=n?Math.round(a.reduce((s,x)=>s+x.fr,0)/n*100):0,on=d===(S.dw||S.tday),D=pd(d).getDate();
  return `<button type="button" class="dial${on?' sel':''}${i?'':' td'}${i>0?' fut':''}${D===1?' m1':''}" data-day="${d}" data-i="${i}" style="--i:${i+DFAR}" tabindex="-1" aria-pressed="${on}" aria-label="${esc(dlong(d)+yrOf(d))}${n&&i<=0?`${T('comma')} ${p}%`:''}"><span>${DSH[dow(d)]}</span><span class="gring${n&&p>=100&&i<=0?' full':''}" style="--p:${i>0?0:p}"><b>${D}</b></span></button>`};
 const dialsHTML=()=>`<nav class="wk" aria-label="${T('days_l')}"><div class="dsh" id="dsH"><b></b><button type="button" class="chip sm" id="dsN" tabindex="-1">${T('today')}</button></div>
  <button type="button" class="ib dsa" data-ds="-7" aria-label="${T('prev')}">${CHB}</button><div class="dsv" id="dsV"><div class="dsr" id="dsR" style="--n:${2*DFAR+1}"></div></div><button type="button" class="ib dsa" data-ds="7" aria-label="${T('next')}">${CHF}</button></nav>`;
@@ -4626,11 +4831,13 @@ function bindDials(t){const v=$('#dsV'),r=$('#dsR'),h=$('#dsH'),sg=RTL?-1:1,N=2*
  /* away from today: which month this is, and once today is out of sight, the way back */
  const say=()=>{const p=Math.round(S.dp),d=add(t,p+3);h.classList.toggle('on',p!==DREST);h.classList.toggle('far',p>0||p<-6);$('#dsN',h).tabIndex=p>0||p<-6?0:-1;const w=MON[pd(d).getMonth()]+yrOf(d),b=$('b',h);if(p!==DREST&&b.textContent!==w)b.textContent=w};
  /* a long way is not travelled: the row starts two weeks from where it is going */
- const put=(p,glide)=>{p=fit(p);const g=glide&&!calm(),q=at(),L=x=>sg*(x+DFAR)*one();if(g&&Math.abs(q-p)>36){S.dp=p+(q>p?14:-14);v.scrollTo({left:L(S.dp),behavior:'instant'});paint()}
+ /* the page has become wider or narrower: the same days stay in sight, or the ones he was on his way to */
+ let vw=v.clientWidth,aim=null;const turn=()=>{const w=v.clientWidth;if(!w||w===vw)return false;vw=w;const p=fit(Math.round(aim??S.dp));v.scrollTo({left:sg*(p+DFAR)*one(),behavior:'instant'});S.dp=p;if(p<lo||p+6>hi)paint();say();clearTimeout(dsT);dsT=setTimeout(rest,140);return true},ro=new ResizeObserver(()=>{if(v.isConnected)turn();else ro.disconnect()});ro.observe(v);
+ const put=(p,glide)=>{p=aim=fit(p);const g=glide&&!calm(),q=at(),L=x=>sg*(x+DFAR)*one();if(g&&Math.abs(q-p)>36){S.dp=p+(q>p?14:-14);v.scrollTo({left:L(S.dp),behavior:'instant'});paint()}
   if(g)grow(p);else S.dp=p;v.scrollTo({left:L(p),behavior:g?'smooth':'instant'})};
  const fill=async()=>{const p=Math.round(S.dp),ds=Array.from({length:21},(_,i)=>add(t,p-7+i));try{const a=need(ds.map(wks),ds.map(mon));if(a){await a;stale=true}const b=need([],odMon(ds));if(b){await b;stale=true}}catch{}whenStill(()=>{if(stale&&r.isConnected)paint()})};
- const rest=()=>{if(dsHold||!v.isConnected)return;dsGo=null;v.classList.remove('grab');S.dp=Math.round(at());say();if(stale||Math.abs(S.dp-DKEEP-lo)>7||Math.abs(S.dp+6+DKEEP-hi)>7)paint();fill()};
- v.addEventListener('scroll',()=>{dsAt=performance.now();S.dp=at();if(S.dp<lo+9||S.dp+6>hi-9)grow();say();clearTimeout(dsT);dsT=setTimeout(rest,140)},{passive:true});
+ const rest=()=>{if(dsHold||!v.isConnected||turn())return;dsGo=aim=null;v.classList.remove('grab');S.dp=Math.round(at());say();if(stale||Math.abs(S.dp-DKEEP-lo)>7||Math.abs(S.dp+6+DKEEP-hi)>7)paint();fill()};
+ v.addEventListener('scroll',()=>{if(turn())return;dsAt=performance.now();S.dp=at();if(S.dp<lo+9||S.dp+6>hi-9)grow();say();clearTimeout(dsT);dsT=setTimeout(rest,140)},{passive:true});
  /* a day whose week is not here yet is marked at once and opens when it comes (S.dw); what is on the page stays until then */
  const pick=async(d,kb)=>{const i=dayDiff(t,d),y=add(d,-1),p=need([wks(d),wks(y)],[mon(d),mon(y)]),mark=()=>$$('.dial',r).forEach(b=>b.classList.toggle('sel',b.dataset.day===(S.dw||S.tday)));
   if(p){S.dw=d;mark();try{await p}catch{if(S.dw===d){S.dw=null;toast(T('e_week'));if(r.isConnected)mark();else if(S.tab==='today'||S.tab==='me')render()}return}if(S.dw!==d)return;S.dw=null;if(S.tab!=='today'&&S.tab!=='me')return}
@@ -4647,6 +4854,18 @@ function bindDials(t){const v=$('#dsV'),r=$('#dsR'),h=$('#dsH'),sg=RTL?-1:1,N=2*
   for(const[n,f]of[['pointermove',mv],['pointerup',up],['pointercancel',up]])addEventListener(n,f)});
  for(const n of['pointerdown','touchstart','focusin'])v.addEventListener(n,()=>grow(),{passive:true});
  put(S.dp);paint(6);say();if(S.dq!=null){const q=S.dq;S.dq=null;put(q,true)}dsT=setTimeout(rest,420)}
+/* tonight, opened: the hour to be asleep by, how long he needs, when he gets up and how long before the first thing that is, and a reminder on the watch */
+Object.assign(I,{sunup:ic('<path d="M3.5 18.5h17M7.4 18.5a4.6 4.6 0 0 1 9.2 0M12 7v3M5.3 11.6l1.9 1.6M18.7 11.6l-1.9 1.6M8.2 21.4h7.6"/>')});
+function openNight(){const sh=sheet('',false),paint=k=>{const ni=tonight();if(!ni){closeSheet();return}const t=tk(),nm=nowM(),now=ni.bed==null||ni.past,up=ni.up??nm+ni.nd,L=S.wa.nt[t],rm=S.core.set.nb===1,st=(tm,ic,b,c='')=>`<li${c}><span class="ltr">${tm}</span><i aria-hidden="true">${ic}</i><b>${b}</b></li>`,gp=(b,s,x='')=>`<li class="g"><span></span><i aria-hidden="true"></i><span><b>${b}</b><small>${s}</small></span>${x}</li>`;
+  const at=ni.f?ni.f.s+(ni.late?0:1440):0,ld=ni.up!=null&&ni.f&&!ni.own?at-ni.up:0,step=`<span class="nst" dir="ltr"><button type="button" class="ib" data-ul="-5" aria-label="${T('bd_less')}"${ld<=0?' disabled':''}>−</button><button type="button" class="ib" data-ul="5" aria-label="${T('bd_more')}">+</button></span>`;
+  /* from the hour he sleeps to the first thing in the morning, one under the other */
+  sh.innerHTML=`${shTop(T('bd_t'))}<ol class="ntt">${st(now?hm(nm):hmX(ni.bed),I.moon,T(now?'bd_if':'bd_by'),' class="m"')}${gp(durL(now&&ni.up!=null?ni.get:ni.nd),now&&ni.up!=null?T('bd_of',durL(ni.nd)):T('bd_src'))}${st(hmX(up),I.sunup,T('bd_up'))}${ni.up!=null&&ni.f&&!ni.own?gp(durL(ld),T(ni.ld[1]===2?'bd_ld_u':'bd_ld'),step):''}${ni.f&&at>=up?st(hm(ni.f.s),tile(icoIt(ni.f),ni.f.t,'sm'),ut(ni.f.t)):''}</ol>
+  ${ni.own&&ni.own.z-ni.own.a<ni.nd-5&&!now?`<p class="pns">${T('bd_own',LRI(hmX(ni.own.a)),durL(ni.own.z-ni.own.a))}</p>`:!ni.f&&!ni.own?`<p class="pns">${T('bd_free_p')}</p>`:''}${L?`<p class="ntl">${T('bd_ls',durL(L.mn))}</p>`:''}
+  ${waSends()&&!ni.own?`<button type="button" class="wxs" id="niR" role="switch" aria-checked="${rm}">${I.watch}<span>${T('bd_rm')}<small>${T('bd_rm_h')}</small></span><span class="wxw" aria-hidden="true"></span></button>`:''}`;
+  $$('[data-close]',sh).forEach(b=>b.onclick=closeSheet);const show=()=>{if(S.tab==='today')render();else if(S.tab==='me'&&$('#fg'))mePaint(300)};
+  $$('[data-ul]',sh).forEach(b=>b.onclick=()=>{buzz(5);S.core.set.up=clamp(Math.round((ld+ +b.dataset.ul)/5)*5,0,240);saveCore();show();paint(`[data-ul="${b.dataset.ul}"]`)});
+  if($('#niR',sh))$('#niR',sh).onclick=()=>{buzz(5);if(rm)delete S.core.set.nb;else S.core.set.nb=1;saveCore();paint('#niR')};
+  if(k&&$(k,sh)&&!$(k,sh).disabled)$(k,sh).focus({preventScroll:true})};paint()}
 /* back to today, from any day and from wherever the row is */
 function dayHome(){const t=tk();S.dw=null;if(S.tday!==t){S.tday=t;S.dq=DREST;render()}else if(S.dhome)S.dhome()}
 let dialsWait=null;
@@ -4660,17 +4879,17 @@ function rToday(){
  const p1=need(strip.map(wks).concat(sw),strip.map(mon).concat(sd.map(mon),odM(strip.concat(sd))));
  if(p1&&!dialsWait){dialsWait=p1;p1.then(()=>{dialsWait=null;whenStill(()=>{if(S.tab==='today'&&S.ready&&$('#sheet').hidden&&$('#ask').hidden&&!busyUI())render()})},()=>{dialsWait=null})}
  const{ag,loose,n,dn,full}=dayData(d),nm=isT?nowM():d<t?9999:-1;painted=nowM();
- const cur=isT?ag.filter(x=>x.s<=nm&&nm<x.e&&x.fr<1&&!isMiss(x)).sort((a,b)=>b.s-a.s||a.e-b.e)[0]:null;
+ const tp=isT?topOf(ag):{},cur=tp.cur||null,all=n>0&&full===n;
  const quits=S.core.goals.filter(isQuit),nothing=!ag.length&&!loose.length,fresh=nothing&&!S.core.goals.length&&!S.core.habits.length&&!S.core.series.length;
- let marked=!isT;const rows=ag.filter(x=>x!==cur).map(it=>{let pre='';if(!marked&&it.s>nm){marked=true;pre=nowMark(nm)}return pre+agRow(it,nm)}).join('')+(!marked&&ag.length?nowMark(nm):'');
+ const rows=listHTML(ag.filter(x=>x!==cur),nm,isT,tp.night?null:tp.ni);
  const named=isT||d===add(t,-1)||d===add(t,1),title=isT?T('today'):d===add(t,-1)?T('yesterday'):d===add(t,1)?T('tomorrow'):DAYS[dow(d)];
  const st4=fresh?null:sw.map(w=>pStats(weekDays(w))),rnT=runDays(t);
  $('#main').innerHTML=`<div class="tgrid${fresh?' solo':''}"><section class="scene"><div class="scb" id="scene">${climber(`${full}/${n}`)}</div>
  <div class="sct"><h2>${title}</h2><p>${esc((named?dlong(d):dshort(d))+yrOf(d))}</p>${n&&d<=t?`<span class="vh ltr">${full}/${n}</span>`:''}</div></section><div class="pg">
  ${dialsHTML()}
  ${isT?(n=>n?`<section class="notes">${n}</section>`:'')(catchHTML(y)+syInvite(t)+(fresh?'':wxAsk(t))):''}
- ${fresh?welcomeHTML():nothing?`<div class="empty"><b>${T('t_empty')}</b><div class="acts c"><button type="button" class="btn pri" id="tAdd">${I.plus}<span>${T('add')}</span></button></div></div>`:`
- ${cur?nowCard(cur,nm):isT&&n&&full===n?`<section class="nowc fin"><h3>${T('t_alldone')}</h3><p>${esc(T('sd_today',full,n))}${rnT.run>1?` · ${esc(T('sd_run',rnT.run))}`:''}</p></section>`:''}
+ ${fresh?welcomeHTML():nothing?`${tp.night?nightCard(tp.night,nm,false):''}<div class="empty"><b>${T('t_empty')}</b><div class="acts c"><button type="button" class="btn pri" id="tAdd">${I.plus}<span>${T('add')}</span></button></div></div>`:`
+ ${cur?nowCard(cur,nm):tp.night?nightCard(tp.night,nm,all):isT&&all?`<section class="nowc fin"><h3>${T('t_alldone')}</h3><p>${esc(T('sd_today',full,n))}${rnT.run>1?` · ${esc(T('sd_run',rnT.run))}`:''}</p></section>`:tp.nx?nextCard(tp,nm):tp.bg?`<section class="nxc">${bgStrip(tp.bg,nm)}</section>`:''}
  ${ag.length?`<ul class="tlist">${rows}</ul>`:''}
  ${loose.length?`<h3 class="sech">${T('anytime')}</h3><ul class="tlist">${loose.map(it=>agRow(it,nm)).join('')}</ul>`:''}`}
  ${isT&&quits.length?`<h3 class="sech">${T('k_quit')}</h3><ul class="tlist">${quits.map(qRow).join('')}</ul>`:''}</div>${fresh?'':sideStatsHTML(t,sw,st4)+sideGoalsHTML(st4[3].G)}</div>`;
@@ -4683,7 +4902,7 @@ function rToday(){
  $$('#main .chk[data-k],#main .nowdone').forEach(b=>b.onclick=()=>{const it=find(b);if(!it)return;if(futureLinked(it)){toast(T('notyet'));return}
   const on=it.fr<1,q=`.chk[data-k="${CSS.escape(b.dataset.k)}"][data-id="${CSS.escape(b.dataset.id)}"][data-d="${CSS.escape(b.dataset.d)}"]`,u=snap([wks(dayOf(it))],[mon(dayOf(it))]);setDone(it,on);render();
   if(on){buzz(12);toast(doneMsg(it),u);const nb=$('#main '+q);if(nb)nb.classList.add('pop');toSummit()}});
- $$('#main .ain').forEach(b=>b.onclick=()=>{const it=find(b);if(it)openPeek(it)});
+ $$('#main .ain,#main [data-pk]').forEach(b=>b.onclick=()=>{const it=find(b);if(it)openPeek(it)});$$('#main [data-ni]').forEach(b=>b.onclick=openNight);
  $$('#main .foc').forEach(b=>b.onclick=()=>{const it=find(b);if(it)openFocus(it,b.closest('.nowc'))});if($('#syI'))$('#syI').onclick=()=>openStory(syWeek(),$('#syI'));
  $$('#main [data-q]').forEach(b=>b.onclick=()=>{const g=gl(b.dataset.q);if(g)openQuit(g)});
  if($('#cuO'))$('#cuO').onclick=()=>{S.cuO=y;render();const f=$('#main .cu [data-cu]');if(f)f.focus({preventScroll:true})};
@@ -4706,12 +4925,13 @@ function pushOf(it,lo,hi,h){if(!it.ovl)return 0;const top=(Math.max(it.s,lo)-lo)
  return m>0&&m+2<h-20?Math.round(m+2):0}
 function blocksHTML(d){const own=instances(d);if(!own)return'';
  const list=own.concat((instances(add(d,-1))||[]).filter(it=>it.e>1440).map(it=>({...it,cont:true,ds:it.s,de:it.e,s:0,e:it.e-1440})));
- layout(list);const lo=S.core.set.h0*60,hi=S.core.set.h1*60;
+ const Z=list.filter(x=>x.bg),F=list.filter(x=>!x.bg);layout(Z);layout(F);for(const z of Z){z.ovl=F.filter(x=>x.s<z.s+45&&x.e>z.s);for(const x of F)if(x.s<z.e&&z.s<x.e)x.onb=true}
+ const lo=S.core.set.h0*60,hi=S.core.set.h1*60;
  return list.map(it=>{const s=Math.max(it.s,lo),e=Math.min(it.e,hi);if(e<=s)return'';const top=(s-lo)*HH/60,h=Math.max((e-s)*HH/60-2,16),d0=it.depth||0,lo0=it.lo||'0px',room=`(${it.room||'100%'})`,tp=pushOf(it,lo,hi,h),pr=it.pr,part=it.fr>0&&it.fr<1;
-  const cls='blk'+(it.fr>=1?' done':part?' part':isMiss(it)?' miss':'')+(h<36?' sm':'')+(h<22?' xs':'')+(d0?' nest':'')+(it.e>1440?' ov1':'')+(it.cont?' ov2':'')+(tp?' bpush':'')+(S.cf&&!(it.gs||[]).includes(S.cf)?' off':'');
-  return `<div class="${cls}" tabindex="0" data-k="${it.kind}" data-id="${esc(it.id)}" data-d="${esc(it.d)}" style="--c:${colOf(it)};--p:${Math.round(it.fr*100)};${tp?`--tp:${tp}px;`:''}top:${top}px;height:${h}px;z-index:${2+d0};inset-inline-start:calc(${lo0} + ${room} * ${it.col} / ${it.ncol} + 2px);width:calc(${room} / ${it.ncol} - 4px)" title="${esc(it.t)} ${hm(it.cont?it.ds:it.s)}–${hmE(it.cont?it.de:it.e)}${pr.n?` · ${pr.k}/${pr.n}`:''}">`+
+  const io=it.onb?'min(9px,8%)':'0px',cls='blk'+(it.bg?'':it.fr>=1?' done':part?' part':isMiss(it)?' miss':'')+(h<36?' sm':'')+(h<22?' xs':'')+(d0?' nest':'')+(it.bg?' bgk':'')+(it.e>1440?' ov1':'')+(it.cont?' ov2':'')+(tp?' bpush':'')+(S.cf&&!(it.gs||[]).includes(S.cf)?' off':'');
+  return `<div class="${cls}" tabindex="0" data-k="${it.kind}" data-id="${esc(it.id)}" data-d="${esc(it.d)}" style="--c:${colOf(it)};--p:${Math.round(it.fr*100)};${tp?`--tp:${tp}px;`:''}top:${top}px;height:${h}px;z-index:${it.bg?1:2+d0};inset-inline-start:calc(${lo0} + ${room} * ${it.col} / ${it.ncol} + 2px + ${io});width:calc(${room} / ${it.ncol} - 4px - ${io})" title="${esc(it.t)} ${hm(it.cont?it.ds:it.s)}–${hmE(it.cont?it.de:it.e)}${pr.n?` · ${pr.k}/${pr.n}`:''}">`+
   `<span class="t" dir="auto">${icoIt(it)?`<span class="ic">${esc(icoIt(it))} </span>`:''}${esc(it.t||T('noname'))}</span><span class="tm"><span class="ltr">${hm(it.cont?it.ds:it.s)}<span class="te">–${hmE(it.cont?it.de:it.e)}</span></span>${pr.n?` <span class="tn">· <span class="ltr">${pr.k}/${pr.n}</span></span>`:''}</span>`+
-  `<button type="button" class="ok" aria-label="${T('done')}: ${esc(it.t)}" aria-pressed="${it.fr>=1}">${I.check}</button><span class="rs" aria-hidden="true"></span></div>`}).join('')}
+  `${it.bg?'':`<button type="button" class="ok" aria-label="${T('done')}: ${esc(it.t)}" aria-pressed="${it.fr>=1}">${I.check}</button>`}<span class="rs" aria-hidden="true"></span></div>`}).join('')}
 function nowTop(){const lo=S.core.set.h0*60,hi=S.core.set.h1*60,m=nowM();return m<lo||m>hi?null:(m-lo)*HH/60}
 function rCal(){
  const days=calDays(),t=tk(),{h0,h1}=S.core.set,H=h1-h0,nm=nowM();
@@ -4719,7 +4939,7 @@ function rCal(){
  const dPrev=add(days[0],-1),pending=need(days.concat(dPrev).map(wks),days.concat(dPrev).map(mon).concat(odM));
  const nt=nowTop(),any=S.core.series.length||S.core.habits.some(timed)||Object.values(S.weeks).some(w=>w.b.length);let hidden=0;for(const d of days){const l=instances(d);if(l)hidden+=l.filter(it=>it.e<=h0*60||it.s>=h1*60).length}
  /* v5: the goals in the days on screen, each with its hours: the key to the colours, and a filter. One line says how much is planned and how much of it is done */
- const BY=new Map();for(const d of days)for(const it of instances(d)||[]){const k=it.g&&gl(it.g)?it.g:'',o=BY.get(k)||{m:0,n:0,due:0,full:0};o.m+=it.e-it.s;o.n++;if(isDue(it,t,nm)){o.due++;if(it.fr>=1)o.full++}BY.set(k,o)}
+ const BY=new Map();for(const d of days)for(const it of instances(d)||[]){if(it.bg)continue;const k=it.g&&gl(it.g)?it.g:'',o=BY.get(k)||{m:0,n:0,due:0,full:0};o.m+=it.e-it.s;o.n++;if(isDue(it,t,nm)){o.due++;if(it.fr>=1)o.full++}BY.set(k,o)}
  const cg=[...BY].filter(([id])=>id).map(([id,o])=>({g:gl(id),...o})).sort((a,b)=>b.m-a.m),og=BY.get('')||null;
  if(S.cf&&!cg.some(o=>o.g.id===S.cf))S.cf='';
  const sel=S.cf?cg.filter(o=>o.g.id===S.cf):cg.concat(og?[og]:[]),sum=f=>sel.reduce((a,o)=>a+o[f],0),due=sum('due'),mx=Math.max(1,...cg.map(o=>o.m));
@@ -4799,7 +5019,7 @@ function setMain(it,v){lvSync(it,v);if(v)clrMiss(it);
 function doneMsg(it){const h=it.kind==='hab'?hb(it.id):null;if(!h)return T('done_one');const its=weekDays(wks(tk())).map(d=>recInst(h,d)).filter(Boolean);
  return T('done_wk',its.filter(x=>x.fr>=1).length,its.length,streak(h))}
 /* v4.5: a goal's session missed yesterday waits at the top of today: do it today at its time, or skip it (the streak stays) */
-function catchList(y){const dd=dayData(y);return dd?dd.ag.filter(it=>it.kind==='hab'&&!it.opt&&(it.gs||[]).length&&it.s!=null&&!it.cont&&it.fr<1):[]}
+function catchList(y){const dd=dayData(y);return dd?dd.ag.filter(it=>it.kind==='hab'&&!it.opt&&!it.bg&&(it.gs||[]).length&&it.s!=null&&!it.cont&&it.fr<1):[]}
 function catchHTML(y){const L=catchList(y);if(L.length>2&&S.cuO!==y)return`<div class="note cu"><span class="tile" aria-hidden="true"><b class="ltr">${L.length}</b></span><span class="syx"><b>${T('cu_y')}</b><small class="cuN">${L.map(it=>ut(it.t)).join(T('comma')+' ')}</small></span><span class="nta"><button type="button" class="chip" id="cuO">${T('cu_see')}</button><button type="button" class="chip" id="cuS">${T('cu_all')}</button></span></div>`;
  return L.map(it=>`<div class="note cu" ${agAttr(it)} style="--c:${colOf(it)}">${tile(icoIt(it),it.t)}<span class="syx"><b>${ut(it.t)}</b><small>${T('cu_y')}</small></span><span class="nta"><button type="button" class="chip" data-cu="do">${T('cu_do')}</button><button type="button" class="chip" data-cu="skip">${T('cu_skip')}</button></span></div>`).join('')}
 function setDone(it,v){const d=dayOf(it);
@@ -4856,7 +5076,7 @@ function openItem(src){
  ${moved?`<input dir="auto" class="in" name="t" maxlength="80" autocomplete="off" value="${esc(t0)}" aria-label="${T('name')}">`:icoField(t0,T('name'),80)}
  ${moved?'':`<div class="seg two" id="itR" role="group" aria-label="${T('repeat')}"><button type="button" data-r="w">${T('weekly')}</button><button type="button" data-r="o">${T('once')}</button></div>`}
  <div id="itB" class="wkb"></div>
- ${moved?'':`<div class="tgs">${tgl('any',E.any,T('it_any'),'itTo')}${H||isNew?tgl('opt',rec&&rec.opt,T('opt'),'itOpt'):''}${tgl('end',un0,T('it_end'),'itEnd')}</div>${H||isNew?`<p class="hint" id="itOh" hidden>${T('opt_h')}</p>`:''}<div id="itU" hidden>${dayRow('itUn','un',un0,[[add(d0,30),T('m1')],[add(d0,90),T('m3')]],T('it_end'),`min="${tk()}"`)}</div>`}
+ ${moved?'':`<div class="tgs">${tgl('bg',false,T('bg'),'itBg')}${tgl('any',E.any,T('it_any'),'itTo')}${H||isNew?tgl('opt',rec&&rec.opt,T('opt'),'itOpt'):''}${tgl('end',un0,T('it_end'),'itEnd')}</div>${H||isNew?`<p class="hint" id="itOh" hidden>${T('opt_h')}</p>`:''}<p class="hint" id="itBh" hidden>${T('bg_h')}</p><div id="itU" hidden>${dayRow('itUn','un',un0,[[add(d0,30),T('m1')],[add(d0,90),T('m3')]],T('it_end'),`min="${tk()}"`)}</div>`}
  <div id="itK"></div>
  <p class="err" role="alert"></p>
  <div class="acts">${isNew?'':`<button type="button" class="ib danger" id="itDel" aria-label="${T('delete')}">${I.trash}</button>`}${moved?`<button type="button" class="btn" id="itBase">${I.rep}<span>${T('series')}</span></button>`:''}<p class="say" id="itS" aria-live="polite"></p><button class="btn pri">${T('save')}</button></div></form>`,isNew&&!t0&&!S.core.goals.length&&!touchUI);
@@ -4875,11 +5095,14 @@ function openItem(src){
    ${all.length?`<ul class="tkro">${all.map(t=>`<li>${ut(clTxt(t))}</li>`).join('')}</ul>`:''}
    ${mineW?linesHTML(mine,'t','',T('task')):moved&&mine.length?`<ul class="tkro">${mine.map(t=>`<li>${ut(clTxt(t))}</li>`).join('')}</ul>`:''}</div>`}).join('');
   $$('.tkg',box).forEach(gb=>{const l=$('.lins',gb);if(l)reads.set(gb.dataset.g,bindLines(l,'t',{old:was[gb.dataset.g]}))})}
- if(!moved&&!own)getG=bindGoals(sh,gs0,()=>{color();paintK()});
- const say=()=>{$('#itS',sh).textContent=whenSay(W)},board=whenBoard($('#itB',sh),W,{skip:id,change:say}),getU=moved?()=>'':bindDays($('#itUn',sh));
- const vis=()=>{if(!moved){$$('#itR button',sh).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.r===W.rep)));$('#itTo',sh).hidden=$('#itEnd',sh).hidden=W.rep==='o';$('#itU',sh).hidden=W.rep==='o'||!f.end.checked;if(f.opt)$('#itOh',sh).hidden=!f.opt.checked}say()};
+ if(!moved&&!own)getG=bindGoals(sh,gs0,()=>{color();paintK();bgv()});
+ /* v7.5: does it stand behind the day? What he said (bw) goes before what its length says */
+ let bw=rec?rec.bg:ob?ob.bg:undefined;const bgMay=()=>!moved&&!E.any&&E.s!=null&&E.e!=null&&(E.e-E.s>=BGM||bw===1),bgSelf=()=>E.e-E.s>=BGM&&!getG().length&&!slWord(f.t.value,getI()||guessIco(f.t.value))&&![...reads.values()].some(r=>r().length),bgOn=()=>bgMay()&&(bw!=null?!!bw:bgSelf());
+ function bgv(){if(moved)return;const m=bgMay(),v=bgOn();$('#itBg',sh).hidden=!m;f.bg.checked=v;$('#itBh',sh).hidden=!v;box.hidden=v;if(f.opt){$('#itOpt',sh).hidden=v;$('#itOh',sh).hidden=v||!f.opt.checked}}
+ const say=()=>{$('#itS',sh).textContent=whenSay(W)},board=whenBoard($('#itB',sh),W,{skip:id,change:()=>{say();bgv()},bg:()=>bgOn()}),getU=moved?()=>'':bindDays($('#itUn',sh));
+ const vis=()=>{if(!moved){$$('#itR button',sh).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.r===W.rep)));$('#itTo',sh).hidden=$('#itEnd',sh).hidden=W.rep==='o';$('#itU',sh).hidden=W.rep==='o'||!f.end.checked;if(f.opt)$('#itOh',sh).hidden=!f.opt.checked;bgv()}say()};
  if(!moved){$('#itR',sh).onclick=e=>{const b=e.target.closest('[data-r]');if(!b||b.dataset.r===W.rep)return;W.rep=b.dataset.r;if(W.rep==='o')E.any=f.any.checked=false;else if(!E.days.length&&E.set)E.days=[dow(W.d)];board.paint();vis();paintK()};
-  f.any.onchange=()=>{E.any=f.any.checked;board.paint();vis()};if(f.opt)f.opt.onchange=vis;
+  f.bg.onchange=()=>{bw=f.bg.checked?1:0;bgv();board.paint()};f.t.addEventListener('input',()=>{if(bw==null)bgv()});f.any.onchange=()=>{E.any=f.any.checked;board.paint();vis()};if(f.opt)f.opt.onchange=vis;
   f.end.onchange=()=>{if(f.end.checked&&!getU())$('#itUn [data-dv]',sh).click();vis()}}
  color();paintK();vis();
  if($('#oldPgDel',sh))$('#oldPgDel',sh).onclick=()=>{dropPg=true;$('#oldPg',sh).remove()};
@@ -4894,7 +5117,7 @@ function openItem(src){
   const gs=getG(),t=(f.t.value.trim()||(!moved&&gs.length?String(gl(gs[0]).t||''):'')).slice(0,80);if(!t){f.t.focus();return formErr(f,T('it_e_name'))}
   const rep=W.rep,fv=moved?'':gs.length?gfront(gs):f0,days=board.days(),tmo=rep==='o'||!E.any,ico=getI(),un=rep==='w'&&f.end&&f.end.checked&&isDate(getU())?getU():'';let s=null,en=null;
   /* the icon is kept only when he picked one: a time named after what it is finds its own */
-  const withI=o=>{if(ico)o.i=ico;else delete o.i;if(f.opt){if(f.opt.checked)o.opt=1;else delete o.opt}return o},withU=o=>{if(un)o.until=un;else delete o.until;return o};
+  const withI=o=>{if(ico)o.i=ico;else delete o.i;if(f.opt){if(f.opt.checked&&!bgOn())o.opt=1;else delete o.opt}if(bw!=null&&bgMay()&&!!bw!==bgSelf())o.bg=bw?1:0;else delete o.bg;return o},withU=o=>{if(un)o.until=un;else delete o.until;return o};
   if(rep==='w'&&!days.length)return formErr(f,T('it_e_days'));
   if(tmo){if(E.s==null||E.e==null)return formErr(f,T('it_e_time'));s=E.s;en=E.e}
   const d=rep==='o'?W.d:d0;
@@ -4926,7 +5149,7 @@ const fromDay=e=>e!=null&&e<=nowM()?add(tk(),1):tk();
 function openMove(it){const t=tk(),W={rep:'o',d:it.d<t?t:it.d,cur:0,list:[{days:[],s:it.s,e:Math.max(it.s+15,it.e),any:false,set:true}]},E=W.list[0],nm=d=>d===t?T('today'):d===add(t,1)?T('tomorrow'):DAYS[dow(d)];
  const sh=sheet(`<h2 id="sheetT">${T('mv_t')}</h2><button type="button" class="ib shx" data-close aria-label="${T('cancel')}">${I.x}</button><p class="from">${tile(icoIt(it),it.t,'sm')}<span>${ut(it.t||T('noname'))}</span></p>
  <form id="mvf" class="mk" novalidate><div class="wkb" id="mvB"></div><div class="acts"><p class="say" id="mvS" aria-live="polite"></p><button class="btn pri" id="mvGo">${T('mv_go')}</button></div></form>`);
- sh.style.setProperty('--c',colOf(it));const say=()=>{$('#mvS',sh).textContent=whenSay(W)};whenBoard($('#mvB',sh),W,{skip:it.id,change:say});say();
+ sh.style.setProperty('--c',colOf(it));const say=()=>{$('#mvS',sh).textContent=whenSay(W)};whenBoard($('#mvB',sh),W,{skip:it.id,change:say,bg:()=>it.bg});say();
  $('#mvf',sh).onsubmit=async e=>{e.preventDefault();const s=E.s,en=E.e,sel=W.d;
   try{await ensureWeek(wks(sel))}catch{toast(T('e_week'));return}const undo=snap([wks(it.d),wks(sel)]);
   if(it.kind==='one'){const o=dropSingle(it.id,it.d);if(o){Object.assign(o,{d:sel,s,e:en});putSingle(o)}}else detach(it,{d:sel,s,e:en});
@@ -4935,7 +5158,7 @@ function openMove(it){const t=tk(),W={rep:'o',d:it.d<t?t:it.d,cur:0,list:[{days:
 function openPeek(it){const sh=sheet('',false);paintPeek(sh,it)}
 function paintPeek(sh,it,keep){const rec=it.kind==='hab'?hb(it.id):it.kind==='rep'?srs(it.id):null,fut=futureLinked(it),pr=it.pr||progOf(it),gsl=(it.gs||[]).map(gl).filter(Boolean);
  const rt=rec?daysTxt(rec.days)+(isDate(rec.until)?` · ${T('until',dshort(rec.until))}`:''):it.h||it.r?T('pk_moved'):'';
- const th=tkHome(recOf(it),it),done=pr.fr>=1,miss=!done&&isMiss(it),y=sh.scrollTop;
+ const th=it.bg?null:tkHome(recOf(it),it),done=pr.fr>=1,miss=!done&&isMiss(it),y=sh.scrollTop;
  const canMove=!done&&it.d===tk()&&it.s!=null&&!it.cont&&it.e<=1440,mvAny=!done&&it.s!=null&&!it.cont&&it.e<=1440;
  sh.innerHTML=`<div class="peek" style="--c:${colOf(it)}"><h2 id="sheetT">${tile(icoIt(it),it.t,'lg')}<span>${ut(it.t||T('noname'))}</span></h2>
  <p class="pk1">${esc(dlong(it.d))} · ${it.s==null?T('anytime'):`<span class="ltr">${hm(it.s)}–${hmE(it.e)}</span>`}</p>${rt?`<p class="pk2">${I.rep}<span>${esc(rt)}</span></p>`:''}
@@ -4943,7 +5166,7 @@ function paintPeek(sh,it,keep){const rec=it.kind==='hab'?hb(it.id):it.kind==='re
  ${pr.n?`<div class="tksec"><div class="tkh"><span>${T('tasks')}</span><b class="ltr">${pr.k}/${pr.n}</b>${th?`<button type="button" class="ib sm" id="pkLv" aria-label="${T('edit')}: ${T('tasks')}">${I.edit}</button>`:''}</div>${tasksHTML(it,fut,'sheet')}</div>`
   :th?`<button type="button" class="lnk" id="pkLv">${I.plus}<span>${T('tk_add')}</span></button>`:''}
  ${lvPeekHTML(it)}${notesHTML(it,false)}
- <div class="pkdo"><button type="button" class="btn big ${done?'isdone':'pri'}" id="pkChk" aria-pressed="${done}"${fut?' disabled':''}>${I.check}<span>${fut?T('notyet'):T('done')}${!fut&&!done&&pr.fr>0?` · <span class="ltr">${pr.k}/${pr.n||1}</span>`:''}</span></button>${fut||done?'':`<button type="button" class="btn big${miss?' ismiss':''}" id="pkNo" aria-pressed="${miss}">${I.x}<span>${T('miss')}</span></button>`}</div>
+ ${it.bg?`<p class="pns">${T('bg_p')}</p>`:`<div class="pkdo"><button type="button" class="btn big ${done?'isdone':'pri'}" id="pkChk" aria-pressed="${done}"${fut?' disabled':''}>${I.check}<span>${fut?T('notyet'):T('done')}${!fut&&!done&&pr.fr>0?` · <span class="ltr">${pr.k}/${pr.n||1}</span>`:''}</span></button>${fut||done?'':`<button type="button" class="btn big${miss?' ismiss':''}" id="pkNo" aria-pressed="${miss}">${I.x}<span>${T('miss')}</span></button>`}</div>`}
  ${canFo(it)?`<button type="button" class="btn foc" id="pkFo">${I.peak}<span>${T('fo')}</span></button>`:''}
  ${mvAny?`<div class="pkmv">${canMove&&it.e+60<=1440?`<button type="button" class="chip" data-mv="h">${I.clock}<span>${T('plus1h')}</span></button>`:''}${canMove?`<button type="button" class="chip" data-mv="d">${CHF}<span>${T('tomorrow')}</span></button>`:''}<button type="button" class="chip" data-mv="x">${I.cal}<span>${T('mv')}</span></button></div>`:''}
  <div class="acts"><button type="button" class="ib danger" id="pkDel" aria-label="${T('delete')}">${I.trash}</button><span class="sp"></span><button type="button" class="btn" data-close>${T('close')}</button><button type="button" class="btn" id="pkEd">${I.edit}${T('edit')}</button></div></div>`;
@@ -4952,7 +5175,7 @@ function paintPeek(sh,it,keep){const rec=it.kind==='hab'?hb(it.id):it.kind==='re
  if($('#pkFo',sh))$('#pkFo',sh).onclick=()=>overSheet(()=>openFocus(it,$('#pkFo',sh)));
  $('#pkEd',sh).onclick=()=>openItem({inst:it});$('#pkDel',sh).onclick=()=>delItem(it);
  /* done closes the sheet (that was the point of opening it); taking it back keeps it open */
- $('#pkChk',sh).onclick=()=>{const on=pr.fr<1;setDone(it,on);render();if(on){buzz(12);closeSheet()}else again('#pkChk')};
+ if($('#pkChk',sh))$('#pkChk',sh).onclick=()=>{const on=pr.fr<1;setDone(it,on);render();if(on){buzz(12);closeSheet()}else again('#pkChk')};
  /* didn't do it: the block shows as not done (its ticks cleared), with Undo; pressed again, it waits to be ticked as before */
  if($('#pkNo',sh))$('#pkNo',sh).onclick=()=>{const undo=snap([wks(it.d)],[mon(it.od||it.d)]),on=!isMiss(it);if(on){if(pr.fr>0)setDone(it,false);setMiss(it,true)}else setMiss(it,false);render();if(on){closeSheet();toast(T('miss_set'),undo)}else again('#pkNo')};
  $$('[data-tk]',sh).forEach(b=>b.onclick=()=>{toggleTask(it,b.dataset.tk);render();again(`[data-tk="${CSS.escape(b.dataset.tk)}"]`)});
@@ -5109,7 +5332,7 @@ const weekCells=(x,week,t)=>`<span class="cells" aria-hidden="true">${week.map(d
 /* one weekly time in the calendar: its days and hours (its own name too when it differs from the goal's), and this week in words */
 function gRecRow(r,week,t,g){const st=isHab(r)?streak(r):0,its=week.filter(d=>d<=t).map(d=>recInst(r,d)).filter(Boolean),n=week.map(d=>recInst(r,d)).filter(Boolean).length,k=its.filter(x=>x.fr>=1).length,x=its.filter(y=>y.fr<1&&isMiss(y)).length;
  const when=`${esc(daysTxt(r.days))}${timed(r)?` · <span class="ltr">${hm(r.s)}–${hmE(r.e)}</span>`:''}${isDate(r.until)?` · ${esc(T('until',dshort(r.until)))}`:''}`,same=!!g&&String(r.t).trim()===String(g.t).trim();
- return `<button type="button" class="ghab" data-rec="${esc(r.id)}">${tile(icoR(r),r.t)}<span class="nm">${same?`<b>${when}</b>`:`<b>${ut(r.t)}</b><small>${when}</small>`}<small>${n?esc(T('wk_of',k,n)):''}${x?` · ${esc(T('wk_miss',x))}`:''}${st>1?` · <span class="fl-ic">${I.flame}<span class="ltr">${st}</span></span>`:''}</small></span></button>`}
+ return `<button type="button" class="ghab" data-rec="${esc(r.id)}">${tile(icoR(r),r.t)}<span class="nm">${same?`<b>${when}</b>`:`<b>${ut(r.t)}</b><small>${when}</small>`}<small>${recBg(r)?T('bg'):n?esc(T('wk_of',k,n)):''}${x&&!recBg(r)?` · ${esc(T('wk_miss',x))}`:''}${st>1&&!recBg(r)?` · <span class="fl-ic">${I.flame}<span class="ltr">${st}</span></span>`:''}</small></span></button>`}
 /* a goal with a number or with levels shows how far it has come; a goal with neither shows how its week is going */
 const goalPct=(g,w)=>isQuit(g)?qPct(qStat(g)):!isSteps(g)||gsteps(g).length?Math.round(gpct(g)):w&&w.n?Math.round(w.full/w.n*100):0;
 /* v4.5: one line in words for a goal: where it stands and how its week goes */
@@ -5144,7 +5367,7 @@ function rGoals(){const g=gl(S.goal);if(g)return rGoal(g);S.goal=null;
  const gs=goalsSorted(),W=pStats(week).G;
  const live=r=>!(r.until&&r.until<t),loose=S.core.habits.filter(h=>!hgs(h).length&&live(h)).concat(S.core.series.filter(s=>!sGs(s).length&&live(s)));
  /* the week's sessions that serve a goal: how many are planned and how many of them are done */
- let gp=0,gf=0;for(const d of week)for(const it of dayAll(d)||[]){if(!(it.gs||[]).length||(it.opt&&it.fr<1))continue;gp++;if(it.fr>=1)gf++}
+ let gp=0,gf=0;for(const d of week)for(const it of dayAll(d)||[]){if(!(it.gs||[]).length||!counts(it))continue;gp++;if(it.fr>=1)gf++}
  const lv=gs.filter(x=>isSteps(x)&&!isQuit(x)).flatMap(gsteps),rn=runDays(t);
  $('#main').innerHTML=`${gs.length?`<section class="scene rgsc"><div class="scb" id="scene"><div class="lay"></div></div><div class="sct"><h2>${T('goals')}</h2></div><button type="button" class="btn sm glass" id="addG">${I.plus}<span>${T('goal')}</span></button>
  <div class="rgs${gs.length>7?' many':''}" style="--n:${Math.min(gs.length,10)}">${gs.slice(0,10).map(x=>{const p=clamp(goalPct(x,W[x.id]),0,100);return`<button type="button" class="rgp" data-og="${esc(x.id)}" style="--c:${gcol(x)}" aria-label="${esc(x.t)} ${p}%">${tile(icoG(x),x.t)}<b class="ltr">${p}%</b></button>`}).join('')}</div></section>`:`<div class="sec"><h2>${T('goals')}</h2></div>`}
@@ -5411,9 +5634,9 @@ function openProgs(){const L=PROGS(),sh=sheet(`<h2 id="sheetT">${T('pg_t')}</h2>
 function logVal(g,d,v){g.log=Array.isArray(g.log)?g.log.filter(x=>x[0]!==d):[];g.log.push([d,v]);g.log.sort((x,y)=>x[0]<y[0]?-1:1);g.c=g.log[g.log.length-1][1]}
 const wkLabel=w=>{const d=pd(w);return `${d.getDate()}/${d.getMonth()+1}`};
 const daysIn=(a,b)=>{const o=[];for(let d=a;d<=b;d=add(d,1))o.push(d);return o};
-const isDue=(it,t,nm)=>!(it.opt&&it.fr<1)&&(it.d<t||(it.d===t&&(it.fr>0||(it.s!=null&&it.e<=nm))));
+const isDue=(it,t,nm)=>counts(it)&&(it.d<t||(it.d===t&&(it.fr>0||(it.s!=null&&it.e<=nm))));
 function pStats(days){const t=tk(),nm=nowM(),G={},all={n:0,f:0,full:0,plan:0,by:{}};const gx=id=>G[id]||(G[id]={n:0,f:0,full:0,plan:0,mins:0,dm:0,by:{}});
- for(const d of days)for(const it of dayAll(d)||[]){if(it.opt&&it.fr<1)continue;const due=isDue(it,t,nm),m=it.s!=null?it.e-it.s:0,ab=all.by[d]||(all.by[d]={n:0,due:0,f:0,full:0});all.plan++;ab.n++;
+ for(const d of days)for(const it of dayAll(d)||[]){if(!counts(it))continue;const due=isDue(it,t,nm),m=it.s!=null?it.e-it.s:0,ab=all.by[d]||(all.by[d]={n:0,due:0,f:0,full:0});all.plan++;ab.n++;
   if(due){all.n++;all.f+=it.fr;ab.due++;ab.f+=it.fr;if(it.fr>=1){all.full++;ab.full++}}
   for(const id of it.gs&&it.gs.length?it.gs:['']){const x=gx(id),b=x.by[d]||(x.by[d]={n:0,due:0,f:0,full:0,items:[]});x.plan++;b.n++;b.items.push(it);
    if(due){x.n++;x.f+=it.fr;b.due++;b.f+=it.fr;if(it.fr>=1){x.full++;b.full++}if(m){x.mins+=m;x.dm+=m*it.fr}}}}
@@ -5691,7 +5914,7 @@ const FOK='bm:fo';let fo=null,wake=null,bell=LS.get('bm:bell')==='1',ac=null;
 const minAt=(d,m)=>{const x=pd(d);x.setMinutes(m);return x.getTime()};
 const foSpan=it=>[minAt(it.d,it.cont?it.ds:it.s),minAt(it.d,it.cont?it.de:it.e)];
 /* today's blocks of up to four hours: a day at work or a night's sleep is not something to sit down to */
-const canFo=it=>{if(!it||it.s==null||it.fr>=1||futureLinked(it)||isMiss(it)||!(it.cont||it.d===tk()))return false;const[a,b]=foSpan(it);return b>a&&b-a<=144e5};
+const canFo=it=>{if(!it||it.bg||it.s==null||it.fr>=1||futureLinked(it)||isMiss(it)||!(it.cont||it.d===tk()))return false;const[a,b]=foSpan(it);return b>a&&b-a<=144e5};
 const foWas=()=>{try{const o=JSON.parse(LS.get(FOK)||'null');return o&&typeof o.id==='string'&&isDate(o.d)&&o.b>o.a?o:null}catch{return null}};
 const foKeep=o=>LS.set(FOK,JSON.stringify({k:fo.k,id:fo.id,d:fo.d,a:fo.a,b:fo.b,own:fo.own,o}));
 const foIt=()=>fo?findIt(fo.k,fo.id,fo.d):null;
