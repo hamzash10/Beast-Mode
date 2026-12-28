@@ -2507,6 +2507,15 @@ html.ntz,.stage{--g1:#7b86ff;--g2:#5ccdf5;--g3:#b65be8;--g4:#eba93c}
 #wsF .lnk{display:block;margin-top:10px;padding-inline:2px;text-align:start}
 .wsr .wsb{margin-top:12px}
 .wsc{width:100%;margin-top:10px;font-size:12px}
+/* the weather is not known yet: beside the hour is the way to have it, not a sun */
+.wxb{pointer-events:auto;position:relative;display:inline-flex;align-items:center;gap:6px;min-height:34px;margin-block:-5px;padding:3px 13px 4px 9px;border:0;border-radius:99px;background:rgba(9,50,140,.46);color:#fff;font:600 13.5px/1.3 var(--numf);text-shadow:none;white-space:nowrap}
+[dir=rtl] .wxb{padding:3px 9px 4px 13px}
+.wxb::after{content:"";position:absolute;inset:-6px -4px}
+.wxb .wxi{width:20px;height:20px}
+.wxb:disabled{opacity:.6}
+.ntz .wxb{background:rgba(255,255,255,.18)}
+.inkt .wxb{background:rgba(255,255,255,.62);color:#0e1d3f}
+@media(min-width:900px){.wxb{font-size:14.5px}.fgh .wxb .wxi{width:22px;height:22px}}
 </style>
 </head>
 <body>
@@ -2526,7 +2535,7 @@ html.ntz,.stage{--g1:#7b86ff;--g2:#5ccdf5;--g3:#b65be8;--g4:#eba93c}
 <div id="ask" class="sheet-bg ask" hidden><div class="sheet sm" role="alertdialog" aria-modal="true" aria-labelledby="askT"><h2 id="askT"></h2><p id="askP" class="mut"></p><div class="acts stack" id="askB"></div></div></div>
 <div id="toast" class="toast" role="status" hidden></div>
 <script src="firebase-config.js"></script>
-<script>window.BM_WEB=true;window.BM_VER='v7.2';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+<script>window.BM_WEB=true;window.BM_VER='v7.3';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 <script>
 {
 'use strict';
@@ -2655,7 +2664,7 @@ const STR={en:{
  ws_nowt:'just now',
  ws_min:n=>`${n} min ago`,
  ws_n:n=>`${n===1?'1 day':n+' days'} from your watch ${n===1?'is':'are'} here`,
- ws_h:'A workout ticks its own time, and a full night ticks your sleep.',
+ ws_h:'It syncs every 5 minutes while the app is open. A workout ticks its own time, and a full night ticks your sleep.',
  ws_sh:'A number is missing? Copy the field names, without your numbers',
  ws_shc:'Copied. Names only, none of your numbers',
  ws_off:'Disconnect',
@@ -2699,7 +2708,7 @@ const STR={en:{
  nt_ox:'less oxygen',
  en_wk:'When you woke up',
  en_at:s=>`at ${s}`,
- en_h:'It fills while you sleep, and the day spends it. The dotted line is your usual day.',
+ en_h:'It fills while you sleep, and the day spends it.',
  by_us:'Usual',
  by_nd:'What you needed',
  by_sc:'Sleep score',
@@ -2761,7 +2770,13 @@ const STR={en:{
  we_kg:'Garmin did not accept this key. Create a new one and paste it here',
  we_nk:'Paste the key from Garmin too',
  we_perm:'The script is missing a permission. In Apps Script choose allow at the top, press Run, and tick them all',
- we_scr:'The script stopped on something. Copy the code again and deploy it as a new version'},
+ we_scr:'The script stopped on something. Copy the code again and deploy it as a new version',
+ sy_new:n=>`${n} more ${n===1?'night':'nights'} and I will know your usual`,
+ en_u:'The dotted line is your usual day.',
+ tr_none:'Record a workout on the watch and it will be here.',
+ tr_one:'The line begins with the next number.',
+ ws_upto:s=>`Garmin has your watch up to ${s}. For what is newer, open Garmin Connect on your phone first, then sync here.`,
+ wx_go:'Turn on the weather'},
 ar:{
  days:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],dsh:['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'],hd:['ح','ن','ث','ر','خ','ج','س'],
  mon:LEV?['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول']:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],comma:'،',sep:'، ',
@@ -2879,7 +2894,7 @@ ar:{
  ws_nowt:'هلأ',
  ws_min:n=>`قبل ${n===1?'دقيقة':n===2?'دقيقتين':n<11?n+' دقايق':n+' دقيقة'}`,
  ws_n:n=>`وصل من ساعتك ${n===1?'يوم':n===2?'يومين':n<11?n+' أيام':n+' يوم'}`,
- ws_h:'التمرين بيحط صح على وقته لحاله، والليلة الكاملة بتحط صح على نومك.',
+ ws_h:'بيزامن لحاله كل 5 دقايق طول ما التطبيق مفتوح. التمرين بيحط صح على وقته لحاله، والليلة الكاملة بتحط صح على نومك.',
  ws_sh:'في رقم ناقص؟ انسخ أسماء الحقول، بلا أرقامك',
  ws_shc:'انتسخت. أسماء بس، ولا رقم من أرقامك',
  ws_off:'افصلها',
@@ -2923,7 +2938,7 @@ ar:{
  nt_ox:'أكسجين أقل',
  en_wk:'لما صحيت',
  en_at:s=>`الساعة ${s}`,
- en_h:'بتنشحن وإنت نايم، والنهار بيصرفها. الخط المنقّط هو يومك المعتاد.',
+ en_h:'بتنشحن وإنت نايم، والنهار بيصرفها.',
  by_us:'المعتاد',
  by_nd:'اللي كنت محتاجه',
  by_sc:'تقييم النوم',
@@ -2985,7 +3000,13 @@ ar:{
  we_kg:'شركة ⁦Garmin⁩ ما قبلت هالمفتاح. اعمل واحد جديد والصقه هون',
  we_nk:'الصق المفتاح من ⁦Garmin⁩ كمان',
  we_perm:'البرنامج ناقصه صلاحية. بصفحته اختار ⁦allow⁩ من فوق، اكبس ⁦Run⁩، ووافق على الكل',
- we_scr:'البرنامج وقف على إشي. انسخ الكود من جديد، وانشره نسخة جديدة'}};
+ we_scr:'البرنامج وقف على إشي. انسخ الكود من جديد، وانشره نسخة جديدة',
+ sy_new:n=>`بدي ${n===1?'ليلة كمان':n===2?'ليلتين كمان':n+' ليالي كمان'} لأعرف عادتك`,
+ en_u:'الخط المنقّط هو يومك المعتاد.',
+ tr_none:'سجّل تمرينك عالساعة وبيطلع هون.',
+ tr_one:'الخط بيبلّش مع الرقم الجاي.',
+ ws_upto:s=>`عند ⁦Garmin⁩ أرقام ساعتك لحد ${s}. إذا بدك الأجدد، افتح ⁦Garmin Connect⁩ على تلفونك أول، وبعدها زامن من هون.`,
+ wx_go:'شغّل الطقس'}};
 const T=(k,...a)=>{const v=STR[LANG][k]??STR.en[k]??k;return typeof v==='function'?v(...a.map(x=>typeof x==='string'&&/\p{L}/u.test(x)?'\u2068'+x+'\u2069':x)):v};
 /* a name suggests its icon, in either language; the person can always pick another */
 const EMO=[[/gym|workout|lift|strength|نادي|تمرين|مقاومة|حديد/,'🏋️'],[/\brun|jog|ركض|جري/,'🏃'],[/swim|سباح|سبح/,'🏊'],[/walk|hike|مشي/,'🚶'],[/bike|cycl|دراج/,'🚴'],[/yoga|stretch|meditat|يوغا|تأمل|إطالة/,'🧘'],
@@ -3944,7 +3965,7 @@ const keyAt=(T,e)=>{let i=0;while(i<T.length-2&&T[i+1][0]<e)i++;const a=T[i],b=T
 function envOf(d,w){const S=sunAt(d),e=S.e,k=dayK(e);let c=keyAt(SKY3,e);for(const n of['cl','rn','sn']){const[a,b,z]=WXC[n];if(w[n]>.001)c=c.map((x,i)=>mixC(x,mixC(b[i],a[i],k),z*w[n]))}
  const cv=Math.max(w.cl*.85,w.rn,w.sn*.9),dawn=Math.exp(-((e-.03)**2)/.022),up=S.day?S.p:S.p<.5?1:0,sx=RTL?.93-.86*up:.07+.86*up,sy=S.day?.33+.45*Math.sin(Math.PI*S.p):.33+e*.6,mp=S.day?(S.p>.5?0:1):S.p,mx=RTL?.93-.86*mp:.07+.86*mp,my=S.day?.1:.34+.52*Math.sin(Math.PI*S.p);
  const nt=1-k,lc=mixC(mixC('#fff6e2','#ffb27a',dawn*.8),'#b9b6ff',nt*.9),dir=S.day||e>-.12?[(sx-.5)*1.7,.62,.62]:[(mx-.5)*1.7,.62,.62],dm=1-.45*w.rn-.25*w.cl;
- return{c,e,k,cl:mixC(mixC(mixC('#ffffff','#ffd2b8',dawn*.8),'#8c86e0',nt*.72),'#dfe7ef',w.rn*.6),cs:mixC(mixC(mixC('#a9c9ee','#b98ab8',dawn*.8),'#3a3591',nt*.86),k>.5?'#6f8aa6':'#2a2f6a',w.rn*.75),sc:mixC('#fff1b0','#ffb05a',dawn),sun:[sx,sy,clamp((e+.10)/.12,0,1)*(1-cv*.92),.036],moon:[mx,my,clamp((-e-.02)/.16,0,1)*clamp(1-cv*1.05,0,1),.036],cover:lerp(.50,.24,cv),dark:lerp(.86,.96,cv),stars:clamp((-e-.04)/.3,0,1)*(1-cv*.9),rain:w.rn,snow:w.sn,cv,mph:moonAt(d),ld:v3.n(dir),lc:rgb3(lc).map(v=>v*dm*(1-.35*nt)),sh:mixC(c[2],'#0a1a4a',.55)}}
+ return{c,e,k,cl:mixC(mixC(mixC('#ffffff','#ffd2b8',dawn*.8),'#8c86e0',nt*.72),'#dfe7ef',w.rn*.6),cs:mixC(mixC(mixC('#a9c9ee','#b98ab8',dawn*.8),'#3a3591',nt*.86),k>.5?'#6f8aa6':'#2a2f6a',w.rn*.75),sc:mixC('#fff1b0','#ffb05a',dawn),sun:[sx,sy,clamp((e+.10)/.12,0,1)*clamp(1-cv*1.05,0,1),.036],moon:[mx,my,clamp((-e-.02)/.16,0,1)*clamp(1-cv*1.05,0,1),.036],cover:lerp(.50,.24,cv),dark:lerp(.86,.96,cv),stars:clamp((-e-.04)/.3,0,1)*(1-cv*.9),rain:w.rn,snow:w.sn,cv,mph:moonAt(d),ld:v3.n(dir),lc:rgb3(lc).map(v=>v*dm*(1-.35*nt)),sh:mixC(c[2],'#0a1a4a',.55)}}
 
 const FIG0={e:0,yaw:0,k:20,x:0,y:0,z:0,ox:.5,oy:.5,mx:0,mus:Array(8).fill(0),hr:58,br:14,ht:1,al:1,pitch:.09,roll:0,ar:0,ring:1};
 const figPx=(s,W,H,p)=>{const c=Math.cos(s.yaw),n=Math.sin(s.yaw),X=p[0],Z=p[2]-.2,cx=Math.cos(s.pitch),sx=Math.sin(s.pitch);let x=c*X+n*Z-s.x,y=p[1]-s.y,z=-n*X+c*Z+.2-s.z;[y,z]=[y*cx-z*sx,y*sx+z*cx];if(s.roll){const a=Math.cos(s.roll),b=Math.sin(s.roll);[x,y]=[x*a-y*b,x*b+y*a]}const w=1-z/52;return[W*s.ox+x*s.k/w,H*s.oy-y*s.k/w,z]};
@@ -4072,7 +4093,7 @@ function skyPlace(){const f=fgMake();if(f.cv.parentElement!==skyEl)skyEl.append(
 function skyEdge(){const m=$('#main'),off=e=>{let y=0;for(;e&&e!==m;e=e.offsetParent)y+=e.offsetTop;return y},sc=$('.scene',m),gt=$('.gate',m),gw=$('.gwrap',m),b0=S.ready&&S.tab==='me';document.body.classList.toggle('nosc',!sc&&!gt&&!gw&&!b0);const b=sc?off(sc)+sc.offsetHeight-3:gt?off($('.scb',gt))+$('.scb',gt).offsetHeight-3:gw?off(gw)+22:120;m.style.setProperty('--gy',b+'px');S.svB=$('.top').offsetHeight;S.svF=m.offsetTop+b-(sc||gt?23:20)}
 new MutationObserver(()=>{if(S.tab!=='me')requestAnimationFrame(skyEdge)}).observe($('#main'),{childList:true});addEventListener('resize',()=>{if(S.tab!=='me')skyEdge()},{passive:true});
 /* where this page has the sky's light; known before the page is drawn, since its colours come from it */
-function skyTo(){const v=S.sv,b=S.ready&&S.tab==='me',g=!S.ready?null:S.tab==='goals'?gl(S.goal):S.tab==='prog'?gl(S.pg):null;v.K=b?0:1;v.G=S.ready&&S.tab==='cal'?.12:1;v.T=g?1:0;if(g){const h=hexOf(gcol(g));if(!v.t)v.h=h;v.H=h}}
+function skyTo(){const v=S.sv,b=S.ready&&S.tab==='me',g=!S.ready?null:S.tab==='goals'?gl(S.goal):S.tab==='prog'?gl(S.pg):null;v.K=b?0:1;v.G=S.ready&&S.tab==='cal'?0:1;v.T=g?1:0;if(g){const h=hexOf(gcol(g));if(!v.t)v.h=h;v.H=h}}
 /* the sky rests when nobody is looking at it: under the page once it has scrolled away, behind a sheet or a whole screen, and when the phone has not been touched for a while */
 let skAt=performance.now();const skRest=()=>{const me=S.tab==='me'&&S.ready,q=performance.now()-skAt;return me?q>18e4:q>4e4||scrollY>(S.svF||260)||S.st||!$('#sheet').hidden},skWake=()=>{if(FG&&!skRest())FG.wake()};
 for(const n of['pointerdown','pointermove','keydown','wheel','touchmove'])addEventListener(n,()=>{skAt=performance.now();skWake()},{passive:true,capture:true});addEventListener('scroll',skWake,{passive:true});
@@ -4143,7 +4164,7 @@ function dayLine(d){const W=Math.max(120,($('#fgE .l')||{}).clientWidth||190),H=
 /* the one line under him: what is on now, or what is next */
 function meNow(d){if(d!==tk())return'';const it=meCur(d),nx=(instances(d)||[]).filter(x=>x.fr<1&&!isMiss(x)&&x.s!=null&&x.s>nowM()).sort((a,b)=>a.s-b.s)[0],row=(k,x,m)=>`<button type="button" class="bynw" ${agAttr(x)}>${icoIt(x)?`<i class="em">${esc(icoIt(x))}</i>`:tile('',x.t,'sm')}<span>${T(k)} <b>${ut(x.t)}</b></span><small class="ltr">${m}</small></button>`;return it?row('lv_now',it,`${hm(it.cont?it.ds:it.s)}–${hmE(it.cont?it.de:it.e)}`):nx?row('lv_next',nx,hm(nx.s)):''}
 const pillIn=(k,o)=>`<small>${T('pt_'+k)}</small><b class="ltr">${o.v}</b>${o.no?`<em>${o.no}</em>`:''}`,pill=(k,o)=>`<button type="button" class="fgt p-${k}${spotOf(k)[0]<0?' lf':''}${o.no?' lo':''}" data-part="${k}"><i>${I[PTI[k]]}</i><span>${pillIn(k,o)}</span></button>`;
-const wxLine=()=>{const x=wxNow(),n=sunAt(new Date()).e<-.07,h=`<span class="ltr">${hm(nowM())}</span>`;return x?`${wxSvg(wxKind(x.c),n)}<b class="ltr">${Math.round(x.t)}°</b>${h}`:`${wxSvg('sun',n)}${h}`};
+const wxLine=()=>{const x=wxNow(),n=sunAt(new Date()).e<-.07,h=`<span class="ltr">${hm(nowM())}</span>`;return x?`${wxSvg(wxKind(x.c),n)}<b class="ltr">${Math.round(x.t)}°</b>${h}`:/* not known: no sun is promised */`${h}${!S.wx.on&&navigator.geolocation?`<button type="button" class="wxb" id="wxG">${wxSvg('part',n)}<span>${T('wx_go')}</span></button>`:''}`};
 /* only what changed is written again */
 function mePaint(ms=260){const f=$('#fg');if(!f||!FG)return;const d=S.tday,t=tk(),q=mePlan(d),wm=waDay(d),en=wm?waE(d):null;S.wmd=wm;S.wmE=!!en;f.classList.toggle('wm',wm);const O=wm?waParts(d):partsOf(d),[h,why]=wm?waSay(d):sayOf(d),val=k=>`${O[k].v}|${O[k].no||''}`;let fit=false;
  setH($('.fgh .w',f),d===t?wxLine():'');if(setH($('.fgh h2',f),esc(h)))fit=true;if(setH($('.fgh p',f),esc(why)))fit=true;
@@ -4158,7 +4179,7 @@ function rMe(){const t=tk(),d=S.tday,W=[...new Set([wks(d),wks(t),wks(add(d,-1))
  $('#main').innerHTML=`<section class="fg${wide?' fgw':''}${fresh?' fgi':''}${S.hud?' fgo':''}" id="fg"${S.hud?` style="--hx:${S.hud[0]}px;--hy:${S.hud[1]}px"`:''}><svg id="fgL" class="fgl" aria-hidden="true"></svg>
  <div class="fgh"><div class="w"></div><h2></h2><p></p></div><div class="fgx">${waUrl()?`<button type="button" class="ib" id="fgW" aria-label="${T('ws_t')}">${I.watch}</button>`:''}<button type="button" class="ib" id="fgX" aria-label="${T('close')}">${I.x}</button></div>
  <div class="fgu" id="fgU"><button type="button" class="fge" id="fgE" aria-label="${T('today')}" hidden><span class="n"><b class="ltr v"></b><small>${T('me_day')}</small></span><span class="l ltr"></span></button><div id="fgN"></div>${dialsHTML()}</div></section>`;
- const f=skyPlace();$('#fgE').onclick=()=>{if(S.wmE){openPart('en');return}const k=S.tday;goTab('today',k)};$('#fgX').onclick=meBack;if($('#fgW'))$('#fgW').onclick=openWatch;leanOn(true);
+ const f=skyPlace();$('#fgE').onclick=()=>{if(S.wmE){openPart('en');return}const k=S.tday;goTab('today',k)};$('#fgX').onclick=meBack;$('.fgh',$('#fg')).onclick=e=>{const b=e.target.closest('#wxG');if(b){b.disabled=true;wxOn(()=>{b.disabled=false;if(S.tab==='me'&&$('#fg'))mePaint()})}};if($('#fgW'))$('#fgW').onclick=openWatch;leanOn(true);
  if(!had){f.s.yaw=-1.5;f.s.ring=0;f.s.al=0;f.s.e=0;const g=fgBox();if(g)Object.assign(f.s,{x:0,y:0,z:0,k:g.k*.8,ox:g.cx,oy:g.oy,pitch:.09,roll:0,ar:0,mx:0})}if(fresh)f.to({yaw:0,ring:1},1700,q=>1-(1-q)**3);f.to({al:1},had?0:420);mePaint(fresh?1900:800);/* the row of days takes its place once the panel has its width */bindDials(t);if(open)fgZoom(open,0);else fgFit(0);clearInterval(fgU);fgU=setInterval(()=>{if(S.tab==='me'&&$('#fg')&&!document.hidden)mePaint(900)},2e4)}
 /* the way in, and the way back to where he came from */
 function openMe(d){const m={t:S.tab,g:S.goal,p:S.pg,y:scrollY};if(S.tab!=='me')S.from=m;goTab('me',d)}
@@ -4230,25 +4251,31 @@ const mins = (v, d) => { const t = typeof v === 'number' ? v : typeof v === 'str
 const spans = (a, b, n) => { const o = []; for (let s = a; s <= b; s = plus(s, n)) { const e = plus(s, n - 1); o.push([s, e < b ? e : b]); } return o; };
 const kindOf = k => (/swim/.test(k) ? 'swim' : /strength|training|fitness|gym|hiit|cardio/.test(k) ? 'str' : /walk|hik/.test(k) ? 'walk' : /run/.test(k) ? 'run' : /cycl|bik/.test(k) ? 'bike' : 'other');
 const put = (D, d) => D[d] || (D[d] = {}), set = (o, k, v, r = 0) => { if (v != null) o[k] = +v.toFixed(r); };
-/* O.D: the days, O.A: the workouts, O.W: the weights. A job is a path p and what to do with its answer f; it may give one more job */
+/* O.D: the days, O.A: the workouts, O.W: the weights. A job is a path p and what to do with its answer f; it may give more jobs */
 function jobs(a, b, O) {
   const { D, A, W } = O, q = [];
+  /* the pulse at rest has a place of its own for each day; it is only asked for when the summary of that day did not have it */
+  const rest = (d, v) => { if (v > 20 && v < 150) put(D, d).rh = v; }, pulse = d => ({ p: `/wellness-service/wellness/dailyHeartRate?date=${d}`, f: x => rest(d, num(x || {}, 'restingHeartRate')) });
   for (const [s, e] of spans(a, b, 28)) {
-    q.push({ p: `/usersummary-service/v2/dailysummaries?startDate=${s}&endDate=${e}`, f: y => { for (const x of rows(y, 'data')) { const d = dayOf(x); if (!d) continue; const o = put(D, d);
+    q.push({ p: `/usersummary-service/v2/dailysummaries?startDate=${s}&endDate=${e}`, f: y => { const L = rows(y, 'data'), more = []; for (const x of L) { const d = dayOf(x); if (!d) continue; const o = put(D, d);
       set(o, 'st', num(x, 'movement.steps.value', 'movement.steps', 'totalSteps')); const im = [num(x, 'intensityMinutes.moderate', 'moderateIntensityMinutes'), num(x, 'intensityMinutes.vigorous', 'vigorousIntensityMinutes')]; if (im.some(v => v != null)) o.im = (im[0] || 0) + 2 * (im[1] || 0);
-      set(o, 'sv', num(x, 'stress.avgLevel', 'averageStressLevel')); set(o, 'bn', num(x, 'bodyBattery.latestValue', 'bodyBatteryMostRecentValue')); set(o, 'bh', num(x, 'bodyBattery.maxValue', 'bodyBatteryHighestValue')); set(o, 'bl', num(x, 'bodyBattery.minValue', 'bodyBatteryLowestValue')); } } });
+      set(o, 'sv', num(x, 'stress.avgLevel', 'averageStressLevel')); set(o, 'bn', num(x, 'bodyBattery.latestValue', 'bodyBatteryMostRecentValue')); set(o, 'bh', num(x, 'bodyBattery.maxValue', 'bodyBatteryHighestValue')); set(o, 'bl', num(x, 'bodyBattery.minValue', 'bodyBatteryLowestValue'));
+      const t = mins(at(x, 'wellnessChronology.endTimestampLocal') || x.wellnessEndTimeLocal, d); if (t > 0 && t <= 1500) o.bt = t; /* the level now is from this minute of the day: the last thing the watch has told */
+      rest(d, num(x, 'heartRate.restingValue', 'restingHeartRate')); if (o.rh == null) more.push(pulse(d)); }
+      if (y == null) for (let d = s; d <= e; d = plus(d, 1)) more.push(pulse(d)); return more; } });
     q.push({ p: `/sleep-service/sleep/dailySleepSummariesByDate?startDate=${s}&endDate=${e}`, f: r => { for (const y of rows(r)) { const x = y.dailySleepDTO || y, d = dayOf(x) || dayOf(y), m = num(x, 'sleepTimeSeconds'); if (!d || !m) continue; const o = put(D, d), t = [x.sleepStartTimestampLocal, x.sleepEndTimestampLocal].map(v => mins(v, d));
       o.mn = Math.round(m / 60); if (t[0] != null && t[1] != null) { o.a = t[0]; o.z = t[1]; } else { const g = [x.sleepStartTimestampGMT, x.sleepEndTimestampGMT].map(v => (typeof v === 'number' ? Math.round(v / 6e4) : mins(v, '1970-01-01'))); if (g[0] != null && g[1] != null) { o.ga = g[0]; o.gz = g[1]; } /* minutes since 1970: the app knows the local clock */ }
       const g = ['deep', 'light', 'rem', 'awake'].map(k => num(x, k + 'SleepSeconds')); if (g.some(v => v != null)) o.sg = g.map(v => Math.round((v || 0) / 60));
-      set(o, 'sc', num(x, 'sleepScores.overall.value', 'sleepScores.overall')); set(o, 'nd', num(x, 'sleepNeed.actual', 'sleepNeed.baseline')); set(o, 'ss', num(x, 'avgSleepStress')); set(o, 'br', num(x, 'averageRespirationValue', 'averageRespiration'), 1); set(o, 'ox', num(x, 'averageSpO2Value', 'averageSpO2')); } } });
+      set(o, 'sc', num(x, 'sleepScores.overall.value', 'sleepScores.overall')); set(o, 'nd', num(x, 'sleepNeed.actual', 'sleepNeed.baseline')); const nx = dayOf(x.nextSleepNeed), nv = num(x, 'nextSleepNeed.actual', 'nextSleepNeed.baseline'); if (nx > d && nv && put(D, nx).nd == null) set(D[nx], 'nd', nv); set(o, 'ss', num(x, 'avgSleepStress')); set(o, 'br', num(x, 'averageRespirationValue', 'averageRespiration'), 1); set(o, 'ox', num(x, 'averageSpO2Value', 'averageSpO2')); } } });
     q.push({ p: `/hrv-service/hrv/daily/${s}/${e}`, f: r => { for (const x of rows(r, 'hrvSummaries')) { const d = dayOf(x); if (d) set(put(D, d), 'hv', num(x, 'lastNightAvg')); } } });
-    q.push({ p: `/wellness-service/wellness/bodyBattery/reports/daily?startDate=${s}&endDate=${e}`, f: r => { for (const x of rows(r)) { const d = dayOf(x), V = Array.isArray(x.bodyBatteryValuesArray) ? x.bodyBatteryValuesArray : []; if (!d || !V.length) continue; const J = x.bodyBatteryValueDescriptorDTOList || x.bodyBatteryValueDescriptors || [], ix = (re, i) => { const j = J.find(k => re.test(k.bodyBatteryValueDescriptorKey || k.key || '')) || {}; return j.bodyBatteryValueDescriptorIndex != null ? j.bodyBatteryValueDescriptorIndex : j.index != null ? j.index : i; }, it = ix(/timestamp/i, 0), il = ix(/level/i, V[0].length > 2 ? 2 : 1);
-      /* one point each quarter of an hour is all a line needs: [minutes since 1970, level] */
-      const L = []; for (const p of V) { const m = typeof p[it] === 'number' ? Math.round(p[it] / 6e4) : Math.round(Date.parse(p[it]) / 6e4), v = Number(p[il]); if (!Number.isFinite(m) || !(v >= 0 && v <= 100) || p[il] == null) continue; const z = L[L.length - 1]; if (!z || m - z[0] >= 15) L.push([m, v]); else if (p === V[V.length - 1]) z[1] = v; } if (L.length) put(D, d).b = L; } } });
+    /* the energy through each day. Garmin cuts the day into as many parts as it is told, and of each it gives the lowest and the highest; left alone it gives six numbers a day.
+       Some come twice, not always in order, and the last rows may hold nothing. One each quarter of an hour is all a line needs: [minutes since 1970, level] */
+    const level = c => ({ p: `/wellness-service/wellness/bodyBattery/reports/daily?startDate=${s}&endDate=${e}${c}`, f: r => { let n = 0; for (const x of rows(r)) { const d = dayOf(x), V = Array.isArray(x.bodyBatteryValuesArray) ? x.bodyBatteryValuesArray.filter(Array.isArray) : []; if (!d || !V.length) continue; const J = x.bodyBatteryValueDescriptorDTOList || x.bodyBatteryValueDescriptors || [], ix = (re, i) => { const j = J.find(k => re.test(k.bodyBatteryValueDescriptorKey || k.key || '')) || {}; return j.bodyBatteryValueDescriptorIndex != null ? j.bodyBatteryValueDescriptorIndex : j.index != null ? j.index : i; }, it = ix(/timestamp/i, 0), il = ix(/level/i, V[0].length > 2 ? 2 : 1);
+      const P = V.filter(p => p[il] != null).map(p => [Math.round((typeof p[it] === 'number' ? p[it] : Date.parse(p[it])) / 6e4), Number(p[il])]).filter(p => Number.isFinite(p[0]) && p[1] >= 0 && p[1] <= 100).sort((p, k) => p[0] - k[0]), L = [];
+      P.forEach((k, i) => { const z = L[L.length - 1]; if (!z || k[0] - z[0] >= 15) L.push(k); else if (i === P.length - 1) { z[0] = k[0]; z[1] = k[1]; } }); if (L.length) { put(D, d).b = L; n++; } } return n || !c ? null : level(''); } });
+    q.push(level('&chunks=96'));
     q.push({ p: `/weight-service/weight/range/${s}/${e}?includeAll=true`, f: r => { for (const x of rows(r, 'dailyWeightSummaries')) { const d = dayOf(x), g = num(x, 'latestWeight.weight', 'weight', 'allWeightMetrics.0.weight', 'maxWeight'); if (d && g > 2e4 && g < 4e5) W[d] = +(g / 1e3).toFixed(1); } } });
   }
-  /* the resting heart rate has a request of its own for each day */
-  for (let d = a; d <= b; d = plus(d, 1)) { const k = d; q.push({ p: `/wellness-service/wellness/dailyHeartRate?date=${k}`, f: x => { const v = num(x || {}, 'restingHeartRate'); if (v > 20 && v < 150) put(D, k).rh = v; } }); }
   const page = s => ({ p: `/activitylist-service/activities/search/activities?start=${s}&limit=100&startDate=${a}&endDate=${b}`, f: r => { const L = rows(r); for (const x of L) { const t = String(x.startTimeLocal || ''), d = t.slice(0, 10), sec = num(x, 'elapsedDuration', 'duration'), id = String(x.activityId || ''); if (!/^\d{4}-\d\d-\d\d$/.test(d) || !sec || !id) continue; const m = mins(t, d), o = { i: id, d, s: m, e: m + Math.max(1, Math.round(sec / 60)), k: kindOf(String(at(x, 'activityType.typeKey') || '')) };
     set(o, 'm', num(x, 'distance')); set(o, 'hr', num(x, 'averageHR')); set(o, 'hx', num(x, 'maxHR')); if (typeof x.activityName === 'string') o.n = x.activityName.slice(0, 60); A[id] = o; } return L.length === 100 && s < 300 ? page(s + 100) : null; } }); q.push(page(0));
   return q;
@@ -4256,7 +4283,7 @@ function jobs(a, b, O) {
 const tidy = (O, a, b) => ({ v: 1, at: Date.now(), from: a, to: b, d: O.D, a: Object.values(O.A).sort((x, y) => (x.d + String(x.s).padStart(5, '0') < y.d + String(y.s).padStart(5, '0') ? -1 : 1)), w: O.W });
 /* names and kinds, no values: enough to see where a field went */
 const shape = (v, n = 0) => (v === null ? 'null' : Array.isArray(v) ? (v.length ? [shape(v[0], n + 1), 'x' + v.length] : []) : typeof v === 'object' ? (n > 5 ? '…' : Object.fromEntries(Object.keys(v).sort().map(k => [k, shape(v[k], n + 1)]))) : typeof v);
-const peek = t => { const a = plus(t, -6); return { summaries: `/usersummary-service/v2/dailysummaries?startDate=${a}&endDate=${t}`, sleep: `/sleep-service/sleep/dailySleepSummariesByDate?startDate=${a}&endDate=${t}`, hrv: `/hrv-service/hrv/daily/${a}/${t}`, battery: `/wellness-service/wellness/bodyBattery/reports/daily?startDate=${a}&endDate=${t}`, heart: `/wellness-service/wellness/dailyHeartRate?date=${plus(t, -1)}`, weight: `/weight-service/weight/range/${plus(t, -27)}/${t}?includeAll=true`, workouts: '/activitylist-service/activities/search/activities?start=0&limit=3' }; };
+const peek = t => { const a = plus(t, -6); return { summaries: `/usersummary-service/v2/dailysummaries?startDate=${a}&endDate=${t}`, sleep: `/sleep-service/sleep/dailySleepSummariesByDate?startDate=${a}&endDate=${t}`, hrv: `/hrv-service/hrv/daily/${a}/${t}`, battery: `/wellness-service/wellness/bodyBattery/reports/daily?startDate=${plus(t, -1)}&endDate=${t}&chunks=96`, heart: `/wellness-service/wellness/dailyHeartRate?date=${plus(t, -1)}`, weight: `/weight-service/weight/range/${plus(t, -27)}/${t}?includeAll=true`, workouts: '/activitylist-service/activities/search/activities?start=0&limit=3' }; };
 return{jobs,tidy,shape,peek}})();
 const waUrl=()=>{const w=S.core&&S.core.set&&S.core.set.wa;return w&&typeof w.u==='string'?waAddr(w.u):''};
 /* the address he pasted, as it is used: a script's own address in its plain form, or the first part of any other. Nothing when it is neither */
@@ -4269,7 +4296,9 @@ const lineAt=(P,m)=>{if(!P||!P.length||m<P[0][0]||m>P[P.length-1][0])return null
 /* the documents, laid out by day. Minutes are counted from the midnight that opens the day; a night starts before it */
 function waBuild(){const W=S.wa,N={nt:{},sg:{},dy:{},ln:{}},wt=[],A=[],fin=(v,a,b)=>typeof v==='number'&&v>=a&&v<=b;
  for(const m of Object.keys(W.m).sort()){const M=W.m[m];for(const d of Object.keys(M.d).sort()){const x=M.d[d];if(!isDate(d)||!x||typeof x!=='object')continue;const z0=pd(d).getTime()/6e4,s={};
-   if(Array.isArray(x.b)){const L=x.b.filter(p=>Array.isArray(p)&&fin(p[1],0,100)).map(p=>[Math.round(p[0]-z0),p[1]]).filter(p=>p[0]>=0&&p[0]<=1500);if(L.length>1)N.ln[d]=L}
+   if(Array.isArray(x.b)){const L=x.b.filter(p=>Array.isArray(p)&&fin(p[1],0,100)).map(p=>[Math.round(p[0]-z0),p[1]]).filter(p=>p[0]>=0&&p[0]<=1500);if(L.length)N.ln[d]=L}
+   /* the day's line ends where the watch last spoke: the level now is a number of its own, and the line may not have it yet */
+   if(fin(x.bn,0,100)&&fin(x.bt,1,1500)){const L=N.ln[d]||(N.ln[d]=[]),z=L[L.length-1],m=Math.min(x.bt,1440);if(!z||m>z[0])L.push([m,x.bn])}
    if(fin(x.mn,20,1200)){let a=x.a,z=x.z;if(x.ga!=null&&x.gz!=null){a=Math.round(x.ga-z0);z=Math.round(x.gz-z0)}const h=fin(z,-600,1700)&&fin(a,-1440,z-10);if(!h){z=420;a=z-x.mn-10}N.nt[d]={d,h,a,z,mn:x.mn,sc:x.sc,st:Array.isArray(x.sg)&&x.sg.length===4?x.sg:null,nd:fin(x.nd,120,900)?x.nd:null}}
    for(const[k,a,b]of[['rh',25,130],['hv',3,300],['br',5,40],['ox',60,100],['ss',0,100]])if(fin(x[k],a,b))s[k]=x[k];if(Object.keys(s).length)N.sg[d]=s;if(fin(x.st,0,2e5))N.dy[d]={st:x.st,im:fin(x.im,0,2e3)?x.im:0}}
   for(const a of M.a)if(a&&isDate(a.d)&&a.e>a.s)A.push(a);for(const d in M.w)if(fin(M.w[d],20,400))wt.push([d,M.w[d]])}
@@ -4280,20 +4309,20 @@ const waHas=d=>!!(S.wa.nt[d]||S.wa.ln[d]||S.wa.dy[d]||S.wa.sg[d]);
 const waDay=d=>!!waUrl()&&waHas(d);
 const fixG=c=>({d:c&&c.d&&typeof c.d==='object'?c.d:{},a:Array.isArray(c&&c.a)?c.a:[],w:c&&c.w&&typeof c.w==='object'?c.w:{},at:Number(c&&c.at)||0});
 /* the last three months, from this device's copy of his documents; then whatever is newer */
-async function waLoad(force){if(!waUrl())return false;const W=S.wa,M=recentMonths(3);try{const D=await Promise.all(M.map(m=>W.m[m]||Store.get('bm/g-'+m)));M.forEach((m,i)=>{if(!W.m[m])W.m[m]=fixG(D[i])});W.at=Math.max(0,...M.map(m=>W.m[m].at));waBuild();waShow()}catch{}return waPull(force)}
+async function waLoad(force){if(!waUrl())return false;const W=S.wa,M=recentMonths(3);try{const D=await Promise.all(M.map(m=>W.m[m]||Store.get('bm/g-'+m)));M.forEach((m,i)=>{if(!W.m[m])W.m[m]=fixG(D[i])});W.at=Math.max(0,...M.map(m=>W.m[m].at));waBuild();waShow()}catch{}return waPull(force,6e4)}
 /* one question. A script can neither read a header nor answer the browser's question before the question, so there everything travels in the body, as plain text */
 async function waAsk(p,u=waUrl(),b){let r;const g=waGs(u);try{const t=await FB.user.getIdToken(),s=g?JSON.stringify({t,p,b}):b?JSON.stringify(b):'';
   r=await fetch(g?u:u+p,{...(s?{method:'POST',body:s,keepalive:document.hidden&&s.length<6e4}:{}),...(g?{}:{headers:{Authorization:'Bearer '+t,...(s?{'Content-Type':'application/json'}:{})}}),credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:AbortSignal.timeout?AbortSignal.timeout(7e4):undefined})}catch{throw{code:'net'}}
  let j=null;try{j=await r.json()}catch{}if(!r.ok||!j||j.e)throw{code:j&&j.e||'net'};if(j.cal!=null)LS.set('bm:wc',j.cal?'1':'0');return j}
 /* the days from a to b. The program reads Garmin's answers itself; the script passes them on, and they are read here. What was down is asked once more, at the end */
 async function waRead(a,b){if(!waGs())return waAsk(`/?from=${a}&to=${b}`);const O={D:{},A:{},W:{}},q=GR.jobs(a,b,O),u=waUrl();let ok=0;
- while(q.length){const L=q.splice(0,24),r=await waAsk('/ask',u,{p:L.map(j=>j.p)});L.forEach((j,i)=>{const[c,x]=r.r[i]||[599,null];if(c===429)throw{code:'busy'};if(c>=500){if(!j.n){j.n=1;q.push(j)}return}ok++;const m=j.f(c===200?x:null);if(m)q.push(m)})}
+ while(q.length){const L=q.splice(0,24),r=await waAsk('/ask',u,{p:L.map(j=>j.p)});L.forEach((j,i)=>{const[c,x]=r.r[i]||[599,null];if(c===429)throw{code:'busy'};if(c>=500){if(!j.n){j.n=1;q.push(j)}return}ok++;const m=j.f(c===200?x:null);if(m)q.push(...[].concat(m))})}
  if(!ok)throw{code:'garmin'};return GR.tidy(O,a,b)}
 /* names and kinds of what Garmin sends, none of the values */
 async function waShape(){if(!waGs())return waAsk('/shape');const P=GR.peek(tk()),K=Object.keys(P),r=await waAsk('/ask',waUrl(),{p:K.map(k=>P[k])});return Object.fromEntries(K.map((k,i)=>[k,r.r[i][0]===200?GR.shape(r.r[i][1]):r.r[i][0]]))}
 /* what is new since the last time: two days back are read again, because a day and its night go on filling up. The first time it is six weeks. When it fails it is tried again after a while,
    and much later when it is he who has to do something about it */
-async function waPull(force){const W=S.wa,now=Date.now();if(!S.ready||S.blocked||!waUrl()||Store.mode!=='fb'||!FB.user||W.busy||navigator.onLine===false||!force&&(now-W.at<9e5||now<W.nx))return false;W.busy=true;
+async function waPull(force,old=3e5){const W=S.wa,now=Date.now();if(!S.ready||S.blocked||!waUrl()||Store.mode!=='fb'||!FB.user||W.busy||navigator.onLine===false||!force&&(now-W.at<old||now<W.nx))return false;W.busy=true;
  try{const t=tk(),D=[...Object.keys(W.dy),...Object.keys(W.nt)].sort(),last=D[D.length-1],f0=add(t,-41),f1=last?add(last<t?last:t,-2):f0,from=f1<f0?f0:f1,r=await waRead(from,t);
   /* another of his devices may have written these months since they were read here: its copy comes first, so nothing it knows is lost */
   for(const m of new Set(Array.from({length:43},(_,i)=>add(t,-i)).filter(k=>k>=from).map(mon))){const p='bm/g-'+m;if(!Store.pend[p]&&!Store.busy[p]){const c=await Store.get(p);if(c)W.m[m]=fixG(c)}}
@@ -4337,14 +4366,16 @@ const actBox=a=>`<section class="wbk"><div class="wch">${I.watch}<span>${T('wa_b
 const SGN=[['rh',1,0,3],['hv',-1,0,8],['br',1,1,.8],['ox',-1,0,2],['ss',1,0,6]],sgAt=(k,d)=>{const s=S.wa.sg[d];return s&&s[k]!=null?s[k]:null},midOf=v=>{v=v.slice().sort((a,b)=>a-b);const n=v.length;return n%2?v[n>>1]:(v[n/2-1]+v[n/2])/2};
 function usualOf(k,d){const v=[];for(let i=1;i<=28;i++){const x=sgAt(k,add(d,-i));if(x!=null)v.push(x)}if(v.length<8)return null;const m=midOf(v),w=Math.max(2*1.4826*midOf(v.map(x=>Math.abs(x-m))),SGN.find(s=>s[0]===k)[3]);return[Math.max(0,m-w),k==='ox'?Math.min(100,m+w):m+w]}
 function signOf(k,d){const x=SGN.find(s=>s[0]===k),v=sgAt(k,d);if(v==null)return null;const u=usualOf(k,d);if(!u)return{v,f:x[2],bad:false};const[a,b]=u;return{v,a,b,bad:(v>b?1:v<a?-1:0)===x[1],f:x[2]}}
-const sgV=(k,x)=>`${x.v.toFixed(x.f)}${k==='ox'?'%':''}`,signPts=(k,d)=>{const P=[];for(let i=55;i>=0;i--){const q=add(d,-i),v=sgAt(k,q);if(v!=null){const x=signOf(k,q);P.push({d:q,v,u:usualOf(k,q),bad:x.bad})}}return P};
+const sgV=(k,x)=>`${+x.v.toFixed(x.f)}${k==='ox'?'%':''}`,/* how many nights are still missing before his usual can be told */usLeft=d=>Math.max(0,8-Array.from({length:28},(_,i)=>add(d,-1-i)).filter(k=>SGN.some(([s])=>sgAt(s,k)!=null)).length),signPts=(k,d)=>{const P=[];for(let i=55;i>=0;i--){const q=add(d,-i),v=sgAt(k,q);if(v!=null){const x=signOf(k,q);P.push({d:q,v,u:usualOf(k,q),bad:x.bad})}}return P};
 /* the sleep he planned for the night that ends on morning d: its own day's when there is one, else any */
 const sleepPlan=d=>{const L=S.core.habits.concat(S.core.series).filter(r=>r.s!=null&&(r.e>1440||r.s<300)&&isSleep(r)),on=r=>sched(r,r.e>1440?add(d,-1):d),h=L.find(on)||L[0];return h?{a:h.e>1440?h.s-1440:h.s,z:h.e>1440?h.e-1440:h.e,m:h.e-h.s}:null};
 const nightOk=n=>{const p=sleepPlan(n.d);return n.z-n.a>=(p?p.m-30:390)};
 /* the energy through a day, from nine in the evening before it */
 const BD0=-180,BD1=1440,enLine=d=>(S.wa.ln[add(d,-1)]||[]).filter(p=>p[0]>=1440+BD0&&p[0]<1440).map(p=>[p[0]-1440,p[1]]).concat((S.wa.ln[d]||[]).filter(p=>p[0]<=BD1)),enEnd=d=>{const L=S.wa.ln[d];return L?L[L.length-1]:null};
-function enUsual(d){const L=Array.from({length:14},(_,i)=>enLine(add(d,-1-i))).filter(p=>p.length>8),o=[];if(L.length<4)return o;for(let m=BD0;m<=BD1;m+=60){const v=L.map(p=>lineAt(p,m)).filter(x=>x!=null);if(v.length>2)o.push([m,v.reduce((s,x)=>s+x,0)/v.length])}return o}
-const wtAt=d=>{const w=S.wa.wt.filter(x=>x[0]<=d);return w.length?w[w.length-1][1]:null},wkActs=(d,to)=>S.wa.acts.filter(a=>a.d<=(to||d)&&wks(a.d)===wks(d));
+function enUsual(d){const L=Array.from({length:14},(_,i)=>enLine(add(d,-1-i))).filter(p=>p.length>3&&p[p.length-1][0]-p[0][0]>720),o=[];if(L.length<4)return o;for(let m=BD0;m<=BD1;m+=60){const v=L.map(p=>lineAt(p,m)).filter(x=>x!=null);if(v.length>2)o.push([m,v.reduce((s,x)=>s+x,0)/v.length])}return o}
+/* his weight day by day: what the watch has and what he typed here; on the same day the watch has the word */
+const wtAll=()=>{const M=new Map(),q=meKg(),o=q&&(q.m||q.g),L=o&&!/^\s*lb/i.test((q.m?q.m.u:q.g.unit)||'')?o.log:null;for(const x of Array.isArray(L)?L:[])if(Array.isArray(x)&&isDate(x[0])&&Number(x[1])>20&&Number(x[1])<400)M.set(x[0],Number(x[1]));for(const[k,v]of S.wa.wt)M.set(k,v);return[...M].sort((a,b)=>a[0]<b[0]?-1:1)};
+const wtAt=d=>{const w=wtAll().filter(x=>x[0]<=d);return w.length?w[w.length-1][1]:null},wkActs=(d,to)=>S.wa.acts.filter(a=>a.d<=(to||d)&&wks(a.d)===wks(d));
 
 /* ---------- his page, when the watch speaks: the same places on him, other numbers ---------- */
 const WSPOT=RTL?{sleep:[-1,7.4,[-.62,8.5,1.0],4],lung:[-1,2.6,[-.95,4.7,1.35],2],steps:[-1,-4.8,[-1.75,-6.6,1.0],17],heart:[1,6.4,[.60,4.72,1.4],2],train:[1,2.4,[2.72,3.9,.55],6],weight:[1,-5.2,[1.75,-6.6,1.0],10]}
@@ -4353,18 +4384,18 @@ Object.assign(PTI,{heart:'heart',lung:'lungs',steps:'steps'});const spotOf=k=>(S
 function waParts(d){const n=S.wa.nt[d],y=S.wa.dy[d],O={},w=wtAt(d),q=meWeek('train',wks(d)),a=signOf('rh',d),b=signOf('hv',d),r=signOf('br',d),o=signOf('ox',d);if(n)O.sleep={v:hd(n.mn),no:nightOk(n)?'':T('nt_lo')};
  if(a||b)O.heart={v:a?sgV('rh',a):sgV('hv',b),no:a&&a.bad?T('nt_up'):b&&b.bad?T('nt_hv'):''};if(r||o)O.lung={v:r?sgV('br',r):sgV('ox',o),no:r&&r.bad?T('nt_up'):o&&o.bad?T('nt_ox'):''};
  const c=wkActs(d).length;if(q.n||c)O.train={v:q.n?`${q.k}<i>/${q.n}</i>`:String(c)};if(y)O.steps={v:nf(y.st)};const kg=w==null&&d===tk()?meKg():null;if(w!=null||kg)O.weight={v:fmtN(w??kg.v)};return O}
-function waSay(d){const t=tk(),n=S.wa.nt[d],X=SGN.map(([k])=>signOf(k,d)).filter(o=>o&&o.bad),why=X.length?T('sy_bad',X.length):n&&!nightOk(n)?T('sy_sh'):n?T('sy_ok'):'';if(d!==t)return[dlong(d)+yrOf(d),why];
+function waSay(d){const t=tk(),n=S.wa.nt[d],X=SGN.map(([k])=>signOf(k,d)).filter(o=>o&&o.bad),lf=usLeft(d),why=X.length?T('sy_bad',X.length):n&&!nightOk(n)?T('sy_sh'):!n?'':lf?T('sy_new',lf):T('sy_ok');if(d!==t)return[dlong(d)+yrOf(d),why];
  const z=enEnd(d);if(!z)return[T('wa_day'),why];const v=z[1],us=lineAt(enUsual(d),z[0]),low=(n&&n.en!=null&&n.en<40)||(us!=null&&v<us-14),nx=(instances(d)||[]).some(it=>it.fr<1&&it.s!=null&&it.e>nowM()&&isSport(it));return[T(nowM()<300||!nx&&nowM()>1020&&v<55?'st_ev':low?'st_lo':v>=62?'st_hi':'st_md'),why]}
 /* how much of it there is: now, or on another day when he woke up */
 const waE=d=>{const n=S.wa.nt[d],z=enEnd(d);return d===tk()?z?{v:z[1],l:T('nrg')}:null:n&&n.en!=null?{v:n.en,l:T('en_wk')}:null};
 /* the energy of this day as a line: solid where it has been, dotted where it usually goes from here */
-function lvLine(d){const W=Math.max(120,($('#fgE .l')||{}).clientWidth||190),H=58,n=S.wa.nt[d],lv=d===tk(),P0=enLine(d);if(P0.length<2)return'';const a=n?n.z:Math.max(0,P0[0][0]),P=P0.filter(p=>p[0]>=a);if(P.length<2)return'';const us=enUsual(d),z=P[P.length-1],U=lv?us.filter(p=>p[0]>z[0]):[],X=m=>7+(m-a)/(1440-a)*(W-14),Y=v=>18+(100-v)/100*(H-24),dv=U.length?z[1]-(lineAt(us,z[0])??z[1]):0,R=U.map(([m,v])=>[m,clamp(v+dv*Math.max(0,1-(m-z[0])/420),3,100)]),all=P.concat(R);
+function lvLine(d){const W=Math.max(120,($('#fgE .l')||{}).clientWidth||190),H=58,n=S.wa.nt[d],lv=d===tk(),P0=enLine(d);if(P0.length<2)return'';const a=n?n.z:Math.max(0,P0[0][0]),v0=lineAt(P0,a),P=(v0==null?[]:[[a,v0]]).concat(P0.filter(p=>p[0]>a));if(P.length<2)return'';const us=enUsual(d),z=P[P.length-1],U=lv?us.filter(p=>p[0]>z[0]):[],X=m=>7+(m-a)/(1440-a)*(W-14),Y=v=>18+(100-v)/100*(H-24),dv=U.length?z[1]-(lineAt(us,z[0])??z[1]):0,R=U.map(([m,v])=>[m,clamp(v+dv*Math.max(0,1-(m-z[0])/420),3,100)]),all=P.concat(R);
  const M=(instances(d)||[]).filter(x=>!x.cont&&x.s!=null&&isSport(x)).map(x=>{const f=actFor(x),m=f?(f.s+f.e)/2:(x.s+x.e)/2,v=lineAt(all,m);return v==null?null:[X(m),Y(v),icoIt(x),x.fr>=1]}).filter(Boolean);
  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><defs><linearGradient id="lvg" gradientUnits="userSpaceOnUse" x1="0" x2="${W}" y1="0" y2="0"><stop offset="0" stop-color="var(--en)" stop-opacity=".45"/><stop offset="1" stop-color="var(--en)"/></linearGradient></defs>${R.length?`<path d="${ptS([[z[0],z[1]],...R].map(p=>[X(p[0]),Y(p[1])]))}" fill="none" stroke="currentColor" stroke-opacity=".36" stroke-width="2.8" stroke-dasharray=".1 6" stroke-linecap="round"/>`:''}<path d="${ptS(P.map(p=>[X(p[0]),Y(p[1])]))}" fill="none" stroke="url(#lvg)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>${M.map(q=>`<text x="${fx(q[0])}" y="${fx(q[1]-8)}" text-anchor="middle" font-size="14"${q[3]?'':' opacity=".62"'}>${esc(q[2]||'')}</text>`).join('')}<circle cx="${fx(X(z[0]))}" cy="${fx(Y(z[1]))}" r="6" fill="var(--en)" stroke="var(--cd)" stroke-width="2.6"/></svg>`}
 
 /* ---------- the charts of the watch ---------- */
 /* o.P: the points, each {d, v, u: [from, to] when there is a usual, bad}; o.f writes a value; o.n names it. The last one is said on the picture */
-function drawTrend(box,o){const svg=$('svg',box),tip=$('.tip',box),P=o.P;let ro;if(P.length<2){svg.outerHTML=`<p class="mut none">${T('nodata')}</p>`;return}
+function drawTrend(box,o){const svg=$('svg',box),tip=$('.tip',box),P=o.P;let ro;if(P.length<2){svg.outerHTML=`<p class="mut none">${T(P.length?'tr_one':'nodata')}</p>`;return}
  const t0=pd(P[0].d).getTime(),t1=pd(P[P.length-1].d).getTime(),vs=P.flatMap(p=>[p.v].concat(p.u||[])),tk0=niceTicks(Math.min(...vs),Math.max(...vs),4),lo=tk0[0],hi=tk0[tk0.length-1],z=P[P.length-1],back=P[Math.max(0,P.length-3)].v;
  const draw=()=>{if(!svg.isConnected){ro&&ro.disconnect();return}const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;const pl=36,pr=14,pt=22,pb=22,X=q=>pl+(pd(q).getTime()-t0)/(t1-t0)*(W-pl-pr),Y=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb),U=P.map((p,i)=>{const w=P.slice(Math.max(0,i-5),i+6).filter(q=>q.u);return w.length>3?{d:p.d,u:[0,1].map(j=>w.reduce((s,q)=>s+q.u[j],0)/w.length)}:null}).filter(Boolean),zy=Y(z.v),dn=back>z.v&&zy<H-pb-22,lw=o.f(z.v).length*8+4,x1=W-pr+8-lw,ab=Math.min(zy,...P.filter(p=>X(p.d)>=x1).map(p=>Y(p.v)));
   let s=tk0.map(v=>`<line class="gl" x1="${pl}" x2="${W-pr}" y1="${fx(Y(v))}" y2="${fx(Y(v))}"/><text class="ax" x="${pl-8}" y="${fx(Y(v)+4)}" text-anchor="end">${fmtN(v)}</text>`).join('');
@@ -4410,19 +4441,19 @@ function relOf(d){const A=[[],[]];for(let i=d===tk()?1:0;i<42;i++){const k=add(d
 
 /* ---------- what is behind a number of the watch ---------- */
 const pnG=(id,l,c)=>`<div class="fig ${c}" id="${id}"><svg role="img" aria-label="${l}"></svg><div class="tip" hidden></div></div>`,pnTabs=(L,d)=>{const K=L.filter(k=>signOf(k,d));return K.length?`<div class="pn2" role="group">${K.map((k,i)=>{const x=signOf(k,d);return `<button type="button" data-sg="${k}" aria-pressed="${!i}" class="${x.bad?'lo':''}"><b class="ltr">${sgV(k,x)}</b><small>${T('sg_'+k)}</small></button>`}).join('')}</div>${pnG('sgF',T('sg_'+K[0]),'byf')}<p class="ntl" id="sgT"></p>`:''};
-function pnSign(sh,k,d){const x=signOf(k,d);if(!x)return;$$('[data-sg]',sh).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sg===k)));const box=$('#sgF',sh);box.innerHTML=`<svg role="img" aria-label="${T('sg_'+k)}"></svg><div class="tip" hidden></div>`;drawTrend(box,{P:signPts(k,d),f:v=>`${v.toFixed(x.f)}${k==='ox'?'%':''}`,n:T('sg_'+k)});$('#sgT',sh).textContent=T('sx_'+k)}
+function pnSign(sh,k,d){const x=signOf(k,d);if(!x)return;$$('[data-sg]',sh).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sg===k)));const box=$('#sgF',sh);box.innerHTML=`<svg role="img" aria-label="${T('sg_'+k)}"></svg><div class="tip" hidden></div>`;drawTrend(box,{P:signPts(k,d),f:v=>`${v.toFixed(x.f)}${k==='ox'?'%':''}`,n:T('sg_'+k)});$('#sgT',sh).textContent=`${T('sx_'+k)}${x.a==null&&usLeft(d)?` ${T('sy_new',usLeft(d))}.`:''}`}
 const sgGo=(L,d)=>sh=>{const k=L.find(q=>signOf(q,d));if(!k)return;pnSign(sh,k,d);$$('[data-sg]',sh).forEach(b=>b.onclick=()=>{buzz(5);pnSign(sh,b.dataset.sg,d)})},hdm=m=>hd(Math.round(m)),lastDays=(d,n)=>Array.from({length:n},(_,i)=>add(d,i-n+1));
 const WPN={
- sleep(d){const n=S.wa.nt[d],N=nights14(d).map(k=>S.wa.nt[k]),p=sleepPlan(d);return{t:T('pn_sleep'),h:`<div class="pnr">${pnN(hd(n.mn),n.h?esc(T('pn_from',LRI(hmX(n.a)),LRI(hmX(n.z)))):T('pt_sleep'),nightOk(n)?'':' lo')}${n.nd?pnN(hd(n.nd),T('by_nd'),' sm'):''}${n.sc?pnN(Math.round(n.sc),T('by_sc'),' sm'):''}</div>${n.st?splitBar(n.st,STGC,T('stg'),v=>hd(v)):''}${pnH(T('nt_h'))}${pnG('ntF',T('nt_h'),'nts')}<p class="ntl">${esc(p?T('nt_pl',N.filter(nightOk).length,N.length):T('nt_sub',N.filter(nightOk).length,N.length,LRI(hd(390))))} · ${esc(T('nt_avg',LRI(hd(N.reduce((s,x)=>s+x.mn,0)/(N.length||1)))))}</p><div id="reB"></div>`,
+ sleep(d){const n=S.wa.nt[d],N=nights14(d).map(k=>S.wa.nt[k]),p=sleepPlan(d);return{t:T('pn_sleep'),h:`<div class="pnr">${pnN(hd(n.mn),n.h?esc(T('pn_from',LRI(hmX(n.a)),LRI(hmX(n.z)))):T('pt_sleep'),nightOk(n)?'':' lo')}${n.nd?pnN(hd(n.nd),T('by_nd'),' sm'):''}${n.sc?pnN(Math.round(n.sc),T('by_sc'),' sm'):''}</div>${n.st?splitBar(n.st,STGC,T('stg'),v=>hd(v)):''}${pnH(T('nt_h'))}${pnG('ntF',T('nt_h'),'nts')}<p class="ntl"${N.length<2?' hidden':''}>${esc(p?T('nt_pl',N.filter(nightOk).length,N.length):T('nt_sub',N.filter(nightOk).length,N.length,LRI(hd(390))))} · ${esc(T('nt_avg',LRI(hd(N.reduce((s,x)=>s+x.mn,0)/(N.length||1)))))}</p><div id="reB"></div>`,
   go(sh){if(nights14(d).some(k=>S.wa.nt[k].h))drawNights($('#ntF',sh),d);else{const L=nights14(d);drawStk($('#ntF',sh),{c:['var(--slp)'],f:hdm,rows:L.map(k=>({p:[S.wa.nt[k].mn],l:HD[dow(k)],z:k===d,tip:[dlong(k),LRI(hd(S.wa.nt[k].mn))]}))})}const D=lastDays(d,42),W=[...new Set(D.map(wks))],f=()=>{const el=$('#reB',sh),R=relOf(d);if(!el||R[0]==null||R[1]==null)return;el.innerHTML=`${pnH(T('by_re'))}<div class="byr">${R.map((v,i)=>`<div class="${i?'b':'a'}"><b class="ltr">${v}%</b><span class="pbar" aria-hidden="true"><i style="width:${v}%"></i></span><small>${T(i?'re_b':'re_a')}</small></div>`).join('')}</div><p class="ntl">${T('re_h')}</p>`},q=need(W,[...new Set(D.map(mon))]);if(q)q.then(f,()=>{});else f()}}},
  heart(d){return{t:T('pn_heart'),h:pnTabs(['rh','hv','ss'],d),go:sgGo(['rh','hv','ss'],d)}},
  lung(d){return{t:T('pn_lung'),h:pnTabs(['br','ox'],d),go:sgGo(['br','ox'],d)}},
  train(d){const W=lastDays(d,56).map(wks).filter((w,i,a)=>a.indexOf(w)===i).slice(-8),K=SPT.filter(k=>S.wa.acts.some(a=>a.k===k&&W.includes(wks(a.d)))),sp=(w,k)=>S.wa.acts.filter(a=>a.k===k&&a.d<=d&&wks(a.d)===w).reduce((s,a)=>s+a.e-a.s,0),L=T('spl'),A=S.wa.acts.filter(a=>a.d<=d).slice(-6).reverse(),C=K.map(k=>SPC[SPT.indexOf(k)]),q=meWeek('train',wks(d)),t=tk();
-  return{t:T('pn_train'),h:`<div class="pnr">${q.n?pnN(`${q.k}<i>/${q.n}</i>`,T('thisweek')):''}${pnN(hdm(K.reduce((s,k)=>s+sp(wks(d),k),0)),T('tr_tm'),q.n?' sm':'')}</div>${K.length?`${pnH(T('me_8w'))}${pnG('byW',T('me_8w'),'nts')}<ul class="byk">${K.map((k,i)=>{const v=sp(wks(d),k);return `<li><i style="background:${C[i]}"></i><b class="ltr">${v?hdm(v):'—'}</b><small>${L[SPT.indexOf(k)]}</small></li>`}).join('')}</ul>${pnH(T('tr_last'))}<ul class="mel">${A.map(a=>`<li><button type="button" data-ac="${esc(a.i)}" style="--c:${SPC[SPT.indexOf(a.k)]}">${tile(SPE[a.k]||SPE.other,'')}<span class="mex"><b>${esc(L[SPT.indexOf(a.k)]||'')}</b><small>${esc(a.d===t?T('today'):dshort(a.d))} · ${esc(actTxt(a))}</small></span>${CHF}</button></li>`).join('')}</ul>`:`<p class="mut none">${T('nodata')}</p>`}`,
+  return{t:T('pn_train'),h:`<div class="pnr">${q.n?pnN(`${q.k}<i>/${q.n}</i>`,T('thisweek')):''}${pnN(hdm(K.reduce((s,k)=>s+sp(wks(d),k),0)),T('tr_tm'),q.n?' sm':'')}</div>${K.length?`${pnH(T('me_8w'))}${pnG('byW',T('me_8w'),'nts')}<ul class="byk">${K.map((k,i)=>{const v=sp(wks(d),k);return `<li><i style="background:${C[i]}"></i><b class="ltr">${v?hdm(v):'—'}</b><small>${L[SPT.indexOf(k)]}</small></li>`}).join('')}</ul>${pnH(T('tr_last'))}<ul class="mel">${A.map(a=>`<li><button type="button" data-ac="${esc(a.i)}" style="--c:${SPC[SPT.indexOf(a.k)]}">${tile(SPE[a.k]||SPE.other,'')}<span class="mex"><b>${esc(L[SPT.indexOf(a.k)]||'')}</b><small>${esc(a.d===t?T('today'):dshort(a.d))} · ${esc(actTxt(a))}</small></span>${CHF}</button></li>`).join('')}</ul>`:`<p class="pns">${T('tr_none')}</p>`}`,
   go(sh){if($('#byW',sh))drawStk($('#byW',sh),{c:C,f:hdm,rows:W.map((w,i)=>{const p=K.map(k=>sp(w,k));return{p,l:wkLabel(w),z:i===W.length-1,tip:[T('weekof',dshort(w)),...p.map((m,j)=>m?`${L[SPT.indexOf(K[j])]} ${LRI(hdm(m))}`:'').filter(Boolean)]}})});$$('[data-ac]',sh).forEach(b=>b.onclick=()=>{const a=S.wa.acts.find(x=>x.i===b.dataset.ac);if(a)openAct(a)})}}},
  steps(d){const y=S.wa.dy[d],D=lastDays(d,14).filter(k=>S.wa.dy[k]),im=weekDays(wks(d)).filter(k=>k<=d).reduce((s,k)=>s+((S.wa.dy[k]||{}).im||0),0);return{t:T('pn_steps'),h:`<div class="pnr">${pnN(nf(y.st),T('by_st'))}${im?pnN(im,T('by_im'),' sm'):''}</div>${pnH(T('by_st14'))}${pnG('byM',T('by_st14'),'nts')}`,go(sh){drawStk($('#byM',sh),{c:['var(--nrg)'],f:nf,rows:D.map(k=>({p:[S.wa.dy[k].st],l:HD[dow(k)],z:k===d,tip:[dlong(k),`${LRI(nf(S.wa.dy[k].st))} ${T('by_st')}`]}))})}}},
- weight(d){const P=S.wa.wt.filter(x=>x[0]<=d);return P.length?{t:T('pn_weight'),h:`<div class="pnr">${pnN(fmtN(P[P.length-1][1]),`${T('u_kg')} · ${esc(P[P.length-1][0]===tk()?T('today'):dshort(P[P.length-1][0]))}`)}</div>${pnG('byK',T('pn_weight'),'byf')}`,go(sh){drawTrend($('#byK',sh),{P:P.map(([k,v])=>({d:k,v})),f:fmtN,n:T('pt_weight')})}}:null},
- en(d){const n=S.wa.nt[d],t=d===tk(),z=enEnd(d);return{t:T('pn_en'),h:`<div class="pnr">${t&&z?`<div class="pnn"><b class="ltr" style="color:var(--en)">${Math.round(z[1])}</b><small>${esc(T('en_at',LRI(hm(z[0]%1440))))}</small></div>`:''}${n&&n.en!=null?pnN(Math.round(n.en),T('en_wk'),(t?' sm':'')+(n.en<40?' lo':'')):''}</div>${pnG('enF',T('nrg'),'enf')}<p class="ntl">${T('en_h')}</p>`,go(sh){drawDay($('#enF',sh),d)}}}};
+ weight(d){const P=wtAll().filter(x=>x[0]<=d);return P.length?{t:T('pn_weight'),h:`<div class="pnr">${pnN(fmtN(P[P.length-1][1]),`${T('u_kg')} · ${esc(P[P.length-1][0]===tk()?T('today'):dshort(P[P.length-1][0]))}`)}</div>${pnG('byK',T('pn_weight'),'byf')}`,go(sh){drawTrend($('#byK',sh),{P:P.map(([k,v])=>({d:k,v})),f:fmtN,n:T('pt_weight')})}}:null},
+ en(d){const n=S.wa.nt[d],t=d===tk(),z=enEnd(d);return{t:T('pn_en'),h:`<div class="pnr">${t&&z?`<div class="pnn"><b class="ltr" style="color:var(--en)">${Math.round(z[1])}</b><small>${esc(T('en_at',LRI(hm(z[0]%1440))))}</small></div>`:''}${n&&n.en!=null?pnN(Math.round(n.en),T('en_wk'),(t?' sm':'')+(n.en<40?' lo':'')):''}</div>${pnG('enF',T('nrg'),'enf')}<p class="ntl">${T('en_h')}${enUsual(d).length>1?` ${T('en_u')}`:''}</p>`,go(sh){drawDay($('#enF',sh),d)}}}};
 function openAct(a){const it=(instances(a.d)||[]).find(x=>actFor(x)===a);if(it)return openPeek(it);sheet(`<h2 id="sheetT">${esc(T('spl')[SPT.indexOf(a.k)]||a.n||'')}</h2><button type="button" class="ib shx" data-close aria-label="${T('close')}">${I.x}</button><p class="from">${esc(dlong(a.d))}</p>${actBox(a)}`,false)}
 
 /* ---------- to the watch. The key can only read, but a watch shows the phone's calendar and the phone's reminders. So the times of the coming week go to one calendar of his,
@@ -4443,6 +4474,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&wpT)planGo
 /* ---------- in the settings: connecting it, and how it is ---------- */
 const WAH='https://github.com/hamzash10/Beast-Mode#with-a-google-cloud-project',WAG='https://github.com/hamzash10/Beast-Mode/blob/main/watch/Code.gs',WAN='https://script.new',WAC='https://github.com/hamzash10/Beast-Mode#your-plan-on-the-watch',WAK='https://connect.garmin.com/app/settings/personalApiToken';
 const waRow=()=>window.BM_WEB&&Store.mode==='fb'?`<h3 class="fl sth">${T('ws_t')}</h3><button type="button" class="wxs" id="waB">${I.watch}<span>${waUrl()?`${T(S.wa.err?'ws_bad':'ws_ok')}<small>${S.wa.at?esc(T('ws_at',waAgo())):''}</small>`:`${T('ws_add')}<small>${T('ws_add_h')}</small>`}</span>${CHF}</button>`:'';
+/* until what hour of today Garmin has heard from the watch; another day by its name */
+const waTo=()=>{const t=tk();for(let i=0;i<10;i++){const k=add(t,-i),x=(((S.wa.m[mon(k)]||{}).d||{})[k]||{}).bt;if(x>0)return i?dshort(k):hm(Math.min(x,1439))}return''};
 const waAgo=()=>{const m=Math.round((Date.now()-S.wa.at)/6e4),d=new Date(S.wa.at);return m<1?T('ws_nowt'):m<60?T('ws_min',m):key(d)===tk()?LRI(hm(d.getHours()*60+d.getMinutes())):dshort(key(d))};
 Object.assign(I,{copy:ic('<rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.6"/><path d="M15.5 5.2A2.4 2.4 0 0 0 13.2 3.5H6A2.5 2.5 0 0 0 3.5 6v7.2a2.4 2.4 0 0 0 1.7 2.3"/>')});
 const waErr=(c,u=waUrl())=>{const g=waGs(u);return T({signin:g?'we_in':'we_sign',owner:g?'we_acc':'we_own',key:g?'we_kg':'we_key',nokey:'we_nk',perm:'we_perm',script:'we_scr',busy:'we_busy',garmin:'we_gar',setup:'we_set',net:g?'we_any':'we_net',calendar:'we_cal',nocal:'we_cal',google:'we_goo'}[c]||(g?'we_any':'we_net'))};
@@ -4453,7 +4486,7 @@ function openWatch(){return waUrl()?watchOn():watchAdd()}
 /* connected: how it is, the plan's way to the watch, and what to do when something is wrong */
 function watchOn(){const W=S.wa,g=waGs(),n=Object.keys(W.dy).length,bad=W.err==='key'||W.err==='nokey',sh=sheet(`${shTop(T('ws_t'))}
  <div class="wsv${W.err?' lo':''}">${I.watch}<span><b>${T(W.err?'ws_bad':'ws_ok')}</b><small id="wsM">${W.err?esc(waErr(W.err)):W.at?esc(T('ws_at',waAgo())):''}</small></span></div>
- ${bad?`${g?`<form id="wsR" class="wsr" novalidate>${keyIn()}<p class="err" role="alert"></p><div class="wsb"><button class="btn pri" id="wsN">${T('ws_keep')}</button><a class="btn" href="${WAK}" target="_blank" rel="noopener">${T('ws_1b')}</a></div></form>`:`<a class="btn wide" href="${WAK}" target="_blank" rel="noopener">${T('ws_1b')}</a>`}`:`<p class="pns">${T('ws_h')}${n?` ${esc(T('ws_n',n))}${LANG==='ar'?'':'.'}`:''}</p>`}
+ ${bad?`${g?`<form id="wsR" class="wsr" novalidate>${keyIn()}<p class="err" role="alert"></p><div class="wsb"><button class="btn pri" id="wsN">${T('ws_keep')}</button><a class="btn" href="${WAK}" target="_blank" rel="noopener">${T('ws_1b')}</a></div></form>`:`<a class="btn wide" href="${WAK}" target="_blank" rel="noopener">${T('ws_1b')}</a>`}`:`${waTo()?`<p class="pns">${esc(T('ws_upto',LRI(waTo())))}</p>`:''}<p class="pns">${T('ws_h')}${n?` ${esc(T('ws_n',n))}${LANG==='ar'?'':'.'}`:''}</p>`}
  ${W.err?'':waCan()?`<button type="button" class="wxs wsp" id="wsP" role="switch" aria-checked="${waSends()}">${I.cal}<span>${T('wp_t')}<small>${W.perr&&waSends()?esc(waErr(W.perr)):T(g?'wp_h10':'wp_h')}</small></span><span class="wxw" aria-hidden="true"></span></button>`:`<div class="wxs wsp">${I.cal}<span>${T('wp_t')}<small>${T('wp_h')}</small></span><a class="btn sm" href="${WAC}" target="_blank" rel="noopener">${T('ws_2b')}</a></div>`}${W.err?'':`<button type="button" class="lnk" id="wsS">${T('ws_sh')}</button>`}
  <div class="acts"><button type="button" class="btn" id="wsX">${T('ws_off')}</button><span class="sp"></span><button type="button" class="btn pri" id="wsG">${T('ws_go')}</button></div>`,false),go=$('#wsG',sh);S.repeek=openWatch;
  const sync=async()=>{for(let i=0;i<240&&S.wa.busy;i++)await sleep(250);await waPull(true)};
@@ -4478,7 +4511,7 @@ function watchAdd(){const sh=sheet(`${shTop(T('ws_add'),`<p class="pns">${T('ws_
  f.onsubmit=async e=>{e.preventDefault();const v=f.u.value.trim(),u=waAddr(v),k=f.k.value.trim();if(!u)return formErr(f,T(/script\.google/.test(v)?'we_exec':'we_url'));if(waGs(u)&&k&&k.length<12)return formErr(f,T('we_kg'));g.disabled=true;g.textContent=T('ws_ing');formErr(f,'');
   try{if(waGs(u)&&k)await waAsk('/key',u,{key:k});else await waAsk('/ok',u);f.k.value='';/* it lives in the script from here on */S.core.set.wa=Y.getAttribute('aria-checked')==='true'?{u}:{u,p:0};saveCore();for(let i=0;i<240&&S.wa.busy;i++)await sleep(250);await waLoad(true);if($('#wsF')===f)closeSheet();render();toast(S.wa.err?waErr(S.wa.err):T('ws_yes'))}catch(x){g.disabled=false;g.textContent=T('ws_join');formErr(f,waErr(x&&x.code,u))}}}
 const waDot=()=>{const b=$('#fgW');if(b)b.classList.toggle('lo',!!waUrl()&&!!S.wa.err)};
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')waPull()});setInterval(()=>{if(!document.hidden)waPull()},6e4);addEventListener('online',()=>{S.wa.nx=0;waPull()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')waPull(false,6e4)});setInterval(()=>{if(!document.hidden)waPull()},6e4);addEventListener('online',()=>{S.wa.nx=0;waPull()});
 
 /* ---------- today: the climb, the days in a row that scrolls, what is on now with one big button, then the day in order ---------- */
 let painted=-1;
