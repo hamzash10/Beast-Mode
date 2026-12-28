@@ -1,0 +1,5 @@
+project.manifest = manifest.xml
+
+# the picture in the watch's list, in the size each of the two wants
+fr57042mm.resourcePath = $(fr57042mm.resourcePath);resources-launcher-54
+fr57047mm.resourcePath = $(fr57047mm.resourcePath);resources-launcher-65

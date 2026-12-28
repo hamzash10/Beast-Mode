@@ -1,0 +1,47 @@
+# Ascend on the watch
+
+A small app for the Forerunner 570. Every five minutes, with the app closed, the watch sends your energy, strain, pulse, steps and
+the workouts of the last two days to your own script (`watch/Code.gs`), and Ascend shows them. You never have to open Garmin
+Connect for them. It has to stay installed on your phone and be allowed to run in the background, because that is how a Garmin
+watch reaches the internet.
+
+It talks to your script and to nobody else. The key it carries can only put numbers in; it cannot read anything.
+
+## Putting it on your watch, once
+
+Ascend guides you through the same steps: Watch, "Let your watch send by itself".
+
+1. **The script.** Paste the new `watch/Code.gs` over the old one in your Apps Script project and save. Deploy, Manage
+   deployments, the pencil, Version: New version, Deploy. The address stays the same.
+2. **Garmin's kit.** Get the SDK Manager from [Garmin](https://developer.garmin.com/connect-iq/sdk/), sign in, download the newest
+   SDK, and under Devices the Forerunner 570. Java 17 or newer has to be there too.
+3. **Build it.** On Windows use Git Bash.
+
+   ```bash
+   git clone https://github.com/hamzash10/Beast-Mode.git
+   cd Beast-Mode/watch/app
+   ./make.sh
+   ```
+
+   It asks for a line that Ascend copies for you, and builds `bin/Ascend.prg`. The line holds your address and key. It stays in
+   `bin/`, which Git leaves out.
+4. **Copy it.** Plug the watch in with its cable, and copy `Ascend.prg` into `GARMIN/Apps`. The file vanishes from there once the
+   watch has taken it; that is how it should be. On a Mac you need an app such as OpenMTP to see the watch's folders.
+5. **Open Ascend once on the watch.** Garmin lets no app arm itself, so nothing is sent before that.
+
+## When something is not right
+
+| On the watch | What it means |
+|---|---|
+| Sent just now, Sent 4 min ago | All is well |
+| No phone nearby | Bluetooth is off, or the phone is away. What was missed is sent when it is back, up to twelve hours |
+| Set it up again | The key is not the script's any more. Copy the line again and build again |
+| Not sent (-104) | The phone is there, but Garmin Connect on it is not running. Open it once, and let it run in the background |
+| Not sent (another number) | Send a picture of it |
+
+## How it is made
+
+`source/Body.mc` reads the watch, `Sender.mc` sends, `Service.mc` is what runs while the app is closed, `Arm.mc` arms it, and
+`MainView.mc` and `SmallView.mc` are what you see. Between midnight and six it sends every fifteen minutes. How events are armed
+and a request is repeated follows two open projects, both under the MIT licence:
+[Backhaul](https://github.com/tallekene/backhaul) and [GarminHomeAssistant](https://github.com/house-of-abbey/GarminHomeAssistant).

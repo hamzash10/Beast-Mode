@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<!-- Ascend on the watch: it sends his energy, pulse and steps to his own script every few minutes -->
+<iq:manifest version="3" xmlns:iq="http://www.garmin.com/xml/connectiq">
+  <iq:application
+      id="b1f0c5d27a6e4c9f8d3e5a90c47be812"
+      type="watch-app"
+      name="@Strings.AppName"
+      entry="AscendApp"
+      launcherIcon="@Drawables.LauncherIcon"
+      minApiLevel="4.0.0">
+    <iq:products>
+      <iq:product id="fr57042mm"/>
+      <iq:product id="fr57047mm"/>
+    </iq:products>
+    <iq:permissions>
+      <iq:uses-permission id="Background"/>
+      <iq:uses-permission id="Communications"/>
+      <iq:uses-permission id="SensorHistory"/>
+      <iq:uses-permission id="UserProfile"/>
+    </iq:permissions>
+    <iq:languages>
+      <iq:language>eng</iq:language>
+    </iq:languages>
+    <iq:barrels/>
+  </iq:application>
+</iq:manifest>

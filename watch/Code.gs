@@ -3,6 +3,7 @@
    From the watch: Garmin's Personal API gives a person his own data, but it does not answer web pages, so the app asks here and this passes Garmin's answers on.
    To the watch: that key can only read, but a watch shows the phone's calendar and its reminders. So the plan goes to a calendar of its own, called Ascend,
    the phone has it within moments, and the watch has it from the phone.
+   From the watch itself: with Ascend on the watch too, it leaves its numbers here every few minutes, so nobody has to open Garmin Connect for them.
 
    It answers one person: you, signed in to Ascend with the same Google account it runs under. Your Garmin key is kept in this script's own properties, and it reads nothing else.
 
@@ -22,7 +23,7 @@ function doGet() { return ContentService.createTextOutput('Ascend: it works. Pas
 
 function doPost(e) {
   let out;
-  try { out = answer(JSON.parse(e.postData.contents)); }
+  try { const q = JSON.parse(e.postData.contents); out = q && q.w ? fromWatch(q) : answer(q); }
   catch (x) { out = { e: x && x.why ? x.why : denied() ? 'perm' : 'script' }; }
   return ContentService.createTextOutput(typeof out === 'string' ? out : JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
 }
@@ -38,7 +39,9 @@ function answer(q) {
   owner(q.t);
   const b = q.b || {};
   if (q.p === '/key') return newKey(b.key);
-  if (q.p === '/ok') { pass(); return { ok: 1, cal: 1 }; }
+  if (q.p === '/ok') { pass(); return { ok: 1, cal: 1, w: 1 }; }
+  if (q.p === '/live') return '{"v":2,"cal":1,"w":1,"live":' + told() + '}';
+  if (q.p === '/watch') return watchKey(b.again === 1);
   if (q.p === '/ask') return ask(b.p);
   if (q.p === '/plan') return plan(b);
   throw no('dates');
@@ -67,7 +70,7 @@ function buy(key) {
 }
 function pass() { const k = props().getProperty('GARMIN_KEY'); if (!k) throw no('nokey'); return CacheService.getScriptCache().get('pass') || buy(k); }
 /* a new key is kept only when Garmin takes it */
-function newKey(k) { k = String(k || '').trim(); if (!/^[\x21-\x7e]{12,4000}$/.test(k)) throw no('key'); buy(k); props().setProperty('GARMIN_KEY', k); return { ok: 1, cal: 1 }; }
+function newKey(k) { k = String(k || '').trim(); if (!/^[\x21-\x7e]{12,4000}$/.test(k)) throw no('key'); buy(k); props().setProperty('GARMIN_KEY', k); return { ok: 1, cal: 1, w: 1 }; }
 
 /* Garmin's answers to up to 40 questions, as they are: [[code, answer], ...]. Only questions, only to Garmin */
 function ask(L, again) {
@@ -75,7 +78,34 @@ function ask(L, again) {
   const t = pass(), R = [];
   for (let i = 0; i < L.length; i += 10) { let r; try { r = UrlFetchApp.fetchAll(L.slice(i, i + 10).map(p => ({ url: GARMIN + p, headers: { Authorization: 'Bearer ' + t, Accept: 'application/json' }, muteHttpExceptions: true, followRedirects: false }))); } catch (x) { if (denied()) throw no('perm'); r = L.slice(i, i + 10).map(() => null); } r.forEach(x => R.push(x)); }
   if (!again && R.some(r => r && r.getResponseCode() === 401)) { CacheService.getScriptCache().remove('pass'); return ask(L, true); }
-  return '{"v":1,"cal":1,"r":[' + R.map(r => { if (!r) return '[599,null]'; const c = r.getResponseCode(); let s = 'null'; if (c === 200) { const x = r.getContentText(); try { JSON.parse(x); s = x; } catch (y) { s = 'null'; } } return '[' + c + ',' + s + ']'; }).join(',') + ']}';
+  return '{"v":2,"cal":1,"w":1,"live":' + told() + ',"r":[' + R.map(r => { if (!r) return '[599,null]'; const c = r.getResponseCode(); let s = 'null'; if (c === 200) { const x = r.getContentText(); try { JSON.parse(x); s = x; } catch (y) { s = 'null'; } } return '[' + c + ',' + s + ']'; }).join(',') + ']}';
+}
+
+/* ---------- the watch itself. With Ascend on it, it leaves its numbers here every few minutes. It signs with a key of its own, made here, and that key opens one door only: putting numbers in.
+   What it told last is kept in this script's properties: a line is a list of a minute (since 1970), the value then, a minute, a value ... of the last thirty hours ---------- */
+const sha = s => Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(s)));
+const told = () => props().getProperty('LIVE') || 'null';
+function watchKey(again) { const P = props(); let k = P.getProperty('WATCH'); if (!k || again) { k = (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, '').slice(0, 40); P.setProperty('WATCH', k); } return { v: 2, cal: 1, w: 1, k: k }; }
+/* two lines into one: in order, nothing twice, one point in ten minutes and the last one */
+function join(a, b, now) {
+  const M = {}, R = []; for (const L of [a, b]) if (Array.isArray(L)) for (let i = 0; i + 1 < Math.min(L.length, 800); i += 2) { const m = Math.round(Number(L[i])), v = Math.round(Number(L[i + 1])); if (m > now - 1800 && m <= now + 3 && v >= 0 && v <= 250) M[m] = v; }
+  const K = Object.keys(M).map(Number).sort((x, y) => x - y); K.forEach((m, i) => { if (!R.length || m - R[R.length - 2] >= 10 || i === K.length - 1) R.push(m, M[m]); }); return R;
+}
+/* st the steps of the day and sg their goal, im its active minutes, cl calories, ds centimetres, rr breaths, rc hours to recover, hn the pulse now, wb the watch's battery */
+const ONES = { st: 2e5, sg: 1e5, im: 3000, cl: 3e4, ds: 3e7, rr: 80, rc: 500, hn: 250, wb: 100 };
+function fromWatch(q) {
+  const P = props(), k = P.getProperty('WATCH'), w = q.w; if (!k || typeof q.k !== 'string' || sha(q.k) !== sha(k)) throw no('key'); if (typeof w !== 'object') throw no('dates');
+  const lock = LockService.getScriptLock(); if (!lock.tryLock(8000)) throw no('busy');
+  try {
+    let old = {}; try { old = JSON.parse(told()) || {}; } catch (x) { old = {}; }
+    const now = Math.floor(Date.now() / 1000), t = Math.round(Number(w.t)), N = { t: t, at: now }; if (!(t > now - 86400 && t < now + 900)) throw no('dates');
+    for (const c of ['b', 's', 'h']) N[c] = join(old[c], w[c], Math.floor(now / 60));
+    /* one that comes late only fills in the lines */
+    if (old.t > t) { N.t = old.t; for (const c in ONES) if (old[c] != null) N[c] = old[c]; } else for (const c in ONES) { const v = Math.round(Number(w[c])); if (w[c] != null && v >= 0 && v <= ONES[c]) N[c] = v; }
+    const A = Array.isArray(w.a) && w.a.length % 4 === 0 && w.a.length <= 24 ? w.a.map(x => Math.round(Number(x))) : null; if (A && A.every(x => x >= 0)) N.a = A; else if (old.a) N.a = old.a;
+    let s = JSON.stringify(N); while (s.length > 8600) { for (const c of ['b', 's', 'h']) N[c] = N[c].slice(Math.floor(N[c].length / 8) * 2); s = JSON.stringify(N); }
+    P.setProperty('LIVE', s); return { ok: 1 };
+  } finally { lock.releaseLock(); }
 }
 
 /* ---------- the plan: the calendar Ascend is made to match it. What has begun is left as it is; your other calendars are never opened ---------- */

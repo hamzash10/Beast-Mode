@@ -2853,6 +2853,26 @@ a.chip{text-decoration:none}
 .fgh .wob{display:flex;width:max-content;margin:9px 0 0;padding-inline:14px;font-family:inherit}
 [dir=rtl] .fgh .wob{padding-inline:14px}
 .fge small i{font:600 var(--t1)/1.2 var(--numf);font-style:normal}
+/* ---------- v8.0: the watch speaks for itself ---------- */
+.fge small .lvd{display:inline-block;width:7px;height:7px;margin-inline-start:6px;border-radius:50%;background:var(--good);vertical-align:1px}
+@media(prefers-reduced-motion:no-preference){.fge small .lvd{animation:lvP 2.4s ease-in-out infinite}}
+@keyframes lvP{50%{opacity:.35}}
+.lsg{margin-top:12px;min-height:76px;padding:12px 14px;align-items:flex-start;background:color-mix(in srgb,var(--good) 14%,var(--sf2))}
+.lsg>svg.i:first-child{flex:none;width:28px;height:28px;margin-top:2px;color:var(--good)}
+.lsg>svg.i:last-child{flex:none;align-self:center}
+.lst .wsd>.wsb{margin-top:8px}
+.lst .wsd>.wsb+p{margin-top:14px}
+.lst li.lok::before{content:"✓";background:var(--good);color:#04231a}
+.lst li.lok>div>span{color:var(--mut)}
+.lsc{margin:8px 0 0;padding:11px 13px;border-radius:var(--r2);background:var(--sf1);color:var(--ink);font:500 var(--t2)/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;user-select:all}
+.lsw{display:flex;align-items:center;gap:9px;margin:12px 0 0;color:var(--mut);font-size:var(--t3)}
+.lsw i{display:grid;color:var(--nrg)}
+.lsw svg.i{width:18px;height:18px}
+@media(prefers-reduced-motion:no-preference){.lsw i{animation:hsT 1.4s linear infinite}}
+.lsd{display:flex;align-items:center;gap:12px;margin-top:18px;padding:16px;border-radius:var(--r4);background:color-mix(in srgb,var(--good) 18%,var(--sf2))}
+.lsd svg.i{flex:none;width:30px;height:30px;color:var(--good);stroke-width:2.8}
+/* on a narrow phone the button of this line goes under its words */
+@media(max-width:359px){.note.zs{flex-wrap:wrap;row-gap:8px}.note.zs .syx{flex:1 1 180px}.note.zs .nta{margin-inline-start:52px}}
 </style>
 </head>
 <body>
@@ -2872,7 +2892,7 @@ a.chip{text-decoration:none}
 <div id="ask" class="sheet-bg ask" hidden><div class="sheet sm" role="alertdialog" aria-modal="true" aria-labelledby="askT"><h2 id="askT"></h2><p id="askP" class="mut"></p><div class="acts stack" id="askB"></div></div></div>
 <div id="toast" class="toast" role="status" hidden></div>
 <script src="firebase-config.js"></script>
-<script>window.BM_WEB=true;window.BM_VER='v7.9';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+<script>window.BM_WEB=true;window.BM_VER='v8.0';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 <script>
 {
 'use strict';
@@ -3272,7 +3292,43 @@ const STR={en:{
  gc_in:t=>`New numbers are in, up to ${t}`,
  gc_a:'Let them come by themselves',
  gc_a1:'To save battery, a phone may put Garmin Connect to sleep, and then the watch has no one to hand its numbers to. This keeps it awake:',
- gc_a2:'On a Samsung, this too:'},
+ gc_a2:'On a Samsung, this too:',
+ lv_ok:'Your watch sends by itself',
+ lv_at:s=>`Last time ${s}`,
+ lv_old:t=>`Your watch has not sent since ${t}`,
+ lv_oldh:'It sends through your phone. Bring the two close together, and check that Bluetooth is on.',
+ lv_h:'Every 5 minutes, with nothing open. Sleep and the details of a workout still come from Garmin, by themselves.',
+ lv_ph:'Your phone',
+ lv_puls:'Pulse now',
+ lv_str:'Strain now',
+ lv_strh:'high',
+ pt_str:'Strain',
+ pn_str:'Your strain',
+ lv_strd:'Today',
+ lv_strn:'Under 25 your body is at rest. Over 75 it is under real strain.',
+ ls_t:'Let your watch send by itself',
+ ls_h:'Energy, pulse and steps every 5 minutes, and you never open Garmin Connect for them. You set it up once.',
+ ls_pc:'Do it on a computer, with the cable of your watch.',
+ ls_1:'Bring your script up to date',
+ ls_1h:'Open your project, paste the code over the old one and save. Then:',
+ ls_chk:'Check',
+ ls_no:'It is still the old one. Did you choose New version, and press Deploy?',
+ ls_yes:'It is up to date',
+ ls_2:'Build the app for your watch',
+ ls_2a:'Get the SDK Manager from Garmin and sign in. In it, download the newest SDK, and under Devices the Forerunner 570.',
+ ls_2b:'Then run this in a terminal (on Windows, Git Bash):',
+ ls_2c:'It asks for the line of your watch. This copies it:',
+ lv_cut:'If it keeps dropping',
+ ls_cmd:'Copy the command',
+ ls_cmdc:'The command is copied',
+ ls_line:'Copy the line',
+ ls_linec:'The line is copied. Show it to nobody',
+ ls_3:'Put it on your watch',
+ ls_3h:'Plug it in, and copy Ascend.prg to:',
+ ls_3b:'Unplug it, and open Ascend once on the watch.',
+ ls_w:'Waiting for its first message',
+ ls_in:'Here it is. From now on your watch sends by itself',
+ ls_sdk:'Open Garmin’s page'},
 ar:{
  days:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],dsh:['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'],hd:['ح','ن','ث','ر','خ','ج','س'],
  mon:LEV?['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول']:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],comma:'،',sep:'، ',
@@ -3661,7 +3717,43 @@ ar:{
  gc_in:t=>`وصلت أرقام جديدة لحد ${t}`,
  gc_a:'خلّيها توصل لحالها',
  gc_a1:'التلفون ممكن ينيّم ⁦Garmin Connect⁩ ليوفر بطارية، ووقتها الساعة ما بتلاقي مين ياخد أرقامها. هاد الإعداد بيخليه صاحي:',
- gc_a2:'وعلى ⁦Samsung⁩ هاد كمان:'}};
+ gc_a2:'وعلى ⁦Samsung⁩ هاد كمان:',
+ lv_ok:'ساعتك بتبعت لحالها',
+ lv_at:s=>`آخر مرة ${s}`,
+ lv_old:t=>`ساعتك ما بعتت من ${t}`,
+ lv_oldh:'هي بتبعت من خلال تلفونك. قرّبهم من بعض، وتأكد إنه البلوتوث شغّال.',
+ lv_h:'كل 5 دقايق، وبلا ما تفتح إشي. النوم وتفاصيل التمرين بيوصلوا من ⁦Garmin⁩ لحالهم.',
+ lv_ph:'تلفونك',
+ lv_puls:'نبض هلأ',
+ lv_str:'توتر هلأ',
+ lv_strh:'عالي',
+ pt_str:'توتر',
+ pn_str:'توترك',
+ lv_strd:'اليوم',
+ lv_strn:'تحت 25 جسمك مرتاح. فوق 75 هو تحت ضغط عنجد.',
+ ls_t:'خلّي ساعتك تبعت لحالها',
+ ls_h:'طاقتك ونبضك وخطواتك كل 5 دقايق، وما بتفتح ⁦Garmin Connect⁩ عشانها. بتركّبها مرة وحدة.',
+ ls_pc:'اعملها عالكمبيوتر، ومعك كيبل الساعة.',
+ ls_1:'حدّث البرنامج بحسابك على ⁦Google⁩',
+ ls_1h:'افتح مشروعك، الصق الكود مكان القديم واحفظ. وبعدين:',
+ ls_chk:'افحص',
+ ls_no:'لسا القديم. اخترت ⁦New version⁩ وكبست ⁦Deploy⁩؟',
+ ls_yes:'صار جاهز',
+ ls_2:'جهّز تطبيق الساعة',
+ ls_2a:'نزّل ⁦SDK Manager⁩ من ⁦Garmin⁩ وادخل بحسابك. منه نزّل أحدث ⁦SDK⁩، ومن ⁦Devices⁩ نزّل ⁦Forerunner 570⁩.',
+ ls_2b:'بعدها شغّل هالأمر بالـ ⁦Terminal⁩ (على ⁦Windows⁩ استعمل ⁦Git Bash⁩):',
+ ls_2c:'رح يسألك عن سطر ساعتك. انسخه من هون:',
+ lv_cut:'إذا ضلّت تنقطع',
+ ls_cmd:'انسخ الأمر',
+ ls_cmdc:'انتسخ الأمر',
+ ls_line:'انسخ السطر',
+ ls_linec:'انتسخ السطر. ما تورجيه لحدا',
+ ls_3:'حطه على ساعتك',
+ ls_3h:'وصّلها بالكيبل، وانسخ ⁦Ascend.prg⁩ لهون:',
+ ls_3b:'افصلها، وافتح ⁦Ascend⁩ مرة وحدة عالساعة.',
+ ls_w:'ناطر أول رسالة منها',
+ ls_in:'وصلت. من هلأ ساعتك بتبعت لحالها',
+ ls_sdk:'افتح صفحة ⁦Garmin⁩'}};
 const secAr=n=>n===1?'ثانية':n===2?'ثانيتين':n<=10?`${n} ثواني`:`${n} ثانية`;
 const T=(k,...a)=>{const v=STR[LANG][k]??STR.en[k]??k;return typeof v==='function'?v(...a.map(x=>typeof x==='string'&&/\p{L}/u.test(x)?'\u2068'+x+'\u2069':x)):v};
 /* a name suggests its icon, in either language; the person can always pick another */
@@ -4029,7 +4121,7 @@ const formSig=sh=>{const f=$('form',sh);if(!f)return null;
   [...f.querySelectorAll('[aria-pressed],[aria-checked],[aria-selected]')].map(e=>(e.getAttribute('aria-pressed')||'')+(e.getAttribute('aria-checked')||'')+(e.getAttribute('aria-selected')||'')).join(',')};
 const sheetDirty=()=>{const bg=$('#sheet');if(bg.hidden||sheetSig==null)return false;const s=formSig($('.sheet',bg));return s!=null&&s!==sheetSig};
 async function softClose(out){if(!sheetDirty()||await ask(T('discard_t'),T('discard_p'),[['d',T('discard'),'danger']])==='d'){if(typeof out==='function')out();else closeSheet();return true}syncSoon();return false}
-function closeSheet(){sheetSig=null;$('#sheet').hidden=true;shOut();if(lastFocus&&lastFocus.isConnected)lastFocus.focus({preventScroll:true});syncSoon()}
+function closeSheet(){sheetSig=null;$('#sheet').hidden=true;shOut();if(lastFocus&&lastFocus.isConnected)lastFocus.focus({preventScroll:true});syncSoon();if(S.wa&&S.wa.late){S.wa.late=false;setTimeout(waShow,60)}}
 $('#sheet').addEventListener('pointerdown',e=>{bgDown=e.target.id==='sheet'});
 $('#sheet').addEventListener('click',e=>{const out=e.target.id==='sheet'&&bgDown;bgDown=false;if(out)softClose()});
 /* on a phone a sheet closes by pulling its top edge down */
@@ -4895,16 +4987,16 @@ function dayLine(d){const W=Math.max(120,($('#fgE .l')||{}).clientWidth||190),H=
  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><path d="M7 ${y}H${W-7}" stroke="currentColor" stroke-opacity=".16" stroke-width="3" stroke-linecap="round"/>${bar}${ic}${lv?`<circle cx="${fx(X(nm))}" cy="${y}" r="6.6" fill="var(--en)" stroke="var(--cd)" stroke-width="2.8"/>`:''}</svg>`}
 /* the one line under him: what is on now, or what is next */
 function meNow(d){if(d!==tk())return'';const{cur:it,nx,bg,night:ni}=topOf(),row=(k,x,m)=>`<button type="button" class="bynw" ${agAttr(x)}>${icoIt(x)?`<i class="em">${esc(icoIt(x))}</i>`:tile('',x.t,'sm')}<span>${T(k)} <b>${ut(x.t)}</b></span><small class="ltr">${m}</small></button>`;return it?row('lv_now',it,`${hm(it.cont?it.ds:it.s)}–${hmE(it.cont?it.de:it.e)}`):ni?`<button type="button" class="bynw" data-ni><i class="em">🌙</i><span>${niMain(ni,nowM())[0]} <b class="niu">${niMain(ni,nowM())[1]}</b></span></button>`:nx?row('lv_next',nx,hm(nx.s)):bg?row('lv_now',bg,T('bg_to',hmE(bg.e))):''}
-const pillIn=(k,o)=>`<small>${T('pt_'+k)}</small><b class="ltr">${o.v}</b>${o.no?`<em>${o.no}</em>`:''}`,pill=(k,o)=>`<button type="button" class="fgt p-${k}${spotOf(k)[0]<0?' lf':''}${o.no?' lo':''}" data-part="${k}"><i>${I[PTI[k]]}</i><span>${pillIn(k,o)}</span></button>`;
+const pillIn=(k,o)=>`<small>${o.l||T('pt_'+k)}</small><b class="ltr">${o.v}</b>${o.no?`<em>${o.no}</em>`:''}`,pill=(k,o)=>`<button type="button" class="fgt p-${k}${spotOf(k)[0]<0?' lf':''}${o.no?' lo':''}" data-part="${k}"><i>${I[PTI[k]]}</i><span>${pillIn(k,o)}</span></button>`;
 const wxLine=()=>{const x=wxNow(),n=sunAt(new Date()).e<-.07,h=`<span class="ltr">${hm(nowM())}</span>`;return x?`${wxSvg(wxKind(x.c),n)}<b class="ltr">${Math.round(x.t)}°</b>${h}`:/* not known: no sun is promised */`${h}${!S.wx.on&&navigator.geolocation?`<button type="button" class="wxb" id="wxG" aria-label="${T('wx_go')}">${wxSvg('part',n)}<span>${T('wx_go')}</span></button>`:''}`};
 /* only what changed is written again */
-function mePaint(ms=260){const f=$('#fg');if(!f||!FG)return;const d=S.tday,t=tk(),q=mePlan(d),wm=waDay(d),en=wm?waE(d):null;S.wmd=wm;S.wmE=!!en;f.classList.toggle('wm',wm);const O=wm?waParts(d):partsOf(d),ag=wm&&d===t?waAged():'',[h,why]=ag?[T('wo_t',LRI(ag)),T(S.wa.err?'zs_e':'wo_h')]:wm?waSay(d):sayOf(d),val=k=>`${O[k].v}|${O[k].no||''}`;let fit=false;
+function mePaint(ms=260){const f=$('#fg');if(!f||!FG)return;const d=S.tday,t=tk(),q=mePlan(d),wm=waDay(d),en=wm?waE(d):null;S.wmd=wm;S.wmE=!!en;f.classList.toggle('wm',wm);const O=wm?waParts(d):partsOf(d),ag=wm&&d===t?waAged():'',[h,why]=ag?[T('wo_t',LRI(ag)),T(lvOn()?'wo_h':S.wa.err?'zs_e':'wo_h')]:wm?waSay(d):sayOf(d),val=k=>`${O[k].v}|${O[k].no||''}`;let fit=false;
  setH($('.fgh .w',f),d===t?wxLine():'');if(setH($('.fgh h2',f),esc(h)))fit=true;if(setH($('.fgh p',f),esc(why)+(ag?`<button type="button" class="wxb wob" id="woB">${T('zs_s')}</button>`:'')))fit=true;
  const ks=Object.keys(O),kz=(wm?'w,':'')+ks.join();if(kz!==f.dataset.ks){f.dataset.ks=kz;$$('.fgt',f).forEach(b=>b.remove());$('.fgh',f).insertAdjacentHTML('afterend',ks.map(k=>pill(k,O[k])).join(''));$('#fgL').innerHTML=ks.map(k=>`<g data-l="${k}"${O[k].no?' class="lo"':''}><path/><circle r="6.5" class="r"/><circle r="3"/></g>`).join('');$$('.fgt',f).forEach(b=>{b.dataset.v=val(b.dataset.part);b.onclick=()=>openPart(b.dataset.part)});fit=true}
  else for(const k of ks){const b=$(`.fgt[data-part="${k}"]`,f);if(b.dataset.v!==val(k)){b.dataset.v=val(k);$('span',b).innerHTML=pillIn(k,O[k]);b.classList.toggle('lo',!!O[k].no);const l=$(`#fgL [data-l="${k}"]`);if(l)l.classList.toggle('lo',!!O[k].no);fit=true}}
  if(setH($('#fgN',f),meNow(d))){const b=$('#fgN .bynw');if(b)b.onclick=()=>{if('ni'in b.dataset){openNight();return}const it=findIt(b.dataset.k,b.dataset.id,b.dataset.d);if(it)openPeek(it)};fit=true}
- $('#fgE',f).hidden=!en&&!q.n;$('#fgE',f).setAttribute('aria-label',en?T('nrg'):T('today'));if(en){setH($('#fgE .v',f),String(Math.round(en.v)));if(setH($('#fgE small',f),esc(en.l)+(ag?` <i class="ltr">${ag}</i>`:'')))fit=true;setH($('#fgE .l',f),lvLine(d))}else if(q.n){setH($('#fgE .v',f),`${Math.round(q.p)}<i>%</i>`);setH($('#fgE small',f),esc(T('me_day')));setH($('#fgE .l',f),dayLine(d))}waDot();
- const rh=wm?sgAt('rh',d):null,br=wm?sgAt('br',d):null;S.lvE=en?en.v:q.p;FG.to({e:S.lvE,hr:rh||62,br:br||13},ms,v=>1-(1-v)**3);skin();hudPaint();if(fit)fgFit(calm()?0:320);else fgAct()}
+ $('#fgE',f).hidden=!en&&!q.n;$('#fgE',f).setAttribute('aria-label',en?T('nrg'):T('today'));if(en){setH($('#fgE .v',f),String(Math.round(en.v)));if(setH($('#fgE small',f),esc(en.l)+(ag?` <i class="ltr">${ag}</i>`:d===t&&lvNow()?'<i class="lvd" aria-hidden="true"></i>':'')))fit=true;setH($('#fgE .l',f),lvLine(d))}else if(q.n){setH($('#fgE .v',f),`${Math.round(q.p)}<i>%</i>`);setH($('#fgE small',f),esc(T('me_day')));setH($('#fgE .l',f),dayLine(d))}waDot();
+ const rh=wm?sgAt('rh',d):null,br=wm?sgAt('br',d):null;S.lvE=en?en.v:q.p;FG.to({e:S.lvE,hr:d===t&&lvNow()&&S.wa.lv.hn||rh||62,br:br||13},ms,v=>1-(1-v)**3);skin();hudPaint();if(fit)fgFit(calm()?0:320);else fgAct()}
 function rMe(){const t=tk(),d=S.tday,W=[...new Set([wks(d),wks(t),wks(add(d,-1)),wks(add(t,-1)),wks(add(t,1))])];S.dp=S.dp==null?DREST:Math.round(S.dp);
  const p0=need(W,[wks(d),wks(t)].flatMap(weekMonths).concat(odMon(weekDays(wks(d)))));if(p0)return loadThen(p0,'me',T('e_load'));
  const wide=innerWidth>=900,had=!!$('#fg'),now=performance.now(),open=S.shEnd&&fgV;if(!open)fgV='';if(!had)fgT=now;const fresh=now-fgT<900;
@@ -4946,7 +5038,7 @@ const shOut=()=>{const f=S.shEnd;S.shEnd=null;if(f)f();if(FG)FG.wake()};
 /* ---------- on every other page: him, small, at the top, as full as today is, and the way to him ---------- */
 const hudMan=v=>`<svg class="hmn" viewBox="0 0 24 48" aria-hidden="true"><defs><clipPath id="hmC"><circle cx="12" cy="5.3" r="4.4"/><path d="M12 11c-4.9 0-7.6 1.6-8 4.8L2.7 27.2c-.2 2 2.6 2.3 2.9.4L7 19.4v9L6.3 44c0 2.7 3.9 2.9 4.2.2L12 31.8l1.5 12.4c.3 2.7 4.2 2.5 4.2-.2L17 28.4v-9l1.4 8.2c.3 1.9 3.1 1.6 2.9-.4L20 15.8c-.4-3.2-3.1-4.8-8-4.8z"/></clipPath><linearGradient id="hmG" x2="0" y2="1"><stop offset="0" stop-color="var(--e3)"/><stop offset=".5" stop-color="var(--e2)"/><stop offset="1" stop-color="var(--e1)"/></linearGradient></defs><g clip-path="url(#hmC)"><rect class="a" width="24" height="48"/><rect class="b" y="0" style="translate:0 ${fx(48-(v||0)*.47)}px" width="24" height="49" fill="url(#hmG)"/></g></svg>`;
 function hudPaint(){const b=$('#hud');if(!b)return;const on=S.ready&&!!S.weeks[wks(tk())];b.hidden=!on;if(!on)return;const q=mePlan(tk()),z=waDay(tk())?enEnd(tk()):null,v=z?Math.round(z[1]):q.n?Math.round(q.p):null;if(S.tab!=='me'){S.wmE=!!z;S.lvE=z?z[1]:q.p}b.setAttribute('aria-current',S.tab==='me'?'page':'false');b.setAttribute('aria-label',v==null?T('me'):`${T('me')}${T('comma')} ${z?`${T('nrg')} ${v}`:T('me_kn',q.k,q.n)}`);
- if(!b.firstChild)b.innerHTML=hudMan(v)+`<span><b class="ltr"></b><em class="ltr" hidden></em></span><i class="hsy" aria-hidden="true">${I.sync}</i>`;b.classList.toggle('sy',!!S.wa.busy);const ag=waAged(),em=$('em',b);if(em.textContent!==ag)em.textContent=ag;em.hidden=!ag;$('.b',b).style.translate=`0 ${fx(48-(v||0)*.47)}px`;const e=$('b',b),s=v==null?'':z?String(v):v+'%';if(e.textContent!==s)e.textContent=s;e.hidden=v==null}
+ if(!b.firstChild)b.innerHTML=hudMan(v)+`<span><b class="ltr"></b><em class="ltr" hidden></em></span><i class="hsy" aria-hidden="true">${I.sync}</i>`;b.classList.toggle('sy',lvNow()?false:!!S.wa.busy||!!S.wa.lb);const ag=waAged(),em=$('em',b);if(em.textContent!==ag)em.textContent=ag;em.hidden=!ag;$('.b',b).style.translate=`0 ${fx(48-(v||0)*.47)}px`;const e=$('b',b),s=v==null?'':z?String(v):v+'%';if(e.textContent!==s)e.textContent=s;e.hidden=v==null}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&S.tab==='me'&&!S.st&&$('#sheet').hidden&&$('#ask').hidden){e.stopPropagation();meBack()}},true);
 $('#hud').onclick=()=>{if(S.tab==='me'){meBack();return}const r=$('#hud').getBoundingClientRect();S.hud=[Math.round(r.left+r.width/2),Math.round(r.top+r.height/2)];openMe(S.tab==='today'?S.tday:tk());S.hud=null};
 /* once, on Today: does he want the sky of here to be the sky outside? */
@@ -5042,15 +5134,36 @@ function waBuild(){const W=S.wa,N={nt:{},sg:{},dy:{},ln:{}},wt=[],A=[],fin=(v,a,
  Object.assign(W,N,{acts:A.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.s-b.s),wt:wt.sort((a,b)=>a[0]<b[0]?-1:1)});
  for(const d in W.nt){const n=W.nt[d],L=enLine(d);n.en=lineAt(L,n.z)}}
 const waHas=d=>!!(S.wa.nt[d]||S.wa.ln[d]||S.wa.dy[d]||S.wa.sg[d]);
+/* ---------- v8.0: the watch speaks for itself. With Ascend on it, it leaves its numbers with his script every five minutes, and they are fetched from there in a second: nothing has to be opened, and nothing
+   waited for. L is what it told last: t when (seconds); b, s and h the lines of his energy, strain and pulse (a minute since 1970, the value then, a minute, a value ...); st the steps and im the active
+   minutes of the day, hn the pulse now, wb its battery; a the workouts of two days (sport, minute, seconds, metres). In the settings: wa.w = 1 once it has spoken ---------- */
+const LVK={5:'swim',1:'run',2:'bike',11:'walk',17:'walk',10:'str',4:'str'},lvOn=()=>{const w=S.core&&S.core.set&&S.core.set.wa;return!!(w&&w.w===1&&waGs())},lvAge=()=>S.wa.lv?Math.max(0,Math.round((Date.now()-S.wa.lv.t)/6e4)):1e9,lvNow=()=>lvOn()&&lvAge()<25;
+const lvPts=A=>{const o=[];for(let i=0;Array.isArray(A)&&i+1<A.length;i+=2)if(Number.isFinite(A[i])&&Number.isFinite(A[i+1]))o.push([A[i],A[i+1]]);return o};
+/* two lines of [minute, level] into one: in order, nothing twice, ten minutes apart but for the last */
+const lvJoin=(A,B)=>{const M=new Map([...(A||[]),...(B||[])].filter(Array.isArray).map(p=>[Math.round(p[0]),p[1]])),R=[];for(const m of[...M.keys()].sort((x,y)=>x-y)){const z=R[R.length-1],y=R[R.length-2];if(z&&y&&z[0]-y[0]<10)R.pop();R.push([m,M.get(m)])}return R};
+function lvTake(L,quiet,again){const W=S.wa;if(!waGs()||!L||!(L.t>16e8)||L.t*1e3>Date.now()+9e5||!again&&W.lv&&W.lv.t>=L.t*1e3)return false;const t=L.t*1e3,of=m=>new Date(m*6e4),mi=m=>of(m).getHours()*60+of(m).getMinutes(),d0=key(new Date(t)),by={},ld=W.ld||(W.ld=new Set()),day=d=>{const M=W.m[mon(d)];if(!M)return null;ld.add(mon(d));return M.d[d]||(M.d[d]={})};if(!W.m[mon(d0)])return false;
+ for(const p of lvPts(L.b)){const d=key(of(p[0]));(by[d]=by[d]||[]).push(p)}
+ for(const d in by){const x=day(d),z=by[d][by[d].length-1];if(!x)continue;x.b=lvJoin(x.b,by[d]);if(d===d0&&mi(z[0])>=(x.bt||0)){x.bn=z[1];x.bt=mi(z[0])}}
+ const x=day(d0);for(const k of['st','im'])if(L[k]>=0&&!(x[k]>=L[k]))x[k]=L[k];
+ /* a workout is here before Garmin has told its story: it ticks its time, and makes room for the full one when that comes */
+ const A=Array.isArray(L.a)?L.a:[];for(let i=0;i+3<A.length;i+=4){const[k,m,s,q]=A.slice(i,i+4);if(!(s>=60)||!(m>0))continue;const d=key(of(m)),M=W.m[mon(d)],b=mi(m);if(!M||M.a.some(a=>a.d===d&&Math.abs(a.s-b)<=5))continue;const a={i:'w'+m,d,s:b,e:b+Math.max(1,Math.round(s/60)),k:LVK[k]||'other',lv:1};if(q>0)a.m=Math.round(q);M.a.push(a);ld.add(mon(d))}
+ const S1=lvPts(L.s),z=S1[S1.length-1];W.lv={t,hn:L.hn>=30?L.hn:null,s:z&&t/6e4-z[0]<25?z[1]:null,sl:S1.filter(p=>key(of(p[0]))===d0).map(p=>[mi(p[0]),p[1]]),wb:L.wb};W.L=L;W.done=true;if(!again)LS.set('bm:lv',JSON.stringify(L));
+ const first=!lvOn();if(first){S.core.set.wa.w=1;saveCore()}waBuild();if(!quiet){waShow();waSoon(900);lvKeep()}return first}
+/* the documents are written every ten minutes at most, and when he leaves */
+function lvKeep(now){const W=S.wa;if(!W.ld||!W.ld.size||!now&&Date.now()-(W.lk||0)<6e5)return;W.lk=Date.now();for(const m of[...W.ld])if(W.m[m])waKeep(m);W.ld.clear()}
+/* fetch what it told last. W.lw: the page that sets it up is open, and waits for its first word */
+async function lvPull(force){const W=S.wa,now=Date.now();if(!S.ready||S.blocked||!waGs()||Store.mode!=='fb'||!FB.user||!lvOn()&&!W.lw||W.lb&&now-W.lq<3e4||navigator.onLine===false||!force&&now-(W.lq||0)<15e3)return false;W.lb=true;W.lq=now;hudPaint();try{const b=W.lv&&W.lv.t;await waAsk('/live');if(W.lv&&W.lv.t!==b)wsFresh();return true}catch{return false}finally{W.lb=false;hudPaint()}}
+/* Garmin's day over what was here: what the watch itself has told since stays, until Garmin has caught up */
+const lvOver=(o,n)=>{o=o||{};const v={...o,...n};if(!lvOn())return v;if(n.b&&n.b.length&&o.b&&o.b.length){const z=n.b[n.b.length-1][0],L=o.b.filter(p=>Array.isArray(p)&&p[0]>z);if(L.length)v.b=lvJoin(n.b,L)}if((o.bt||0)>(n.bt||0)){v.bt=o.bt;if(o.bn!=null)v.bn=o.bn;for(const k of['st','im'])if(o[k]!=null&&!(n[k]>=o[k]))v[k]=o[k]}return v};
 /* does this day of his speak through the watch? A day it did not see is told by the plan, as before */
 const waDay=d=>!!waUrl()&&waHas(d);
 const fixG=c=>({d:c&&c.d&&typeof c.d==='object'?c.d:{},a:Array.isArray(c&&c.a)?c.a:[],w:c&&c.w&&typeof c.w==='object'?c.w:{},at:Number(c&&c.at)||0});
 /* the last three months, from this device's copy of his documents; then whatever is newer */
-async function waLoad(force){if(!waUrl())return false;const W=S.wa,M=recentMonths(3);try{const D=await Promise.all(M.map(m=>W.m[m]||Store.get('bm/g-'+m)));M.forEach((m,i)=>{if(!W.m[m])W.m[m]=fixG(D[i])});W.at=Math.max(0,...M.map(m=>W.m[m].at));waBuild();waShow()}catch{}return waPull(force,6e4)}
+async function waLoad(force){if(!waUrl())return false;const W=S.wa,M=recentMonths(3);try{const D=await Promise.all(M.map(m=>W.m[m]||Store.get('bm/g-'+m)));M.forEach((m,i)=>{if(!W.m[m])W.m[m]=fixG(D[i])});W.at=Math.max(0,...M.map(m=>W.m[m].at));waBuild();if(lvOn()&&!W.lv)try{lvTake(JSON.parse(LS.get('bm:lv')||'null'),true)}catch{}waShow()}catch{}lvPull();return waPull(force,6e4)}
 /* one question. A script can neither read a header nor answer the browser's question before the question, so there everything travels in the body, as plain text */
 async function waAsk(p,u=waUrl(),b){let r;const g=waGs(u);try{const t=await FB.user.getIdToken(),s=g?JSON.stringify({t,p,b}):b?JSON.stringify(b):'';
   r=await fetch(g?u:u+p,{...(s?{method:'POST',body:s,keepalive:document.hidden&&s.length<6e4}:{}),...(g?{}:{headers:{Authorization:'Bearer '+t,...(s?{'Content-Type':'application/json'}:{})}}),credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:AbortSignal.timeout?AbortSignal.timeout(7e4):undefined})}catch(x){throw{code:'net',w:String(x&&x.name||x).slice(0,30)}}
- let j=null;try{j=await r.json()}catch{}if(!r.ok||!j||j.e)throw{code:j&&j.e||'net',w:`${r.status} ${(r.headers.get('content-type')||'').slice(0,16)}`};S.wa.t0=Date.now();if(j.cal!=null)LS.set('bm:wc',j.cal?'1':'0');return j}
+ let j=null;try{j=await r.json()}catch{}if(!r.ok||!j||j.e)throw{code:j&&j.e||'net',w:`${r.status} ${(r.headers.get('content-type')||'').slice(0,16)}`};S.wa.t0=Date.now();if(j.cal!=null)LS.set('bm:wc',j.cal?'1':'0');if(g&&u===waUrl()){if(j.w!=null)LS.set('bm:ww','1');if(j.live)lvTake(j.live)}return j}
 /* the days from a to b. The program reads Garmin's answers itself; the script passes them on, and they are read here. What was down is asked once more, at the end */
 async function waRead(a,b){if(!waGs())return waAsk(`/?from=${a}&to=${b}`);const O={D:{},A:{},W:{}},q=GR.jobs(a,b,O),u=waUrl(),W=S.wa;let ok=0,bad=0;
  while(q.length){const L=q.splice(0,24),r=await waAsk('/ask',u,{p:L.map(j=>j.p)});L.forEach((j,i)=>{const[c,x]=r.r[i]||[599,null];if(c===429)throw{code:'busy'};if(c>=500){if(!j.n){j.n=1;q.push(j)}return}if(c===200)ok++;else bad=c;let m=null;try{m=j.f(c===200?x:null)}catch(e){W.why=`${W.why||''} ${j.p.split('?')[0].split('/').slice(-2).join('/')}: ${String(e&&e.message).slice(0,60)}`.trim()}if(m)q.push(...[].concat(m))})}
@@ -5066,19 +5179,20 @@ async function waPull(force,old=3e5){const W=S.wa,now=Date.now();
  try{const t=tk(),D=[...Object.keys(W.dy),...Object.keys(W.nt)].sort(),last=D[D.length-1],f0=add(t,-41),f1=last?add(last<t?last:t,-2):f0,f2=W.acts.filter(a=>a.k==='swim'&&!a.w&&a.d>=f0).map(a=>a.d).sort()[0],from=f2&&f2<f1?f2:f1<f0?f0:f1,r=await waRead(from,t);
   /* another of his devices may have written these months since they were read here: its copy comes first, so nothing it knows is lost */
   for(const m of new Set(Array.from({length:43},(_,i)=>add(t,-i)).filter(k=>k>=from).map(mon))){const p='bm/g-'+m;if(!Store.pend[p]&&!Store.busy[p]){const c=await Store.get(p);if(c)W.m[m]=fixG(c)}}
+  if(lvOn()&&W.L)lvTake(W.L,true,true);
   /* the app may be reading its own documents again just now; it lets go of them when something is being saved, so this waits for it */
   for(let i=0;i<60&&refreshing;i++)await sleep(100);if(!waUrl())return false;waMerge(r);W.err='';W.nx=0;W.at=Date.now();waBuild();W.done=true;waLog('');waShow();waSoon(700);planSoon(2500);return true}
  catch(e){W.err=e&&e.code||'read';W.why=`${e&&e.w||!e.code&&e.message||''} ${W.why}`.trim().slice(0,90);W.done=true;waLog(W.err);W.nx=Date.now()+(['key','nokey','perm','script','owner','setup','signin'].includes(W.err)?36e5:3e5);if(S.tab==='me'&&$('#fg'))waDot();else if(S.tab==='today')waShow();return false}finally{if(W.id===id){W.busy=false;hudPaint();wsFresh()}}}
 /* the last tries, on this device: when, what came of it, and until when the watch had told */
 const waTries=()=>{try{const L=JSON.parse(LS.get('bm:wl')||'[]');return Array.isArray(L)?L:[]}catch{return[]}},waLog=c=>LS.set('bm:wl',JSON.stringify(waTries().concat([{t:Date.now(),c,u:waTo(),s:Math.round((Date.now()-S.wa.tb)/1e3),w:S.wa.why||''}]).slice(-8)));
 function waMerge(r){const M=S.wa.m,dirty=new Set(),mo=d=>{const m=mon(d);return M[m]||(M[m]=fixG(null))},same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
- for(const d in r.d||{})if(isDate(d)){const m=mo(d),v={...(m.d[d]||{}),...r.d[d]};if(!same(m.d[d],v)){m.d[d]=v;dirty.add(mon(d))}}
- for(const a of r.a||[])if(a&&isDate(a.d)&&a.i){if(a.k==='swim'&&!a.w)a.w={};const m=mo(a.d),i=m.a.findIndex(x=>x.i===a.i),v=i<0?a:{...m.a[i],...a};if(i<0)m.a.push(v);else if(!same(m.a[i],v))m.a[i]=v;else continue;dirty.add(mon(a.d))}
+ for(const d in r.d||{})if(isDate(d)){const m=mo(d),v=lvOver(m.d[d],r.d[d]);if(!same(m.d[d],v)){m.d[d]=v;dirty.add(mon(d))}}
+ for(const a of r.a||[])if(a&&isDate(a.d)&&a.i){if(a.k==='swim'&&!a.w)a.w={};const m=mo(a.d);let i=m.a.findIndex(x=>x.i===a.i);if(i<0){const j=m.a.findIndex(x=>x.lv&&x.d===a.d&&Math.abs(x.s-a.s)<=5);if(j>=0){m.a[j]=m.a[j].t?{t:m.a[j].t}:{};i=j}}const v=i<0?a:{...m.a[i],...a};if(i<0)m.a.push(v);else if(!same(m.a[i],v))m.a[i]=v;else continue;dirty.add(mon(a.d))}
  for(const d in r.w||{})if(isDate(d)){const m=mo(d);if(m.w[d]!==r.w[d]){m.w[d]=r.w[d];dirty.add(mon(d))}}
  dirty.add(mon(tk()));mo(tk());for(const m of dirty){M[m].at=Date.now();waKeep(m)}}
 const waKeep=m=>Store.save('bm/g-'+m,S.wa.m[m]);
 /* what is on the screen takes the new numbers, never in the middle of something */
-function waShow(){if(!S.ready)return;if(S.tab==='me'){if($('#sheet').hidden&&!S.st)mePaint(900)}else if(S.tab==='swim'){hudPaint();if(skin())skyBar();if($('#sheet').hidden&&!S.st&&swSig()!==S.swSig)render()}else if(S.tab==='today'){if($('#sheet').hidden&&$('#ask').hidden&&!S.st&&!busyUI())render();else{hudPaint();if($('#sheet').hidden&&!S.st){clearTimeout(S.waL);S.waL=setTimeout(waShow,500)}}}else{hudPaint();if(skin())skyBar()}}
+function waShow(){if(!S.ready)return;if(!$('#sheet').hidden)S.wa.late=true;if(S.tab==='me'){if($('#sheet').hidden&&!S.st)mePaint(900)}else if(S.tab==='swim'){hudPaint();if(skin())skyBar();if($('#sheet').hidden&&!S.st&&swSig()!==S.swSig)render()}else if(S.tab==='today'){if($('#sheet').hidden&&$('#ask').hidden&&!S.st&&!busyUI())render();else{hudPaint();if($('#sheet').hidden&&!S.st){clearTimeout(S.waL);S.waL=setTimeout(waShow,500)}}}else{hudPaint();if(skin())skyBar()}}
 
 /* ---------- a workout ticks its own time, and a night that was long enough ticks his sleep. Each is looked at once: what he unticks after that stays unticked ---------- */
 const KSP=[['swim',/^🏊|سباح|\bswim/iu],['run',/^🏃|ركض|هرول|\brun/iu],['walk',/^[🚶👟]|مشي|\bwalk/iu],['bike',/^🚴|دراج|\bbik|cycl/iu],['str',/^[🏋💪🤸🧗🥊]|قوة|تمرين|تمارين|جيم|نادي|\bgym|strength|workout/iu]],ovl=(a,s,e)=>Math.min(a.e,e)-Math.max(a.s,s);
@@ -5122,10 +5236,10 @@ const wtAt=d=>{const w=wtAll().filter(x=>x[0]<=d);return w.length?w[w.length-1][
 /* ---------- his page, when the watch speaks: the same places on him, other numbers ---------- */
 const WSPOT=RTL?{sleep:[-1,7.4,[-.62,8.5,1.0],4],lung:[-1,2.6,[-.95,4.7,1.35],2],steps:[-1,-4.8,[-1.75,-6.6,1.0],17],heart:[1,6.4,[.60,4.72,1.4],2],train:[1,2.4,[2.72,3.9,.55],6],weight:[1,-5.2,[1.75,-6.6,1.0],10]}
  :{sleep:[1,7.4,[.62,8.5,1.0],4],heart:[1,3.9,[.60,4.72,1.4],2],steps:[1,-4.8,[1.75,-6.6,1.0],10],lung:[-1,5.8,[-.95,4.7,1.35],2],train:[-1,1.8,[-2.72,3.9,.55],13],weight:[-1,-4.8,[-1.75,-6.6,1.0],17]};
-Object.assign(PTI,{heart:'heart',lung:'lungs',steps:'steps'});const spotOf=k=>(S.wmd&&WSPOT[k])||SPOT[k];
+Object.assign(PTI,{heart:'heart',lung:'lungs',steps:'steps',str:'gust'});WSPOT.str=WSPOT.lung;I.gust=ic('<path d="M3 12h3.4l2.2-6 3.6 12 2.6-8 1.5 2H21"/>');const spotOf=k=>(S.wmd&&WSPOT[k])||SPOT[k];
 function waParts(d){const n=S.wa.nt[d],y=S.wa.dy[d],O={},w=wtAt(d),q=meWeek('train',wks(d)),a=signOf('rh',d),b=signOf('hv',d),r=signOf('br',d),o=signOf('ox',d);if(n)O.sleep={v:hd(n.mn),no:nightOk(n)?'':T('nt_lo')};
  if(a||b)O.heart={v:a?sgV('rh',a):sgV('hv',b),no:a&&a.bad?T('nt_up'):b&&b.bad?T('nt_hv'):''};if(r||o)O.lung={v:r?sgV('br',r):sgV('ox',o),no:r&&r.bad?T('nt_up'):o&&o.bad?T('nt_ox'):''};
- const c=wkActs(d).length;if(q.n||c)O.train={v:q.n?`${q.k}<i>/${q.n}</i>`:String(c)};if(y)O.steps={v:nf(y.st)};const kg=w==null&&d===tk()?meKg():null;if(w!=null||kg)O.weight={v:fmtN(w??kg.v)};return O}
+ const c=wkActs(d).length;if(q.n||c)O.train={v:q.n?`${q.k}<i>/${q.n}</i>`:String(c)};if(y)O.steps={v:nf(y.st)};const kg=w==null&&d===tk()?meKg():null;if(w!=null||kg)O.weight={v:fmtN(w??kg.v)};if(d===tk()&&lvNow()){const l=S.wa.lv;if(l.hn)O.heart={...(O.heart||{}),v:String(l.hn),l:T('lv_puls')};if(l.s!=null){delete O.lung;O.str={v:String(l.s),no:l.s>75?T('lv_strh'):'',l:T('lv_str')}}}return O}
 function waSay(d){const t=tk(),n=S.wa.nt[d],X=SGN.map(([k])=>signOf(k,d)).filter(o=>o&&o.bad),lf=usLeft(d),why=X.length?T('sy_bad',X.length):n&&!nightOk(n)?T('sy_sh'):!n?'':lf?T('sy_new',lf):T('sy_ok');if(d!==t)return[dlong(d)+yrOf(d),why];
  const z=enEnd(d);if(!z)return[T('wa_day'),why];const v=z[1],us=lineAt(enUsual(d),z[0]),low=(n&&n.en!=null&&n.en<40)||(us!=null&&v<us-14)||!!bodyLow(nowM()),nx=(instances(d)||[]).some(it=>it.fr<1&&it.s!=null&&it.e>nowM()&&isSport(it));return[T(nowM()<300||!nx&&nowM()>1020&&v<55?'st_ev':low?'st_lo':v>=62?'st_hi':'st_md'),why]}
 /* how much of it there is: now, or on another day when he woke up */
@@ -5178,6 +5292,11 @@ function drawDay(box,d){const svg=$('svg',box),tip=$('.tip',box),lv=d===tk();let
   for(const a of S.wa.acts.filter(a=>a.d===d)){const m=(a.s+a.e)/2,v=lineAt(ser,m);if(v!=null)s+=`<text x="${fx(X(m))}" y="${fx(Y(v)-10)}" font-size="17" text-anchor="middle">${SPE[a.k]||SPE.other}</text>`}
   if(n){const m=(Math.max(n.a,BD0)+Math.min(n.z,z[0]))/2,v=lineAt(ser,m);if(v!=null)s+=`<text x="${fx(X(m)-12)}" y="${fx(Y(v)-9)}" font-size="16" text-anchor="middle">😴</text>`}if(lv)s+=`<circle cx="${fx(X(z[0]))}" cy="${fx(Y(z[1]))}" r="6.4" fill="var(--en)" stroke="var(--sf1)" stroke-width="2.6"/>`;s+=`<line class="byc" y1="${pt}" y2="${H-pb}" visibility="hidden"/>`;svg.innerHTML=s;
   const show=e=>{const x=clamp(e.clientX-svg.getBoundingClientRect().left,P[0][0],P[P.length-1][0]),m=BD0+(x-pl)/(W-pl-pr)*(BD1-BD0),v=lineAt(ser,m),u=lineAt(us,m),c=$('.byc',svg);if(v==null)return;c.setAttribute('x1',fx(x));c.setAttribute('x2',fx(x));c.setAttribute('visibility','visible');showTip(box,tip,x,[LRI(hmX(m)),`${T('nrg')} ${Math.round(v)}`].concat(u==null?[]:[`${T('by_us')} ${Math.round(u)}`]))},hide=()=>{tip.hidden=true;const c=$('.byc',svg);if(c)c.setAttribute('visibility','hidden')};svg.onpointermove=e=>{if(e.pointerType==='mouse')show(e)};svg.onpointerleave=e=>{if(e.pointerType==='mouse')hide()};svg.onclick=show};ro=new ResizeObserver(draw);ro.observe(svg);draw()}
+/* the strain of today, as the watch told it by itself */
+function drawStr(box){const svg=$('svg',box),tip=$('.tip',box),P0=S.wa.lv?S.wa.lv.sl:[];let ro;if(P0.length<2){svg.outerHTML=`<p class="mut none">${T('nodata')}</p>`;return}const draw=()=>{if(!svg.isConnected){ro&&ro.disconnect();return}const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;const pl=26,pr=8,pt=14,pb=22,X=m=>pl+m/1440*(W-pl-pr),Y=v=>pt+(100-v)/100*(H-pt-pb),P=P0.map(p=>[X(p[0]),Y(p[1])]),z=P[P.length-1];let s='<defs><linearGradient id="stg" x2="0" y2="1"><stop offset="0" stop-color="var(--warn)"/><stop offset=".55" stop-color="var(--nrg)"/><stop offset="1" stop-color="var(--good)"/></linearGradient></defs>';
+  for(const v of[0,25,75,100])s+=`<line class="gl" x1="${pl}" x2="${W-pr}" y1="${fx(Y(v))}" y2="${fx(Y(v))}"/><text class="ax" x="${pl-6}" y="${fx(Y(v)+4)}" text-anchor="end">${v}</text>`;for(const m of[0,360,720,1080,1440])s+=`<text class="ax" x="${fx(Math.min(W-16,Math.max(pl+6,X(m))))}" y="${H-5}" text-anchor="middle">${hm(m%1440)}</text>`;
+  s+=`<path d="${ptS(P)}" fill="none" stroke="url(#stg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${fx(z[0])}" cy="${fx(z[1])}" r="5.4" fill="var(--nrg)" stroke="var(--sf1)" stroke-width="2.4"/><line class="byc" y1="${pt}" y2="${H-pb}" visibility="hidden"/>`;svg.innerHTML=s;
+  const show=e=>{const x=e.clientX-svg.getBoundingClientRect().left,i=P.reduce((a,p,j)=>Math.abs(p[0]-x)<Math.abs(P[a][0]-x)?j:a,0),c=$('.byc',svg);c.setAttribute('x1',fx(P[i][0]));c.setAttribute('x2',fx(P[i][0]));c.setAttribute('visibility','visible');showTip(box,tip,P[i][0],[LRI(hm(P0[i][0])),`${T('pt_str')} ${P0[i][1]}`])},hide=()=>{tip.hidden=true;const c=$('.byc',svg);if(c)c.setAttribute('visibility','hidden')};svg.onpointermove=e=>{if(e.pointerType==='mouse')show(e)};svg.onpointerleave=e=>{if(e.pointerType==='mouse')hide()};svg.onclick=show};ro=new ResizeObserver(draw);ro.observe(svg);draw()}
 /* the one thing only this app can tell, because the plan is here too: what a short night does to the day after it */
 function relOf(d){const A=[[],[]];for(let i=d===tk()?1:0;i<42;i++){const k=add(d,-i),n=S.wa.nt[k];if(!n)continue;const L=(instances(k)||[]).filter(it=>!isSleep(it)&&!it.opt&&!it.bg);if(L.length>2)A[nightOk(n)?0:1].push(L.filter(x=>x.fr>=1).length/L.length)}return A.map(v=>v.length>3?Math.round(v.reduce((s,x)=>s+x,0)/v.length*100):null)}
 
@@ -5188,7 +5307,8 @@ const sgGo=(L,d)=>sh=>{const k=L.find(q=>signOf(q,d));if(!k)return;pnSign(sh,k,d
 const WPN={
  sleep(d){const n=S.wa.nt[d],N=nights14(d).map(k=>S.wa.nt[k]),p=sleepPlan(d);return{t:T('pn_sleep'),h:`<div class="pnr">${pnN(hd(n.mn),n.h?esc(T('pn_from',LRI(hmX(n.a)),LRI(hmX(n.z)))):T('pt_sleep'),nightOk(n)?'':' lo')}${n.nd?pnN(hd(n.nd),T('by_nd'),' sm'):''}${n.sc?pnN(Math.round(n.sc),T('by_sc'),' sm'):''}</div>${n.st?splitBar(n.st,STGC,T('stg'),v=>hd(v)):''}${pnH(T('nt_h'))}${pnG('ntF',T('nt_h'),'nts')}<p class="ntl"${N.length<2?' hidden':''}>${esc(p?T('nt_pl',N.filter(nightOk).length,N.length):T('nt_sub',N.filter(nightOk).length,N.length,LRI(hd(390))))} · ${esc(T('nt_avg',LRI(hd(N.reduce((s,x)=>s+x.mn,0)/(N.length||1)))))}</p><div id="reB"></div>`,
   go(sh){if(nights14(d).some(k=>S.wa.nt[k].h))drawNights($('#ntF',sh),d);else{const L=nights14(d);drawStk($('#ntF',sh),{c:['var(--slp)'],f:hdm,rows:L.map(k=>({p:[S.wa.nt[k].mn],l:HD[dow(k)],z:k===d,tip:[dlong(k),LRI(hd(S.wa.nt[k].mn))]}))})}const D=lastDays(d,42),W=[...new Set(D.map(wks))],f=()=>{const el=$('#reB',sh),R=relOf(d);if(!el||R[0]==null||R[1]==null)return;el.innerHTML=`${pnH(T('by_re'))}<div class="byr">${R.map((v,i)=>`<div class="${i?'b':'a'}"><b class="ltr">${v}%</b><span class="pbar" aria-hidden="true"><i style="width:${v}%"></i></span><small>${T(i?'re_b':'re_a')}</small></div>`).join('')}</div><p class="ntl">${T('re_h')}</p>`},q=need(W,[...new Set(D.map(mon))]);if(q)q.then(f,()=>{});else f()}}},
- heart(d){return{t:T('pn_heart'),h:pnTabs(['rh','hv','ss'],d),go:sgGo(['rh','hv','ss'],d)}},
+ str(d){return{t:T('pn_str'),h:`<div class="pnr">${pnN(S.wa.lv?S.wa.lv.s??'–':'–',T('lv_str'),S.wa.lv&&S.wa.lv.s>75?' lo':'')}</div>${pnG('stF',T('pn_str'),'enf')}<p class="ntl">${T('lv_strn')}</p>`,go(sh){drawStr($('#stF',sh))}}},
+ heart(d){return{t:T('pn_heart'),h:(d===tk()&&lvNow()&&S.wa.lv.hn?`<div class="pnr">${pnN(S.wa.lv.hn,T('lv_puls'))}</div>`:'')+pnTabs(['rh','hv','ss'],d),go:sgGo(['rh','hv','ss'],d)}},
  lung(d){return{t:T('pn_lung'),h:pnTabs(['br','ox'],d),go:sgGo(['br','ox'],d)}},
  train(d){const W=lastDays(d,56).map(wks).filter((w,i,a)=>a.indexOf(w)===i).slice(-8),K=SPT.filter(k=>S.wa.acts.some(a=>a.k===k&&W.includes(wks(a.d)))),sp=(w,k)=>S.wa.acts.filter(a=>a.k===k&&a.d<=d&&wks(a.d)===w).reduce((s,a)=>s+a.e-a.s,0),L=T('spl'),A=S.wa.acts.filter(a=>a.d<=d).slice(-6).reverse(),C=K.map(k=>SPC[SPT.indexOf(k)]),q=meWeek('train',wks(d)),t=tk();
   return{t:T('pn_train'),h:`<div class="pnr">${q.n?pnN(`${q.k}<i>/${q.n}</i>`,T('thisweek')):''}${pnN(hdm(K.reduce((s,k)=>s+sp(wks(d),k),0)),T('tr_tm'),q.n?' sm':'')}</div>${K.length?`${pnH(T('me_8w'))}${pnG('byW',T('me_8w'),'nts')}<ul class="byk">${K.map((k,i)=>{const v=sp(wks(d),k);return `<li><i style="background:${C[i]}"></i><b class="ltr">${v?hdm(v):'—'}</b><small>${L[SPT.indexOf(k)]}</small></li>`}).join('')}</ul>${pnH(T('tr_last'))}<ul class="mel">${A.map(a=>`<li><button type="button" data-ac="${esc(a.i)}" style="--c:${SPC[SPT.indexOf(a.k)]}">${tile(SPE[a.k]||SPE.other,'')}<span class="mex"><b>${esc(L[SPT.indexOf(a.k)]||'')}</b><small>${esc(a.d===t?T('today'):dshort(a.d))} · ${esc(actTxt(a))}</small></span>${CHF}</button></li>`).join('')}</ul>`:`<p class="pns">${T('tr_none')}</p>`}${swGoal()||S.wa.acts.some(a=>a.k==='swim')?`<div class="acts"><button type="button" class="btn wide" data-swgo><i class="em">🏊</i><span>${T('sw_t')}</span></button></div>`:''}`,
@@ -5207,7 +5327,7 @@ function swOf(a){const w=a.w||{},m=a.m,el=(a.e-a.s)*60,tm=w.tm>30&&w.tm<el*1.1?w
  /* the speed without the rests: as Garmin says it, or from the time in motion, or from a length's own seconds (swolf less the strokes); whatever holds no rest wins over what does */
  const C=[w.v>0?100/w.v:0,w.mv>0?w.mv/m*100:0,w.wf>0&&w.sk>0&&l?(w.wf-w.sk)/l*100:0].map(can),p=C.find(q=>q&&q<all*.985)||C.find(Boolean)||all,n=w.ln>0?w.ln:l?Math.round(m/l):0,k=w.sk>1&&w.sk<90?w.sk:w.st>0&&n?w.st/n:0;
  return{a,i:a.i,d:a.d,m,t:Math.max(1,Math.round(tm/60)),p,r:p>=all*.985,k,l,n,f:m>=100&&w.f1>=38&&w.f1<=p*1.35?w.f1:0,x:w.mx>=25&&w.mx<=m*1.02?Math.round(w.mx):0,c:w.cd>8&&w.cd<90?w.cd:k&&l?k/(p*l/100)*60:0,hr:a.hr,z:Array.isArray(w.z)&&w.z.length===5&&w.z.some(v=>v>0)?w.z:null}}
-const swAll=()=>S.wa.acts.filter(a=>a.k==='swim'&&a.m>=25).map(swOf),swDays=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const swAll=()=>S.wa.acts.filter(a=>a.k==='swim'&&a.m>=25&&!a.lv).map(swOf),swDays=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
 const SWG=/^🏊|سباح|\bswim/iu,isSwimG=g=>!!g&&(SWG.test(icoG(g)||'')||SWG.test(g.t||'')),swGoal=()=>S.core.goals.find(isSwimG)||null;
 const swWhen=d=>d===tk()?T('today'):d===add(tk(),-1)?T('yesterday'):dlong(d);
 /* he against himself: his best hundred of these two weeks beside his best hundred about a month before; as long as there is no month yet, beside his first swim. Without a best hundred, his usual speed */
@@ -5253,16 +5373,17 @@ const AND=/Android/i.test(navigator.userAgent),GCA='intent://connect.garmin.com/
 const gcLink=(t,c)=>AND?`<a class="${c}" data-gc href="${GCA}">${t}</a>`:'';
 document.addEventListener('click',e=>{if(e.target.closest('[data-gc]'))S.wa.go=Date.now()});
 /* older than two hours, his numbers of today carry the hour they are from, wherever they are shown */
-const waAged=()=>{if(!waUrl())return'';const z=enEnd(tk());return z&&nowM()-z[0]>120?hm(Math.min(z[0],1439)):''};
-/* from the watch to Garmin Connect, and from there to here: which of the two steps it stops at is seen at once */
-const wPath=()=>{const W=S.wa,o=stOld(),at=W.at?new Date(W.at):null,n=(i,t,l='')=>`<span class="n"><i>${i}</i><b${l}>${t}</b></span>`,l=(c,t)=>`<span class="l${c}"><em dir="auto">${t}</em></span>`;
+const lvMax=()=>lvOn()?40:120;
+const waAged=()=>{if(!waUrl())return'';const z=enEnd(tk());return z&&nowM()-z[0]>lvMax()?hm(Math.min(z[0],1439)):''};
+/* from the watch to Garmin Connect, and from there to here: which of the two steps it stops at is seen at once. A watch that sends by itself goes through the phone, and through nothing else */
+const wPath=()=>{if(lvOn()&&S.wa.lv){const n=(i,t,l='')=>`<span class="n"><i>${i}</i><b${l}>${t}</b></span>`,c=lvAge()>lvMax()?' no':'',t=new Date(S.wa.lv.t),h=key(t)===tk()?hm(t.getHours()*60+t.getMinutes()):esc(dshort(key(t)));return `<div class="wpt" aria-hidden="true">${n(I.watch,T('gc_w'))}<span class="l${c}"><em dir="auto">${h}</em></span>${n(I.phone,T('lv_ph'))}<span class="l${c?' un':''}"><em dir="auto">${h}</em></span>${n(I.asc,'Ascend',' dir="ltr"')}</div>`}const W=S.wa,o=stOld(),at=W.at?new Date(W.at):null,n=(i,t,l='')=>`<span class="n"><i>${i}</i><b${l}>${t}</b></span>`,l=(c,t)=>`<span class="l${c}"><em dir="auto">${t}</em></span>`;
  return `<div class="wpt" aria-hidden="true">${n(I.watch,T('gc_w'))}${l(W.err?' un':o.m>120?' no':'',o.b!=null?hm(o.b):esc(waTo()||'–'))}${n(I.phone,'Garmin Connect',' dir="ltr"')}${l(W.err?' no':'',W.err?'!':at?key(at)===tk()?hm(at.getHours()*60+at.getMinutes()):esc(dshort(key(at))):'–')}${n(I.asc,'Ascend',' dir="ltr"')}</div>`};
 /* he came back, perhaps from Garmin Connect. What it was handed there takes some seconds to reach Garmin, so as long as the numbers here are old it is asked once more, and twice more when it was this app that sent him there */
 async function waBack(){const W=S.wa,id=W.bk=(W.bk||0)+1,b=stOld(),go=Date.now()-(W.go||0)<18e5;if(go||Date.now()-(W.tb||0)>12e4)W.nx=0;if(!waUrl()||b.m<=120&&!go){waPull(false,6e4);return}
  for(const w of go?[0,12e3,25e3]:[0,2e4]){if(w)await sleep(w);for(let i=0;i<240&&W.busy&&Date.now()-(W.t0||0)<9e4;i++)await sleep(250);if(W.bk!==id||document.hidden)return;await waPull(false,4e3);if(W.err)return;const n=stOld();if(n.b!=null&&n.b!==b.b){W.go=0;toast(T('gc_in',LRI(hm(n.b))));return}}}
 /* nothing new from the watch for three hours, or the way to it is broken: which of the two it is, and what to do about it. Not before the app has tried, and not again on a day he waved it away */
 const stOld=()=>{const t=tk(),x=((S.wa.m[mon(t)]||{}).d||{})[t]||{},z=enEnd(t),b=x.bt>0?Math.min(x.bt,1439):z?Math.min(z[0],1439):null;return{b,m:nowM()-(b==null?360:b)}};
-function stNote(){const W=S.wa;if(!waUrl()||Store.mode!=='fb'||!W.done||LS.get('bm:zs')===tk())return'';const o=stOld(),br=W.err&&!['net','busy'].includes(W.err);if(!br&&(o.m<180||nowM()<540))return'';
+function stNote(){const W=S.wa;if(!waUrl()||Store.mode!=='fb'||!W.done||LS.get('bm:zs')===tk())return'';const o=stOld(),br=W.err&&!['net','busy'].includes(W.err);if(lvOn()?o.m<=60||nowM()<540:!br&&(o.m<180||nowM()<540))return'';if(lvOn())return `<div class="note zs">${I.watch}<span class="syx"><b>${o.b==null?T('zs_0'):T('lv_old',LRI(hm(o.b)))}</b><small>${T('lv_oldh')}</small></span><span class="nta"><button type="button" class="chip" id="zsS">${T('zs_s')}</button><button type="button" class="ib sm" id="zsX" aria-label="${T('close')}">${I.x}</button></span></div>`;
  return `<div class="note zs">${I.watch}<span class="syx"><b>${br?T('zs_e'):o.b==null?T('zs_0'):T('zs_t',LRI(hm(o.b)))}</b><small>${br?esc(waErr(W.err)):W.err?esc(waErr(W.err)):T(W.tg?'zs_n':'zs_p')}</small></span><span class="nta">${!W.err&&gcLink(T('gc_c'),'chip')||`<button type="button" class="chip" id="${br?'zsS':'zsG'}">${T(br?'zs_s':'zs_g')}</button>`}<button type="button" class="ib sm" id="zsX" aria-label="${T('close')}">${I.x}</button></span></div>`}
 function stBind(){const g=$('#zsG'),x=$('#zsX'),n=$('#main .note.zs');if(n)n.onclick=e=>{if(!e.target.closest('.nta'))openWatch()};if($('#zsS'))$('#zsS').onclick=openWatch;if(x)x.onclick=()=>{LS.set('bm:zs',tk());render()};if(g)g.onclick=async()=>{g.disabled=true;g.textContent=T('ws_ing');const b=stOld().b;for(let i=0;i<120&&S.wa.busy;i++)await sleep(250);await waPull(true);S.wa.tg=stOld().b===b;if(S.tab==='today'&&$('#sheet').hidden)render()}}
 /* a swim that has just come in, on Today, until it was looked at */
@@ -5274,7 +5395,7 @@ const swBox=a=>{const x=swOf(a),C=[wnum(nf(x.m),T('wn_d'),T('u_mt')),wnum(mmss(x
  return `<div class="wn ltx">${C.join('')}</div>${D.length?`<div class="wn">${D.join('')}</div>`:''}${x.z?`<div class="swz"><p>${T('sw_zh')}</p>${splitBar(x.z.map(v=>Math.round(v/60)),SWZ,T('sw_z'),String)}</div>`:''}<button type="button" class="lnk swg" data-swgo>${T('sw_go')}${CHF}</button>`},SWZ=['#8fb7d8','#3fb4e6','#22c08a','#f0a020','#ee5a4a'];
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-swgo]'))openSwim()});
 let upAt=0;async function upCheck(){if(!window.BM_WEB||Date.now()-upAt<3e5||navigator.onLine===false)return;upAt=Date.now();const p0=performance.now();
- try{const r=await fetch('./sw.js',{cache:'no-store'}),v=(/LABEL='([^']{1,20})'/.exec(r.ok?await r.text():'')||[])[1];if(!v||v===window.BM_VER)return;let u=null;try{u=JSON.parse(LS.get('bm:up')||'null')}catch{}if(u&&u.v===v&&Date.now()-u.at<18e5)return;
+ try{const r=await fetch('./sw.js',{cache:'no-store'}),v=(/LABEL='([^']{1,20})'/.exec(r.ok?await r.text():'')||[])[1];const nr=x=>{const[a,b]=String(x||'').replace(/^v/,'').split('.').map(Number);return(a||0)*1e3+(b||0)};if(!v||nr(v)<=nr(window.BM_VER))return;let u=null;try{u=JSON.parse(LS.get('bm:up')||'null')}catch{}if(u&&u.v===v&&Date.now()-u.at<18e5)return;
   /* not under his fingers, never over something open or not yet saved, and not before the watch has answered */
   for(let i=0;i<48&&skAt<=p0&&!document.hidden;i++){if(S.ready&&Store.idle()&&!S.wa.busy&&!fo&&!S.st&&!drag&&$('#sheet').hidden&&$('#ask').hidden&&!busyUI()){LS.set('bm:up',JSON.stringify({v,at:Date.now(),n:1}));location.reload();return}await sleep(250)}upAt=0}catch{}}
 /* and says so once */
@@ -5298,7 +5419,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&wpT)planGo
 
 /* ---------- in the settings: connecting it, and how it is ---------- */
 const WAH='https://github.com/hamzash10/Beast-Mode#with-a-google-cloud-project',WAG='https://github.com/hamzash10/Beast-Mode/blob/main/watch/Code.gs',WAN='https://script.new',WAC='https://github.com/hamzash10/Beast-Mode#your-plan-on-the-watch',WAK='https://connect.garmin.com/app/settings/personalApiToken';
-const waRow=()=>window.BM_WEB&&Store.mode==='fb'?`<h3 class="fl sth">${T('ws_t')}</h3><button type="button" class="wxs" id="waB">${I.watch}<span>${waUrl()?`${T(S.wa.err?'ws_bad':'ws_ok')}<small>${!S.wa.err&&waAged()?esc(T('zs_t',LRI(waAged()))):S.wa.at?esc(T('ws_at',waAgo())):''}</small>`:`${T('ws_add')}<small>${T('ws_add_h')}</small>`}</span>${CHF}</button>`:'';
+const waRow=()=>window.BM_WEB&&Store.mode==='fb'?`<h3 class="fl sth">${T('ws_t')}</h3><button type="button" class="wxs" id="waB">${I.watch}<span>${waUrl()?`${T(lvNow()?'lv_ok':S.wa.err?'ws_bad':'ws_ok')}<small>${lvNow()?esc(T('lv_at',lvAgo())):!S.wa.err&&waAged()?esc(T(lvOn()?'lv_old':'zs_t',LRI(waAged()))):S.wa.at?esc(T('ws_at',waAgo())):''}</small>`:`${T('ws_add')}<small>${T('ws_add_h')}</small>`}</span>${CHF}</button>`:'';
+const lvAgo=()=>{const m=lvAge();return m<1?T('ws_nowt'):m<60?T('ws_min',m):LRI(hm(new Date(S.wa.lv.t).getHours()*60+new Date(S.wa.lv.t).getMinutes()))};
 /* until what hour of today Garmin has heard from the watch; another day by its name */
 const waTo=()=>{const t=tk();for(let i=0;i<10;i++){const k=add(t,-i),x=(((S.wa.m[mon(k)]||{}).d||{})[k]||{}).bt;if(x>0)return i?dshort(k):hm(Math.min(x,1439))}return''};
 const waAgo=()=>{const m=Math.round((Date.now()-S.wa.at)/6e4),d=new Date(S.wa.at);return m<1?T('ws_nowt'):m<60?T('ws_min',m):key(d)===tk()?LRI(hm(d.getHours()*60+d.getMinutes())):dshort(key(d))};
@@ -5309,18 +5431,29 @@ const shTop=(t,x='')=>`<h2 id="sheetT">${t}</h2><button type="button" class="ib 
 const keyIn=(l=T('ws_key'))=>`<label class="fl" for="wsK">${l}</label><input class="in ltr" id="wsK" name="k" type="password" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="4000">`;
 function openWatch(){return waUrl()?watchOn():watchAdd()}
 /* connected: how it is, the plan's way to the watch, and what to do when something is wrong */
-function watchOn(){const W=S.wa,g=waGs(),n=Object.keys(W.dy).length,bad=W.err==='key'||W.err==='nokey',o=stOld(),old=!W.err&&o.m>120,sh=sheet(`${shTop(T('ws_t'))}
- <div class="wsv${W.err||old?' lo':''}">${wPath()}<span><b>${old?o.b==null?T('zs_0'):T('zs_t',LRI(hm(o.b))):T(W.err?'ws_bad':'ws_ok')}</b><small id="wsM">${W.err?esc(waErr(W.err)):old?T(o.b==null?'gc_h0':AND?'gc_h':'gc_hd'):W.at?esc(T('ws_at',waAgo())):''}</small></span>${old?gcLink(T('gc_o'),'btn pri wide'):''}</div>
- ${bad?`${g?`<form id="wsR" class="wsr" novalidate>${keyIn()}<p class="err" role="alert"></p><div class="wsb"><button class="btn pri" id="wsN">${T('ws_keep')}</button><a class="btn" href="${WAK}" target="_blank" rel="noopener">${T('ws_1b')}</a></div></form>`:`<a class="btn wide" href="${WAK}" target="_blank" rel="noopener">${T('ws_1b')}</a>`}`:`${AND?`<details class="wtr wsd wau"><summary>${T('gc_a')}${CHF}</summary><p>${T('gc_a1')}</p>${wsLine('Settings','Apps','Connect','Battery','Unrestricted')}<p>${T('gc_a2')}</p>${wsLine('Settings','Battery','Background usage limits','Never auto sleeping apps','+','Connect')}</details>`:''}<p class="pns">${T('ws_h')}${n?` ${esc(T('ws_n',n))}${LANG==='ar'?'':'.'}`:''}</p>`}
+function watchOn(){const W=S.wa,g=waGs(),n=Object.keys(W.dy).length,bad=W.err==='key'||W.err==='nokey',o=stOld(),lv=lvOn()&&!!W.lv,ld=lv&&lvAge()>lvMax(),old=lv?ld:!W.err&&o.m>120,sh=sheet(`${shTop(T('ws_t'))}
+ <div class="wsv${W.err&&!lv||old?' lo':''}">${wPath()}<span><b>${lv?ld?T('lv_old',LRI(lvAgo())):T('lv_ok'):old?o.b==null?T('zs_0'):T('zs_t',LRI(hm(o.b))):T(W.err?'ws_bad':'ws_ok')}</b><small id="wsM">${lv?ld?T('lv_oldh'):esc(T('lv_at',lvAgo())):W.err?esc(waErr(W.err)):old?T(o.b==null?'gc_h0':AND?'gc_h':'gc_hd'):W.at?esc(T('ws_at',waAgo())):''}</small></span>${old?gcLink(T('gc_o'),'btn pri wide'):''}</div>${g&&!lv&&!bad?`<button type="button" class="wxs lsg" id="wsL">${I.watch}<span>${T('ls_t')}<small>${T('ls_h')}</small></span>${CHF}</button>`:''}
+ ${bad?`${g?`<form id="wsR" class="wsr" novalidate>${keyIn()}<p class="err" role="alert"></p><div class="wsb"><button class="btn pri" id="wsN">${T('ws_keep')}</button><a class="btn" href="${WAK}" target="_blank" rel="noopener">${T('ws_1b')}</a></div></form>`:`<a class="btn wide" href="${WAK}" target="_blank" rel="noopener">${T('ws_1b')}</a>`}`:`${AND?`<details class="wtr wsd wau"><summary>${T(lv?'lv_cut':'gc_a')}${CHF}</summary><p>${T('gc_a1')}</p>${wsLine('Settings','Apps','Connect','Battery','Unrestricted')}<p>${T('gc_a2')}</p>${wsLine('Settings','Battery','Background usage limits','Never auto sleeping apps','+','Connect')}</details>`:''}<p class="pns">${T(lv?'lv_h':'ws_h')}${n&&!lv?` ${esc(T('ws_n',n))}${LANG==='ar'?'':'.'}`:''}</p>`}
  ${W.err?'':waCan()?`<button type="button" class="wxs wsp" id="wsP" role="switch" aria-checked="${waSends()}">${I.cal}<span>${T('wp_t')}<small>${W.perr&&waSends()?esc(waErr(W.perr)):T(g?'wp_h10':'wp_h')}</small></span><span class="wxw" aria-hidden="true"></span></button>`:`<div class="wxs wsp">${I.cal}<span>${T('wp_t')}<small>${T('wp_h')}</small></span><a class="btn sm" href="${WAC}" target="_blank" rel="noopener">${T('ws_2b')}</a></div>`}${W.err?'':`<button type="button" class="lnk" id="wsS">${T('ws_sh')}</button>`}
  ${waTries().length?`<details class="wtr"${W.err?' open':''}><summary>${T('zs_l')}</summary><ul>${waTries().slice(-5).reverse().map(x=>{const d=new Date(x.t),k=key(d);return `<li><b class="ltr">${k===tk()?'':dshort(k)+' '}${hm(d.getHours()*60+d.getMinutes())}</b><span>${x.c?esc(waErr(x.c)):`${I.check}${x.u?T('zs_o',LRI(x.u)):''}`}</span>${x.w||x.c?`<small class="ltr">${esc(`${x.c} ${x.w}`.trim())}</small>`:''}</li>`}).join('')}</ul></details>`:''}
  <div class="acts"><button type="button" class="btn" id="wsX">${T('ws_off')}</button><span class="sp"></span><button type="button" class="btn${old&&AND?'':' pri'}" id="wsG">${T('ws_go')}</button></div>`,false),go=$('#wsG',sh);S.repeek=openWatch;
- const sync=async()=>{for(let i=0;i<240&&S.wa.busy;i++)await sleep(250);await waPull(true)};
+ const sync=async()=>{if(lvOn())await lvPull(true);for(let i=0;i<240&&S.wa.busy;i++)await sleep(250);await waPull(true)};if($('#wsL',sh))$('#wsL',sh).onclick=()=>openLive();
  go.onclick=async()=>{go.disabled=true;$('#wsM',sh).textContent=T('ws_ing');await sync();if($('#wsG')===go)openWatch()};
  const R=$('#wsR',sh);if(R)R.onsubmit=async e=>{e.preventDefault();const b=$('#wsN',sh),k=R.k.value.trim();if(!k)return formErr(R,T('we_nk'));b.disabled=true;b.textContent=T('ws_ing');formErr(R,'');try{await waAsk('/key',waUrl(),{key:k});R.k.value='';S.wa.nx=0;await sync();if($('#wsR')===R)openWatch();toast(S.wa.err?waErr(S.wa.err):T('ws_yes'))}catch(x){b.disabled=false;b.textContent=T('ws_keep');formErr(R,waErr(x&&x.code))}};
  const P=$('#wsP',sh);if(P)P.onclick=async()=>{const off=waSends(),w=S.core.set.wa;P.disabled=true;P.setAttribute('aria-checked',String(!off));$('small',P).textContent=T('ws_ing');if(off){w.p=0;saveCore();LS.del('bm:wp');await planGo({none:true,force:true})}else{delete w.p;saveCore();await planGo({force:true})}if($('#wsP')===P)openWatch();toast(S.wa.perr?waErr(S.wa.perr):T(off?'wp_off':'wp_on'))};
  const Q=$('#wsS',sh);if(Q)Q.onclick=async()=>{Q.disabled=true;let s='';try{s=JSON.stringify(await waShape())}catch(x){toast(waErr(x&&x.code));Q.disabled=false;return}Q.disabled=false;copyOr(s,T('ws_shc'),Q)};
- $('#wsX',sh).onclick=async e=>{const b=e.currentTarget;if(waSends()){b.disabled=true;b.textContent=T('ws_ing');await planGo({none:true,force:true})}delete S.core.set.wa;LS.del('bm:wc');LS.del('bm:wp');saveCore();S.wa.err=S.wa.perr='';closeSheet();render();toast(T('ws_gone'))}}
+ $('#wsX',sh).onclick=async e=>{const b=e.currentTarget;if(waSends()){b.disabled=true;b.textContent=T('ws_ing');await planGo({none:true,force:true})}delete S.core.set.wa;for(const k of['bm:wc','bm:wp','bm:ww','bm:lv'])LS.del(k);S.wa.lv=null;saveCore();S.wa.err=S.wa.perr='';closeSheet();render();toast(T('ws_gone'))}}
+/* setting it up, once: his script learns to listen, the app is built on his computer with Garmin's own kit, and goes onto the watch with its cable. What is done is ticked by itself */
+const LSC='git clone https://github.com/hamzash10/Beast-Mode.git && cd Beast-Mode/watch/app && ./make.sh',LSD='https://developer.garmin.com/connect-iq/sdk/',LSP='https://script.google.com/home';
+function openLive(){const up=LS.get('bm:ww')==='1',on=lvOn()&&!!S.wa.lv,li=(ok,t,x)=>`<li${ok?' class="lok"':''}><div><span>${t}</span>${x}</div></li>`,sh=sheet(`${on?shTop(T('lv_ok')):shTop(T('ls_t'),`<p class="pns">${T('ls_h')} ${T('ls_pc')}</p>`)}
+ <ol class="wst lst">${li(up,T('ls_1'),up?`<small>${T('ls_yes')}</small>`:`<div class="wsb"><button type="button" class="btn sm" id="lsC">${I.copy}${T('ws_2c')}</button><a class="btn sm" href="${LSP}" target="_blank" rel="noopener">${T('ws_2o')}</a></div><div class="wsd"><p>${T('ls_1h')}</p>${wsLine('Deploy','Manage deployments','✎')}${wsLine('Version','New version','Deploy')}</div><div class="wsb"><button type="button" class="btn pri sm" id="lsK">${T('ls_chk')}</button></div><p class="err" id="lsE" role="alert"></p>`)}
+ ${li(on,T('ls_2'),on?'':`<div class="wsd"><p>${T('ls_2a')}</p><div class="wsb"><a class="btn sm" href="${LSD}" target="_blank" rel="noopener">${T('ls_sdk')}</a></div><p>${T('ls_2b')}</p><pre class="lsc" dir="ltr">${esc(LSC)}</pre><div class="wsb"><button type="button" class="btn sm" id="lsM">${I.copy}${T('ls_cmd')}</button></div><p>${T('ls_2c')}</p><div class="wsb"><button type="button" class="btn sm" id="lsL"${up?'':' disabled'}>${I.copy}${T('ls_line')}</button></div></div>`)}
+ ${li(on,T('ls_3'),on?`<small>${esc(T('lv_at',lvAgo()))}</small>`:`<div class="wsd"><p>${T('ls_3h')}</p>${wsLine('GARMIN','Apps')}<p>${T('ls_3b')}</p></div>${up?`<p class="lsw" id="lsW" role="status"><i aria-hidden="true">${I.sync}</i>${T('ls_w')}</p>`:''}`)}</ol>${on?`<div class="lsd">${I.check}<b>${T('ls_in')}</b></div><div class="acts"><span class="sp"></span><button type="button" class="btn pri" data-close>${T('done')}</button></div>`:''}`,false);S.repeek=openLive;S.wa.lw=true;const mine=S.wa.lx=(S.wa.lx||0)+1,here=()=>S.wa.lx===mine&&!$('#sheet').hidden&&!!$('.lst');
+ const C=$('#lsC',sh);if(C){waCodeGet();C.onclick=async()=>{const s=waCode||await waCodeGet();if(s)copyOr(s,T('ws_cc'),C);else open(WAG,'_blank','noopener')}}
+ const K=$('#lsK',sh);if(K)K.onclick=async()=>{K.disabled=true;K.textContent=T('ws_ing');$('#lsE',sh).textContent='';let e='';try{await waAsk('/ok')}catch(x){e=x&&x.code||'net'}if(!here())return;if(LS.get('bm:ww')==='1'){toast(T('ls_yes'));openLive();return}K.disabled=false;K.textContent=T('ls_chk');$('#lsE',sh).textContent=e?waErr(e):T('ls_no')};
+ const M=$('#lsM',sh);if(M)M.onclick=()=>copyOr(LSC,T('ls_cmdc'),M);
+ const Q=$('#lsL',sh);if(Q)Q.onclick=async()=>{Q.disabled=true;try{const j=await waAsk('/watch');if(!/^[0-9a-f]{40}$/.test(j.k||''))throw{code:'script'};copyOr(`${waUrl()}|${j.k}`,T('ls_linec'),Q)}catch(x){toast(waErr(x&&x.code))}Q.disabled=false};
+ if(on){S.wa.lw=false;return}(async()=>{while(here()){await sleep(6e3);if(!here())break;if(!document.hidden&&LS.get('bm:ww')==='1'&&await lvPull(true)&&S.wa.lv&&lvOn()){if(here()){buzz(12);openLive()}break}}if(S.wa.lx===mine)S.wa.lw=false})()}
 /* while the sheet is open and something comes in by itself, it says so: what he had opened in it stays open */
 function wsFresh(){const g=$('#wsG'),P=$('#wsP');if(!g||!$('.wpt')||$('#sheet').hidden||g.disabled||P&&P.disabled||$('#wsR')||!$('#ask').hidden)return;const s=$('#sheet .sheet'),y=s.scrollTop,L=$$('details[open]',s).map(d=>d.className);openWatch();for(const d of $$('details',s))if(L.includes(d.className))d.open=true;s.scrollTop=y}
 /* to the clipboard, or where that is not allowed into a box to copy from by hand */
@@ -5338,8 +5471,8 @@ function watchAdd(){const sh=sheet(`${shTop(T('ws_add'),`<p class="pns">${T('ws_
  $('#wsC',sh).onclick=async e=>{const b=e.currentTarget,s=waCode||await waCodeGet();if(s)copyOr(s,T('ws_cc'),b);else open(WAG,'_blank','noopener')};
  f.onsubmit=async e=>{e.preventDefault();const v=f.u.value.trim(),u=waAddr(v),k=f.k.value.trim();if(!u)return formErr(f,T(/script\.google/.test(v)?'we_exec':'we_url'));if(waGs(u)&&k&&k.length<12)return formErr(f,T('we_kg'));g.disabled=true;g.textContent=T('ws_ing');formErr(f,'');
   try{if(waGs(u)&&k)await waAsk('/key',u,{key:k});else await waAsk('/ok',u);f.k.value='';/* it lives in the script from here on */S.core.set.wa=Y.getAttribute('aria-checked')==='true'?{u}:{u,p:0};saveCore();for(let i=0;i<240&&S.wa.busy;i++)await sleep(250);await waLoad(true);if($('#wsF')===f)closeSheet();render();toast(S.wa.err?waErr(S.wa.err):T('ws_yes'))}catch(x){g.disabled=false;g.textContent=T('ws_join');formErr(f,waErr(x&&x.code,u))}}}
-const waDot=()=>{const b=$('#fgW');if(b)b.classList.toggle('lo',!!waUrl()&&(!!S.wa.err||!!waAged()))};
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){/* he came back: whatever went wrong a while ago is tried again now */waBack();upCheck()}});setInterval(()=>{if(!document.hidden)waPull()},6e4);addEventListener('online',()=>{S.wa.nx=0;waPull()});
+const waDot=()=>{const b=$('#fgW');if(b)b.classList.toggle('lo',!!waUrl()&&(!!S.wa.err&&!lvNow()||!!waAged()))};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){/* he came back: whatever went wrong a while ago is tried again now */lvPull(lvAge()>4);waBack();upCheck()}else lvKeep(true)});setInterval(()=>{if(!document.hidden){lvPull();waPull()}},6e4);addEventListener('online',()=>{S.wa.nx=0;waPull()});
 
 /* ---------- today: the climb, the days in a row that scrolls, what is on now with one big button, then the day in order ---------- */
 let painted=-1;

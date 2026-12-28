@@ -1,0 +1,6 @@
+# so that they also run where Git changes the ends of lines (Windows)
+*.sh text eol=lf
+*.mc text eol=lf
+*.xml text eol=lf
+*.jungle text eol=lf
+*.png binary
