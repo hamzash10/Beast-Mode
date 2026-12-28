@@ -2716,6 +2716,91 @@ button.note:hover{background:var(--sf2)}
 /* on a narrow phone a word stays in one piece, and the chips go to a second line */
 .pkmv{flex-wrap:wrap}
 .pkmv .chip{flex:0 0 auto;white-space:nowrap}
+/* ---------- v7.8: his swimming. The picture moves with the page, and the numbers of the last swim stand on the water ---------- */
+.swmode #sky{position:absolute}
+.swp{--c:#0b86b4}
+.ntz .swp{--c:#5fd6f2}
+.scene.swsc{height:calc(var(--toph) + 400px);margin-bottom:0;overflow:hidden}
+.swsc::after{content:"";position:absolute;inset:auto 0 0;height:210px;background:linear-gradient(rgba(3,44,98,0),rgba(3,44,98,.50) 58%,rgba(3,44,98,.62));pointer-events:none}
+.swsc::before{content:"";position:absolute;inset:0 0 auto;height:calc(var(--toph) + 92px);background:linear-gradient(rgba(8,46,120,.46),rgba(8,46,120,.24) 62%,rgba(8,46,120,0));pointer-events:none}
+.swt{position:absolute;z-index:2;top:calc(var(--toph) + 2px);inset-inline-start:calc(max(0px,(var(--vw) - 1400px)/2) + var(--gut) - 10px);display:flex;align-items:center;gap:2px;text-shadow:0 1px 2px rgba(8,46,120,.28),0 0 18px rgba(8,56,140,.40)}
+.swt h2{margin:0;font:700 var(--t5)/1.25 var(--disp)}
+.swt .ib{color:#fff}
+.swn{position:absolute;z-index:2;inset:auto 0 42px;padding-inline:var(--gut);color:#fff;text-align:center}
+.swn p{margin:0 0 9px;font-size:var(--t2);font-weight:500;color:rgba(255,255,255,.94)}
+.swn .em{margin:0 auto 10px;max-width:300px;font:700 var(--t4)/1.45 var(--disp)}
+.swn>div{display:flex;justify-content:center;max-width:460px;margin:0 auto}
+.swn>div>div{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px}
+.swn b{font:700 34px/1 var(--bigf);letter-spacing:-.01em}
+.swn small{font-size:var(--t2);color:rgba(255,255,255,.92)}
+.swb{position:relative;z-index:3;margin:-26px calc(50% - var(--vw)/2) 0;padding:18px calc(max(0px,(var(--vw) - 1400px)/2) + var(--gut)) 0;border-radius:var(--r5) var(--r5) 0 0;background:var(--bg)}
+.swb>.gsec:first-child{margin-top:0}
+.swb .gsec .sh h3{flex:1}
+.swb .gsec .sh small{flex:none;font-size:var(--t2)}
+.swb .ntl{margin-inline:0}
+/* where nothing can be drawn in 3D there is water all the same */
+.swsc.fl{background:linear-gradient(rgba(23,182,216,0) 38%,#8df5ea 38.4%,#17b6d8 58%,#0a6cba)}
+/* the race: two lanes from above, a hundred metres of ten marks */
+.swr{position:relative;margin:4px 0 12px;border-radius:var(--r3);overflow:hidden;background:linear-gradient(#46cfe0,#22a7cf);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.swl{position:relative;height:58px;color:#04304a}
+.swl::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.30) 0 1px,transparent 1px 10%),radial-gradient(60% 120% at 30% 0,rgba(255,255,255,.30),transparent 60%),radial-gradient(50% 130% at 80% 100%,rgba(255,255,255,.22),transparent 60%)}
+.swl::after{content:"";position:absolute;inset:calc(50% - 2.5px) 0 auto;height:5px;background:rgba(6,62,120,.30)}
+.swl>span{position:absolute;z-index:1;inset-block:0;inset-inline-start:12px;display:flex;flex-direction:column;justify-content:center;font-size:var(--t1);font-weight:600;line-height:1.3}
+.swl>span b{font:700 var(--t4)/1.1 var(--bigf)}
+.swl>i{position:absolute;z-index:2;top:50%;width:66px;height:30px;margin-top:-15px;inset-inline-start:calc((100% - 66px)*var(--p,0))}
+.swl svg{display:block;width:66px;height:30px;overflow:visible}
+[dir=rtl] .swl svg{transform:scaleX(-1)}
+.swl .bd{fill:#f6c79b;stroke:none}
+.swl.a .bd{fill:#ffb27a}
+.swl .ar path,.swl .lg{fill:none;stroke:#f6c79b;stroke-width:4;stroke-linecap:round}
+.swl.a .ar path,.swl.a .lg{stroke:#ffb27a}
+.swl .fo{fill:#fff;opacity:.92}
+.swl circle{stroke:rgba(4,48,74,.22);stroke-width:1}
+.swo{height:6px;background:repeating-linear-gradient(90deg,#ff4d3d 0 12px,#fff 12px 24px)}
+.swr.on .swl>i{--p:var(--to)}
+.swr em{position:absolute;z-index:1;inset-inline-end:0;display:grid;place-items:center;width:calc((100% - 66px)*var(--g,0));height:58px;font:700 var(--t2)/1 var(--numf);color:#04304a;opacity:0}
+.swr em.a{top:0}.swr em.b{bottom:0}
+.swr.on em{opacity:1}
+@media(prefers-reduced-motion:no-preference){.swr.go .swl>i{transition:inset-inline-start 2.6s linear}.swr.go em{transition:opacity .3s 2.5s}.swr.go .ar{animation:swA .56s steps(1) infinite;transform-origin:50% 50%;transform-box:view-box}}
+@keyframes swA{0%{transform:none}50%{transform:scaleY(-1)}}
+#swF .fig{height:190px;margin-top:14px}
+#swT{margin-top:2px}
+#swT button[aria-pressed=true]{color:var(--ink)}
+/* numbers side by side */
+.swq{display:flex}
+.swq>div{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:0 6px;text-align:center}
+.swq>div+div{border-inline-start:1px solid var(--line2)}
+.swq b{font:700 var(--t5)/1.1 var(--bigf);white-space:nowrap}
+.swq small{font-size:var(--t2);line-height:1.35;color:var(--mut)}
+.swq b i{margin-inline-start:3px;font:500 var(--t2)/1 var(--numf);color:var(--mut)}
+.swq .dm{font-size:var(--t1)}
+.swm{flex:none;width:56px;height:6px;border-radius:999px;background:var(--sf3);overflow:hidden}
+.swm i{display:block;height:100%;border-radius:inherit;background:var(--c)}
+#swM{margin:4px auto 0;display:flex}
+.sws{counter-reset:s;display:grid;gap:14px;margin:12px 0 2px;padding:0;list-style:none}
+.sws li{counter-increment:s;display:flex;gap:12px;line-height:1.6}
+.sws li::before{content:counter(s);flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:color-mix(in srgb,var(--c) 16%,var(--sf1));color:var(--c);font:700 var(--t2)/1 var(--numf)}
+.sws b{display:block;margin-top:2px;font-weight:600}
+/* on its goal, on Today and in a swim's own sheet */
+.swc{display:flex;align-items:center;gap:12px;width:100%;color:var(--ink);text-align:start;cursor:pointer}
+.swc .swh{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.swc .swh b{font:700 var(--t4)/1.3 var(--disp)}
+.swc .swh small{font-size:var(--t2);color:var(--mut)}
+.swc .swq{flex:none}
+.swc .swq b{font-size:var(--t4)}
+.swc .swq small{font-size:var(--t1)}
+.swc>svg.i{flex:none;color:var(--mut)}
+.note.swi{width:100%;color:var(--ink);text-align:start;font:inherit}
+.note.swi>svg.i{flex:none;color:var(--mut)}
+.wn+.wn{border-top:1px solid var(--line2)}
+.swz{padding:0 15px 12px}
+.swz p{margin:4px 0 0;font-size:var(--t2);color:var(--mut)}
+.swz .bysb{margin-top:8px}
+.swz .byk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.swz .byk small{overflow-wrap:anywhere}
+.swg{display:flex;margin:0 auto 8px;color:var(--brand)}
+@media(max-width:380px){.scene.swsc{height:calc(var(--toph) + 352px)}.swn b{font-size:30px}.swc .swq>div:nth-child(3){display:none}}
+@media(min-width:900px){.scene.swsc{height:calc(var(--toph) + 420px)}.swb{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;padding-top:26px}.swb>.gsec{margin:0}.swb>.gsec:nth-child(2){grid-column:2;grid-row:1/3}.swb>.gsec:nth-child(4){grid-column:1/-1}.swb>.gsec:only-child{grid-column:1/-1;width:min(620px,100%);justify-self:center}.swt{top:calc(var(--toph) + 14px)}.swn b{font-size:44px}}
 </style>
 </head>
 <body>
@@ -2735,7 +2820,7 @@ button.note:hover{background:var(--sf2)}
 <div id="ask" class="sheet-bg ask" hidden><div class="sheet sm" role="alertdialog" aria-modal="true" aria-labelledby="askT"><h2 id="askT"></h2><p id="askP" class="mut"></p><div class="acts stack" id="askB"></div></div></div>
 <div id="toast" class="toast" role="status" hidden></div>
 <script src="firebase-config.js"></script>
-<script>window.BM_WEB=true;window.BM_VER='v7.7';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+<script>window.BM_WEB=true;window.BM_VER='v7.8';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 <script>
 {
 'use strict';
@@ -3066,7 +3151,52 @@ const STR={en:{
  bl_df:n=>`${n}: full again`,
  bl_dl:n=>`${n}: easy today`,
  bl_dm:(n,x)=>`${n}: ${x}`,
- bl_dr:n=>`${n}: rest today`},
+ bl_dr:n=>`${n}: rest today`,
+ sw_t:'Swimming',
+ back:'Back',
+ sw_last:'Last swim',
+ sw_per:'per 100 m',
+ sw_kl:()=>'strokes a length',
+ sw_e:'Your first swim on the watch shows up here',
+ sw_e_t:'How to record it',
+ sw_e1:'On the watch, open',
+ sw_e2:'Pick the length of your pool. The distance is counted in lengths, so a wrong pool makes every number wrong.',
+ sw_e3:'Save it when you finish. It comes here by itself.',
+ sw_fa:n=>`${n} ${n===1?'second':'seconds'} faster every 100 m`,
+ sw_sl:n=>`${n} ${n===1?'second':'seconds'} slower every 100 m`,
+ sw_eq:m=>m?'As fast as a month ago':'As fast as your first swim',
+ sw_st:v=>`Your starting line: ${v}`,
+ sw_st2:'From the next swim on, you race yourself here.',
+ sw_now:'now',
+ sw_mo:'a month ago',
+ sw_1st:'first swim',
+ sw_mt:n=>`${n} m`,
+ sw_rf:'Your fastest 100 m.',
+ sw_rp:'Your usual speed.',
+ sw_ah:n=>`You finish ${n} m ahead of yourself.`,
+ sw_be:n=>`Back then you finished ${n} m ahead.`,
+ sw_wk:'How you are getting on',
+ sw_sp:'Speed',
+ sw_ks:'Strokes',
+ sw_hp:'The higher the line, the faster you swim.',
+ sw_hr:'Rests are not counted.',
+ sw_zh:'Minutes in each zone of your heart',
+ sw_hk:'The higher the line, the fewer strokes a length takes you. The watch counts the arm it is on.',
+ sw_hm:'How far you swam each week.',
+ sw_h1:'The line starts with your second swim.',
+ sw_best:'Your best',
+ sw_f100:'Fastest 100 m',
+ sw_long:'Longest swim',
+ sw_non:'Without a stop',
+ sw_u:'m',
+ sw_all:'All your swims',
+ sw_sum:(v,k,n)=>`${v} ${k?'km':'m'}, ${n} ${n===1?'swim':'swims'}`,
+ sw_more:n=>`Show ${n} more`,
+ sw_in:v=>`Your swim: ${v} m`,
+ sw_fs:n=>`${n} s faster than the last one`,
+ sw_c0:'Shows up after your first swim on the watch',
+ sw_z:['Very light','Light','Medium','Hard','Hardest'],
+ sw_go:'Your swimming'},
 ar:{
  days:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],dsh:['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'],hd:['ح','ن','ث','ر','خ','ج','س'],
  mon:LEV?['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول']:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],comma:'،',sep:'، ',
@@ -3386,7 +3516,53 @@ ar:{
  bl_df:n=>`${n}: رجع كامل`,
  bl_dl:n=>`${n}: خفيف اليوم`,
  bl_dm:(n,x)=>`${n}: ${x}`,
- bl_dr:n=>`${n}: راحة اليوم`}};
+ bl_dr:n=>`${n}: راحة اليوم`,
+ sw_t:'السباحة',
+ back:'رجوع',
+ sw_last:'آخر سباحة',
+ sw_per:'لكل 100 متر',
+ sw_kl:n=>n>10?'ضربة بالطول':'ضربات بالطول',
+ sw_e:'أول سباحة بتسجّلها عالساعة بتبيّن هون',
+ sw_e_t:'كيف بتسجّلها',
+ sw_e1:'عالساعة، افتح',
+ sw_e2:'اختار طول المسبح. المسافة بتنحسب بعدد الأطوال، فإذا الطول غلط كل الأرقام غلط.',
+ sw_e3:'بس تخلّص، احفظها. وبتوصل لهون لحالها.',
+ sw_fa:n=>`أسرع بـ ${secAr(n)} كل 100 متر`,
+ sw_sl:n=>`أبطأ بـ ${secAr(n)} كل 100 متر`,
+ sw_eq:m=>m?'نفس سرعتك قبل شهر':'نفس سرعتك بأول سباحة',
+ sw_st:v=>`خط البداية: ${v}`,
+ sw_st2:'من السباحة الجاية، بتسابق حالك هون.',
+ sw_now:'هلّق',
+ sw_mo:'قبل شهر',
+ sw_1st:'أول سباحة',
+ sw_mt:n=>`${n} م`,
+ sw_rf:'أسرع 100 متر إلك.',
+ sw_rp:'سرعتك العادية.',
+ sw_ah:n=>`بتوصل وإنت سابق حالك بـ ${n} متر.`,
+ sw_be:n=>`وقتها كنت سابق حالك بـ ${n} متر.`,
+ sw_wk:'كيف عم تتحسّن',
+ sw_sp:'السرعة',
+ sw_ks:'الضربات',
+ sw_hp:'كل ما طلع الخط، إنت أسرع.',
+ sw_hr:'الراحة مش محسوبة.',
+ sw_zh:'كم دقيقة كان نبضك بكل درجة',
+ sw_hk:'كل ما طلع الخط، بتقطع الطول بضربات أقل. الساعة بتعدّ ضربات الإيد اللي هي فيها بس.',
+ sw_hm:'قدّيش سبحت كل أسبوع.',
+ sw_h1:'الخط بيبدأ من تاني سباحة.',
+ sw_best:'أحسن أرقامك',
+ sw_f100:'أسرع 100 متر',
+ sw_long:'أطول سباحة',
+ sw_non:'بلا وقفة',
+ sw_u:'م',
+ sw_all:'كل سباحاتك',
+ sw_sum:(v,k,n)=>`${v} ${k?'كم':'متر'}، ${n===1?'سباحة وحدة':n===2?'سباحتين':n<=10?`${n} سباحات`:`${n} سباحة`}`,
+ sw_more:n=>`اعرض ${n} كمان`,
+ sw_in:v=>`سباحتك: ${v} متر`,
+ sw_fs:n=>`أسرع من اللي قبلها بـ ${secAr(n)}`,
+ sw_c0:'بتبيّن بعد أول سباحة عالساعة',
+ sw_z:['خفيف كتير','خفيف','وسط','قوي','أقوى إشي'],
+ sw_go:'صفحة السباحة'}};
+const secAr=n=>n===1?'ثانية':n===2?'ثانيتين':n<=10?`${n} ثواني`:`${n} ثانية`;
 const T=(k,...a)=>{const v=STR[LANG][k]??STR.en[k]??k;return typeof v==='function'?v(...a.map(x=>typeof x==='string'&&/\p{L}/u.test(x)?'\u2068'+x+'\u2069':x)):v};
 /* a name suggests its icon, in either language; the person can always pick another */
 const EMO=[[/gym|workout|lift|strength|نادي|تمرين|مقاومة|حديد/,'🏋️'],[/\brun|jog|ركض|جري/,'🏃'],[/swim|سباح|سبح/,'🏊'],[/walk|hike|مشي/,'🚶'],[/bike|cycl|دراج/,'🚴'],[/yoga|stretch|meditat|يوغا|تأمل|إطالة/,'🧘'],
@@ -4283,7 +4459,7 @@ void main(){vec3 n=normalize(vN);vec2 uv=gl_FragCoord.xy/uRs;float P=vK.x+.5,ao=
  /* the heart */
  vec3 hd=vR-vec3(.58,4.72,1.2);float hh=exp(-dot(hd,hd)*(3.0-1.2*uH));c=mix(c,vec3(1.,.12,.27)*(.78+.40*nz+.25*uH),clamp(hh*(.55+.60*uH)*step(0.,vR.z)*(1.-uMx)*uHt,0.,.93));
  /* what has been trained lights up instead */
- if(uMx>.001){float m=vM*vM;vec3 hot=mix(vec3(.93,.20,.16),vec3(1.,.74,.26),smoothstep(.15,.95,m));vec3 mc=v<.55?mix(hot*.34,hot,v/.55):mix(hot,mix(hot,vec3(1.),.34),(v-.55)/.6);mc=mix(mc,rf,.05+.5*rim);c=mix(c,mix(em,mc,smoothstep(.02,.45,m)),uMx);}
+ if(uMx>.001){float m=vM*vM*mix(1.,smoothstep(.1,2.0,vR.y),step(2.2,abs(vR.x))*step(vR.y,3.));vec3 hot=mix(vec3(1.,.16,.36),vec3(1.,.50,.06),smoothstep(.15,.95,m));vec3 mc=v<.55?mix(hot*vec3(.62,.30,.42),hot,v/.55):mix(hot,mix(hot,vec3(1.,.86,.42),.42),(v-.55)/.6);mc=mix(mc,rf,.03+.42*rim);c=mix(c,mix(em,mc,smoothstep(.02,.45,m)),uMx);}
  /* his shorts: the same glass, frosted */
  float ym=vR.y+.05*sin(vR.x*2.),sh=smoothstep(-1.62,-1.60,ym)*smoothstep(1.98,1.96,vR.y)*(1.-smoothstep(2.0,2.2,abs(vR.x)*step(-1.,vR.y)))*step(P,1.);if(sh>0.){float hm=smoothstep(.05,.02,abs(ym+1.54))+smoothstep(.05,.02,abs(vR.y-1.80)),wv2=ns(vR*vec3(3.4,1.3,3.4));vec3 cl=mix(c,vec3(1.),.50)*(.80+.26*wr)*(.93+.12*wv2)*mix(.66,1.,ao);cl=mix(cl,vec3(1.),hm*.45);c=mix(c,cl,sh);}
  c+=uLc*(win*.24+sp*.55)*(.55+.45*cd)+rf*f*.10;
@@ -4337,7 +4513,7 @@ const v3={s:(a,b)=>a.map((v,i)=>v-b[i]),a:(a,b,k=1)=>a.map((v,i)=>v+b[i]*k),n:a=
 /* the turn that takes one direction to another */
 const rotTo=(a,b)=>{const v=v3.x(a,b),c=v3.d(a,b),k=1/(1+c);return[c+v[0]*v[0]*k,v[0]*v[1]*k-v[2],v[0]*v[2]*k+v[1],v[1]*v[0]*k+v[2],c+v[1]*v[1]*k,v[1]*v[2]*k-v[0],v[2]*v[0]*k-v[1],v[2]*v[1]*k+v[0],c+v[2]*v[2]*k]};
 const JR=()=>JR.c||(JR.c=Array.from({length:19},(_,i)=>FIGD.j.slice(i*3,i*3+3)));
-function skel(P){const J=JR(),q=FIGD.q,R=[],T=[];for(let i=0;i<19;i++){const p=q[i],ab=P.abs&&P.abs[i],L=eul(P[i]||[0,0,0]);if(p<0){R[i]=L;T[i]=v3.a(v3.s(J[i],mvv(L,J[i])),P.root||[0,0,0]);continue}const at=v3.a(mvv(R[p],J[i]),T[p]);R[i]=ab||mm(R[p],L);T[i]=v3.s(at,mvv(R[i],J[i]));
+function skel(P){const J=JR(),q=FIGD.q,R=[],T=[];for(let i=0;i<19;i++){const p=q[i],ab=P.abs&&P.abs[i],L=eul(P[i]||[0,0,0]);if(p<0){R[i]=ab||L;T[i]=v3.a(v3.s(J[i],mvv(R[i],J[i])),P.root||[0,0,0]);continue}const at=v3.a(mvv(R[p],J[i]),T[p]);R[i]=ab||mm(R[p],L);T[i]=v3.s(at,mvv(R[i],J[i]));
   /* a leg is worked out from the hip and from where its foot is */
   if((i===9||i===16)&&P.feet){const f=P.feet[i===9?0:1],a=v3.s(J[i+1],J[i]),b=v3.s(J[i+2],J[i+1]),la=Math.hypot(...a),lb=Math.hypot(...b),D=v3.s(f.at,at),d=Math.min(Math.hypot(...D),(la+lb)*.9995),u=v3.n(D),ca=clamp((la*la+d*d-lb*lb)/(2*la*d),-1,1),sa=Math.sqrt(1-ca*ca),fw=[Math.sin(f.yaw||0),0,Math.cos(f.yaw||0)],pl=v3.n(v3.a(fw,u,-v3.d(fw,u))),kn=v3.a(v3.a(at,u,la*ca),pl,la*sa),an=v3.a(at,u,d);P.abs=P.abs||{};R[i]=rotTo(v3.n(a),v3.n(v3.s(kn,at)));T[i]=v3.s(at,mvv(R[i],J[i]));P.abs[i+1]=rotTo(v3.n(b),v3.n(v3.s(an,kn)));P.abs[i+2]=eul([f.toe||0,f.yaw||0,0])}}
  return{R,T,at:(i,p)=>v3.a(mvv(R[i],p),T[i]),joint:i=>v3.a(mvv(R[i],J[i]),T[i])}}
@@ -4346,7 +4522,7 @@ const sn=(t,p,f=0)=>Math.sin((t/p+f)*Math.PI*2);
 function poseIdle(t,b){const w=sn(t,9.5),sx=-.30+.07*w;return{root:[sx,.02,.02],0:[.0,.02*sn(t,13),.055+.010*w],1:[-.03,.03,-.045],2:[-.035-.012*b,.05+.02*sn(t,11),-.040-.006*w],3:[.04,0,.02],4:[.05+.02*sn(t,7.3),-.04+.16*sn(t,14.7)*Math.abs(sn(t,14.7)),.012+.012*w],5:[0,0,.012*b-.03],12:[0,0,-.012*b+.02],
   6:[-.02+.02*sn(t,6.1),.05,-.045+.012*b],7:[-.20+.02*sn(t,5.3),0,-.02],8:[-.02,0,-.04],13:[.03+.02*sn(t,6.7,.3),-.05,.055-.012*b],14:[-.16+.02*sn(t,5.9,.4),0,.02],15:[-.02,0,.04],feet:[{at:[1.52,-7.42,.52],yaw:.30},{at:[-1.16,-7.46,.02],yaw:-.16}]}}
 /* he lifts his arm and looks at his watch */
-const mixPose=(a,b,k)=>{const o={root:a.root.map((v,i)=>lerp(v,(b.root||a.root)[i],k)),feet:(a.feet||[]).map((f,i)=>{const g=(b.feet||a.feet)[i];return{at:f.at.map((v,j)=>lerp(v,g.at[j],k)),yaw:lerp(f.yaw||0,g.yaw||0,k),toe:lerp(f.toe||0,g.toe||0,k)}})};for(let i=0;i<19;i++){const u=a[i]||[0,0,0],v=b[i]||u;o[i]=u.map((x,j)=>lerp(x,v[j],k))}return o};
+const mixPose=(a,b,k)=>{const o={root:a.root.map((v,i)=>lerp(v,(b.root||a.root)[i],k)),feet:(a.feet||b.feet||[]).map((f,i)=>{const g=(b.feet||a.feet)[i];return{at:f.at.map((v,j)=>lerp(v,g.at[j],k)),yaw:lerp(f.yaw||0,g.yaw||0,k),toe:lerp(f.toe||0,g.toe||0,k)}})};for(let i=0;i<19;i++){const u=a[i]||[0,0,0],v=b[i]||u;o[i]=u.map((x,j)=>lerp(x,v[j],k))}return o};
 const POSE={idle:poseIdle,
  look:(t,b)=>({...poseIdle(t,b),6:[-.55,-.10,.10],7:[-1.30,-1.05,-.10],8:[.05,0,0],3:[.12,.06,0],4:[.24,.20,.02]}),
  joy:(t,b)=>{const k=Math.abs(sn(t,1.5)),y=Math.max(0,sn(t,1.5))*.55;return{...poseIdle(t,b),root:[0,y,0],0:[0,0,0],1:[-.05,0,0],2:[-.10,0,0],4:[-.16,0,0],5:[0,0,.34],12:[0,0,-.34],6:[-.15,0,1.62+.08*k],7:[-.25,.1,1.05],13:[-.15,0,-1.62-.08*k],14:[-.25,-.1,-1.05],feet:[{at:[1.35,-7.44+y*1.05,.1],yaw:.2},{at:[-1.35,-7.44+y*1.05,.1],yaw:-.2}]}},
@@ -4354,6 +4530,60 @@ const POSE={idle:poseIdle,
  breathe:(t,b)=>({...poseIdle(t,b),root:[0,.0,0],0:[0,0,0],1:[-.02,0,0],2:[-.05-.05*b,0,0],4:[-.05-.05*b,0,0],5:[0,0,.05*b+.04],12:[0,0,-.05*b-.04],6:[.05,-.35,.16+.07*b],7:[-.25,0,.05],13:[.05,.35,-.16-.07*b],14:[-.25,0,-.05],feet:[{at:[1.3,-7.44,.1],yaw:.2},{at:[-1.3,-7.44,.1],yaw:-.2}]}),
  sleep:(t,b)=>({...POSE.breathe(t,b),1:[.05,0,0],2:[.03-.05*b,0,0],3:[.16,0,0],4:[.34+.03*b,0,.06],6:[.03,-.15,.05+.04*b],7:[-.12,0,.03],13:[.03,.15,-.05-.04*b],14:[-.12,0,-.03]}),
  walk:t=>{const f=t/1.15*Math.PI*2,leg=q=>{const c=Math.cos(q),s=Math.sin(q),up=Math.max(0,s);return{at:[0,-7.44+up*.95,c*1.75+.05],yaw:.08,toe:c>0?-.32*c*(1-up):.5*-c*(.4+up)}},a=leg(f),b=leg(f+Math.PI);a.at[0]=1.0;b.at[0]=-1.0;b.yaw=-.08;const c=Math.cos(f);return{root:[.10*Math.sin(f),-.10+.10*Math.abs(Math.sin(f)),.05],0:[.03,.10*c,.03*Math.sin(f)],1:[.02,-.08*c,0],2:[.02,-.14*c,-.02*Math.sin(f)],4:[.02,.10*c,0],6:[.50*c,0,-.05],7:[-.48-.18*Math.max(0,-c),0,0],13:[-.50*c,0,.05],14:[-.48-.18*Math.max(0,c),0,0],feet:[a,b]}}};
+/* ---------- v7.8: he swims. Half of the picture is the sky of now with two ranges far behind, half is the water of a lane under it; he goes along the line between them at his own
+   strokes a minute, and the floor passes under him at his own speed. All of it is worked out where the sky is: nothing is loaded ---------- */
+const SWM={c:.45,v:.72,s:RTL?-1:1};
+const rX=a=>{const c=Math.cos(a),s=Math.sin(a);return[1,0,0,0,c,-s,0,s,c]},rY=a=>{const c=Math.cos(a),s=Math.sin(a);return[c,0,s,0,1,0,-s,0,c]},rZ=a=>{const c=Math.cos(a),s=Math.sin(a);return[c,-s,0,s,c,0,0,0,1]};
+/* a turn about any line */
+const rAx=([x,y,z],a)=>{const c=Math.cos(a),s=Math.sin(a),k=1-c;return[c+x*x*k,x*y*k-z*s,x*z*k+y*s,y*x*k+z*s,c+y*y*k,y*z*k-x*s,z*x*k-y*s,z*y*k+x*s,c+z*z*k]};
+/* the same place for the arm with less of a twist in the shoulder: w 1 leaves none of it */
+const unTw=(R,d0,w)=>{if(w<=0)return R;const d=mvv(R,d0),S=rotTo(d0,d),Q=mm(R,mt(S)),t=Math.atan2((d[0]*(Q[7]-Q[5])+d[1]*(Q[2]-Q[6])+d[2]*(Q[3]-Q[1]))/2,(Q[0]+Q[4]+Q[8]-1)/2);return mm(rAx(d,t*(1-w)),S)};
+/* a smooth way through a few points that comes round again: K [[p, value(s)]], per what a whole round adds */
+const crv=(K,p,per=0)=>{const n=K.length,g=i=>{const w=Math.floor(i/n),k=K[i-w*n];return[k[0]+w,Array.isArray(k[1])?k[1]:[k[1]+w*per]]};let i=n-1;while(i>0&&K[i][0]>p)i--;if(K[i][0]>p)i-=1;const[a,b,c,d]=[g(i-1),g(i),g(i+1),g(i+2)],h=c[0]-b[0],t=(p-b[0])/h,t2=t*t,t3=t2*t,
+  r=b[1].map((v,q)=>{const m0=(c[1][q]-a[1][q])/(c[0]-a[0])*h,m1=(d[1][q]-v)/(d[0]-b[0])*h;return(2*t3-3*t2+1)*v+(t3-2*t2+t)*m0+(3*t2-2*t3)*c[1][q]+(t3-t2)*m1});return Array.isArray(K[0][1])?r:r[0]};
+/* an arm: round the shoulder (A, and C away from the body), and where the forearm points: ahead, up, out */
+const SWA=[[0,-172],[.14,-164],[.30,-124],[.45,-74],[.59,-14],[.68,22],[.81,95],[.93,160]],SWC=[[0,0],[.16,4],[.32,14],[.46,16],[.60,-4],[.70,-34],[.81,-58],[.92,-30]],
+ SWF=[[0,[.97,-.20,-.06]],[.14,[.98,-.18,0]],[.27,[.46,-.88,.04]],[.43,[-.12,-.96,-.24]],[.57,[-.80,-.60,.02]],[.66,[-.84,-.30,.28]],[.74,[-.34,-.80,.40]],[.82,[.34,-.84,.34]],[.92,[.86,-.48,.12]]];
+POSE.swim=t=>{const s=SWM.s,c=t*SWM.c,L=c-Math.floor(c),J=JR(),q=Math.PI/180,TP=Math.PI*2,ph=40*q*Math.sin(TP*(L-.57)),M=mm(rZ(s*.05),[0,s,0,0,0,-1,-s,0,0]),R0=mm(M,rY(.5*ph)),p1=[-.02,.22*ph,0],p2=[-.10,.28*ph,0],Rc=mm(mm(R0,eul(p1)),eul(p2)),abs={0:R0},o={root:[0,-2.02+.10*Math.sin(2*TP*L),0],abs,1:p1,2:p2};
+ for(const[k,sd]of[[5,1],[12,-1]]){const p=sd>0?L:(L+.5)%1,re=.5+.5*Math.cos(TP*(p-.98)),cl=[0,sd*.30*Math.exp(-(((p-.80)/.12)**2)),sd*(.02+.58*re*re)],Rk=mm(Rc,eul(cl)),d0=v3.n(v3.s(J[k+2],J[k+1])),wt=clamp((p-.60)/.05,0,1)*(1-clamp((p-.80)/.19,0,1)**2),Ra=mm(Rk,unTw(mm(rY(crv(SWC,p)*q*sd),rX(crv(SWA,p,360)*q)),d0,wt)),[f,u,w]=crv(SWF,p),F=v3.n(mvv(M,[w*sd,f,-u])),f0=v3.n(v3.s(J[k+3],J[k+2])),Rf=mm(Ra,rotTo(f0,mvv(mt(Ra),F)));o[k]=cl;abs[k+1]=Ra;abs[k+2]=Rf;abs[k+3]=mm(Rf,eul([p>.6?.22:-.05,0,0]))}
+ /* he breathes on the side of the arm that is over the water, every second round; between, his face is down */
+ const br=Math.floor(c)%2===0?Math.exp(-(((L-.74)/.11)**2)):0,hr=(1.15*br-ph)/2;o[3]=[-.16,hr,0];o[4]=[-.20,hr,0];
+ for(const[k,sd]of[[9,1],[16,-1]]){const a=TP*3*L+(sd>0?0:Math.PI),z=Math.sin(a);o[k]=[-.01-.17*z,0,-.10*sd];o[k+1]=[.08+.26*Math.max(0,Math.sin(a-1.1)),0,-.04*sd];o[k+2]=[1.02+.16*Math.sin(a-1.6),-.12*sd,0]}return o};
+/* the water. Lengths are his: ten to a metre. uV: how wide and high the screen is in them, where the water's edge is, how far he has come */
+const WTH=`uniform vec4 uV;uniform float uT,uDr,uWt;${NOISE}
+float wv(float x){return .17*sin(x*.52+uT*1.15)+.10*sin(x*1.21-uT*1.7+1.3)+.22*(ns(vec3(x*.62+uDr*uV.w*.62,uT*.7,.5))-.5);}
+float cau(vec2 p,float t){float a=1.-abs(2.*ns(vec3(p,t))-1.),b=1.-abs(2.*ns(vec3(p*1.9+7.3,t*1.3))-1.);return pow(a,7.)+.55*pow(b,9.);}`;
+const PWF=`precision highp float;varying vec2 vU;uniform vec3 uW1,uW2,uW3,uR1,uR2,uHz,uSc,uLt;uniform float uNt,uSx;${WTH}
+float tri(float x){return abs(fract(x)-.5)*2.;}
+/* one range: a mountain in every stretch of it, the lower ones in front, each with a bright side, a dark side and snow */
+vec4 rng(vec2 p,float w,float lo,float hi,float sd,vec3 c,float sn){float i0=floor(p.x/w),best=99.;vec4 o=vec4(0.);for(int k=-2;k<3;k++){float i=i0+float(k),r1=hs(vec3(i,sd,1.)),r2=hs(vec3(i,sd,2.)),h=mix(lo,hi,r2),x=p.x-(i+.5+(r1-.5)*.62)*w,hw=h*(1.02+.30*hs(vec3(i,sd,3.))),u=abs(x)/hw,t=h*(1.-u)+h*.075*(tri(x*.62+r1*7.)-.5)*smoothstep(.02,.25,u)+h*.03*(tri(x*1.9+r2*5.)-.5);
+  if(p.y<t&&h<best){best=h;float dn=(h-p.y)/h,cut=(r1>.5?1.:-1.)*h*dn*.17+h*.055*(tri(p.y*.95+r2*9.)-.5)*min(1.,dn*5.),l=smoothstep(-.05,.05,(cut-x)*uSx);vec3 m=mix(c*.80,mix(c,vec3(1.),.20),l);float z=p.y-h*(.60+.10*tri(x*.8+r1*3.)+.05*tri(x*2.1));m=mix(m,mix(mix(c,uLt,.55),uLt,l),smoothstep(-.06,.06,z)*sn);o=vec4(mix(m,uHz,smoothstep(h*.9,0.,p.y)*.55),1.);}}return o;}
+void main(){float x=(vU.x-.5)*uV.x,y=(vU.y-1.+uV.z)*uV.y,sf=wv(x),d=sf-y;vec3 c;float go=uDr*uV.w;
+ /* the rope of the next lane, at the edge of the water behind him */
+ float rx=x*1.23+go,ri=floor(rx/1.05),ry=y-.02-.10*sin(rx*.45+uT*1.3),rq=length(max(abs(vec2((fract(rx/1.05)-.5)*1.05,ry))-vec2(.30,.10),0.)),ro=smoothstep(.24,.19,rq);vec3 rc=mod(floor(ri/4.),2.)>.5?vec3(1.,.30,.24):vec3(1.);rc*=.74+.34*smoothstep(-.3,.25,ry);
+ if(d<0.){vec4 a=rng(vec2(x+go*.010+31.,y),8.2,6.2,10.6,4.,uR1,1.),b=rng(vec2(x+go*.022+11.,y),6.4,2.4,5.4,9.,uR2,0.);vec4 q=b.a>.5?b:a;q=mix(q,vec4(rc,1.),ro);float al=q.a*uWt;gl_FragColor=vec4(q.rgb*al,al);return;}
+ c=mix(uW1,uW2,smoothstep(0.,5.5,d));c=mix(c,uW3,smoothstep(4.,17.,d));
+ /* light from above, broken by the waves */
+ float sl=x+d*uSx*.42+uDr*uV.w*.25,ra=ns(vec3(sl*.55,uT*.22,1.))*ns(vec3(sl*1.5+3.,uT*.31,4.));c+=mix(uW1,vec3(1.),.5)*smoothstep(.16,.62,ra)*exp(-d*.13)*.42;
+ c+=vec3(1.)*cau(vec2(x*.34+uDr*uV.w*.34,d*1.15),uT*.55)*exp(-d*.85)*.34;
+ /* the floor under him, and the far one that is lost in the water */
+ float d0=max(d-sf*.82,.05),D=11.,Z=52.*D/d0,fx=x*Z/52.+uDr*uV.w,see=exp(-max(Z-44.,0.)*.0150)*smoothstep(2.4,5.,d0);
+ if(see>.004){float px=uV.x/420.*Z/52.*1.3,pz=px*Z/D*.9;vec2 t=vec2(fx,Z)/2.6,g=abs(fract(t-.5)-.5)*2.6;float ln=max(smoothstep(.07+px,.02,g.x)*smoothstep(1.1,.2,px*3.),smoothstep(.07+pz,.02,g.y)*smoothstep(1.3,.2,pz*1.4)),
+  bk=smoothstep(1.35+pz,1.35-pz*.3,abs(Z-56.)),ca=cau(vec2(fx,Z)*.26,uT*.42);vec3 f=mix(uW1,vec3(1.),.45)*(.80+.10*hs(vec3(floor(t),2.)));f=mix(f,uW3*.9,ln*.42);f=mix(f,uW3*.45,bk*.90);f+=vec3(1.)*ca*.50;c=mix(c,mix(f,c,.24),see*.92);}
+ /* at night the lane is lit from its far side */
+ if(uNt>.01){float lx=(fract((x*.62+uDr*uV.w*.62)/15.)-.5)*15.;float r=length(vec2(lx,(d-4.6)*1.25));c+=(vec3(1.,.97,.86)*exp(-r*r*2.2)*.9+uW1*exp(-r*.62)*.55)*uNt;}
+ c=mix(c,mix(rc,uW1,.35),ro);gl_FragColor=vec4(c*uWt,uWt);}`;
+/* what is in front of him: the water he is in, its edge, the foam where he kicks and where a hand goes in, and the rope of the lane */
+const PVF=`precision highp float;varying vec2 vU;uniform vec3 uW1,uW2,uLt;uniform vec4 uF[4];${WTH}
+float sf_(float x){return wv(x);}
+void main(){float x=(vU.x-.5)*uV.x,y=(vU.y-1.+uV.z)*uV.y,d=wv(x)-y,go=uDr*uV.w;vec4 o=vec4(0.);
+ if(d>0.){float a=.03+.12*smoothstep(0.,2.4,d);o=vec4(mix(uW1,uW2,smoothstep(0.,6.,d))*a,a);o.rgb+=vec3(1.)*cau(vec2(x*.42+go*.12,d*.55-uT*.1),uT*.6)*smoothstep(0.,.5,d)*exp(-d*.22)*.22;}
+ float e=smoothstep(.17,.03,abs(d-.05)),u=smoothstep(.9,.0,d)*step(0.,d);o=o*(1.-u*.18)+vec4(uW1*.18*u,.18*u);o=o*(1.-e*.80)+vec4(uLt*e*.80,e*.80);
+ float f=0.;for(int i=0;i<4;i++){vec2 q=(vec2(x,y)-uF[i].xy)/uF[i].w;q.y*=q.y>0.?1.25:.85;f+=uF[i].z*exp(-dot(q,q));}
+ if(f>.01){vec2 q=mat2(.8,.6,-.6,.8)*vec2(x+go*1.15,y+uT*.6);float n=ns(vec3(q*1.6,uT*2.6))*.42+ns(vec3(mat2(.6,-.8,.8,.6)*q*3.9,uT*3.4))*.33+ns(vec3(q*8.7,uT*4.))*.25,w=smoothstep(.66-.36*f,.84-.30*f,n)*min(1.,f*1.7)*(y>sf_(x)?.92:.62);o=o*(1.-w)+vec4(uLt*w,w);}
+ gl_FragColor=o*uWt;}`;
+const PWC=E=>{const k=E.k,m=(a,b)=>mixC(a,b,k),g=.34*E.cv+.12*E.rain,w=Math.exp(-((E.e-.03)**2)/.022)*.20,t=(h,q)=>rgb3(mixC(mixC(h,'#6fa7b8',g*q),E.sc,w*q));
+ return{uW1:t(m('#54dcec','#8df5ea'),1),uW2:t(m('#1c86de','#17b6d8'),.8),uW3:t(m('#2f2ba6','#0a6cba'),.5),uR1:rgb3(mixC(mixC(E.c[1],E.sh,.34),'#ffffff',.06*k)),uR2:rgb3(mixC(E.c[1],E.sh,.58)),uHz:rgb3(mixC(E.c[2],E.c[1],.22)),uLt:rgb3(mixC('#cfc8ff','#ffffff',k))}};
 /* ---------- the sky of a moment: how high the sun stands, and how much cloud, rain and snow there is; everything in between runs through ---------- */
 const SKY3=[[-1,'#10125a','#2f2a94','#7a4fc0'],[-.4,'#17186a','#3d31a4','#a058c2'],[-.14,'#2a2386','#7a3fae','#f0708a'],[0,'#3b46b8','#e0708f','#ffb860'],[.16,'#1f6fe6','#7fb4f5','#ffdca0'],[.42,'#0f6cf0','#47a4ff','#bfe6ff'],[1,'#0a63ea','#3c9dff','#b8e3ff']];
 const WXC={cl:[['#5e8cc6','#9dbfe2','#e3eef8'],['#1d2160','#3c3f8a','#7a72b4'],.70],rn:[['#34597f','#5f89ad','#a9c5da'],['#161a48','#2c3470','#565a9c'],.92],sn:[['#8db6e6','#c2daf4','#f4f9ff'],['#2a3078','#575fb0','#a9a8de'],.88]};
@@ -4363,7 +4593,7 @@ function envOf(d,w){const S=sunAt(d),e=S.e,k=dayK(e);let c=keyAt(SKY3,e);for(con
  const nt=1-k,lc=mixC(mixC('#fff6e2','#ffb27a',dawn*.8),'#b9b6ff',nt*.9),dir=S.day||e>-.12?[(sx-.5)*1.7,.62,.62]:[(mx-.5)*1.7,.62,.62],dm=1-.45*w.rn-.25*w.cl;
  return{c,e,k,cl:mixC(mixC(mixC('#ffffff','#ffd2b8',dawn*.8),'#8c86e0',nt*.72),'#dfe7ef',w.rn*.6),cs:mixC(mixC(mixC('#a9c9ee','#b98ab8',dawn*.8),'#3a3591',nt*.86),k>.5?'#6f8aa6':'#2a2f6a',w.rn*.75),sc:mixC('#fff1b0','#ffb05a',dawn),sun:[sx,sy,clamp((e+.10)/.12,0,1)*clamp(1-cv*1.05,0,1),.036],moon:[mx,my,clamp((-e-.02)/.16,0,1)*clamp(1-cv*1.05,0,1),.036],cover:lerp(.50,.24,cv),dark:lerp(.86,.96,cv),stars:clamp((-e-.04)/.3,0,1)*(1-cv*.9),rain:w.rn,snow:w.sn,cv,mph:moonAt(d),ld:v3.n(dir),lc:rgb3(lc).map(v=>v*dm*(1-.35*nt)),sh:mixC(c[2],'#0a1a4a',.55)}}
 
-const FIG0={e:0,yaw:0,k:20,x:0,y:0,z:0,ox:.5,oy:.5,mx:0,mus:Array(8).fill(0),hr:58,br:14,ht:1,al:1,pitch:.09,roll:0,ar:0,ring:1};
+const FIG0={e:0,yaw:0,k:20,x:0,y:0,z:0,ox:.5,oy:.5,mx:0,mus:Array(8).fill(0),hr:58,br:14,ht:1,al:1,pitch:.09,roll:0,ar:0,ring:1,wt:0};
 const figPx=(s,W,H,p)=>{const c=Math.cos(s.yaw),n=Math.sin(s.yaw),X=p[0],Z=p[2]-.2,cx=Math.cos(s.pitch),sx=Math.sin(s.pitch);let x=c*X+n*Z-s.x,y=p[1]-s.y,z=-n*X+c*Z+.2-s.z;[y,z]=[y*cx-z*sx,y*sx+z*cx];if(s.roll){const a=Math.cos(s.roll),b=Math.sin(s.roll);[x,y]=[x*a-y*b,x*b+y*a]}const w=1-z/52;return[W*s.ox+x*s.k/w,H*s.oy-y*s.k/w,z]};
 /* cv: the canvas. o.sky() gives the sky of now, o.band() how much of the screen it is seen on (0: all of it), o.rest() whether it may stand still. What can be asked of it: to(state, ms) moves it there, act(name) changes what he does, px(point, joint) is where a part of him is on the screen */
 function figure(cv,o){const gl=cv.getContext('webgl',{alpha:false,antialias:true});if(!gl||gl.isContextLost()||gl.getParameter(gl.MAX_VERTEX_UNIFORM_VECTORS)<72)return null;
@@ -4377,24 +4607,29 @@ function figure(cv,o){const gl=cv.getContext('webgl',{alpha:false,antialias:true
  const setHeat=m=>{const k=m.join();if(k===hk)return;hk=k;for(let i=0;i<M.v;i++){const z=M.Z[i];let v=0;if(z>=0)for(let q=1;q<8;q++)v+=M.W[z*8+q]*m[q];heat[i]=v}gl.bindBuffer(gl.ARRAY_BUFFER,R.hb);gl.bufferData(gl.ARRAY_BUFFER,heat,gl.DYNAMIC_DRAW)};
  const useQ=P=>{gl.useProgram(P.p);gl.bindBuffer(gl.ARRAY_BUFFER,R.quad);gl.enableVertexAttribArray(P.A.aP);gl.vertexAttribPointer(P.A.aP,2,gl.FLOAT,false,0,0)},off=P=>{for(const n in P.A)gl.disableVertexAttribArray(P.A[n])};
  const s={...FIG0,...o.from};let W=0,H=0,raf=0,tmo=0,last=0,t0=performance.now()/1e3,hb=0,bp=0,an=[],vy=0,hold=false,dead=false,q=1,slow=0,pA='idle',pB='',pk=1,pms=600,sl=[0,0],sv=[0,0],ly=0,K=null,tl=0;
- const size=()=>{const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(devicePixelRatio||1,2.5,Math.sqrt(24e5/(w*h||1)))*q;if(!w||!h)return false;const a=Math.round(w*d),b=Math.round(h*d);if(cv.width!==a||cv.height!==b){cv.width=a;cv.height=b}W=w;H=h;return true};
+ const size=()=>{const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(devicePixelRatio||1,s.wt?2:2.5,Math.sqrt(24e5/(w*h||1)))*q;if(!w||!h)return false;const a=Math.round(w*d),b=Math.round(h*d);if(cv.width!==a||cv.height!==b){cv.width=a;cv.height=b}W=w;H=h;return true};
  const pose=t=>{const b=calm()?0:Math.sin(bp*Math.PI*2)*(1-s.ar),T=calm()?2:o.still??t;let p=POSE[pA](T,b);if(pB){const k=pk*pk*(3-2*pk);p=mixPose(p,POSE[pB](T,b),k)}K=skel(p);return K};
  const proj=(p,j)=>figPx(s,W,H,j==null?p:K.at(j,p));
- const draw=now=>{if(!R||!size())return;const t=now/1e3-t0,T=calm()?3:t,E=o.sky(),as=W/H,PS=R.PS,PB=R.PB,on=s.al>.01&&man(),d=cv.width/W,bd=on||s.al>.01||!o.band?0:Math.min(H,o.band());pose(t);
+ /* the water behind him (0) and in front of him (1) */
+ const water=(f,E,T,c)=>{const n=f?'PV':'PW';if(R.dry)return;if(!R[n])try{R[n]=ask(link(SKV,f?PVF:PWF))}catch{/* a phone that cannot paint it gets plain water and no swimmer */R.dry=true;s.wt=s.al=0;if(o.dry)o.dry();return}const P=R[n],u=P.U;useQ(P);for(const k in c)if(u[k])gl.uniform3fv(u[k],c[k]);gl.uniform4f(u.uV,W/s.k,H/s.k,s.oy,T*SWM.v*10%4e3);gl.uniform1f(u.uT,T);gl.uniform1f(u.uDr,SWM.s);gl.uniform1f(u.uWt,s.wt);if(!f){gl.uniform1f(u.uNt,1-E.k);gl.uniform1f(u.uSx,E.ld[0]<0?1:-1)}
+  else{const F=[],at=(j,p,m,r)=>{const w=K.at(j,p),x=w[0]-s.x+(s.ox-.5)*W/s.k,y=w[1]-s.y;F.push(x,y,m(y),r)};for(const[j,sx]of[[11,1],[18,-1]])at(j,[1.9*sx,-8.0,1.2],y=>clamp(1.05-Math.abs(y+.1)*.62,0,1)*s.al,1.9);for(const[j,sx]of[[8,1],[15,-1]])at(j,[3.2*sx,-.4,1.3],y=>Math.exp(-((y+.05)**2)*1.6)*.95*s.al,1.45);gl.uniform4fv(u.uF,F)}
+  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);off(P)};
+ const draw=now=>{if(!R||!size())return;const t=now/1e3-t0,T=calm()?3:t,E=o.sky(),as=W/H,PS=R.PS,PB=R.PB,on=s.al>.01&&man(),d=cv.width/W,bd=(on||s.al>.01)&&s.wt<.01||!o.band?0:Math.min(H,o.band());pose(t);
   /* the sky first, small; then on the screen */
-  gl.disable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.disable(gl.BLEND);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,null);gl.bindFramebuffer(gl.FRAMEBUFFER,R.fbo);gl.viewport(0,0,SW,SH);useQ(PS);let u=PS.U;gl.uniform3fv(u.uC0,rgb3(E.c[0]));gl.uniform3fv(u.uC1,rgb3(E.c[1]));gl.uniform3fv(u.uC2,rgb3(E.c[2]));gl.uniform3fv(u.uCl,rgb3(E.cl));gl.uniform3fv(u.uCs,rgb3(E.cs));gl.uniform3fv(u.uSc,rgb3(E.sc));gl.uniform4fv(u.uSn,E.sun);gl.uniform1f(u.uAs,as);gl.uniform1f(u.uT,T);gl.uniform1f(u.uCv,E.cover);gl.uniform1f(u.uDk,E.dark);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);off(PS);
+  gl.disable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.disable(gl.BLEND);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,null);gl.bindFramebuffer(gl.FRAMEBUFFER,R.fbo);gl.viewport(0,0,SW,SH);useQ(PS);let u=PS.U;gl.uniform3fv(u.uC0,rgb3(E.c[0]));gl.uniform3fv(u.uC1,rgb3(E.c[1]));gl.uniform3fv(u.uC2,rgb3(E.c[2]));gl.uniform3fv(u.uCl,rgb3(E.cl));gl.uniform3fv(u.uCs,rgb3(E.cs));gl.uniform3fv(u.uSc,rgb3(E.sc));gl.uniform4fv(u.uSn,E.sun);gl.uniform1f(u.uAs,as);gl.uniform1f(u.uT,T);gl.uniform1f(u.uCv,E.cover);gl.uniform1f(u.uDk,E.dark);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);off(PS);const wet=s.wt>.01,wc=wet?PWC(E):null;if(wet){gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);water(0,E,T,wc);gl.disable(gl.BLEND)}
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cv.width,cv.height);if(bd)gl.clearColor(...rgb3(SK.bg),1);gl.clear(gl.DEPTH_BUFFER_BIT|gl.COLOR_BUFFER_BIT);/* only where it is seen */if(bd){gl.enable(gl.SCISSOR_TEST);gl.scissor(0,Math.max(0,Math.round(cv.height-bd*d)),cv.width,Math.round(bd*d))}gl.bindTexture(gl.TEXTURE_2D,R.tex);useQ(PB);u=PB.U;gl.uniform1i(u.uSky,0);gl.uniform4fv(u.uSn,E.sun);gl.uniform4fv(u.uMn,E.moon);gl.uniform1f(u.uAs,as);gl.uniform1f(u.uT,T);gl.uniform1f(u.uSt,E.stars);gl.uniform1f(u.uMp,E.mph??.5);gl.uniform3fv(u.uSc,rgb3(E.sc));gl.drawArrays(gl.TRIANGLE_STRIP,0,4);off(PB);
-  const S4=[2*s.k/W,2*s.k/H,2*s.ox-1,1-2*s.oy];gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+  const S4=[2*s.k/W,2*s.k/H,2*s.ox-1,1-2*s.oy];gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);if(wet)water(0,E,T,wc);
   if(on){const PF=R.PF,PG=R.PG,[g1,g2,g3]=enCol(ceOf(s.e)).map(rgb3),B=new Float32Array(19*12);setHeat(s.mus);for(let i=0;i<19;i++)for(let r=0;r<3;r++){B[i*12+r*4]=K.R[i][r*3];B[i*12+r*4+1]=K.R[i][r*3+1];B[i*12+r*4+2]=K.R[i][r*3+2];B[i*12+r*4+3]=K.T[i][r]}
-  if(s.ar<.99){useQ(PG);u=PG.U;gl.uniform4fv(u.uS,S4);gl.uniform3f(u.uF,s.x,s.y,s.z);gl.uniform3f(u.uV,s.pitch,0,0);gl.uniform1f(u.uY,s.yaw);gl.uniform1f(u.uE,s.e/100*s.ring);gl.uniform1f(u.uAl,s.al*(1-s.ar)*s.ring);gl.uniform3fv(u.uSh,rgb3(E.sh));gl.uniform3fv(u.uG2,g2);gl.uniform3fv(u.uG3,g3);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);off(PG)}
+  if(s.ar<.99&&!wet){useQ(PG);u=PG.U;gl.uniform4fv(u.uS,S4);gl.uniform3f(u.uF,s.x,s.y,s.z);gl.uniform3f(u.uV,s.pitch,0,0);gl.uniform1f(u.uY,s.yaw);gl.uniform1f(u.uE,s.e/100*s.ring);gl.uniform1f(u.uAl,s.al*(1-s.ar)*s.ring);gl.uniform3fv(u.uSh,rgb3(E.sh));gl.uniform3fv(u.uG2,g2);gl.uniform3fv(u.uG3,g3);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);off(PG)}
   gl.useProgram(PF.p);u=PF.U;const A=PF.A;gl.bindBuffer(gl.ARRAY_BUFFER,R.vb);for(const[n,z,f]of[['aP',3,0],['aN',3,12],['aK',3,24],['aI',4,36],['aW',4,52]])if(A[n]!=null&&A[n]>=0){gl.enableVertexAttribArray(A[n]);gl.vertexAttribPointer(A[n],z,gl.FLOAT,false,68,f)}gl.bindBuffer(gl.ARRAY_BUFFER,R.hb);gl.enableVertexAttribArray(A.aM);gl.vertexAttribPointer(A.aM,1,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,R.ib);
   gl.uniform4fv(u.uB,B);gl.uniform4fv(u.uS,S4);gl.uniform3f(u.uF,s.x,s.y,s.z);gl.uniform3f(u.uV,s.pitch,s.roll,0);gl.uniform1f(u.uAr,s.ar);gl.uniform1f(u.uY,s.yaw);gl.uniform1f(u.uT,T);gl.uniform1f(u.uBr,calm()?0:Math.sin(bp*Math.PI*2)*(1-s.ar));gl.uniform1i(u.uSky,0);gl.uniform2f(u.uRs,cv.width,cv.height);const cy=Math.cos(s.yaw),sy=Math.sin(s.yaw);gl.uniform2f(u.uSl,sl[0]*cy-sl[1]*sy,sl[0]*sy+sl[1]*cy);
   const lv=lvlY(s.e);/* close to the watch his arm is full or empty: the surface of the liquid does not cross the glass */gl.uniform1f(u.uL,s.ar>0?lerp(lv,lv>.9?Math.max(lv,4.7):Math.min(lv,-2),s.ar):lv);gl.uniform1f(u.uK,Math.max(.018,.85/s.k));const h=hb%1;gl.uniform1f(u.uH,calm()?.4:Math.max(Math.exp(-h*9),h>.22?.62*Math.exp(-(h-.22)*10):0));gl.uniform1f(u.uHt,s.ht);gl.uniform1f(u.uMx,s.mx);gl.uniform1f(u.uAl,s.al);gl.uniform3fv(u.uG1,g1);gl.uniform3fv(u.uG2,g2);gl.uniform3fv(u.uG3,g3);gl.uniform3fv(u.uLd,E.ld);gl.uniform3fv(u.uLc,E.lc);
   gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);const el=()=>gl.drawElements(gl.TRIANGLES,M.n,gl.UNSIGNED_SHORT,0),two=()=>{gl.colorMask(false,false,false,false);gl.depthFunc(gl.LESS);el();gl.colorMask(true,true,true,true);gl.depthFunc(gl.LEQUAL);el()};
-  if(s.ar<.5&&s.al>.01){gl.uniform1f(u.uMi,1);gl.cullFace(gl.FRONT);two();gl.cullFace(gl.BACK);gl.clear(gl.DEPTH_BUFFER_BIT)}gl.uniform1f(u.uMi,0);if(s.ar>0||s.al<1)two();else{gl.depthFunc(gl.LESS);el()}for(const n in A)gl.disableVertexAttribArray(A[n])}
-  if(E.rain>.01||E.snow>.01){gl.disable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);const PR=R.PR||(R.PR=ask(link(SKV,PRF)));useQ(PR);u=PR.U;gl.uniform1f(u.uAs,as);gl.uniform1f(u.uT,T);gl.uniform1f(u.uRn,E.rain);gl.uniform1f(u.uSw,E.snow);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);off(PR)}
+  if(s.ar<.5&&s.al>.01&&!wet){gl.uniform1f(u.uMi,1);gl.cullFace(gl.FRONT);two();gl.cullFace(gl.BACK);gl.clear(gl.DEPTH_BUFFER_BIT)}gl.uniform1f(u.uMi,0);if(s.ar>0||s.al<1)two();else{gl.depthFunc(gl.LESS);el()}for(const n in A)gl.disableVertexAttribArray(A[n])}
+  if(wet){gl.disable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);water(1,E,T,wc)}
+  if(E.rain>.01||E.snow>.01){if(wet&&bd){const y=Math.round(s.oy*cv.height);gl.scissor(0,cv.height-y,cv.width,y)}gl.disable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);const PR=R.PR||(R.PR=ask(link(SKV,PRF)));useQ(PR);u=PR.U;gl.uniform1f(u.uAs,as);gl.uniform1f(u.uT,T);gl.uniform1f(u.uRn,E.rain);gl.uniform1f(u.uSw,E.snow);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);off(PR)}
   if(bd)gl.disable(gl.SCISSOR_TEST);if(!cv.classList.contains('on'))cv.classList.add('on');if(o.tick)o.tick(proj,s,K)};
- const step=now=>{raf=0;if(dead||!R||!cv.isConnected)return;const dt=Math.min(.1,(now-last)/1e3||0),busy=an.length||hold||Math.abs(vy)>.02||pB||pA==='walk'||pA==='joy'||s.al>.01&&!R.man||o.busy&&o.busy();if(busy&&last&&q>.55){slow=now-last>40?slow+1:Math.max(0,slow-1);if(slow>12){q=Math.max(.55,q*.8);slow=0}}last=now;hb+=dt*s.hr/60;bp+=dt*s.br/60;
+ const step=now=>{raf=0;if(dead||!R||!cv.isConnected)return;const dt=Math.min(.1,(now-last)/1e3||0),busy=an.length||hold||Math.abs(vy)>.02||pB||pA==='walk'||pA==='joy'||pA==='swim'&&!(o.rest&&o.rest())||s.al>.01&&!R.man||o.busy&&o.busy();if(busy&&last&&q>.55){slow=now-last>(s.wt?30:40)?slow+1:Math.max(0,slow-1);if(slow>12){q=Math.max(.55,q*.8);slow=0}}last=now;hb+=dt*s.hr/60;bp+=dt*s.br/60;
   for(const a of an.slice()){const q=clamp((now-a.t0)/a.ms,0,1),k=a.ez?a.ez(q):q<.5?4*q*q*q:1-(-2*q+2)**3/2;for(const n in a.to)s[n]=Array.isArray(a.to[n])?a.to[n].map((v,i)=>lerp(a.fr[n][i],v,k)):lerp(a.fr[n],a.to[n],k);if(q>=1){an.splice(an.indexOf(a),1);if(a.done)a.done()}}
   if(pB){pk=Math.min(1,pk+dt*1000/pms);if(pk>=1){pA=pB;pB=''}}
   if(!hold){if(Math.abs(vy)>.02){s.yaw+=vy*dt;vy*=Math.exp(-dt*1.9)}else if(!an.some(a=>'yaw'in a.to)&&!o.free){const r=Math.round((s.yaw-(s.rest||0))/(Math.PI*2))*Math.PI*2+(s.rest||0);s.yaw+=(r-s.yaw)*Math.min(1,dt*2.2)}else if(o.free&&!calm())s.yaw+=dt*.42}
@@ -4405,7 +4640,7 @@ function figure(cv,o){const gl=cv.getContext('webgl',{alpha:false,antialias:true
  const later=()=>{if(!tmo&&!raf)tmo=setTimeout(()=>{tmo=0;go()},Math.max(0,(o.idle||30)-8))},go=()=>{if(tmo){clearTimeout(tmo);tmo=0}if(!raf&&!dead&&!document.hidden&&!hid)raf=requestAnimationFrame(step)};let hid=false;const io=new IntersectionObserver(e=>{hid=!e[e.length-1].isIntersecting;if(!hid)go()});io.observe(cv);const vis=()=>{last=performance.now();go()};document.addEventListener('visibilitychange',vis);cv.addEventListener('webglcontextlost',e=>{e.preventDefault();R=null;cv.classList.remove('on')});cv.addEventListener('webglcontextrestored',()=>{try{make();draw(performance.now());go()}catch{R=null}});
  const ro=new ResizeObserver(()=>{if(o.fit)o.fit(api);draw(performance.now());go()});ro.observe(cv);
  const api={s,o,px:proj,go,warm,wake(){if(!raf&&!tmo)go()},ready:()=>!!(R&&R.man),now:()=>calm()?2:performance.now()/1e3-t0,to(v,ms=700,ez,done){v={...v};an=an.filter(a=>{for(const k in v)delete a.to[k];return Object.keys(a.to).length});if(!ms||calm()){Object.assign(s,v);draw(performance.now());if(done)done();go();return}an.push({t0:performance.now(),ms,ez,done,fr:Object.fromEntries(Object.keys(v).map(k=>[k,Array.isArray(s[k])?s[k].slice():s[k]])),to:v});go()},
-  act(n,ms=650){if((pB||pA)===n)return;if(pB){pA=pB}pB=n;pk=0;pms=ms;if(calm()){pA=n;pB='';draw(performance.now())}go()},hold(b){hold=b;go()},turn(d){s.yaw+=d;go()},fling(v){vy=clamp(v,-9,9);go()},draw:()=>draw(performance.now()),end(){dead=true;io.disconnect();ro.disconnect();document.removeEventListener('visibilitychange',vis);if(raf)cancelAnimationFrame(raf);clearTimeout(tmo);const x=gl.getExtension('WEBGL_lose_context');if(x)x.loseContext()}};
+  act(n,ms=650){if((pB||pA)===n)return;if(pB){pA=pB}pB=n;pk=0;pms=ms;if(calm()){pA=n;pB='';draw(performance.now())}go()},cut(n){pA=n;pB='';pk=1;go()},hold(b){hold=b;go()},turn(d){s.yaw+=d;go()},fling(v){vy=clamp(v,-9,9);go()},draw:()=>draw(performance.now()),end(){dead=true;io.disconnect();ro.disconnect();document.removeEventListener('visibilitychange',vis);if(raf)cancelAnimationFrame(raf);clearTimeout(tmo);const x=gl.getExtension('WEBGL_lose_context');if(x)x.loseContext()}};
  try{make()}catch{return null}if(size()){if(o.fit)o.fit(api);draw(performance.now())}go();return api}
 /* ---------- the weather outside, if he asks for it. About where he is, to a tenth of a degree (some ten kilometres), goes to the weather service and nowhere else, and is kept on this
    device only, never with his data. What was fetched holds the next two days, so the sky goes on by itself without a network ---------- */
@@ -4462,7 +4697,7 @@ function skin(){const b=envOf(new Date(),wxTo()).c,E=skyAim(),R=document.documen
  SK.bg=n?mixC(mixC(E.c[0],'#15114c',.5),E.c[1],.13):mixC(mixC(E.c[2],E.c[1],.08),'#ffffff',.72);SK.sh=n?'#0a0833':mixC(E.c[0],'#0a1c58',.62);const ce=ceOf(S.lvE),[a,c,d]=enCol(ce),V={'--bg':SK.bg,'--k0':E.c[0],'--k1':E.c[1],'--k2':E.c[2],'--e1':a,'--e2':c,'--e3':d,'--en':nrCol(ce,n)},k=(n?'ntz':'dyz')+(SK.dk?' inkt':''),sig=JSON.stringify(V)+k;
  if(sig===skOld)return false;skOld=sig;for(const v in V)R.style.setProperty(v,V[v]);R.classList.toggle('ntz',n);R.classList.toggle('dyz',!n);R.classList.toggle('inkt',SK.dk);if(!S.sv.T)LS.set('bm:sk',JSON.stringify({t:Date.now(),c:k,v:V}));return true}
 /* the hour went on, or the weather came: the pages take the new light, and so do the pictures that stand in the sky */
-let skT=0;const skyPics=()=>{if(skT||S.tab==='me'||S.st)return;skT=setTimeout(()=>{skT=0;if(S.scn&&!S.st&&S.tab!=='me'&&!$('#main .cl.go'))S.scn()},140)};
+let skT=0;const skyPics=()=>{if(skT||S.tab==='me'||S.tab==='swim'||S.st)return;skT=setTimeout(()=>{skT=0;if(S.scn&&!S.st&&S.tab!=='me'&&!$('#main .cl.go'))S.scn()},140)};
 function skyNew(){if(skin()){skyBar();skyPics()}if(S.ready){hudPaint();if(S.tab==='me')mePaint(500)}if(FG)FG.go()}
 /* what a picture fades into: the page it stands on, or, where it is a card or a whole screen of its own, its own deep ground */
 const deep=()=>{LIVE=false;GROUND='#130f48';SHADE='#0a0833';PK=.9};
@@ -4486,14 +4721,14 @@ function backdrop(W,H,tb,foot,peak,now,hue,seed,ex=0,by=0,B=H){if(!LIVE)return b
 const skyEl=$('#sky');
 function skyPlace(){const f=fgMake();if(f.cv.parentElement!==skyEl)skyEl.append(f.cv);return f}
 /* where a page's picture ends its paper begins. Measured in the layout itself, so a page that is still coming in does not throw it off */
-function skyEdge(){const m=$('#main'),off=e=>{let y=0;for(;e&&e!==m;e=e.offsetParent)y+=e.offsetTop;return y},sc=$('.scene',m),gt=$('.gate',m),gw=$('.gwrap',m),b0=S.ready&&S.tab==='me';document.body.classList.toggle('nosc',!sc&&!gt&&!gw&&!b0);const b=sc?off(sc)+sc.offsetHeight-3:gt?off($('.scb',gt))+$('.scb',gt).offsetHeight-3:gw?off(gw)+22:120;m.style.setProperty('--gy',b+'px');S.svB=$('.top').offsetHeight;S.svF=m.offsetTop+b-(sc||gt?23:20)}
+function skyEdge(){const m=$('#main'),off=e=>{let y=0;for(;e&&e!==m;e=e.offsetParent)y+=e.offsetTop;return y},sc=$('.scene',m),gt=$('.gate',m),gw=$('.gwrap',m),b0=S.ready&&S.tab==='me';document.body.classList.toggle('nosc',!sc&&!gt&&!gw&&!b0);const b=sc?off(sc)+sc.offsetHeight-3:gt?off($('.scb',gt))+$('.scb',gt).offsetHeight-3:gw?off(gw)+22:120;m.style.setProperty('--gy',b+'px');S.svB=$('.top').offsetHeight;S.svF=m.offsetTop+b-(sc||gt?23:20);if(S.tab==='swim')swFit()}
 new MutationObserver(()=>{if(S.tab!=='me')requestAnimationFrame(skyEdge)}).observe($('#main'),{childList:true});addEventListener('resize',()=>{if(S.tab!=='me')skyEdge()},{passive:true});
 /* where this page has the sky's light; known before the page is drawn, since its colours come from it */
 function skyTo(){const v=S.sv,b=S.ready&&S.tab==='me',g=!S.ready?null:S.tab==='goals'?gl(S.goal):S.tab==='prog'?gl(S.pg):null;v.K=b?0:1;v.G=S.ready&&S.tab==='cal'?0:1;v.T=g?1:0;if(g){const h=hexOf(gcol(g));if(!v.t)v.h=h;v.H=h}}
 /* the sky rests when nobody is looking at it: under the page once it has scrolled away, behind a sheet or a whole screen, and when the phone has not been touched for a while */
-let skAt=performance.now();const skRest=()=>{const me=S.tab==='me'&&S.ready,q=performance.now()-skAt;return me?q>18e4:q>4e4||scrollY>(S.svF||260)||S.st||!$('#sheet').hidden},skWake=()=>{if(FG&&!skRest())FG.wake()};
+let skAt=performance.now();const skRest=()=>{const me=S.tab==='me'&&S.ready,q=performance.now()-skAt;return me?q>18e4:S.tab==='swim'?q>12e4||S.st||!$('#sheet').hidden:q>4e4||scrollY>(S.svF||260)||S.st||!$('#sheet').hidden},skWake=()=>{if(FG&&!skRest())FG.wake()};
 for(const n of['pointerdown','pointermove','keydown','wheel','touchmove'])addEventListener(n,()=>{skAt=performance.now();skWake()},{passive:true,capture:true});addEventListener('scroll',skWake,{passive:true});
-function skyPage(){const f=skyPlace(),b=S.ready&&S.tab==='me';if(!b)skyEdge();f.o.idle=b?0:72;f.o.band=b||S.ready&&S.tab==='cal'?null:()=>document.body.classList.contains('nosc')?0:(S.svF||260)+70;if(!b){f.s.rest=0;f.o.still=null;f.o.free=false;f.to({al:0,ring:0,ar:0,mx:0},240)}f.go()}
+function skyPage(){const f=skyPlace(),b=S.ready&&S.tab==='me';if(!b)skyEdge();f.o.idle=b?0:72;if(S.ready&&S.tab==='swim'){f.o.idle=0;f.o.band=()=>S.swH||430;swFit();f.go();return}f.o.band=b||S.ready&&S.tab==='cal'?null:()=>document.body.classList.contains('nosc')?0:(S.svF||260)+70;if(!b){f.s.rest=0;f.o.still=null;f.o.free=false;f.to({al:0,ring:0,ar:0,mx:0},240)}f.go()}
 /* the hour goes on while the app is open, and the weather is asked for again now and then */
 setInterval(()=>{if(document.hidden)return;skyNew();wxStep()},3e4);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){skAt=performance.now();skyNew();wxStep()}});addEventListener('online',()=>wxLoad(true));
 
@@ -4522,7 +4757,7 @@ const meCur=d=>d===tk()?topOf().cur:null;
 
 /* one drawing of him is kept and moved from page to page, so he is never made twice */
 let FG=null,fgV='',fgP={},fgT=0,fgU=0;const setH=(e,h)=>{if(e&&e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h;return true}return false};
-function fgMake(){if(FG)return FG;let cv=null,f=null;const o={from:{e:0,yaw:-1.1,ring:0,ht:0,hr:62,br:13,al:0},sky:skyNow,busy:()=>wxMoves()||svMoves(),rest:skRest,fit:()=>fgFit(0),tick:fgTick},mk=()=>{cv=document.createElement('canvas');cv.className='fgc';cv.id='fgC';cv.setAttribute('aria-hidden','true');skyEl.append(cv)};
+function fgMake(){if(FG)return FG;let cv=null,f=null;const o={from:{e:0,yaw:-1.1,ring:0,ht:0,hr:62,br:13,al:0},sky:skyNow,dry:()=>{S.swDry=true;const e=$('.swsc');if(e)e.classList.add('fl')},busy:()=>wxMoves()||svMoves(),rest:skRest,fit:()=>fgFit(0),tick:fgTick},mk=()=>{cv=document.createElement('canvas');cv.className='fgc';cv.id='fgC';cv.setAttribute('aria-hidden','true');skyEl.append(cv)};
  mk();try{f=figure(cv,o)}catch{}if(!f){cv.remove();mk();f=figure2d(cv,o)}f.cv=cv;FG=f;/* he is made ready while nothing else is going on */if(f.warm)(window.requestIdleCallback||setTimeout)(()=>f.warm(),window.requestIdleCallback?{timeout:9e3}:2500);
  if(document.fonts)document.fonts.ready.then(()=>{if($('#fg')&&!fgV)fgFit(0)});
  let p=null;const st=e=>{if(e.button)return;p={x:e.clientX,y:e.clientY,x0:e.clientX,t:e.timeStamp,v:0,mv:false,id:e.pointerId}},mv=e=>{if(!p||e.pointerId!==p.id)return;const dx=e.clientX-p.x,dt=e.timeStamp-p.t;if(!p.mv&&Math.abs(e.clientX-p.x0)<7)return;if(!p.mv){p.mv=true;bgDown=false;f.hold(true)}f.turn(dx*.011);if(dt>0)p.v=.6*p.v+.4*(dx*.011/dt*1e3);p.x=e.clientX;p.t=e.timeStamp},
@@ -4647,6 +4882,9 @@ const mins = (v, d) => { const t = typeof v === 'number' ? v : typeof v === 'str
 const spans = (a, b, n) => { const o = []; for (let s = a; s <= b; s = plus(s, n)) { const e = plus(s, n - 1); o.push([s, e < b ? e : b]); } return o; };
 const kindOf = k => (/swim/.test(k) ? 'swim' : /strength|training|fitness|gym|hiit|cardio/.test(k) ? 'str' : /walk|hik/.test(k) ? 'walk' : /run/.test(k) ? 'run' : /cycl|bik/.test(k) ? 'bike' : 'other');
 const put = (D, d) => D[d] || (D[d] = {}), set = (o, k, v, r = 0) => { if (v != null) o[k] = +v.toFixed(r); };
+/* what a swim has more than other workouts: its seconds, its lengths and the pool (in centimetres), the strokes, the fastest hundred, the longest part without a stop, and the heart's zones */
+const swim = x => { const w = {}, z = [1, 2, 3, 4, 5].map(i => num(x, 'hrTimeInZone_' + i)), I = rows(x.splitSummaries).filter(q => q && /INTERVAL_ACTIVE|SWIM_ACTIVE/.test(q.splitType || '')); for (const [k, r, ...p] of [['tm', 0, 'duration'], ['mv', 0, 'movingDuration'], ['v', 3, 'averageSpeed'], ['ln', 0, 'activeLengths'], ['pl', 0, 'poolLength'], ['wf', 1, 'averageSwolf'], ['sk', 1, 'avgStrokes'], ['st', 0, 'strokes'], ['cd', 1, 'averageSwimCadenceInStrokesPerMinute', 'avgStrokeCadence'], ['f1', 1, 'fastestSplit_100'], ['f4', 1, 'fastestSplit_400']]) set(w, k, num(x, ...p), r);
+  if (I.length) { set(w, 'n', I.reduce((s, q) => s + (num(q, 'noOfSplits') || 0), 0)); set(w, 'mx', Math.max(...I.map(q => num(q, 'maxDistanceWithPrecision', 'maxDistance') || 0))); } if (z.some(v => v > 0)) w.z = z.map(v => Math.round(v || 0)); return w; };
 /* O.D: the days, O.A: the workouts, O.W: the weights. A job is a path p and what to do with its answer f; it may give more jobs */
 function jobs(a, b, O) {
   const { D, A, W } = O, q = [];
@@ -4673,7 +4911,7 @@ function jobs(a, b, O) {
     q.push({ p: `/weight-service/weight/range/${s}/${e}?includeAll=true`, f: r => { for (const x of rows(r, 'dailyWeightSummaries')) { const d = dayOf(x), g = num(x, 'latestWeight.weight', 'weight', 'allWeightMetrics.0.weight', 'maxWeight'); if (d && g > 2e4 && g < 4e5) W[d] = +(g / 1e3).toFixed(1); } } });
   }
   const page = s => ({ p: `/activitylist-service/activities/search/activities?start=${s}&limit=100&startDate=${a}&endDate=${b}`, f: r => { const L = rows(r); for (const x of L) { const t = String(x.startTimeLocal || ''), d = t.slice(0, 10), sec = num(x, 'elapsedDuration', 'duration'), id = String(x.activityId || ''); if (!/^\d{4}-\d\d-\d\d$/.test(d) || !sec || !id) continue; const m = mins(t, d), o = { i: id, d, s: m, e: m + Math.max(1, Math.round(sec / 60)), k: kindOf(String(at(x, 'activityType.typeKey') || '')) };
-    set(o, 'm', num(x, 'distance')); set(o, 'hr', num(x, 'averageHR')); set(o, 'hx', num(x, 'maxHR')); if (typeof x.activityName === 'string') o.n = x.activityName.slice(0, 60); A[id] = o; } return L.length === 100 && s < 300 ? page(s + 100) : null; } }); q.push(page(0));
+    set(o, 'm', num(x, 'distance')); set(o, 'hr', num(x, 'averageHR')); set(o, 'hx', num(x, 'maxHR')); if (typeof x.activityName === 'string') o.n = x.activityName.slice(0, 60); if (o.k === 'swim') o.w = swim(x); A[id] = o; } return L.length === 100 && s < 300 ? page(s + 100) : null; } }); q.push(page(0));
   return q;
 }
 const tidy = (O, a, b) => ({ v: 1, at: Date.now(), from: a, to: b, d: O.D, a: Object.values(O.A).sort((x, y) => (x.d + String(x.s).padStart(5, '0') < y.d + String(y.s).padStart(5, '0') ? -1 : 1)), w: O.W });
@@ -4719,7 +4957,7 @@ async function waShape(){if(!waGs())return waAsk('/shape');const P=GR.peek(tk())
 /* what is new since the last time: two days back are read again, because a day and its night go on filling up. The first time it is six weeks. When it fails it is tried again after a while,
    and much later when it is he who has to do something about it */
 async function waPull(force,old=3e5){const W=S.wa,now=Date.now();if(!S.ready||S.blocked||!waUrl()||Store.mode!=='fb'||!FB.user||W.busy||navigator.onLine===false||!force&&(now-W.at<old||now<W.nx))return false;W.busy=true;
- try{const t=tk(),D=[...Object.keys(W.dy),...Object.keys(W.nt)].sort(),last=D[D.length-1],f0=add(t,-41),f1=last?add(last<t?last:t,-2):f0,from=f1<f0?f0:f1,r=await waRead(from,t);
+ try{const t=tk(),D=[...Object.keys(W.dy),...Object.keys(W.nt)].sort(),last=D[D.length-1],f0=add(t,-41),f1=last?add(last<t?last:t,-2):f0,f2=W.acts.filter(a=>a.k==='swim'&&!a.w&&a.d>=f0).map(a=>a.d).sort()[0],from=f2&&f2<f1?f2:f1<f0?f0:f1,r=await waRead(from,t);
   /* another of his devices may have written these months since they were read here: its copy comes first, so nothing it knows is lost */
   for(const m of new Set(Array.from({length:43},(_,i)=>add(t,-i)).filter(k=>k>=from).map(mon))){const p='bm/g-'+m;if(!Store.pend[p]&&!Store.busy[p]){const c=await Store.get(p);if(c)W.m[m]=fixG(c)}}
   /* the app may be reading its own documents again just now; it lets go of them when something is being saved, so this waits for it */
@@ -4727,12 +4965,12 @@ async function waPull(force,old=3e5){const W=S.wa,now=Date.now();if(!S.ready||S.
  catch(e){W.err=e&&e.code||'net';W.nx=Date.now()+(['key','nokey','perm','script','owner','setup','signin'].includes(W.err)?36e5:3e5);if(S.tab==='me'&&$('#fg'))waDot();return false}finally{W.busy=false}}
 function waMerge(r){const M=S.wa.m,dirty=new Set(),mo=d=>{const m=mon(d);return M[m]||(M[m]=fixG(null))},same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  for(const d in r.d||{})if(isDate(d)){const m=mo(d),v={...(m.d[d]||{}),...r.d[d]};if(!same(m.d[d],v)){m.d[d]=v;dirty.add(mon(d))}}
- for(const a of r.a||[])if(a&&isDate(a.d)&&a.i){const m=mo(a.d),i=m.a.findIndex(x=>x.i===a.i),v=i<0?a:{...m.a[i],...a};if(i<0)m.a.push(v);else if(!same(m.a[i],v))m.a[i]=v;else continue;dirty.add(mon(a.d))}
+ for(const a of r.a||[])if(a&&isDate(a.d)&&a.i){if(a.k==='swim'&&!a.w)a.w={};const m=mo(a.d),i=m.a.findIndex(x=>x.i===a.i),v=i<0?a:{...m.a[i],...a};if(i<0)m.a.push(v);else if(!same(m.a[i],v))m.a[i]=v;else continue;dirty.add(mon(a.d))}
  for(const d in r.w||{})if(isDate(d)){const m=mo(d);if(m.w[d]!==r.w[d]){m.w[d]=r.w[d];dirty.add(mon(d))}}
  dirty.add(mon(tk()));mo(tk());for(const m of dirty){M[m].at=Date.now();waKeep(m)}}
 const waKeep=m=>Store.save('bm/g-'+m,S.wa.m[m]);
 /* what is on the screen takes the new numbers, never in the middle of something */
-function waShow(){if(!S.ready)return;if(S.tab==='me'){if($('#sheet').hidden&&!S.st)mePaint(900)}else if(S.tab==='today'){if($('#sheet').hidden&&$('#ask').hidden&&!S.st&&!busyUI())render();else{hudPaint();if($('#sheet').hidden&&!S.st){clearTimeout(S.waL);S.waL=setTimeout(waShow,500)}}}else{hudPaint();if(skin())skyBar()}}
+function waShow(){if(!S.ready)return;if(S.tab==='me'){if($('#sheet').hidden&&!S.st)mePaint(900)}else if(S.tab==='swim'){hudPaint();if(skin())skyBar();if($('#sheet').hidden&&!S.st&&swSig()!==S.swSig)render()}else if(S.tab==='today'){if($('#sheet').hidden&&$('#ask').hidden&&!S.st&&!busyUI())render();else{hudPaint();if($('#sheet').hidden&&!S.st){clearTimeout(S.waL);S.waL=setTimeout(waShow,500)}}}else{hudPaint();if(skin())skyBar()}}
 
 /* ---------- a workout ticks its own time, and a night that was long enough ticks his sleep. Each is looked at once: what he unticks after that stays unticked ---------- */
 const KSP=[['swim',/^🏊|سباح|\bswim/iu],['run',/^🏃|ركض|هرول|\brun/iu],['walk',/^[🚶👟]|مشي|\bwalk/iu],['bike',/^🚴|دراج|\bbik|cycl/iu],['str',/^[🏋💪🤸🧗🥊]|قوة|تمرين|تمارين|جيم|نادي|\bgym|strength|workout/iu]],ovl=(a,s,e)=>Math.min(a.e,e)-Math.max(a.s,s);
@@ -4755,7 +4993,7 @@ const actTxt=a=>[a.m>=50?a.k==='swim'||a.m<1e3?`${nf(a.m)} ${T('u_mt')}`:`${fmtN
 const waSub=it=>{const a=actFor(it),n=a?null:nightFor(it);return a||n?`<span class="was">${I.watch}<span>${a?esc(actTxt(a)):T('ws_sl',LRI(hd(n.mn)))}</span></span>`:''};
 const wnum=(v,l,u='')=>`<div><b>${v}${u?` <em>${u}</em>`:''}</b><small>${l}</small></div>`;
 const pkAct=it=>{const a=actFor(it),n=a?null:nightFor(it);return a?actBox(a):n?`<section class="wbk"><div class="wch">${I.watch}<span>${T('wa_by')}</span>${n.h?`<b class="ltr">${hmX(n.a)}–${hmX(n.z)}</b>`:''}</div><div class="wn">${wnum(hd(n.mn),T('pt_sleep'))}${n.sc?wnum(Math.round(n.sc),T('by_sc')):''}${n.en!=null?wnum(Math.round(n.en),T('nrg')):''}</div></section>`:''};
-const actBox=a=>`<section class="wbk"><div class="wch">${I.watch}<span>${T('wa_by')}</span><b class="ltr">${hm(a.s%1440)}–${hm(a.e%1440)}</b></div><div class="wn">${a.m>=50?a.k==='swim'||a.m<1e3?wnum(nf(a.m),T('wn_d'),T('u_mt')):wnum(fmtN(Math.round(a.m/10)/100),T('wn_d'),T('u_km')):''}${wnum(a.e-a.s,T('wn_t'),T('u_mn'))}${a.hr?wnum(a.hr,T('wn_h')):''}${a.hx?wnum(a.hx,T('wn_x')):''}</div></section>`;
+const actBox=a=>a.k==='swim'&&a.m>=25?`<section class="wbk"><div class="wch">${I.watch}<span>${T('wa_by')}</span><b class="ltr">${hm(a.s%1440)}–${hm(a.e%1440)}</b></div>${swBox(a)}</section>`:`<section class="wbk"><div class="wch">${I.watch}<span>${T('wa_by')}</span><b class="ltr">${hm(a.s%1440)}–${hm(a.e%1440)}</b></div><div class="wn">${a.m>=50?a.k==='swim'||a.m<1e3?wnum(nf(a.m),T('wn_d'),T('u_mt')):wnum(fmtN(Math.round(a.m/10)/100),T('wn_d'),T('u_km')):''}${wnum(a.e-a.s,T('wn_t'),T('u_mn'))}${a.hr?wnum(a.hr,T('wn_h')):''}${a.hx?wnum(a.hx,T('wn_x')):''}</div></section>`;
 
 /* ---------- what he usually is: every sign is held against his own last four weeks, not against anyone else. The usual is the middle of those nights and as far around it as they normally move,
    and never less than a difference that says something. Which way is worse, how many decimals, and that least difference ---------- */
@@ -4794,7 +5032,7 @@ function lvLine(d){const W=Math.max(120,($('#fgE .l')||{}).clientWidth||190),H=5
 function drawTrend(box,o){const svg=$('svg',box),tip=$('.tip',box),P=o.P;let ro;if(P.length<2){svg.outerHTML=`<p class="mut none">${T(P.length?'tr_one':'nodata')}</p>`;return}
  const t0=pd(P[0].d).getTime(),t1=pd(P[P.length-1].d).getTime(),vs=P.flatMap(p=>[p.v].concat(p.u||[])),tk0=niceTicks(Math.min(...vs),Math.max(...vs),4),lo=tk0[0],hi=tk0[tk0.length-1],z=P[P.length-1],back=P[Math.max(0,P.length-3)].v;
  const draw=()=>{if(!svg.isConnected){ro&&ro.disconnect();return}const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;const pl=36,pr=14,pt=22,pb=22,X=q=>pl+(pd(q).getTime()-t0)/(t1-t0)*(W-pl-pr),Y=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb),U=P.map((p,i)=>{const w=P.slice(Math.max(0,i-5),i+6).filter(q=>q.u);return w.length>3?{d:p.d,u:[0,1].map(j=>w.reduce((s,q)=>s+q.u[j],0)/w.length)}:null}).filter(Boolean),zy=Y(z.v),dn=back>z.v&&zy<H-pb-22,lw=o.f(z.v).length*8+4,x1=W-pr+8-lw,ab=Math.min(zy,...P.filter(p=>X(p.d)>=x1).map(p=>Y(p.v)));
-  let s=tk0.map(v=>`<line class="gl" x1="${pl}" x2="${W-pr}" y1="${fx(Y(v))}" y2="${fx(Y(v))}"/><text class="ax" x="${pl-8}" y="${fx(Y(v)+4)}" text-anchor="end">${fmtN(v)}</text>`).join('');
+  let s=tk0.map(v=>`<line class="gl" x1="${pl}" x2="${W-pr}" y1="${fx(Y(v))}" y2="${fx(Y(v))}"/><text class="ax" x="${pl-8}" y="${fx(Y(v)+4)}" text-anchor="end">${(o.y||fmtN)(v)}</text>`).join('');
   if(U.length>1)s+=`<path class="bybd" d="${ptS(U.map(p=>[X(p.d),Y(p.u[1])]))}L${ptS(U.slice().reverse().map(p=>[X(p.d),Y(p.u[0])])).slice(1)}Z"/>`;
   s+=`<path class="byl1" d="${ptS(P.map(p=>[X(p.d),Y(p.v)]))}"/>`+P.filter(p=>p.bad&&p!==z).map(p=>`<circle class="byo" cx="${fx(X(p.d))}" cy="${fx(Y(p.v))}" r="3.4"/>`).join('');
   s+=`<circle class="byz${z.bad?' lo':''}" cx="${fx(X(z.d))}" cy="${fx(zy)}" r="5.4"/><text class="dlb" x="${W-pr+8}" y="${fx(dn?zy+21:Math.max(12,ab-(ab<zy-4?7:11)))}" text-anchor="end">${o.f(z.v)}</text><text class="ax" x="${pl}" y="${H-5}">${esc(wkLabel(P[0].d))}</text><text class="ax" x="${W-pr}" y="${H-5}" text-anchor="end">${esc(wkLabel(z.d))}</text><line class="byc" y1="${pt}" y2="${H-pb}" visibility="hidden"/>`;svg.innerHTML=s;
@@ -4845,13 +5083,71 @@ const WPN={
  heart(d){return{t:T('pn_heart'),h:pnTabs(['rh','hv','ss'],d),go:sgGo(['rh','hv','ss'],d)}},
  lung(d){return{t:T('pn_lung'),h:pnTabs(['br','ox'],d),go:sgGo(['br','ox'],d)}},
  train(d){const W=lastDays(d,56).map(wks).filter((w,i,a)=>a.indexOf(w)===i).slice(-8),K=SPT.filter(k=>S.wa.acts.some(a=>a.k===k&&W.includes(wks(a.d)))),sp=(w,k)=>S.wa.acts.filter(a=>a.k===k&&a.d<=d&&wks(a.d)===w).reduce((s,a)=>s+a.e-a.s,0),L=T('spl'),A=S.wa.acts.filter(a=>a.d<=d).slice(-6).reverse(),C=K.map(k=>SPC[SPT.indexOf(k)]),q=meWeek('train',wks(d)),t=tk();
-  return{t:T('pn_train'),h:`<div class="pnr">${q.n?pnN(`${q.k}<i>/${q.n}</i>`,T('thisweek')):''}${pnN(hdm(K.reduce((s,k)=>s+sp(wks(d),k),0)),T('tr_tm'),q.n?' sm':'')}</div>${K.length?`${pnH(T('me_8w'))}${pnG('byW',T('me_8w'),'nts')}<ul class="byk">${K.map((k,i)=>{const v=sp(wks(d),k);return `<li><i style="background:${C[i]}"></i><b class="ltr">${v?hdm(v):'—'}</b><small>${L[SPT.indexOf(k)]}</small></li>`}).join('')}</ul>${pnH(T('tr_last'))}<ul class="mel">${A.map(a=>`<li><button type="button" data-ac="${esc(a.i)}" style="--c:${SPC[SPT.indexOf(a.k)]}">${tile(SPE[a.k]||SPE.other,'')}<span class="mex"><b>${esc(L[SPT.indexOf(a.k)]||'')}</b><small>${esc(a.d===t?T('today'):dshort(a.d))} · ${esc(actTxt(a))}</small></span>${CHF}</button></li>`).join('')}</ul>`:`<p class="pns">${T('tr_none')}</p>`}`,
+  return{t:T('pn_train'),h:`<div class="pnr">${q.n?pnN(`${q.k}<i>/${q.n}</i>`,T('thisweek')):''}${pnN(hdm(K.reduce((s,k)=>s+sp(wks(d),k),0)),T('tr_tm'),q.n?' sm':'')}</div>${K.length?`${pnH(T('me_8w'))}${pnG('byW',T('me_8w'),'nts')}<ul class="byk">${K.map((k,i)=>{const v=sp(wks(d),k);return `<li><i style="background:${C[i]}"></i><b class="ltr">${v?hdm(v):'—'}</b><small>${L[SPT.indexOf(k)]}</small></li>`}).join('')}</ul>${pnH(T('tr_last'))}<ul class="mel">${A.map(a=>`<li><button type="button" data-ac="${esc(a.i)}" style="--c:${SPC[SPT.indexOf(a.k)]}">${tile(SPE[a.k]||SPE.other,'')}<span class="mex"><b>${esc(L[SPT.indexOf(a.k)]||'')}</b><small>${esc(a.d===t?T('today'):dshort(a.d))} · ${esc(actTxt(a))}</small></span>${CHF}</button></li>`).join('')}</ul>`:`<p class="pns">${T('tr_none')}</p>`}${swGoal()||S.wa.acts.some(a=>a.k==='swim')?`<div class="acts"><button type="button" class="btn wide" data-swgo><i class="em">🏊</i><span>${T('sw_t')}</span></button></div>`:''}`,
   go(sh){if($('#byW',sh))drawStk($('#byW',sh),{c:C,f:hdm,rows:W.map((w,i)=>{const p=K.map(k=>sp(w,k));return{p,l:wkLabel(w),z:i===W.length-1,tip:[T('weekof',dshort(w)),...p.map((m,j)=>m?`${L[SPT.indexOf(K[j])]} ${LRI(hdm(m))}`:'').filter(Boolean)]}})});$$('[data-ac]',sh).forEach(b=>b.onclick=()=>{const a=S.wa.acts.find(x=>x.i===b.dataset.ac);if(a)openAct(a)})}}},
  steps(d){const y=S.wa.dy[d],D=lastDays(d,14).filter(k=>S.wa.dy[k]),im=weekDays(wks(d)).filter(k=>k<=d).reduce((s,k)=>s+((S.wa.dy[k]||{}).im||0),0);return{t:T('pn_steps'),h:`<div class="pnr">${pnN(nf(y.st),T('by_st'))}${im?pnN(im,T('by_im'),' sm'):''}</div>${pnH(T('by_st14'))}${pnG('byM',T('by_st14'),'nts')}`,go(sh){drawStk($('#byM',sh),{c:['var(--nrg)'],f:nf,rows:D.map(k=>({p:[S.wa.dy[k].st],l:HD[dow(k)],z:k===d,tip:[dlong(k),`${LRI(nf(S.wa.dy[k].st))} ${T('by_st')}`]}))})}}},
  weight(d){const P=wtAll().filter(x=>x[0]<=d);return P.length?{t:T('pn_weight'),h:`<div class="pnr">${pnN(fmtN(P[P.length-1][1]),`${T('u_kg')} · ${esc(P[P.length-1][0]===tk()?T('today'):dshort(P[P.length-1][0]))}`)}</div>${pnG('byK',T('pn_weight'),'byf')}`,go(sh){drawTrend($('#byK',sh),{P:P.map(([k,v])=>({d:k,v})),f:fmtN,n:T('pt_weight')})}}:null},
  en(d){const n=S.wa.nt[d],t=d===tk(),z=enEnd(d);return{t:T('pn_en'),h:`<div class="pnr">${t&&z?`<div class="pnn"><b class="ltr" style="color:var(--en)">${Math.round(z[1])}</b><small>${esc(T('en_at',LRI(hm(z[0]%1440))))}</small></div>`:''}${n&&n.en!=null?pnN(Math.round(n.en),T('en_wk'),(t?' sm':'')+(n.en<40?' lo':'')):''}</div>${pnG('enF',T('nrg'),'enf')}<p class="ntl">${T('en_h')}${enUsual(d).length>1?` ${T('en_u')}`:''}</p>`,go(sh){drawDay($('#enF',sh),d)}}}};
 function openAct(a){const it=(instances(a.d)||[]).find(x=>actFor(x)===a);if(it)return openPeek(it);sheet(`<h2 id="sheetT">${esc(T('spl')[SPT.indexOf(a.k)]||a.n||'')}</h2><button type="button" class="ib shx" data-close aria-label="${T('close')}">${I.x}</button><p class="from">${esc(dlong(a.d))}</p>${actBox(a)}`,false)}
 
+/* ---------- v7.8: his swimming, from the watch. A swim is kept as Garmin told it (w on a workout: tm all its seconds, mv those in motion, v metres a second, ln lengths, pl the pool in
+   centimetres, wf swolf, sk strokes a length, st all strokes, cd strokes a minute, f1 and f4 the fastest 100 and 400 m in seconds, n parts without a stop and mx the longest of them in metres,
+   z the seconds in each of the heart's five zones). What the page says is worked out from that each time and never stored. A stroke is one of the arm that wears the watch ---------- */
+const mmss=s=>{const r=Math.round(s);return`${Math.floor(r/60)}:${pad(r%60)}`},pcM=(m,l=100)=>m/l;
+/* d the day, m metres, t minutes, p seconds for 100 m without the rests (r: nothing told them apart, so they are in it), k strokes a length, l the pool in metres, f the fastest 100 m, x the longest part without a stop */
+function swOf(a){const w=a.w||{},m=a.m,el=(a.e-a.s)*60,tm=w.tm>30&&w.tm<el*1.1?w.tm:el,all=tm/m*100,l=w.pl>=1e3&&w.pl<=1e4?w.pl/100:w.pl>=10&&w.pl<=100?w.pl:0,can=p=>p>=Math.max(38,all*.3)&&p<=all*1.02?p:0;
+ /* the speed without the rests: as Garmin says it, or from the time in motion, or from a length's own seconds (swolf less the strokes); whatever holds no rest wins over what does */
+ const C=[w.v>0?100/w.v:0,w.mv>0?w.mv/m*100:0,w.wf>0&&w.sk>0&&l?(w.wf-w.sk)/l*100:0].map(can),p=C.find(q=>q&&q<all*.985)||C.find(Boolean)||all,n=w.ln>0?w.ln:l?Math.round(m/l):0,k=w.sk>1&&w.sk<90?w.sk:w.st>0&&n?w.st/n:0;
+ return{a,i:a.i,d:a.d,m,t:Math.max(1,Math.round(tm/60)),p,r:p>=all*.985,k,l,n,f:m>=100&&w.f1>=38&&w.f1<=p*1.35?w.f1:0,x:w.mx>=25&&w.mx<=m*1.02?Math.round(w.mx):0,c:w.cd>8&&w.cd<90?w.cd:k&&l?k/(p*l/100)*60:0,hr:a.hr,z:Array.isArray(w.z)&&w.z.length===5&&w.z.some(v=>v>0)?w.z:null}}
+const swAll=()=>S.wa.acts.filter(a=>a.k==='swim'&&a.m>=25).map(swOf),swDays=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const SWG=/^🏊|سباح|\bswim/iu,isSwimG=g=>!!g&&(SWG.test(icoG(g)||'')||SWG.test(g.t||'')),swGoal=()=>S.core.goals.find(isSwimG)||null;
+const swWhen=d=>d===tk()?T('today'):d===add(tk(),-1)?T('yesterday'):dlong(d);
+/* he against himself: his best hundred of these two weeks beside his best hundred about a month before; as long as there is no month yet, beside his first swim. Without a best hundred, his usual speed */
+function swRace(L){const z=L[L.length-1];if(L.length<2)return null;const old=L.filter(x=>{const q=swDays(x.d,z.d);return q>=21&&q<=49}),B=old.length?old:[L[0]],A=L.filter(x=>swDays(x.d,z.d)<=13&&!B.includes(x));if(!A.length)return null;
+ const k=A.some(x=>x.f)&&B.some(x=>x.f)?'f':'p',best=X=>Math.min(...X.map(x=>x[k]).filter(Boolean)),a=best(A),b=best(B);return{a,b,k,mo:old.length>0,s:Math.round(b)-Math.round(a),m:Math.round(100*(1-Math.min(a,b)/Math.max(a,b)))}}
+/* one swimmer from above, on his way to the wall */
+const SWT=c=>`<svg viewBox="0 0 66 30" aria-hidden="true"><path class="fo" d="M1 15c3-6 8-3 11-5 2 3 1 7 0 10-3-1-8 1-11-5z"/><g class="ar"><path d="M43 11.5C48 7 53 5.4 60 6.4" /><path d="M40 19.5C35 24 30 25 25 23.6"/></g><path class="lg" d="M12 12.4 26 13.6M11 17.8 26 16.6"/><path class="bd" d="M24 15c0-3.4 3-5 8-5.6 5-.6 10-.9 13 .8 2 1.2 2.7 3 2.7 4.8s-.7 3.6-2.7 4.8c-3 1.7-8 1.4-13 .8-5-.6-8-2.2-8-5.6z"/><circle cx="52" cy="15" r="5.2" style="fill:${c}"/></svg>`;
+const raceHTML=R=>{const w=Math.min(R.a,R.b),lane=(c,v,n,col)=>`<div class="swl ${c}" style="--to:${(w/v).toFixed(4)}"><span><b class="ltr">${mmss(v)}</b>${n}</span><i>${SWT(col)}</i></div>`,slow=R.a>R.b?'a':'b';
+ return `<div class="swr" id="swR">${lane('a',R.a,T('sw_now'),'#ff7a1a')}<div class="swo" aria-hidden="true"></div>${lane('b',R.b,T(R.mo?'sw_mo':'sw_1st'),'#ffffff')}${R.m>=9?`<em class="${slow}" style="--g:${R.m/100}">${T('sw_mt',R.m)}</em>`:''}</div>`};
+const swStat=(v,l,d='')=>`<div><b>${v}</b><small>${l}</small>${d?`<small class="dm">${d}</small>`:''}</div>`;
+/* where the water begins on this page, and how big he is */
+const swGeo=()=>{const h=($('.swsc')||{}).offsetHeight||430,top=$('.top').offsetHeight;return{h,wl:Math.round(top+(h-top)*.37),k:Math.min(innerWidth/23.4,innerWidth>=900?21.5:22)}};
+function swFit(){const f=FG,g=swGeo();if(!f||S.tab!=='swim')return;S.svF=g.wl+16;S.swH=g.h;if(f.flat){Object.assign(f.s,{al:0,ring:0});f.go();return}const H=f.cv.clientHeight||innerHeight;if(S.swDry)return;f.s.rest=0;f.s.mus=SWMU.slice();f.o.still=null;f.o.free=false;/* whatever was still moving him somewhere else stops */f.to({x:0,y:0,z:0,yaw:0,pitch:0,roll:0,ar:0,ring:0,ht:0,mx:1,wt:1,k:g.k,ox:.5,oy:g.wl/H},0)}
+const SWMU=[0,.55,1,.86,.55,.95,.36,.34];
+/* out of the water again, for every other page */
+function swOff(){const f=FG;if(S.swOn&&f&&!f.flat){S.swOn=false;f.to({al:0},0);Object.assign(f.s,{wt:0,al:0,mx:0,ht:1});f.cut('idle')}}
+function openSwim(){if(S.tab!=='swim')S.swF={t:S.tab,g:S.goal,p:S.pg,y:scrollY,d:S.tday,f:S.from};if(!$('#sheet').hidden)closeSheet();goTab('swim')}
+function swBack(){const f=S.swF||{t:'today'};S.swF=null;if(f.t==='goals')S.goal=f.g;if(f.t==='prog')S.pg=f.p;goTab(f.t,f.t==='me'?f.d:undefined);if(f.t==='me')S.from=f.f;if(f.y)requestAnimationFrame(()=>window.scrollTo(0,f.y))}
+const swSig=()=>S.wa.acts.filter(a=>a.k==='swim').map(a=>`${a.i}:${a.m}:${JSON.stringify(a.w||0)}`).join();
+const swSeen=()=>{const L=swAll(),z=L[L.length-1];if(z)LS.set('bm:sw',String(z.i))};
+function rSwim(){const L=waUrl()?swAll():[],z=L[L.length-1],R=swRace(L),had=!!$('.swsc'),big=X=>X.reduce((a,b)=>a&&(a.v>=b.v)?a:b,null),U1=`<i>${T('sw_u')}</i>`,
+  rec=[big(L.filter(x=>x.f).map(x=>({v:-x.f,d:x.d,s:mmss(x.f),l:T('sw_f100')}))),big(L.map(x=>({v:x.m,d:x.d,s:nf(x.m)+U1,l:T('sw_long')}))),big(L.filter(x=>x.x).map(x=>({v:x.x,d:x.d,s:nf(x.x)+U1,l:T('sw_non')})))].filter(Boolean),sum=L.reduce((s,x)=>s+x.m,0);
+ $('#main').innerHTML=`<div class="swp"><section class="scene swsc"><div class="swt"><button type="button" class="ib" id="swX" aria-label="${T('back')}">${CHB}</button><h2>${T('sw_t')}</h2></div>
+ <div class="swn">${z?`<p>${T('sw_last')} · ${esc(swWhen(z.d))}</p><div>${swStat(nf(z.m),T('u_mt'))}${swStat(mmss(z.p),T('sw_per'))}${z.k?swStat(fmtN(Math.round(z.k)),T('sw_kl',Math.round(z.k))):swStat(z.t,T('u_mn'))}</div>`:`<p class="em">${T('sw_e')}</p>`}</div></section><div class="swb">
+ ${!z?`<section class="gsec"><h3>${T('sw_e_t')}</h3><ol class="sws"><li><span>${T('sw_e1')}<b class="ltr">Activities › Swimming › Pool Swim</b></span></li><li><span>${T('sw_e2')}</span></li><li><span>${T('sw_e3')}</span></li></ol></section>`
+ :`<section class="gsec swv"><div class="sh"><h3>${R?R.s>0?T('sw_fa',R.s):R.s<0?T('sw_sl',-R.s):T('sw_eq',R.mo):T('sw_st',LRI(mmss(z.f||z.p)))}</h3></div>${R?raceHTML(R):''}<p class="ntl">${R?`${T(R.k==='f'?'sw_rf':'sw_rp')} ${R.m>0?T(R.s>0?'sw_ah':'sw_be',R.m):''}`:T('sw_st2')}</p></section>
+ <section class="gsec"><div class="sh"><h3>${T('sw_wk')}</h3></div><div class="seg two" id="swT" role="group" aria-label="${T('sw_wk')}">${[['p','sw_sp'],['k','sw_ks'],['m','wn_d']].map(([k,w])=>`<button type="button" data-w="${k}">${T(w)}</button>`).join('')}</div><div id="swF"></div><p class="ntl" id="swH"></p></section>
+ <section class="gsec"><div class="sh"><h3>${T('sw_best')}</h3></div><div class="swq">${rec.map(r=>swStat(r.s,r.l,esc(dshort(r.d)))).join('')}</div></section>
+ <section class="gsec"><div class="sh"><h3>${T('sw_all')}</h3><small class="mut">${T('sw_sum',LRI(sum>=1e3?fmtN(Math.round(sum/100)/10):nf(sum)),sum>=1e3,L.length)}</small></div><ul class="mel" id="swL">${swRows(L,8)}</ul>${L.length>8?`<button type="button" class="lnk" id="swM">${T('sw_more',L.length-8)}</button>`:''}</section>`}</div></div>`;
+ $('#swX').onclick=swBack;const bind=()=>$$('#swL [data-sw]').forEach(b=>b.onclick=()=>{const x=L.find(q=>String(q.i)===b.dataset.sw);if(x)openAct(x.a)});bind();if($('#swM'))$('#swM').onclick=()=>{$('#swL').innerHTML=swRows(L,1e3);$('#swM').remove();bind()};
+ if($('#swT')){const go=k=>{S.swk=k;$$('#swT button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.w===k)));swChart(L,k)};$$('#swT button').forEach(b=>b.onclick=()=>{buzz(5);go(b.dataset.w)});go(S.swk||'p')}
+ swSeen();S.swSig=swSig();const f=skyPlace();if(f.flat||S.swDry)$('.swsc').classList.add('fl');else{SWM.c=clamp((z&&z.c||27)/60,.28,.72);SWM.v=clamp(100/(z?z.p:140),.4,1.8);if(!S.swOn||!had){S.swOn=true;f.cut('swim');f.s.al=0;f.to({al:1},600)}swFit()}swStart()}
+const swRows=(L,n)=>L.slice(-n).reverse().map(x=>`<li><button type="button" data-sw="${esc(String(x.i))}"><span class="mex"><b>${esc(swWhen(x.d))}</b><small>${LRI(nf(x.m))} ${T('u_mt')} · ${LRI(mmss(x.p))} ${T('sw_per')}</small></span><span class="swm" aria-hidden="true"><i style="width:${(x.m/Math.max(...L.map(q=>q.m))*100).toFixed(0)}%"></i></span>${CHF}</button></li>`).join('');
+/* the race is swum when it is seen, and again when it is tapped */
+let swIO=null;function swStart(){if(swIO)swIO.disconnect();const el=$('#swR');if(!el)return;let t=0;const go=()=>{clearTimeout(t);el.classList.remove('go','on');void el.offsetWidth;el.classList.add('go','on');t=setTimeout(()=>el.classList.remove('go'),2700)};if(calm()){el.classList.add('on');return}swIO=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){swIO.disconnect();go()}},{threshold:.6});swIO.observe(el);el.onclick=go}
+/* one line at a time, and up is always better: faster, or fewer strokes. How far he swam stands week by week */
+function swChart(L,k){const box=$('#swF');if(!box)return;box.innerHTML=`<div class="fig nts" id="swG"><svg role="img" aria-label="${T(k==='p'?'sw_sp':k==='k'?'sw_ks':'wn_d')}"></svg><div class="tip" hidden></div></div>`;const g=$('#swG'),H=$('#swH');
+ if(k==='m'){const w0=wks(L[L.length-1].d),n=clamp(swDays(wks(L[0].d),w0)/7+1,6,10),W=Array.from({length:n},(_,i)=>add(w0,-7*(n-1-i))),by=w=>L.filter(x=>wks(x.d)===w);H.textContent=T('sw_hm');drawStk(g,{c:['var(--c)'],f:nf,rows:W.map((w,i)=>{const X=by(w),m=X.reduce((s,x)=>s+x.m,0);return{p:[m],l:wkLabel(w),z:i===n-1,tip:[T('weekof',dshort(w)),`${LRI(nf(m))} ${T('u_mt')}`]}})});return}
+ const l=k==='k'?L.filter(x=>x.k).map(x=>x.l||25).sort((a,b)=>a-b):null,md=l&&l.length?l[l.length>>1]:25,V=x=>k==='p'?-x.p:x.k?-x.k*md/(x.l||md):null,D=new Map();for(const x of L){const v=V(x);if(v!=null){const o=D.get(x.d)||[];o.push(v);D.set(x.d,o)}}
+ const P=[...D].slice(-40).map(([d,v])=>({d,v:v.reduce((a,b)=>a+b,0)/v.length})),f=k==='p'?v=>mmss(-v):v=>fmtN(Math.round(-v*10)/10);H.textContent=T(P.length<2?'sw_h1':k==='p'?'sw_hp':'sw_hk')+(P.length>1&&k==='p'&&!L.some(x=>x.r)?' '+T('sw_hr'):'');if(P.length<2){box.innerHTML='';return}drawTrend(g,{P,f,y:k==='p'?f:v=>fmtN(-v),n:T(k==='p'?'sw_per':'sw_kl')})}
+/* a swim that has just come in, on Today, until it was looked at */
+function swNote(){if(!waUrl())return'';const L=swAll(),z=L[L.length-1];if(!z||z.d<add(tk(),-1)||LS.get('bm:sw')===String(z.i))return'';const y=L.length>1?L[L.length-2]:null,s=y?Math.round(y.p)-Math.round(z.p):0;return `<button type="button" class="note swi" id="swI">${tile('🏊','')}<span class="syx"><b>${T('sw_in',LRI(nf(z.m)))}</b><small>${LRI(mmss(z.p))} ${T('sw_per')}${s>1?`${T('comma')} ${T('sw_fs',s)}`:''}</small></span>${CHF}</button>`}
+/* on the goal it belongs to: the last one and the way to the page */
+const swCard=g=>{if(!waUrl()||!isSwimG(g))return'';const L=swAll(),z=L[L.length-1];return `<button type="button" class="gsec swc" id="swC">${z?'':tile('⌚','','sm')}<span class="swh"><b>${T(z?'sw_last':'sw_t')}</b><small>${z?esc(z.d===tk()?T('today'):z.d===add(tk(),-1)?T('yesterday'):dshort(z.d)):T('sw_c0')}</small></span>${z?`<span class="swq">${swStat(nf(z.m),T('u_mt'))}${swStat(mmss(z.p),T('sw_per'))}</span>`:''}${CHF}</button>`};
+/* the more there is to say of a swim, in its own sheet */
+const swBox=a=>{const x=swOf(a),C=[wnum(nf(x.m),T('wn_d'),T('u_mt')),wnum(mmss(x.p),T('sw_per')),x.k?wnum(fmtN(Math.round(x.k)),T('sw_kl',Math.round(x.k))):wnum(x.t,T('wn_t'),T('u_mn'))],D=[x.k?wnum(x.t,T('wn_t'),T('u_mn')):'',x.f?wnum(mmss(x.f),T('sw_f100')):'',x.x?wnum(nf(x.x),T('sw_non'),T('u_mt')):'',x.hr?wnum(x.hr,T('wn_h')):''].filter(Boolean).slice(0,3);
+ return `<div class="wn ltx">${C.join('')}</div>${D.length?`<div class="wn">${D.join('')}</div>`:''}${x.z?`<div class="swz"><p>${T('sw_zh')}</p>${splitBar(x.z.map(v=>Math.round(v/60)),SWZ,T('sw_z'),String)}</div>`:''}<button type="button" class="lnk swg" data-swgo>${T('sw_go')}${CHF}</button>`},SWZ=['#8fb7d8','#3fb4e6','#22c08a','#f0a020','#ee5a4a'];
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-swgo]'))openSwim()});
 /* ---------- to the watch. The key can only read, but a watch shows the phone's calendar and the phone's reminders. So the times of the coming week go to one calendar of his,
    through the same small program, whenever the plan changes. Work and other long stretches stay out: they are where he is, not something to be reminded of ---------- */
 const PDAYS=8,waCan=()=>!!waUrl()&&LS.get('bm:wc')==='1',waSends=()=>waCan()&&S.core.set.wa.p!==0;let wpT=0,wpBusy=false;
@@ -5062,7 +5358,7 @@ function rToday(){
  $('#main').innerHTML=`<div class="tgrid${fresh?' solo':''}"><section class="scene"><div class="scb" id="scene">${climber(`${full}/${n}`)}</div>
  <div class="sct"><h2>${title}</h2><p>${esc((named?dlong(d):dshort(d))+yrOf(d))}</p>${n&&d<=t?`<span class="vh ltr">${full}/${n}</span>`:''}</div></section><div class="pg">
  ${dialsHTML()}
- ${isT?(n=>n?`<section class="notes">${n}</section>`:'')(bodyHTML(bl)+fitHTML(fq)+catchHTML(y)+syInvite(t)+(fresh?'':wxAsk(t))):''}
+ ${isT?(n=>n?`<section class="notes">${n}</section>`:'')(swNote()+bodyHTML(bl)+fitHTML(fq)+catchHTML(y)+syInvite(t)+(fresh?'':wxAsk(t))):''}
  ${fresh?welcomeHTML():nothing?`${tp.night?nightCard(tp.night,nm,false):''}<div class="empty"><b>${T('t_empty')}</b><div class="acts c"><button type="button" class="btn pri" id="tAdd">${I.plus}<span>${T('add')}</span></button></div></div>`:`
  ${cur?nowCard(cur,nm):tp.night?nightCard(tp.night,nm,all):isT&&all?`<section class="nowc fin"><h3>${T('t_alldone')}</h3><p>${esc(T('sd_today',full,n))}${rnT.run>1?` · ${esc(T('sd_run',rnT.run))}`:''}</p></section>`:tp.nx?nextCard(tp,nm):tp.bg?`<section class="nxc">${bgStrip(tp.bg,nm)}</section>`:''}
  ${ag.length?`<ul class="tlist">${rows}</ul>`:''}
@@ -5071,7 +5367,7 @@ function rToday(){
  drawScene($('#scene'),{id:d,q:n?(full+(full<n?clamp(dn-full,0,.8):0))/n:0,n,fut:d>t,top:$('.top').offsetHeight});
  bindWelcome();bindTips($('#main'));bindDonut($('#main'));
  $$('#main [data-og]').forEach(el=>el.onclick=()=>openGoalPage(el.dataset.og));if($('#sgAdd'))$('#sgAdd').onclick=e=>openGoal(null,{},e.currentTarget);
- bindDials(t);wxBind();fitBind();bodyBind(bl);
+ bindDials(t);wxBind();fitBind();bodyBind(bl);if($('#swI'))$('#swI').onclick=openSwim;
  if($('#tAdd'))$('#tAdd').onclick=newTime;
  const find=el=>findIt(el.dataset.k,el.dataset.id,el.dataset.d);
  $$('#main .chk[data-k],#main .nowdone').forEach(b=>b.onclick=()=>{const it=find(b);if(!it)return;if(futureLinked(it)){toast(T('notyet'));return}
@@ -5653,13 +5949,13 @@ function rGoal(g){
  ${goalTop(g,p,`<button type="button" class="btn ghost back" id="gBack">${CHB}<span>${T('goals')}</span></button><span class="sp"></span><button type="button" class="ib" id="gEdit" aria-label="${T('g_edit')}">${I.edit}</button>`,g.dl?`<p>${esc(leftTxt(g))}</p>`:'')}
  <section class="ghero">${qq?`<div class="ghx"><b class="big">${esc(qHead(qq))}</b>${qq.nx?`<span class="mut">${esc(T('lv_nextl',T('q_ms',qq.nx)))} · ${esc(T('q_left',qq.nx-qq.run))}</span>`:''}</div><button type="button" class="btn sm" id="gSlip">${T('q_slip')}</button>`
   :st?(ss.length?`<div class="ghx"><span class="lvb">${esc(lvTag(g))}</span>${x?`<b>${ut(x.t)}</b><span class="lvm"><span class="pbar" aria-hidden="true"><i style="width:${Math.round(lvFrac(x)*100)}%"></i></span><small class="ltr">${Math.round(lvFrac(x)*100)}%</small></span>`:`<b class="won">${I.check}${T('done')}</b>`}</div>`:`<div class="ghx"><span class="lvb">${T('thisweek')}</span><b class="ltr">${w&&w.n?`${w.full}/${w.n}`:'—'}</b></div>`)
-  :`<div class="ghx"><b class="big"><span class="ltr">${fmtN(g.c)}</span> <small>${ut(g.unit||'')}</small></b>${isKeep(g)?`<span class="mut">${esc(kRng(g))}</span>`:`<span class="mut ltr">${fmtN(g.a)} → ${fmtN(g.b)}</span>`}</div><button type="button" class="btn pri sm" id="gLog">${I.plus}${T('log')}</button>`}</section>
+  :`<div class="ghx"><b class="big"><span class="ltr">${fmtN(g.c)}</span> <small>${ut(g.unit||'')}</small></b>${isKeep(g)?`<span class="mut">${esc(kRng(g))}</span>`:`<span class="mut ltr">${fmtN(g.a)} → ${fmtN(g.b)}</span>`}</div><button type="button" class="btn pri sm" id="gLog">${I.plus}${T('log')}</button>`}</section>${swCard(g)}
  ${log.length>1?`<section class="gsec"><div class="fig line" id="gLine"><svg role="img" aria-label="${esc(g.t)}"></svg><div class="tip" hidden></div></div></section>`:''}
  <section class="gsec"><div class="sh"><h3>${T('g_cal')}</h3><button type="button" class="btn sm" id="gAddR">${I.plus}${T('g_cal_add')}</button></div>${recs.length?sysRows(g,recs,week,t):`<p class="mut none">${T('nohab')}</p>`}</section>
  ${st&&ss.length?lvListHTML(g):st&&!qq?`<section class="gsec lvnone"><div class="sh"><h3>${T('levels')}</h3><button type="button" class="btn sm" id="gAddLv">${I.plus}${T('level')}</button></div><p class="mut">${T('lv_none_h')}</p></section>`:''}${qq?slipsHTML(g):''}
  ${ms.length?`<section class="gsec"><div class="sh"><h3>${T('numbers')}</h3><button type="button" class="btn sm" id="msAdd">${I.plus}${T('number')}</button></div><div class="msg">${ms.map(msTile).join('')}</div></section>`:''}
  <div class="gmore">${ms.length?'':`<button type="button" class="chip" id="msAdd">${I.plus}${T('number')}</button>`}<button type="button" class="chip" id="gProgL">${I.prog}${T('progress')}</button></div></div>`;
- drawGoal(g,p,w);
+ drawGoal(g,p,w);if($('#swC'))$('#swC').onclick=openSwim;
  $('#gBack').onclick=()=>{S.goal=null;render();window.scrollTo(0,0)};$('#gEdit').onclick=()=>openGoal(g);
  if($('#gLog'))$('#gLog').onclick=()=>openLog(g);if($('#gAddLv'))$('#gAddLv').onclick=()=>ss.length?openLevel(g,null):openLevels(g);
  $$('[data-lv]').forEach(b=>b.onclick=()=>{const y=gsteps(g).find(z=>z.id===b.dataset.lv);if(y)openLevel(g,y)});
@@ -6472,8 +6768,8 @@ const topH=()=>document.documentElement.style.setProperty('--toph',$('.top').off
 const underBar=()=>{const b=document.body.classList,on=scrollY>10;if(on!==b.contains('scrolled')){b.toggle('scrolled',on);skyBar()}};
 addEventListener('scroll',underBar,{passive:true});
 addEventListener('resize',topH,{passive:true});
-function render(){const ae=document.activeElement;if(ae&&ae.matches('.here textarea'))ae.blur();document.body.classList.toggle('calmode',S.tab==='cal');const gp=S.ready&&gl(S.tab==='goals'?S.goal:S.tab==='prog'?S.pg:null);document.body.classList.toggle('sub',!!gp);document.body.classList.toggle('sky',S.ready&&(!!gp||S.tab==='today'||S.tab==='me'||(S.tab==='goals'&&S.core.goals.length>0)||(S.tab==='prog'&&!!S.pic)));document.body.classList.toggle('figmode',S.ready&&S.tab==='me');topH();hudPaint();skyTo();skin();skyBar();requestAnimationFrame(underBar);syncSoon();$$('.tabs [data-t]').forEach(b=>b.setAttribute('aria-current',b.dataset.t===S.tab?'page':'false'));
- if(!S.ready){skyPage();return}({today:rToday,goals:rGoals,me:rMe,cal:rCal,prog:rProg})[S.tab]();skyPage();if(fo)foPaint()}
+function render(){const ae=document.activeElement;if(ae&&ae.matches('.here textarea'))ae.blur();document.body.classList.toggle('calmode',S.tab==='cal');const gp=S.ready&&gl(S.tab==='goals'?S.goal:S.tab==='prog'?S.pg:null);document.body.classList.toggle('sub',!!gp||S.tab==='swim');document.body.classList.toggle('sky',S.ready&&(!!gp||S.tab==='today'||S.tab==='me'||S.tab==='swim'||(S.tab==='goals'&&S.core.goals.length>0)||(S.tab==='prog'&&!!S.pic)));document.body.classList.toggle('figmode',S.ready&&S.tab==='me');topH();hudPaint();skyTo();skin();skyBar();requestAnimationFrame(underBar);syncSoon();$$('.tabs [data-t]').forEach(b=>b.setAttribute('aria-current',b.dataset.t===S.tab?'page':'false'));
+ if(!S.ready){skyPage();return}document.body.classList.toggle('swmode',S.tab==='swim');if(S.tab!=='swim')swOff();({today:rToday,goals:rGoals,me:rMe,cal:rCal,prog:rProg,swim:rSwim})[S.tab]();skyPage();if(fo)foPaint()}
 render();
 /* signing in: the name, one line of what it is, one button, and the other language */
 function showGate(failed){document.body.classList.add('gated');topH();skyTo();skin();skyBar();
@@ -6528,7 +6824,7 @@ function syncBack(){if(!window.BM_WEB)return;const home=document.body.classList.
 function syncSoon(){clearTimeout(bkT);bkT=setTimeout(syncBack,0)}
 if(window.BM_WEB)addEventListener('popstate',()=>{if(bkIgn){bkIgn=false;return}bkG=false;
  if(!$('#ask').hidden)askDone(null);else if(!$('#sheet').hidden&&!stOver())softClose();else if(S.st)stLeave('back');
- else if(!drag){if(S.tab==='me')meBack();else if(S.tab==='goals'&&S.goal){S.goal=null;render();window.scrollTo(0,0)}else if(S.tab!=='today')goTab('today')}
+ else if(!drag){if(S.tab==='me')meBack();else if(S.tab==='swim')swBack();else if(S.tab==='goals'&&S.goal){S.goal=null;render();window.scrollTo(0,0)}else if(S.tab!=='today')goTab('today')}
  syncSoon()});
 }
 </script>

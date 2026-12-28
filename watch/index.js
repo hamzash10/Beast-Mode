@@ -78,6 +78,9 @@ const mins = (v, d) => { const t = typeof v === 'number' ? v : typeof v === 'str
 const spans = (a, b, n) => { const o = []; for (let s = a; s <= b; s = plus(s, n)) { const e = plus(s, n - 1); o.push([s, e < b ? e : b]); } return o; };
 const kindOf = k => (/swim/.test(k) ? 'swim' : /strength|training|fitness|gym|hiit|cardio/.test(k) ? 'str' : /walk|hik/.test(k) ? 'walk' : /run/.test(k) ? 'run' : /cycl|bik/.test(k) ? 'bike' : 'other');
 const put = (D, d) => D[d] || (D[d] = {}), set = (o, k, v, r = 0) => { if (v != null) o[k] = +v.toFixed(r); };
+/* what a swim has more than other workouts: its seconds, its lengths and the pool (in centimetres), the strokes, the fastest hundred, the longest part without a stop, and the heart's zones */
+const swim = x => { const w = {}, z = [1, 2, 3, 4, 5].map(i => num(x, 'hrTimeInZone_' + i)), I = rows(x.splitSummaries).filter(q => q && /INTERVAL_ACTIVE|SWIM_ACTIVE/.test(q.splitType || '')); for (const [k, r, ...p] of [['tm', 0, 'duration'], ['mv', 0, 'movingDuration'], ['v', 3, 'averageSpeed'], ['ln', 0, 'activeLengths'], ['pl', 0, 'poolLength'], ['wf', 1, 'averageSwolf'], ['sk', 1, 'avgStrokes'], ['st', 0, 'strokes'], ['cd', 1, 'averageSwimCadenceInStrokesPerMinute', 'avgStrokeCadence'], ['f1', 1, 'fastestSplit_100'], ['f4', 1, 'fastestSplit_400']]) set(w, k, num(x, ...p), r);
+  if (I.length) { set(w, 'n', I.reduce((s, q) => s + (num(q, 'noOfSplits') || 0), 0)); set(w, 'mx', Math.max(...I.map(q => num(q, 'maxDistanceWithPrecision', 'maxDistance') || 0))); } if (z.some(v => v > 0)) w.z = z.map(v => Math.round(v || 0)); return w; };
 /* O.D: the days, O.A: the workouts, O.W: the weights. A job is a path p and what to do with its answer f; it may give more jobs */
 function jobs(a, b, O) {
   const { D, A, W } = O, q = [];
@@ -104,7 +107,7 @@ function jobs(a, b, O) {
     q.push({ p: `/weight-service/weight/range/${s}/${e}?includeAll=true`, f: r => { for (const x of rows(r, 'dailyWeightSummaries')) { const d = dayOf(x), g = num(x, 'latestWeight.weight', 'weight', 'allWeightMetrics.0.weight', 'maxWeight'); if (d && g > 2e4 && g < 4e5) W[d] = +(g / 1e3).toFixed(1); } } });
   }
   const page = s => ({ p: `/activitylist-service/activities/search/activities?start=${s}&limit=100&startDate=${a}&endDate=${b}`, f: r => { const L = rows(r); for (const x of L) { const t = String(x.startTimeLocal || ''), d = t.slice(0, 10), sec = num(x, 'elapsedDuration', 'duration'), id = String(x.activityId || ''); if (!/^\d{4}-\d\d-\d\d$/.test(d) || !sec || !id) continue; const m = mins(t, d), o = { i: id, d, s: m, e: m + Math.max(1, Math.round(sec / 60)), k: kindOf(String(at(x, 'activityType.typeKey') || '')) };
-    set(o, 'm', num(x, 'distance')); set(o, 'hr', num(x, 'averageHR')); set(o, 'hx', num(x, 'maxHR')); if (typeof x.activityName === 'string') o.n = x.activityName.slice(0, 60); A[id] = o; } return L.length === 100 && s < 300 ? page(s + 100) : null; } }); q.push(page(0));
+    set(o, 'm', num(x, 'distance')); set(o, 'hr', num(x, 'averageHR')); set(o, 'hx', num(x, 'maxHR')); if (typeof x.activityName === 'string') o.n = x.activityName.slice(0, 60); if (o.k === 'swim') o.w = swim(x); A[id] = o; } return L.length === 100 && s < 300 ? page(s + 100) : null; } }); q.push(page(0));
   return q;
 }
 const tidy = (O, a, b) => ({ v: 1, at: Date.now(), from: a, to: b, d: O.D, a: Object.values(O.A).sort((x, y) => (x.d + String(x.s).padStart(5, '0') < y.d + String(y.s).padStart(5, '0') ? -1 : 1)), w: O.W });
