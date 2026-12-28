@@ -2873,6 +2873,13 @@ a.chip{text-decoration:none}
 .lsd svg.i{flex:none;width:30px;height:30px;color:var(--good);stroke-width:2.8}
 /* on a narrow phone the button of this line goes under its words */
 @media(max-width:359px){.note.zs{flex-wrap:wrap;row-gap:8px}.note.zs .syx{flex:1 1 180px}.note.zs .nta{margin-inline-start:52px}}
+
+/* ---------- v8.1: setting the watch up, from a phone ---------- */
+.lsp{display:flex;align-items:center;gap:13px;margin-top:14px;padding:14px 16px;border-radius:var(--r3);background:color-mix(in srgb,var(--nrg) 13%,var(--sf2));font-size:var(--t3);line-height:1.5}
+.lsp svg.i{flex:none;width:28px;height:28px;color:var(--nrg)}
+.lsp b{font-weight:600}
+.lst .wsd>.wsb+small{display:block;margin-top:8px;font-size:var(--t2);color:var(--mut)}
+.lst .wsd>small+p{margin-top:14px}
 </style>
 </head>
 <body>
@@ -2892,7 +2899,7 @@ a.chip{text-decoration:none}
 <div id="ask" class="sheet-bg ask" hidden><div class="sheet sm" role="alertdialog" aria-modal="true" aria-labelledby="askT"><h2 id="askT"></h2><p id="askP" class="mut"></p><div class="acts stack" id="askB"></div></div></div>
 <div id="toast" class="toast" role="status" hidden></div>
 <script src="firebase-config.js"></script>
-<script>window.BM_WEB=true;window.BM_VER='v8.0';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+<script>window.BM_WEB=true;window.BM_VER='v8.1';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 <script>
 {
 'use strict';
@@ -3328,7 +3335,13 @@ const STR={en:{
  ls_3b:'Unplug it, and open Ascend once on the watch.',
  ls_w:'Waiting for its first message',
  ls_in:'Here it is. From now on your watch sends by itself',
- ls_sdk:'Open Garmin’s page'},
+ ls_sdk:'Open Garmin’s page',
+ ls_2w:'Build the app and put it on your watch',
+ ls_w1:'Plug the watch in with its cable. Open PowerShell from the Start menu, paste the command and press Enter.',
+ ls_w2:'It does the rest by itself, and tells you if something is missing. The key of your watch is in it: show it to nobody.',
+ ls_3w:'Open it on your watch',
+ ls_1st:'Finish the first step, and you can copy it.',
+ ls_ph:'You do this on a computer. Open Ascend there and come to this same page.'},
 ar:{
  days:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],dsh:['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'],hd:['ح','ن','ث','ر','خ','ج','س'],
  mon:LEV?['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول']:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],comma:'،',sep:'، ',
@@ -3735,7 +3748,7 @@ ar:{
  ls_h:'طاقتك ونبضك وخطواتك كل 5 دقايق، وما بتفتح ⁦Garmin Connect⁩ عشانها. بتركّبها مرة وحدة.',
  ls_pc:'اعملها عالكمبيوتر، ومعك كيبل الساعة.',
  ls_1:'حدّث البرنامج بحسابك على ⁦Google⁩',
- ls_1h:'افتح مشروعك، الصق الكود مكان القديم واحفظ. وبعدين:',
+ ls_1h:'افتح مشروعك، الصق الكود مكان القديم واحفظه. وبعدين:',
  ls_chk:'افحص',
  ls_no:'لسا القديم. اخترت ⁦New version⁩ وكبست ⁦Deploy⁩؟',
  ls_yes:'صار جاهز',
@@ -3753,7 +3766,13 @@ ar:{
  ls_3b:'افصلها، وافتح ⁦Ascend⁩ مرة وحدة عالساعة.',
  ls_w:'ناطر أول رسالة منها',
  ls_in:'وصلت. من هلأ ساعتك بتبعت لحالها',
- ls_sdk:'افتح صفحة ⁦Garmin⁩'}};
+ ls_sdk:'افتح صفحة ⁦Garmin⁩',
+ ls_2w:'جهّز تطبيق الساعة وحطه عليها',
+ ls_w1:'وصّل الساعة بالكيبل. افتح ⁦PowerShell⁩ من قائمة ⁦Start⁩، الصق الأمر واكبس ⁦Enter⁩.',
+ ls_w2:'الأمر بيكمّل لحاله، وإذا ناقص إشي بيقلك. مفتاح ساعتك فيه، فما تورجيه لحدا.',
+ ls_3w:'افتحه عالساعة',
+ ls_1st:'خلّص أول خطوة، وبتقدر تنسخه.',
+ ls_ph:'هاي بتعملها عالكمبيوتر. افتح ⁦Ascend⁩ هناك وادخل لنفس الصفحة.'}};
 const secAr=n=>n===1?'ثانية':n===2?'ثانيتين':n<=10?`${n} ثواني`:`${n} ثانية`;
 const T=(k,...a)=>{const v=STR[LANG][k]??STR.en[k]??k;return typeof v==='function'?v(...a.map(x=>typeof x==='string'&&/\p{L}/u.test(x)?'\u2068'+x+'\u2069':x)):v};
 /* a name suggests its icon, in either language; the person can always pick another */
@@ -5444,16 +5463,26 @@ function watchOn(){const W=S.wa,g=waGs(),n=Object.keys(W.dy).length,bad=W.err===
  const Q=$('#wsS',sh);if(Q)Q.onclick=async()=>{Q.disabled=true;let s='';try{s=JSON.stringify(await waShape())}catch(x){toast(waErr(x&&x.code));Q.disabled=false;return}Q.disabled=false;copyOr(s,T('ws_shc'),Q)};
  $('#wsX',sh).onclick=async e=>{const b=e.currentTarget;if(waSends()){b.disabled=true;b.textContent=T('ws_ing');await planGo({none:true,force:true})}delete S.core.set.wa;for(const k of['bm:wc','bm:wp','bm:ww','bm:lv'])LS.del(k);S.wa.lv=null;saveCore();S.wa.err=S.wa.perr='';closeSheet();render();toast(T('ws_gone'))}}
 /* setting it up, once: his script learns to listen, the app is built on his computer with Garmin's own kit, and goes onto the watch with its cable. What is done is ticked by itself */
-const LSC='git clone https://github.com/hamzash10/Beast-Mode.git && cd Beast-Mode/watch/app && ./make.sh',LSD='https://developer.garmin.com/connect-iq/sdk/',LSP='https://script.google.com/home';
-function openLive(){const up=LS.get('bm:ww')==='1',on=lvOn()&&!!S.wa.lv,li=(ok,t,x)=>`<li${ok?' class="lok"':''}><div><span>${t}</span>${x}</div></li>`,sh=sheet(`${on?shTop(T('lv_ok')):shTop(T('ls_t'),`<p class="pns">${T('ls_h')} ${T('ls_pc')}</p>`)}
- <ol class="wst lst">${li(up,T('ls_1'),up?`<small>${T('ls_yes')}</small>`:`<div class="wsb"><button type="button" class="btn sm" id="lsC">${I.copy}${T('ws_2c')}</button><a class="btn sm" href="${LSP}" target="_blank" rel="noopener">${T('ws_2o')}</a></div><div class="wsd"><p>${T('ls_1h')}</p>${wsLine('Deploy','Manage deployments','✎')}${wsLine('Version','New version','Deploy')}</div><div class="wsb"><button type="button" class="btn pri sm" id="lsK">${T('ls_chk')}</button></div><p class="err" id="lsE" role="alert"></p>`)}
- ${li(on,T('ls_2'),on?'':`<div class="wsd"><p>${T('ls_2a')}</p><div class="wsb"><a class="btn sm" href="${LSD}" target="_blank" rel="noopener">${T('ls_sdk')}</a></div><p>${T('ls_2b')}</p><pre class="lsc" dir="ltr">${esc(LSC)}</pre><div class="wsb"><button type="button" class="btn sm" id="lsM">${I.copy}${T('ls_cmd')}</button></div><p>${T('ls_2c')}</p><div class="wsb"><button type="button" class="btn sm" id="lsL"${up?'':' disabled'}>${I.copy}${T('ls_line')}</button></div></div>`)}
- ${li(on,T('ls_3'),on?`<small>${esc(T('lv_at',lvAgo()))}</small>`:`<div class="wsd"><p>${T('ls_3h')}</p>${wsLine('GARMIN','Apps')}<p>${T('ls_3b')}</p></div>${up?`<p class="lsw" id="lsW" role="status"><i aria-hidden="true">${I.sync}</i>${T('ls_w')}</p>`:''}`)}</ol>${on?`<div class="lsd">${I.check}<b>${T('ls_in')}</b></div><div class="acts"><span class="sp"></span><button type="button" class="btn pri" data-close>${T('done')}</button></div>`:''}`,false);S.repeek=openLive;S.wa.lw=true;const mine=S.wa.lx=(S.wa.lx||0)+1,here=()=>S.wa.lx===mine&&!$('#sheet').hidden&&!!$('.lst');
+const LSC='git clone https://github.com/hamzash10/Beast-Mode.git && cd Beast-Mode/watch/app && ./make.sh',LSD='https://developer.garmin.com/connect-iq/sdk/',LSP='https://script.google.com/home',WINPC=/Windows NT/.test(navigator.userAgent),PHONE=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent),PCI=ic('<rect x="3" y="4" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16.5v4"/>');
+const LSW=(u,k)=>`powershell -ExecutionPolicy ByPass -c "irm https://raw.githubusercontent.com/hamzash10/Beast-Mode/main/watch/app/windows.ps1 | iex; Ascend '${u}|${k}'"`;
+function openLive(){const up=LS.get('bm:ww')==='1',on=lvOn()&&!!S.wa.lv,far=PHONE&&!on,li=(ok,t,x)=>`<li${ok?' class="lok"':''}><div><span>${t}</span>${x}</div></li>`,first=up?'':`<small>${T('ls_1st')}</small>`,
+ one=up?`<small>${T('ls_yes')}</small>`:far?'':`<div class="wsb"><button type="button" class="btn sm" id="lsC">${I.copy}${T('ws_2c')}</button><a class="btn sm" href="${LSP}" target="_blank" rel="noopener">${T('ws_2o')}</a></div><div class="wsd"><p>${T('ls_1h')}</p>${wsLine('Deploy','Manage deployments','✎')}${wsLine('Version','New version','Deploy')}</div><div class="wsb"><button type="button" class="btn pri sm" id="lsK">${T('ls_chk')}</button></div><p class="err" id="lsE" role="alert"></p>`,
+ kit=`<p>${T('ls_2a')}</p><div class="wsb"><a class="btn sm" href="${LSD}" target="_blank" rel="noopener">${T('ls_sdk')}</a></div>`,
+ two=on||far?'':WINPC?`<div class="wsd">${kit}<p>${T('ls_w1')}</p><div class="wsb"><button type="button" class="btn pri sm" id="lsO"${up?'':' disabled'}>${I.copy}${T('ls_cmd')}</button></div>${first}<p>${T('ls_w2')}</p></div>`:`<div class="wsd">${kit}<p>${T('ls_2b')}</p><pre class="lsc" dir="ltr">${esc(LSC)}</pre><div class="wsb"><button type="button" class="btn sm" id="lsM">${I.copy}${T('ls_cmd')}</button></div><p>${T('ls_2c')}</p><div class="wsb"><button type="button" class="btn sm" id="lsL"${up?'':' disabled'}>${I.copy}${T('ls_line')}</button></div>${first}</div>`,
+ three=on?`<small>${esc(T('lv_at',lvAgo()))}</small>`:`${far?'':`<div class="wsd">${WINPC?'':`<p>${T('ls_3h')}</p>${wsLine('GARMIN','Apps')}`}<p>${T('ls_3b')}</p></div>`}${up?`<p class="lsw" id="lsW" role="status"><i aria-hidden="true">${I.sync}</i>${T('ls_w')}</p>`:''}`,
+ sh=sheet(`${on?shTop(T('lv_ok')):shTop(T('ls_t'),`<p class="pns">${T('ls_h')}${far?'':` ${T('ls_pc')}`}</p>`)}${far?`<div class="lsp">${PCI}<b>${T('ls_ph')}</b></div>`:''}
+ <ol class="wst lst">${li(up,T('ls_1'),one)}
+ ${li(on,T(WINPC||far?'ls_2w':'ls_2'),two)}
+ ${li(on,T(WINPC||far?'ls_3w':'ls_3'),three)}</ol>${on?`<div class="lsd">${I.check}<b>${T('ls_in')}</b></div><div class="acts"><span class="sp"></span><button type="button" class="btn pri" data-close>${T('done')}</button></div>`:''}`,false);S.repeek=openLive;S.wa.lw=true;const mine=S.wa.lx=(S.wa.lx||0)+1,here=()=>S.wa.lx===mine&&!$('#sheet').hidden&&!!$('.lst');
  const C=$('#lsC',sh);if(C){waCodeGet();C.onclick=async()=>{const s=waCode||await waCodeGet();if(s)copyOr(s,T('ws_cc'),C);else open(WAG,'_blank','noopener')}}
  const K=$('#lsK',sh);if(K)K.onclick=async()=>{K.disabled=true;K.textContent=T('ws_ing');$('#lsE',sh).textContent='';let e='';try{await waAsk('/ok')}catch(x){e=x&&x.code||'net'}if(!here())return;if(LS.get('bm:ww')==='1'){toast(T('ls_yes'));openLive();return}K.disabled=false;K.textContent=T('ls_chk');$('#lsE',sh).textContent=e?waErr(e):T('ls_no')};
  const M=$('#lsM',sh);if(M)M.onclick=()=>copyOr(LSC,T('ls_cmdc'),M);
- const Q=$('#lsL',sh);if(Q)Q.onclick=async()=>{Q.disabled=true;try{const j=await waAsk('/watch');if(!/^[0-9a-f]{40}$/.test(j.k||''))throw{code:'script'};copyOr(`${waUrl()}|${j.k}`,T('ls_linec'),Q)}catch(x){toast(waErr(x&&x.code))}Q.disabled=false};
- if(on){S.wa.lw=false;return}(async()=>{while(here()){await sleep(6e3);if(!here())break;if(!document.hidden&&LS.get('bm:ww')==='1'&&await lvPull(true)&&S.wa.lv&&lvOn()){if(here()){buzz(12);openLive()}break}}if(S.wa.lx===mine)S.wa.lw=false})()}
+ /* the key of his watch is fetched before he asks for it, so that the copying itself waits for nothing */
+ let kp=null;const wk=()=>kp||(kp=waAsk('/watch').then(j=>{if(!/^[0-9a-f]{40}$/.test(j.k||''))throw{code:'script'};return j.k}).catch(x=>{kp=null;throw x}));
+ for(const[q,f,m]of[['#lsL',k=>`${waUrl()}|${k}`,'ls_linec'],['#lsO',k=>LSW(waUrl(),k),'ls_cmdc']]){const Q=$(q,sh);if(!Q)continue;if(up)wk().catch(()=>{});Q.onclick=async()=>{Q.disabled=true;try{const k=await wk();Q.disabled=false;copyOr(f(k),T(m),Q)}catch(x){Q.disabled=false;toast(waErr(x&&x.code))}}}
+ if(on){S.wa.lw=false;return}
+ /* while it is open: the first step ticks itself once his script is the new one, the rest with the first message */
+ (async()=>{while(here()){await sleep(6e3);if(!here())break;if(document.hidden)continue;if(!up){try{if(LS.get('bm:ww')!=='1')await waAsk('/ok')}catch{}if(!here())break;if(LS.get('bm:ww')==='1'){buzz(12);openLive();break}continue}if(await lvPull(true)&&S.wa.lv&&lvOn()){if(here()){buzz(12);openLive()}break}}if(S.wa.lx===mine)S.wa.lw=false})()}
 /* while the sheet is open and something comes in by itself, it says so: what he had opened in it stays open */
 function wsFresh(){const g=$('#wsG'),P=$('#wsP');if(!g||!$('.wpt')||$('#sheet').hidden||g.disabled||P&&P.disabled||$('#wsR')||!$('#ask').hidden)return;const s=$('#sheet .sheet'),y=s.scrollTop,L=$$('details[open]',s).map(d=>d.className);openWatch();for(const d of $$('details',s))if(L.includes(d.className))d.open=true;s.scrollTop=y}
 /* to the clipboard, or where that is not allowed into a box to copy from by hand */

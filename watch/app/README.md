@@ -14,8 +14,15 @@ Ascend guides you through the same steps: Watch, "Let your watch send by itself"
 1. **The script.** Paste the new `watch/Code.gs` over the old one in your Apps Script project and save. Deploy, Manage
    deployments, the pencil, Version: New version, Deploy. The address stays the same.
 2. **Garmin's kit.** Get the SDK Manager from [Garmin](https://developer.garmin.com/connect-iq/sdk/), sign in, download the newest
-   SDK, and under Devices the Forerunner 570. Java 17 or newer has to be there too.
-3. **Build it.** On Windows use Git Bash.
+   SDK, and under Devices the Forerunner 570 in the size of your watch.
+3. **Build it, and put it on the watch.**
+
+   *On Windows* one command does all of it. Plug the watch in with its cable, let Ascend copy the command (your line is already in
+   it), paste it into PowerShell and press Enter. It is [`windows.ps1`](windows.ps1): it says what is missing and goes on by itself
+   when it is there, gets a Java of its own, builds the app and copies it onto the watch. It asks for no rights as an administrator.
+   What it keeps is in `AppData\Local\Ascend`, and your signature in `.ascend-watch`.
+
+   *On a Mac or Linux*, with Java 17 or newer:
 
    ```bash
    git clone https://github.com/hamzash10/Beast-Mode.git
@@ -24,10 +31,11 @@ Ascend guides you through the same steps: Watch, "Let your watch send by itself"
    ```
 
    It asks for a line that Ascend copies for you, and builds `bin/Ascend.prg`. The line holds your address and key. It stays in
-   `bin/`, which Git leaves out.
-4. **Copy it.** Plug the watch in with its cable, and copy `Ascend.prg` into `GARMIN/Apps`. The file vanishes from there once the
-   watch has taken it; that is how it should be. On a Mac you need an app such as OpenMTP to see the watch's folders.
-5. **Open Ascend once on the watch.** Garmin lets no app arm itself, so nothing is sent before that.
+   `bin/`, which Git leaves out. Then plug the watch in and copy `Ascend.prg` into `GARMIN/Apps`. On a Mac you need an app such as
+   OpenMTP to see the watch's folders.
+
+   The file vanishes from there once the watch has taken it; that is how it should be.
+4. **Open Ascend once on the watch.** Garmin lets no app arm itself, so nothing is sent before that.
 
 ## When something is not right
 
