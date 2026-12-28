@@ -2689,6 +2689,33 @@ button.note:hover{background:var(--sf2)}
 .pkf{flex-wrap:wrap;column-gap:2px}
 .pkf .lnk{min-height:32px;color:var(--brand)}
 .from.rst{display:flex;align-items:center;justify-content:space-between;gap:10px}
+/* ---------- v7.7: the day follows his body ---------- */
+.note.bl .syx{flex:1 1 98px}
+.note.bl .syx b .ltr{font-weight:600}
+.note.bl .ib{flex:none;margin-inline-end:-6px;color:var(--mut)}
+/* what the watch has seen: how much of the sleep he needed, and what is left in him */
+.blg{display:grid;gap:14px;margin:16px 0 0;padding:0;list-style:none}
+.blg li{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:7px 12px}
+.blg li>small{font-size:var(--t2);color:var(--mut)}
+.blv{text-align:end}
+.blv b{font:600 var(--t3)/1.3 var(--numf)}
+.blv small{margin-inline-start:4px;font-size:var(--t2);color:var(--mut)}
+.blb{grid-column:1/-1;height:10px;border-radius:999px;background:var(--sf3);overflow:hidden}
+.blb i{display:block;height:100%;border-radius:inherit;background:var(--en)}
+.blg li:first-child .blb i{background:var(--slp)}
+.ftw+.fto{margin-top:14px}
+.fit .ntl{margin-inline:0}
+/* a light one, on the card of what is on now and of what comes next */
+.nlt{margin:14px 0 0;font-size:var(--t2);line-height:1.55;color:rgba(255,255,255,.94)}
+.nlt+.tks{margin-top:4px}
+.nxx .nxw{margin-top:3px;font:500 var(--t2)/1.35 var(--txt,inherit);color:var(--mut)}
+.nxx .nxw .ltr{margin:0}
+.asub .optg{flex:none}
+.pkf{column-gap:10px}
+.pkf .lnk{padding-inline:0}
+/* on a narrow phone a word stays in one piece, and the chips go to a second line */
+.pkmv{flex-wrap:wrap}
+.pkmv .chip{flex:0 0 auto;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -2708,7 +2735,7 @@ button.note:hover{background:var(--sf2)}
 <div id="ask" class="sheet-bg ask" hidden><div class="sheet sm" role="alertdialog" aria-modal="true" aria-labelledby="askT"><h2 id="askT"></h2><p id="askP" class="mut"></p><div class="acts stack" id="askB"></div></div></div>
 <div id="toast" class="toast" role="status" hidden></div>
 <script src="firebase-config.js"></script>
-<script>window.BM_WEB=true;window.BM_VER='v7.6';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+<script>window.BM_WEB=true;window.BM_VER='v7.7';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 <script>
 {
 'use strict';
@@ -3011,7 +3038,35 @@ const STR={en:{
  fq_won:(k,n)=>`Since you changed it: ${k} of ${n}`,
  fq_ok:'Good',
  rs_to:d=>`Rests until ${d}`,
- rs_bk:'Bring it back now'},
+ rs_bk:'Bring it back now',
+ bl_sl:a=>`Slept ${a}`,
+ bl_of:h=>`you needed ${h}`,
+ bl_un:v=>`usually ${v} by now`,
+ bl_us:x=>`your usual is ${x}`,
+ bl_en:v=>`energy ${v}`,
+ bl_wk:v=>`woke up with energy ${v}`,
+ bl_rh:'heart rate above your usual',
+ bl_hv:'heart rate varies less than usual',
+ bl_go:'Go easy',
+ bl_p:'Your body is not at its best today.',
+ bl_p2:'Easy is better than nothing.',
+ bl_l:'Easy today',
+ bl_m:'Move it',
+ bl_m2:'to any day you like',
+ bl_r:'Rest today',
+ bl_r2:'your streak stays',
+ bl_k:'I will do it as it is',
+ bl_w:'Easy',
+ bl_hs:'Half the distance, at your own pace, no sprints.',
+ bl_ht:'Half the sets, and stop before the muscle gives out.',
+ bl_hr:'Slow enough that you can still talk.',
+ bl_ho:'Half the time, at your own pace.',
+ bl_hf:'Half of these is enough.',
+ bl_fl:'Make it full again',
+ bl_df:n=>`${n}: full again`,
+ bl_dl:n=>`${n}: easy today`,
+ bl_dm:(n,x)=>`${n}: ${x}`,
+ bl_dr:n=>`${n}: rest today`},
 ar:{
  days:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],dsh:['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'],hd:['ح','ن','ث','ر','خ','ج','س'],
  mon:LEV?['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول']:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],comma:'،',sep:'، ',
@@ -3303,7 +3358,35 @@ ar:{
  fq_won:(k,n)=>`من لما غيّرته: ${k} من ${n}`,
  fq_ok:'حلو',
  rs_to:d=>`بيرتاح لـ ${d}`,
- rs_bk:'رجّعه هلأ'}};
+ rs_bk:'رجّعه هلأ',
+ bl_sl:a=>`نمت ${a}`,
+ bl_of:h=>`كان لازمك ${h}`,
+ bl_un:v=>`عادتك بهالوقت ${v}`,
+ bl_us:x=>`عادتك ${x}`,
+ bl_en:v=>`طاقتك ${v}`,
+ bl_wk:v=>`صحيت وطاقتك ${v}`,
+ bl_rh:'نبضك أعلى من العادة',
+ bl_hv:'تباين نبضك أقل من العادة',
+ bl_go:'خفّفه',
+ bl_p:'جسمك مش بكامل طاقته اليوم.',
+ bl_p2:'خفيف أحسن من ولا إشي.',
+ bl_l:'خفيف اليوم',
+ bl_m:'انقله',
+ bl_m2:'لأي يوم بدك',
+ bl_r:'ارتاح اليوم',
+ bl_r2:'والـ 🔥 بيضل',
+ bl_k:'بعمله متل ما هو',
+ bl_w:'خفيف',
+ bl_hs:'نص المسافة وعلى مهلك، بلا سرعات.',
+ bl_ht:'نص الجولات، ووقّف قبل ما تتعب العضلة.',
+ bl_hr:'على مهلك، قد ما بتقدر تحكي وإنت عم تتمرن.',
+ bl_ho:'نص الوقت وعلى مهلك.',
+ bl_hf:'نص هدول بيكفّي.',
+ bl_fl:'رجّعه كامل',
+ bl_df:n=>`${n}: رجع كامل`,
+ bl_dl:n=>`${n}: خفيف اليوم`,
+ bl_dm:(n,x)=>`${n}: ${x}`,
+ bl_dr:n=>`${n}: راحة اليوم`}};
 const T=(k,...a)=>{const v=STR[LANG][k]??STR.en[k]??k;return typeof v==='function'?v(...a.map(x=>typeof x==='string'&&/\p{L}/u.test(x)?'\u2068'+x+'\u2069':x)):v};
 /* a name suggests its icon, in either language; the person can always pick another */
 const EMO=[[/gym|workout|lift|strength|نادي|تمرين|مقاومة|حديد/,'🏋️'],[/\brun|jog|ركض|جري/,'🏃'],[/swim|سباح|سبح/,'🏊'],[/walk|hike|مشي/,'🚶'],[/bike|cycl|دراج/,'🚴'],[/yoga|stretch|meditat|يوغا|تأمل|إطالة/,'🧘'],
@@ -3596,8 +3679,10 @@ const tchk=(rid,d)=>{const m=S.checks[mon(d)],e=m&&m.d[d]&&m.d[d][tkKey(rid)];re
 function setTchk(rid,d,e){const m=S.checks[mon(d)];if(!m)return false;m.d[d]=m.d[d]||{};const K=tkKey(rid);if(e&&e.k.length)m.d[d][K]=e;else delete m.d[d][K];
  if(!Object.keys(m.d[d]).length)delete m.d[d];saveMonth(mon(d));return true}
 /* how much of a block is done that day, 0-1, and which of its tasks are ticked */
-function progOf(it){const ts=tasksOf(it),n=ts.length;if(it.done)return{ts,n,k:n,fr:1,on:new Set(ts.map(t=>t.id))};
- const e=tchk(recOf(it),dayOf(it));if(!e||!e.k.length)return{ts,n,k:0,fr:0,on:new Set()};
+/* v7.7: on a day it is light, how many of its tasks are enough */
+const ltN=(it,n)=>it.lt?Math.ceil(n/2):n;
+function progOf(it){const ts=tasksOf(it),n=ts.length;if(it.done&&!it.lt)return{ts,n,k:n,fr:1,on:new Set(ts.map(t=>t.id))};
+ const e=tchk(recOf(it),dayOf(it));if(it.lt){const on=new Set((e?e.k:[]).filter(x=>ts.some(t=>t.id===x)));return{ts,n,k:on.size,fr:it.done?1:n?Math.min(1,on.size/ltN(it,n)):0,on}}if(!e||!e.k.length)return{ts,n,k:0,fr:0,on:new Set()};
  const ids=new Set(ts.map(t=>t.id));if(n&&e.k.every(x=>ids.has(x)))return{ts,n,k:e.k.length,fr:Math.min(1,e.k.length/n),on:new Set(e.k)};
  /* ticked under a level that has since changed: the day keeps what it had */
  const en=Number(e.n)||0;return{ts,n:en,k:e.k.length,fr:en?Math.min(1,e.k.length/en):0,on:new Set(e.k.filter(x=>ids.has(x)))}}
@@ -3611,8 +3696,8 @@ const fin=it=>{it.bg=isBg(it);if(it.bg){it.done=false;it.pr={ts:[],n:0,k:0,fr:0,
 /* everything timed on a day: one-time blocks, weekly calendar blocks and weekly blocks with a time */
 function instances(d){const w=S.weeks[wks(d)];if(!w)return null;const out=[],wd=dow(d);
  for(const b of w.b){if(b.d!==d)continue;const h=b.h?hb(b.h):null;
-  if(h){const c=chk(h.id,b.od||d);out.push({kind:'one',id:b.id,t:b.t,f:hfront(h),g:hg1(h),gs:hgs(h),h:h.id,r:'',od:b.od||'',s:+b.s,e:+b.e,done:isDone(c),d})}
-  else{const gs=(Array.isArray(b.gs)?b.gs:[b.g]).filter(x=>gl(x)),r=b.r&&srs(b.r)?b.r:'';out.push({kind:'one',id:b.id,t:b.t,f:b.f||gfront(gs),g:gs[0]||'',gs,h:'',r,od:r?b.od||'':'',s:+b.s,e:+b.e,done:!!b.done,d,bv:b.bg})}}
+  if(h){const c=chk(h.id,b.od||d);out.push({kind:'one',id:b.id,t:b.t,f:hfront(h),g:hg1(h),gs:hgs(h),h:h.id,r:'',od:b.od||'',s:+b.s,e:+b.e,done:isDone(c),d,lt:!!b.lt})}
+  else{const gs=(Array.isArray(b.gs)?b.gs:[b.g]).filter(x=>gl(x)),r=b.r&&srs(b.r)?b.r:'';out.push({kind:'one',id:b.id,t:b.t,f:b.f||gfront(gs),g:gs[0]||'',gs,h:'',r,od:r?b.od||'':'',s:+b.s,e:+b.e,done:!!b.done,d,bv:b.bg,lt:!!b.lt})}}
  for(const s of S.core.series){if(!sched(s,d))continue;const k=s.id+'@'+d,[s0,e0]=timeAt(s,d);if(w.sk[k])continue;
   const gs=sGs(s);out.push({kind:'rep',id:s.id,t:s.t,f:s.f||gfront(gs),g:gs[0]||'',gs,h:'',r:'',s:s0??+s.s,e:e0??+s.e,done:!!w.dn[k],d})}
  for(const h of S.core.habits){const[s0,e0]=timeAt(h,d);if(s0==null||!sched(h,d)||w.sk[h.id+'@'+d])continue;
@@ -4696,7 +4781,7 @@ function waParts(d){const n=S.wa.nt[d],y=S.wa.dy[d],O={},w=wtAt(d),q=meWeek('tra
  if(a||b)O.heart={v:a?sgV('rh',a):sgV('hv',b),no:a&&a.bad?T('nt_up'):b&&b.bad?T('nt_hv'):''};if(r||o)O.lung={v:r?sgV('br',r):sgV('ox',o),no:r&&r.bad?T('nt_up'):o&&o.bad?T('nt_ox'):''};
  const c=wkActs(d).length;if(q.n||c)O.train={v:q.n?`${q.k}<i>/${q.n}</i>`:String(c)};if(y)O.steps={v:nf(y.st)};const kg=w==null&&d===tk()?meKg():null;if(w!=null||kg)O.weight={v:fmtN(w??kg.v)};return O}
 function waSay(d){const t=tk(),n=S.wa.nt[d],X=SGN.map(([k])=>signOf(k,d)).filter(o=>o&&o.bad),lf=usLeft(d),why=X.length?T('sy_bad',X.length):n&&!nightOk(n)?T('sy_sh'):!n?'':lf?T('sy_new',lf):T('sy_ok');if(d!==t)return[dlong(d)+yrOf(d),why];
- const z=enEnd(d);if(!z)return[T('wa_day'),why];const v=z[1],us=lineAt(enUsual(d),z[0]),low=(n&&n.en!=null&&n.en<40)||(us!=null&&v<us-14),nx=(instances(d)||[]).some(it=>it.fr<1&&it.s!=null&&it.e>nowM()&&isSport(it));return[T(nowM()<300||!nx&&nowM()>1020&&v<55?'st_ev':low?'st_lo':v>=62?'st_hi':'st_md'),why]}
+ const z=enEnd(d);if(!z)return[T('wa_day'),why];const v=z[1],us=lineAt(enUsual(d),z[0]),low=(n&&n.en!=null&&n.en<40)||(us!=null&&v<us-14)||!!bodyLow(nowM()),nx=(instances(d)||[]).some(it=>it.fr<1&&it.s!=null&&it.e>nowM()&&isSport(it));return[T(nowM()<300||!nx&&nowM()>1020&&v<55?'st_ev':low?'st_lo':v>=62?'st_hi':'st_md'),why]}
 /* how much of it there is: now, or on another day when he woke up */
 const waE=d=>{const n=S.wa.nt[d],z=enEnd(d);return d===tk()?z?{v:z[1],l:T('nrg')}:null:n&&n.en!=null?{v:n.en,l:T('en_wk')}:null};
 /* the energy of this day as a line: solid where it has been, dotted where it usually goes from here */
@@ -4771,7 +4856,7 @@ function openAct(a){const it=(instances(a.d)||[]).find(x=>actFor(x)===a);if(it)r
    through the same small program, whenever the plan changes. Work and other long stretches stay out: they are where he is, not something to be reminded of ---------- */
 const PDAYS=8,waCan=()=>!!waUrl()&&LS.get('bm:wc')==='1',waSends=()=>waCan()&&S.core.set.wa.p!==0;let wpT=0,wpBusy=false;
 function planOf(){const t=tk(),D=Array.from({length:PDAYS},(_,i)=>add(t,i)),L=[];for(const d of D)for(const it of instances(d)||[]){if(it.s==null||it.cont||!String(it.t||'').trim()||it.bg)continue;const gone=d===t&&it.s<=nowM();if(!gone&&(it.fr>=1||isMiss(it)))continue;
-  L.push({k:`${it.kind}:${it.id}:${d}`,d,s:Math.round(it.s),e:Math.round(it.e),t:it.t.trim(),n:it.pr&&it.pr.ts?it.pr.ts.map(x=>x.t).join('\n'):''})}
+  L.push({k:`${it.kind}:${it.id}:${d}`,d,s:Math.round(it.s),e:Math.round(it.e),t:it.t.trim()+(it.lt?` · ${T('bl_w')}`:''),n:(it.lt?[ltSay(it,it.pr&&it.pr.n)]:[]).concat(it.pr&&it.pr.ts?it.pr.ts.map(x=>x.t):[]).join('\n')})}
  if(S.core.set.nb===1)for(let i=1;i<PDAYS;i++){const b=bedOf(D[i]);if(!b||b.bed==null||b.own)continue;const y=b.bed<0,d=D[y?i-1:i],s=y?b.bed+1440:b.bed;if(d===t&&s<=nowM())continue;L.push({k:'bed::'+D[i],d,s,e:s+b.up-b.bed,t:T('bd_ev'),n:T('bd_need',durL(b.nd)).replace(/[⁦-⁩]/g,'')})}
  return{from:t,to:D[PDAYS-1],tz:Intl.DateTimeFormat().resolvedOptions().timeZone,items:L}}
 /* asked for by every change that is kept; it goes when he has been still for a moment, or when he leaves */
@@ -4866,7 +4951,7 @@ function tasksHTML(it,fut,ar){const pr=it.pr;
 function notesHTML(it,open){return (it.gs||[]).map(gl).filter(isSteps).map(g=>lvFor(g,it)).filter(x=>x&&pgOf(x).trim()).map(x=>pgBox(pgOf(x),'n:'+x.id+'@'+it.d,open,T('notes'))).join('')}
 /* nm is the minute the row is judged against: now for today, past the end of the day for a day gone by, before its start for a day to come */
 function agRow(it,nm){const miss=it.fr<1&&isMiss(it),late=!miss&&!it.opt&&it.s!=null&&it.e<=nm&&it.fr<1,pr=it.pr,g=gl(it.g),own=g&&String(g.t||'').trim()!==String(it.t||'').trim();
- const sub=(waSub(it)||(own?`<span class="agn">${ut(g.t)}</span>`:''))+(pr.n?`<span class="tkc">${I.list}<span class="ltr">${pr.k}/${pr.n}</span></span>`:'')+(it.opt?`<span class="optg">${T('opt')}</span>`:'');
+ const sub=(it.lt?`<span class="optg">${T('bl_w')}</span>`:'')+(waSub(it)||(own?`<span class="agn">${ut(g.t)}</span>`:''))+(pr.n&&!(it.lt&&it.fr>=1)?`<span class="tkc">${I.list}<span class="ltr">${pr.k}/${pr.n}</span></span>`:'')+(it.opt?`<span class="optg">${T('opt')}</span>`:'');
  return `<li class="arow${it.fr>=1?' on':''}${miss?' miss':''}${late?' late':''}${it.s==null?' any':''}" style="--c:${colOf(it)}">${it.s==null?'':`<span class="when ltr">${hm(it.cont?it.ds:it.s)}<small>${hmE(it.cont?it.de:it.e)}</small></span>`}
  <button type="button" class="ain" ${agAttr(it)}>${tile(icoIt(it),it.t)}<span class="atx"><b>${ut(it.t)}</b>${sub?`<span class="asub">${sub}</span>`:''}</span></button>
  ${chkBtn(it,futureLinked(it))}</li>`}
@@ -4877,7 +4962,7 @@ const bgStrip=(it,nm)=>{const a=it.cont?it.ds-1440:it.s;return `<button type="bu
 /* in the evening the hour to be asleep by stands there instead */
 const niStrip=ni=>`<button type="button" class="bgs ni" data-ni>${I.moon}<b>${T('bd_by')} <span class="ltr">${hmX(ni.bed)}</span></b><span>${T('bd_need',durL(ni.nd))}</span></button>`;
 /* nothing is on now: what comes next, and in how long */
-function nextCard({nx:it,bg,ni},nm){const[v,u]=lft(it.s-nm);return `<section class="nxc" style="--c:${colOf(it)}"><button type="button" class="nxm" data-pk ${agAttr(it)}>${tile(icoIt(it),it.t,'lg')}<span class="nxx"><small>${T('lv_next')}</small><b>${ut(it.t)}</b><span class="ltr">${hm(it.s)}–${hmE(it.e)}</span></span><span class="nxt"><small>${T('in_w')}</small><b class="ltr">${v}</b><small>${u}</small></span></button>${bg?bgStrip(bg,nm):ni&&ni.soon&&ni.bed!=null?niStrip(ni):''}</section>`}
+function nextCard({nx:it,bg,ni},nm){const[v,u]=lft(it.s-nm);return `<section class="nxc" style="--c:${colOf(it)}"><button type="button" class="nxm" data-pk ${agAttr(it)}>${tile(icoIt(it),it.t,'lg')}<span class="nxx"><small>${T('lv_next')}</small><b>${ut(it.t)}</b><span class="nxw"><span class="ltr">${hm(it.s)}–${hmE(it.e)}</span>${it.lt?` · ${T('bl_w')}`:''}</span></span><span class="nxt"><small>${T('in_w')}</small><b class="ltr">${v}</b><small>${u}</small></span></button>${bg?bgStrip(bg,nm):ni&&ni.soon&&ni.bed!=null?niStrip(ni):''}</section>`}
 /* the one thing to say about it, and its number: an hour of the clock or a length of time */
 const niMain=(ni,nm)=>ni.bed==null?[T('bd_free'),durB(ni.nd)]:ni.past?[T('bd_now'),durB(ni.get)]:[T('bd_by'),clkB(ni.bed)],niFirst=ni=>ni.f?T(ni.late?'bd_tod':'bd_tom',ut(ni.f.t),LRI(hm(ni.f.s))):T('bd_open');
 /* the day is over: when to be asleep, and once that hour has gone, how much sleep is still in it */
@@ -4892,10 +4977,10 @@ function listHTML(L,nm,isT,ni){const M=[],out=new Set();if(isT&&L.length)M.push(
  return L.map(it=>{if(out.has(it))return'';if(!it.bg)return row(it);const K=L.filter(x=>!x.bg&&!out.has(x)&&x.s>=it.s&&x.s<it.e);K.forEach(x=>out.add(x));return till(it.s)+bandRow(it,K.map(row).join('')+till(it.e-.5))}).join('')+till(1e6)}
 /* what is on now: its name, how long is left, its tasks and one big button */
 function nowCard(it,nm){const pr=it.pr,left=Math.max(1,it.e-nm),tot=Math.max(1,it.cont?it.de-it.ds:it.e-it.s),big=left>=100;
- return `<section class="nowc" style="--c:${colOf(it)}"><div class="nwt"><div class="nwx"><div class="st"><span class="live on"><i></i>${T('now')}</span><span class="cd">${T('left',T('dur',left))}</span>${goalChip(gl(it.g),it.t)}</div>
+ return `<section class="nowc" style="--c:${colOf(it)}"><div class="nwt"><div class="nwx"><div class="st"><span class="live on"><i></i>${T('now')}</span><span class="cd">${T('left',T('dur',left))}</span>${it.lt?`<span class="live">${T('bl_w')}</span>`:''}${goalChip(gl(it.g),it.t)}</div>
  <button type="button" class="nh ain" ${agAttr(it)}>${tile(icoIt(it),it.t,'lg')}<h3>${ut(it.t)}</h3></button></div>
  <div class="ring nwr" aria-hidden="true">${ringSVG((1-left/tot)*100)}<span class="rv"><small>${T('left_w')}</small><b class="ltr">${big?`${Math.floor(left/60)}:${pad(left%60)}`:left}</b><small>${T(big?'hour_w':'min_w')}</small></span></div></div>
- <div class="nwz">${pr.n?tasksHTML(it,false,'now'):''}
+ <div class="nwz">${it.lt?`<p class="nlt">${ltHint(it)}${pr.n?` ${T('bl_hf')}`:''}</p>`:''}${pr.n?tasksHTML(it,false,'now'):''}
  <div class="nwb"><button type="button" class="btn big pri nowdone" ${agAttr(it)}>${I.check}<span>${T('done')}</span></button>${canFo(it)?foBtn(it):''}</div></div></section>`}
 /* ---------- the days, in one row that scrolls both ways: by finger, by dragging it with the mouse, by its two arrows or from the keyboard. Seven are in sight, with today in
    the middle to begin with. Only the days around those are on the page, each in its own place in the row, and a week is read when it comes near. A day opens the same way
@@ -4971,13 +5056,13 @@ function rToday(){
  const{ag,loose,n,dn,full}=dayData(d),nm=isT?nowM():d<t?9999:-1;painted=nowM();
  const tp=isT?topOf(ag):{},cur=tp.cur||null,all=n>0&&full===n;
  const quits=S.core.goals.filter(isQuit),nothing=!ag.length&&!loose.length,fresh=nothing&&!S.core.goals.length&&!S.core.habits.length&&!S.core.series.length;
- const rows=listHTML(ag.filter(x=>x!==cur),nm,isT,tp.night?null:tp.ni),fq=isT&&!fresh?fitTop():null;S.fqr=fq&&!fq.won?fq.r.id:'';
+ const rows=listHTML(ag.filter(x=>x!==cur),nm,isT,tp.night?null:tp.ni),bl=isT&&!fresh?bodyAsk():null,fq=isT&&!fresh&&!bl&&!bodyDone()?fitTop():null;S.fqr=fq&&!fq.won?fq.r.id:'';
  const named=isT||d===add(t,-1)||d===add(t,1),title=isT?T('today'):d===add(t,-1)?T('yesterday'):d===add(t,1)?T('tomorrow'):DAYS[dow(d)];
  const st4=fresh?null:sw.map(w=>pStats(weekDays(w))),rnT=runDays(t);
  $('#main').innerHTML=`<div class="tgrid${fresh?' solo':''}"><section class="scene"><div class="scb" id="scene">${climber(`${full}/${n}`)}</div>
  <div class="sct"><h2>${title}</h2><p>${esc((named?dlong(d):dshort(d))+yrOf(d))}</p>${n&&d<=t?`<span class="vh ltr">${full}/${n}</span>`:''}</div></section><div class="pg">
  ${dialsHTML()}
- ${isT?(n=>n?`<section class="notes">${n}</section>`:'')(fitHTML(fq)+catchHTML(y)+syInvite(t)+(fresh?'':wxAsk(t))):''}
+ ${isT?(n=>n?`<section class="notes">${n}</section>`:'')(bodyHTML(bl)+fitHTML(fq)+catchHTML(y)+syInvite(t)+(fresh?'':wxAsk(t))):''}
  ${fresh?welcomeHTML():nothing?`${tp.night?nightCard(tp.night,nm,false):''}<div class="empty"><b>${T('t_empty')}</b><div class="acts c"><button type="button" class="btn pri" id="tAdd">${I.plus}<span>${T('add')}</span></button></div></div>`:`
  ${cur?nowCard(cur,nm):tp.night?nightCard(tp.night,nm,all):isT&&all?`<section class="nowc fin"><h3>${T('t_alldone')}</h3><p>${esc(T('sd_today',full,n))}${rnT.run>1?` · ${esc(T('sd_run',rnT.run))}`:''}</p></section>`:tp.nx?nextCard(tp,nm):tp.bg?`<section class="nxc">${bgStrip(tp.bg,nm)}</section>`:''}
  ${ag.length?`<ul class="tlist">${rows}</ul>`:''}
@@ -4986,7 +5071,7 @@ function rToday(){
  drawScene($('#scene'),{id:d,q:n?(full+(full<n?clamp(dn-full,0,.8):0))/n:0,n,fut:d>t,top:$('.top').offsetHeight});
  bindWelcome();bindTips($('#main'));bindDonut($('#main'));
  $$('#main [data-og]').forEach(el=>el.onclick=()=>openGoalPage(el.dataset.og));if($('#sgAdd'))$('#sgAdd').onclick=e=>openGoal(null,{},e.currentTarget);
- bindDials(t);wxBind();fitBind();
+ bindDials(t);wxBind();fitBind();bodyBind(bl);
  if($('#tAdd'))$('#tAdd').onclick=newTime;
  const find=el=>findIt(el.dataset.k,el.dataset.id,el.dataset.d);
  $$('#main .chk[data-k],#main .nowdone').forEach(b=>b.onclick=()=>{const it=find(b);if(!it)return;if(futureLinked(it)){toast(T('notyet'));return}
@@ -5108,6 +5193,41 @@ function setMain(it,v){lvSync(it,v);if(v)clrMiss(it);
 /* the line after a block is done: how many of this week's are done, and its streak */
 function doneMsg(it){const h=it.kind==='hab'?hb(it.id):null;if(!h)return T('done_one');const its=weekDays(wks(tk())).map(d=>recInst(h,d)).filter(Boolean);
  return T('done_wk',its.filter(x=>x.fr>=1).length,its.length,streak(h))}
+/* ---------- v7.7: the day follows his body. After a short night, or with little left in him, the hard session that is still ahead can be made light, moved to a better day, or kept as it is.
+   It speaks only when the watch is clear about it (two points or more), of one session at a time, and the choice is his. In the settings: bq {d, i: [...], k, n}, the ones he has answered about
+   today, and how often in a row it was "as it is". On a one-time block: lt, it is a light one, and how many minutes the full one takes ---------- */
+const hardIt=it=>!it.bg&&it.s!=null&&it.e-it.s>=20&&isSport(it)&&kindOf(it)!=='walk'&&!/^🧘/u.test(icoIt(it)||'')&&!/يوغا|إطالة|\byoga|stretch/i.test(it.t||'');
+/* how he is, for something that begins at minute at of today. A level is held against his own usual at that hour once it is known (from the fifth day); until then only a very low one says anything. What is
+   left in him now matters for the next three hours alone, and plenty of it, 65 and more, makes up for part of a short night. A night too short, but like most of his, is one point and no more */
+function bodyLow(at){const t=tk(),nm=nowM(),n=S.wa.nt[t],z=enEnd(t),W=[];if(!waUrl()||!n&&!z)return null;let p=0;const say=(k,x)=>{p+=k;if(k>0)W.push(x)},U=enUsual(t),N=nights14(add(t,-1)).map(d=>S.wa.nt[d].mn).sort((a,b)=>a-b),us=N.length>4?N[N.length>>1]:null,nd=n?n.nd||(sleepPlan(t)||{}).m||450:0,now=z&&z[0]>=nm-120?Math.round(z[1]):null,ok=now>=65,
+ lo=(v,m,a,b)=>{const u=lineAt(U,m);return ok?0:u==null?v<=a?2:v<=b?1:0:v>60?0:v<u-20?2:v<u-10?1:0};
+ if(n){const m=nd-n.mn;say(Math.max(0,(m>=120&&(us==null||n.mn<=us-45)?2:m>=75?1:0)-(ok?1:0)),T('bl_sl',durL(n.mn)))}
+ say(Math.max(now!=null&&at-nm<=180?lo(now,z[0],15,25):0,n&&n.en!=null?lo(n.en,n.z,35,50):0),now!=null?T('bl_en',now):T('bl_wk',Math.round(n?n.en:0)));
+ for(const k of['rh','hv']){const s=signOf(k,t);if(s&&s.bad)say(1,T('bl_'+k))}if(p<2)return null;const u=lineAt(U,now!=null?z[0]:n?n.z:0);return{p,why:W,n,nd,z:now,u:u==null?null:Math.round(u)}}
+const bodySaid=()=>{const q=S.core.set.bq;return q&&q.d===tk()&&Array.isArray(q.i)?q.i:[]},bodyDone=()=>!!(S.core.set.bq&&S.core.set.bq.d===tk());
+/* once he has answered for one, the next is not asked about before it is two hours away; after "as it is" twice in a row it takes more (three points) for a word */
+function bodyAsk(){if(bodyDone()&&S.core.set.bq.k)return null;const nm=nowM(),said=bodySaid(),L=(instances(tk())||[]).filter(it=>hardIt(it)&&it.fr<1&&!it.lt&&!isMiss(it)&&nm<it.s+10&&!said.includes(recOf(it))&&(!said.length||it.s-nm<=120));for(const it of L){const o=bodyLow(it.s);if(o&&o.p>=(+S.core.set.bq?.n>1?3:2))return{it,...o}}return null}
+const bodyHTML=o=>o?`<div class="note bl" ${agAttr(o.it)} style="--c:${colOf(o.it)}">${tile(icoIt(o.it),o.it.t)}<span class="syx"><b>${ut(o.it.t)} <span class="ltr">${hm(o.it.s)}</span></b><small>${o.why.slice(0,2).join(T('sep'))}</small></span><span class="nta"><button type="button" class="chip" data-bl="go">${T('bl_go')}</button><button type="button" class="ib sm" data-bl="k" aria-label="${T('bl_k')}">${I.x}</button></span></div>`:'';
+function bodyBind(o){$$('#main .bl [data-bl]').forEach(b=>b.onclick=()=>b.dataset.bl==='go'?openBody(o):bodyDo(o.it,'k'))}
+/* a better day for it: one of the next three, not one it is on already, first of all one with nothing hard in it; at its own hour, or the free one closest to it */
+function bodyDay(it){const t=tk(),n=it.e-it.s,r=findRec(recOf(it)),O=[];for(let i=1;i<4;i++){const d=add(t,i);if(!S.weeks[wks(d)]||!S.weeks[wks(add(d,-1))]||r&&recInst(r,d))continue;let F=[[420,1320]];for(const b of busyD(d,it.id))F=F.flatMap(([a,z])=>b.e<=a||b.s>=z?[[a,z]]:[[a,b.s],[b.e,z]]);
+  const S0=F.filter(([a,z])=>up15(a)+n<=z).map(([a,z])=>clamp(it.s,up15(a),Math.max(up15(a),z-n))).sort((a,b)=>Math.abs(a-it.s)-Math.abs(b-it.s));if(S0.length&&Math.abs(S0[0]-it.s)<=180)O.push({d,s:S0[0],h:(instances(d)||[]).some(x=>hardIt(x)&&x.id!==it.id)?1:0})}return O.sort((a,b)=>a.h-b.h||(a.d<b.d?-1:1))[0]||null}
+const ltHint=it=>T({swim:'bl_hs',str:'bl_ht',run:'bl_hr',bike:'bl_hr'}[kindOf(it)]||'bl_ho'),ltSay=(it,n)=>{const h=ltHint(it);return`${T('bl_w')}: ${h[0].toLowerCase()+h.slice(1)}${n?` ${T('bl_hf')}`:''}`},dayNm=d=>d===add(tk(),1)?T('tomorrow'):DAYS[dow(d)];
+/* the light one whole again: where that is its weekly time as it was, it is simply that time once more */
+function bodyFull(it){const k=wks(it.d),w=S.weeks[k],undo=snap([k]),o=dropSingle(it.id,it.d);if(!o)return;const r=findRec(recOf(it)),q=r&&o.od===it.d&&sched(r,it.d)?timeAt(r,it.d):null;o.e=o.s+o.lt;delete o.lt;
+ if(q&&q[0]===o.s&&q[1]===o.e&&o.t===r.t){delete w.sk[r.id+'@'+it.d];saveWeek(k)}else putSingle(o);closeSheet();render();toast(T('bl_df',it.t||T('noname')),undo)}
+async function bodyDo(it,k,x){const t=tk();if(k==='m')try{await ensureWeek(wks(x.d))}catch{toast(T('e_week'));return}const undo=snap([wks(t)].concat(x?[wks(x.d)]:[])),nm=it.t||T('noname');was=S.core.set.bq;let m='';S.core.set.bq={d:t,i:bodySaid().concat(recOf(it))};/* as it is: then nothing more is said today */if(k==='k')Object.assign(S.core.set.bq,{k:1,n:(was&&+was.n||0)+1});
+ if(k==='l'){const v={d:t,s:it.s,e:it.s+fitLen(it.e-it.s),lt:it.e-it.s};if(it.kind==='one'){const o=dropSingle(it.id,it.d);if(o)putSingle(Object.assign(o,v))}else detach(it,v);m=T('bl_dl',nm)}
+ else if(k==='m'){const v={d:x.d,s:x.s,e:x.s+it.e-it.s};if(it.kind==='one'){const o=dropSingle(it.id,it.d);if(o)putSingle(Object.assign(o,v))}else detach(it,v);m=T('bl_dm',nm,`${dayNm(x.d)} ${LRI(hm(x.s))}`)}else if(k==='r'){skipRep(it);S.weeks[wks(t)].sk[it.id+'@'+t]=2;m=T('bl_dr',nm)}
+ saveCore();if(!$('#sheet').hidden)closeSheet();render();if(m){buzz(12);toast(m,undo)}}
+/* why, and what can be done about it: each answer is one tap */
+function openBody(o){const{it,n,nd,z,u}=o,un=u==null?'':T('bl_un',LRI(u)),x=bodyDay(it),e=it.s+fitLen(it.e-it.s),bar=(l,b,s,p)=>`<li><small>${l}</small><span class="blv"><b>${b}</b>${s?` <small>${s}</small>`:''}</span>${p==null?'':`<span class="blb" aria-hidden="true"><i style="width:${clamp(p,3,100).toFixed(0)}%"></i></span>`}</li>`,opt=(k,b,s,c='')=>`<button type="button" data-bd="${k}"${c}><b>${b}</b><small>${s}</small></button>`;
+ const sgs=['rh','hv'].map(k=>[k,signOf(k,tk())]).filter(([,s])=>s&&s.bad).map(([k,s])=>bar(T('sg_'+k),`<span class="ltr">${sgV(k,s)}</span>`,T('bl_us',LRI(`${s.a.toFixed(s.f)}–${s.b.toFixed(s.f)}`)))).join('');
+ const sh=sheet(`<div class="fit" style="--c:${colOf(it)}"><div class="peek"><h2 id="sheetT">${tile(icoIt(it),it.t,'lg')}<span>${ut(it.t||T('noname'))}</span></h2><p class="pk2">${I.clock}<span>${T('today')} · ${LRI(`${hm(it.s)}–${hmE(it.e)}`)}</span></p></div>
+ <ul class="blg">${n?bar(T('pt_sleep'),durL(n.mn),T('bl_of',durL(nd)),n.mn/nd*100):''}${z!=null?bar(T('nrg'),`<span class="ltr">${z}</span>`,un,z):n&&n.en!=null?bar(T('en_wk'),`<span class="ltr">${Math.round(n.en)}</span>`,un,n.en):''}${sgs}</ul><p class="ftw"><b>${T('bl_p')}</b> ${T('bl_p2')}</p>
+ <div class="fto">${opt('l',T('bl_l'),`<span class="ltr">${hm(it.s)}–${hmE(e)}</span>`,' class="on"')}${x?opt('m',T('bl_m'),`${dayNm(x.d)} <span class="ltr">${hm(x.s)}</span>`):it.kind==='one'?opt('x',T('bl_m'),T('bl_m2')):opt('r',T('bl_r'),T('bl_r2'))}</div><p class="ntl">${ltSay(it)}</p>
+ <button type="button" class="lnk ftk" data-bd="k">${T('bl_k')}</button></div><button type="button" class="ib shx" data-close aria-label="${T('close')}">${I.x}</button>`,false);
+ $$('[data-bd]',sh).forEach(b=>b.onclick=()=>b.dataset.bd==='x'?openMove(it):bodyDo(it,b.dataset.bd,b.dataset.bd==='m'?x:undefined))}
 /* ---------- v7.6: a time that does not work out. Three of its sessions in a row that were not done, and the next day the app has something to offer: another hour that is free on all of its
    days, less of it, a rest, or an end. One question a day at most, and an answer is kept for a while. Days he was away say nothing: three or more in a row with nothing done at all.
    On the time: aq, the day from which it may be asked about again, and fx (see changed). In the settings: qa, the last answer {d: its day, i: the time it was about} ---------- */
@@ -5115,7 +5235,7 @@ const FQN=3,FQB=28,fitSaid=i=>{const q=S.core.set.qa;return!!q&&q.d===tk()&&(i==
 function awayDays(t=tk()){const D=Array.from({length:FQB},(_,i)=>add(t,i-FQB)).filter(isRead),by=pStats(D).all.by,out=new Set();let g=[];const end=()=>{if(g.length>2)g.forEach(d=>out.add(d));g=[]};
  for(const d of D){const b=by[d];if(!b||!b.due)continue;if(b.f>0||S.wa.acts.some(a=>a.d===d))end();else g.push(d)}end();return out}
 /* its session of day d: 1 done, or begun; 0 not done, skipped too; null when it had none. One that went to another day is told by what became of it there */
-function sessAt(r,d){const it=recInst(r,d);if(it)return it.fr>0?1:0;const w=S.weeks[wks(d)];if(!w||!sched(r,d))return null;
+function sessAt(r,d){const it=recInst(r,d);if(it)return it.fr>0?1:0;const w=S.weeks[wks(d)];if(!w||!sched(r,d)||w.sk[r.id+'@'+d]===2)return null;
  for(const q of Object.values(S.weeks))for(const b of q.b)if((b.h===r.id||b.r===r.id)&&b.od===d){const x=(instances(b.d)||[]).find(y=>y.kind==='one'&&y.id===b.id);return x&&x.fr>0?1:b.d<tk()?0:null}return 0}
 /* how many in a row have not worked out, up to yesterday and since it was last changed (none, once today's is done); and its last ten: [day, 1, 0, or 2 while he was away] */
 function fitRun(r,away){const t=tk(),L=[],a=r.fx&&isDate(r.fx.d)?r.fx.d:'';let run=0,open=true;if(isRead(t)&&sessAt(r,t)===1){L.push([t,1]);open=false}for(let i=1;i<=FQB&&L.length<10;i++){const d=add(t,-i);if(!isRead(d))break;const v=sessAt(r,d);if(v==null)continue;const q=!v&&away&&away.has(d)?2:v;L.push([d,q]);if(q===2||!open)continue;if(q||d<a)open=false;else run++}return{run,L}}
@@ -5153,21 +5273,21 @@ function catchHTML(y){const L=catchList(y);if(L.length>2&&S.cuO!==y)return`<div 
  return L.map(it=>`<div class="note cu" ${agAttr(it)} style="--c:${colOf(it)}">${tile(icoIt(it),it.t)}<span class="syx"><b>${ut(it.t)}</b><small>${T('cu_y')}</small></span><span class="nta"><button type="button" class="chip" data-cu="do">${T('cu_do')}</button><button type="button" class="chip" data-cu="skip">${T('cu_skip')}</button></span></div>`).join('')}
 function setDone(it,v){const d=dayOf(it);
  if(!S.checks[mon(d)]){ensureMonth(mon(d)).then(()=>{const n=findIt(it.kind,it.id,it.d);if(n){setDone(n,v);render()}}).catch(()=>toast(T('e_save')));return}
- const ts=(it.pr||progOf(it)).ts;if(ts.length||tchk(recOf(it),d))setTchk(recOf(it),d,v&&ts.length?{n:ts.length,k:ts.map(t=>t.id)}:null);clSync(it);setMain(it,v)}
+ const ts=(it.pr||progOf(it)).ts;if(!(it.lt&&v)&&(ts.length||tchk(recOf(it),d)))setTchk(recOf(it),d,v&&ts.length?{n:ts.length,k:ts.map(t=>t.id)}:null);clSync(it);setMain(it,v)}
 /* one task: when they're all ticked the block is done, and unticking one makes it not done */
 function toggleTask(it,tid){const d=dayOf(it);if(!S.checks[mon(d)])return;
  const pr=it.pr||progOf(it),ids=pr.ts.map(t=>t.id);let k=[...pr.on];k=k.includes(tid)?k.filter(x=>x!==tid):k.concat(tid);
- setTchk(recOf(it),d,{n:ids.length,k});clSync(it);const all=ids.length>0&&ids.every(x=>k.includes(x));if(all!==!!it.done)setMain(it,all)}
+ setTchk(recOf(it),d,{n:ids.length,k});clSync(it);const all=ids.length>0&&k.filter(x=>ids.includes(x)).length>=ltN(it,ids.length)||!!(it.lt&&it.done&&k.includes(tid));if(all!==!!it.done)setMain(it,all)}
 /* ⬆ or ⬇ on a line: one step, said in the toast with Undo */
 function clDo(o,dir){if(!o)return;const undo=snap(),x=clMove(o,dir);if(!x)return;if(x.same){toast(T(dir>0?'cl_top':'cl_bot'));return}
  saveCore();buzz(10);render();toast(T(x.from>tk()?'cl_set':'cl_now',x.txt),undo)}
 const clTap=(it,tid,dir)=>{const t=(it.pr||progOf(it)).ts.find(x=>x.id===tid);clDo(t&&t.o,dir)};
 const clTapG=(rid,tid,dir)=>{const h=tkHome(rid);clDo(h&&(h.x?lvTk(h.x):ownTk(h.r)).find(t=>t.id===tid),dir)};
-function putSingle(o){const k=wks(o.d);S.weeks[k].b.push(o);saveWeek(k)}
+function putSingle(o){const k=wks(o.d);if(o.lt&&o.e-o.s>=o.lt)delete o.lt;S.weeks[k].b.push(o);saveWeek(k)}
 function dropSingle(id,d){const k=wks(d),w=S.weeks[k];const i=w.b.findIndex(x=>x.id===id);if(i<0)return null;const[o]=w.b.splice(i,1);saveWeek(k);return o}
 function skipRep(it){const k=wks(it.d),w=S.weeks[k];w.sk[it.id+'@'+it.d]=1;delete w.dn[it.id+'@'+it.d];saveWeek(k)}
 /* one day of a weekly block moves on its own; it keeps its tasks and its ticks */
-function detach(it,v){skipRep(it);const o={id:uid(),t:v.t??it.t,f:it.f,g:it.g,d:v.d,s:v.s,e:v.e,od:it.d};
+function detach(it,v){skipRep(it);const o={id:uid(),t:v.t??it.t,f:it.f,g:it.g,d:v.d,s:v.s,e:v.e,od:it.d};if(v.lt)o.lt=v.lt;
  if(it.kind==='hab')o.h=it.id;else{o.r=it.id;o.gs=it.gs;o.done=it.done}putSingle(o)}
 const askScope=()=>ask(T('sc_t'),T('sc_p'),[['one',T('sc_one')],['all',T('sc_all'),'pri']]);
 async function changeTime(it,v){
@@ -5287,11 +5407,11 @@ function openMove(it){const t=tk(),W={rep:'o',d:it.d<t?t:it.d,cur:0,list:[{days:
 /* tapping a block (calendar or Today) shows that day of it: when, its goals, its tasks to tick, and one big button for done */
 function openPeek(it){const sh=sheet('',false);paintPeek(sh,it)}
 function paintPeek(sh,it,keep){const rec=it.kind==='hab'?hb(it.id):it.kind==='rep'?srs(it.id):null,fut=futureLinked(it),pr=it.pr||progOf(it),gsl=(it.gs||[]).map(gl).filter(Boolean);
- const rt=rec?daysTxt(rec.days)+(isDate(rec.until)?` · ${T('until',dshort(rec.until))}`:''):it.h||it.r?T('pk_moved'):'';
+ const rt=rec?daysTxt(rec.days)+(isDate(rec.until)?` · ${T('until',dshort(rec.until))}`:''):(it.h||it.r)&&!(it.lt&&it.od===it.d)?T('pk_moved'):'';
  const th=it.bg?null:tkHome(recOf(it),it),done=pr.fr>=1,miss=!done&&isMiss(it),y=sh.scrollTop,fits=rec&&!done&&fitDue(rec)&&fitRun(rec).run>=FQN?fitRun(rec,awayDays()).run:0;
  const canMove=!done&&it.d===tk()&&it.s!=null&&!it.cont&&it.e<=1440,mvAny=!done&&it.s!=null&&!it.cont&&it.e<=1440;
  sh.innerHTML=`<div class="peek" style="--c:${colOf(it)}"><h2 id="sheetT">${tile(icoIt(it),it.t,'lg')}<span>${ut(it.t||T('noname'))}</span></h2>
- <p class="pk1">${esc(dlong(it.d))} · ${it.s==null?T('anytime'):`<span class="ltr">${hm(it.s)}–${hmE(it.e)}</span>`}</p>${rt?`<p class="pk2">${I.rep}<span>${esc(rt)}</span></p>`:''}${fits?`<p class="pk2 pkf"><span>${T('fq_run',fits)}</span><button type="button" class="lnk" id="pkFit">${T('fq_go')}</button></p>`:''}
+ <p class="pk1">${esc(dlong(it.d))} · ${it.s==null?T('anytime'):`<span class="ltr">${hm(it.s)}–${hmE(it.e)}</span>`}</p>${rt?`<p class="pk2">${I.rep}<span>${esc(rt)}</span></p>`:''}${fits?`<p class="pk2 pkf"><span>${T('fq_run',fits)}</span><button type="button" class="lnk" id="pkFit">${T('fq_go')}</button></p>`:''}${it.lt?`<p class="pk2 pkf"><span>${ltSay(it,pr.n)}</span>${done?'':`<button type="button" class="lnk" id="pkFull">${T('bl_fl')}</button>`}</p>`:''}
  ${gsl.length?`<div class="pkg">${gsl.map(g=>`<button type="button" class="chip sm" data-og="${esc(g.id)}"><i class="dot" style="--c:${gcol(g)}"></i>${ut(g.t)}</button>`).join('')}</div>`:''}${pkAct(it)}
  ${pr.n?`<div class="tksec"><div class="tkh"><span>${T('tasks')}</span><b class="ltr">${pr.k}/${pr.n}</b>${th?`<button type="button" class="ib sm" id="pkLv" aria-label="${T('edit')}: ${T('tasks')}">${I.edit}</button>`:''}</div>${tasksHTML(it,fut,'sheet')}</div>`
   :th?`<button type="button" class="lnk" id="pkLv">${I.plus}<span>${T('tk_add')}</span></button>`:''}
@@ -5303,7 +5423,7 @@ function paintPeek(sh,it,keep){const rec=it.kind==='hab'?hb(it.id):it.kind==='re
  $$('[data-close]',sh).forEach(b=>b.onclick=closeSheet);
  const again=f=>{const n=findIt(it.kind,it.id,it.d);if(!n){closeSheet();return}paintPeek(sh,n,f)};S.repeek=()=>again();
  if($('#pkFo',sh))$('#pkFo',sh).onclick=()=>overSheet(()=>openFocus(it,$('#pkFo',sh)));
- if($('#pkFit',sh))$('#pkFit',sh).onclick=()=>openFit(rec);$('#pkEd',sh).onclick=()=>openItem({inst:it});$('#pkDel',sh).onclick=()=>delItem(it);
+ if($('#pkFit',sh))$('#pkFit',sh).onclick=()=>openFit(rec);if($('#pkFull',sh))$('#pkFull',sh).onclick=()=>bodyFull(it);$('#pkEd',sh).onclick=()=>openItem({inst:it});$('#pkDel',sh).onclick=()=>delItem(it);
  /* done closes the sheet (that was the point of opening it); taking it back keeps it open */
  if($('#pkChk',sh))$('#pkChk',sh).onclick=()=>{const on=pr.fr<1;setDone(it,on);render();if(on){buzz(12);closeSheet()}else again('#pkChk')};
  /* didn't do it: the block shows as not done (its ticks cleared), with Undo; pressed again, it waits to be ticked as before */
@@ -5347,7 +5467,7 @@ function lvFor(g,it){const d=dayOf(it),k=sKey(it);return gsteps(g).find(x=>!x.do
 const lvMet=x=>{const c=lvCk(x),n=lvSes(x),q=lvCl(x);return(c.length>0||n>0||q.length>0)&&c.every(y=>y.done)&&lvSs(x).length>=n&&q.every(clDone)};
 /* v4.4: a block's ticks changed. Each climbing task in it holds that session exactly when it is ticked in it; when that brings its level
    to everything it asks for, the level is finished, as with its last line */
-function clSync(it){const ts=tasksOf(it).filter(t=>t.o&&clOf(t.o));if(!ts.length)return;const k=sKey(it),e=tchk(recOf(it),dayOf(it)),on=new Set(e?e.k:[]),lv=new Map();let ch=false;
+function clSync(it){if(it.lt)return;const ts=tasksOf(it).filter(t=>t.o&&clOf(t.o));if(!ts.length)return;const k=sKey(it),e=tchk(recOf(it),dayOf(it)),on=new Set(e?e.k:[]),lv=new Map();let ch=false;
  for(const t of ts){const o=t.o,cd=Array.isArray(o.cd)?o.cd.filter(x=>typeof x==='string'):[],has=cd.includes(k),v=on.has(t.id);if(v===has)continue;
   if(t.x&&!lv.has(t.x)){const g=gl(t.g);if(g)lv.set(t.x,{g,was:lvMet(t.x)})}
   if(v)o.cd=cd.concat(k).sort();else if(cd.length>1)o.cd=cd.filter(x=>x!==k);else delete o.cd;ch=true}
