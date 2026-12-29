@@ -22,7 +22,13 @@ Ascend guides you through the same steps: Watch, "Let your watch send by itself"
    when it is there, gets a Java of its own, builds the app and copies it onto the watch. It asks for no rights as an administrator.
    What it keeps is in `AppData\Local\Ascend`, and your signature in `.ascend-watch`.
 
-   *On a Mac or Linux*, with Java 17 or newer:
+   *On a Mac* it is one command, too. Plug the watch in, let Ascend copy the command, paste it into Terminal, and paste your line
+   when it asks for it. It is [`mac.sh`](mac.sh). macOS does not show the watch's folders, so it reaches them with the `mtp-sendfile`
+   of [libmtp](https://github.com/libmtp/libmtp), which it gets with Homebrew. Without Homebrew, or when the watch does not answer, it
+   says how to copy the file by hand with OpenMTP. Garmin Express has to be closed. It takes away again all that it brought, and at
+   the end it asks whether Garmin's kit should go as well: the watch needs none of it any more.
+
+   *On Linux*, with Java 17 or newer:
 
    ```bash
    git clone https://github.com/hamzash10/Beast-Mode.git
@@ -31,8 +37,7 @@ Ascend guides you through the same steps: Watch, "Let your watch send by itself"
    ```
 
    It asks for a line that Ascend copies for you, and builds `bin/Ascend.prg`. The line holds your address and key. It stays in
-   `bin/`, which Git leaves out. Then plug the watch in and copy `Ascend.prg` into `GARMIN/Apps`. On a Mac you need an app such as
-   OpenMTP to see the watch's folders.
+   `bin/`, which Git leaves out. Then plug the watch in and copy `Ascend.prg` into `GARMIN/Apps`.
 
    The file vanishes from there once the watch has taken it; that is how it should be.
 4. **Open Ascend once on the watch.** Garmin lets no app arm itself, so nothing is sent before that.
