@@ -1,5 +1,5 @@
 /* Ascend offline shell. Pages come from the network first so updates show up; everything else from cache. Firebase traffic is never touched. */
-const V='bm-c0a90b358f',LABEL='v8.2'; // an open app looks here for a newer version
+const V='bm-73a27eac57',LABEL='v8.3'; // an open app looks here for a newer version
 const CORE=['./','./index.html','./manifest.webmanifest','./firebase-config.js','./vendor/firebase.js','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 /* pages skip the browser's HTTP cache, so a new version shows up on the next open */

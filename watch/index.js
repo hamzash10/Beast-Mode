@@ -13,6 +13,7 @@
    May be set: CALENDAR (the id of that calendar), ORIGIN (the page that may ask), PORT. Node 20 or later, no packages.
 
    GET /?from=2026-12-01&to=2026-12-27   the days, nights, workouts and weights in between, 45 days at most
+        &fit=2025-12-28                   and how fit he is, from that day on
    GET /shape                             what Garmin answers, as names and kinds only, with no value in it: for when a field moves
    GET /ok                                that the key and the owner are right, and whether there is a calendar
    POST /plan                             the times of the coming days, {from, to, tz, items: [{k, d, s, e, t, n}]}: the calendar is made to match them */
@@ -86,6 +87,10 @@ function jobs(a, b, O) {
   const { D, A, W } = O, q = [];
   /* the pulse at rest has a place of its own for each day; it is only asked for when the summary of that day did not have it */
   const rest = (d, v) => { if (v > 20 && v < 150) put(D, d).rh = v; }, pulse = d => ({ p: `/wellness-service/wellness/dailyHeartRate?date=${d}`, f: x => rest(d, num(x || {}, 'restingHeartRate')) });
+  /* the night after day d: how long he needs (nd) and usually needs (nb), what moves it (nw: h short nights, v a pulse that varies less, t training, n a nap), and between which minutes of the clock Garmin would have him in bed (bw).
+     It is told together with the night before it, and the day it carries may be the one he goes to bed on or the one he wakes up on */
+  const coming = (d, x) => { const v = num(x, 'actual', 'baseline'), t = dayOf(x); if (!v || t && (t < d || t > plus(d, 1))) return; const o = put(D, plus(d, 1)), w = [num(x, 'recommendedBedtimeStartMins'), num(x, 'recommendedBedtimeEndMins')]; if (o.nd == null) set(o, 'nd', v); set(o, 'nb', num(x, 'baseline')); if (w.every(m => m != null && m >= 0 && m <= 2880)) o.bw = w.map(m => Math.round(m));
+    o.nw = [['h', 'sleepHistoryAdjustment', /INCREAS/i], ['v', 'hrvAdjustment', /INCREAS/i], ['t', 'trainingFeedback', /INCREAS|CHRONIC|ACUTE/i], ['n', 'napAdjustment', /DECREAS/i]].filter(([, k, r]) => r.test(x[k] || '')).map(q => q[0]).join(''); };
   for (const [s, e] of spans(a, b, 28)) {
     q.push({ p: `/usersummary-service/v2/dailysummaries?startDate=${s}&endDate=${e}`, f: y => { const L = rows(y, 'data'), more = []; for (const x of L) { const d = dayOf(x); if (!d) continue; const o = put(D, d);
       set(o, 'st', num(x, 'movement.steps.value', 'movement.steps', 'totalSteps')); const im = [num(x, 'intensityMinutes.moderate', 'moderateIntensityMinutes'), num(x, 'intensityMinutes.vigorous', 'vigorousIntensityMinutes')]; if (im.some(v => v != null)) o.im = (im[0] || 0) + 2 * (im[1] || 0);
@@ -96,7 +101,7 @@ function jobs(a, b, O) {
     q.push({ p: `/sleep-service/sleep/dailySleepSummariesByDate?startDate=${s}&endDate=${e}`, f: r => { for (const y of rows(r)) { const x = y.dailySleepDTO || y, d = dayOf(x) || dayOf(y), m = num(x, 'sleepTimeSeconds'); if (!d || !m) continue; const o = put(D, d), t = [x.sleepStartTimestampLocal, x.sleepEndTimestampLocal].map(v => mins(v, d));
       o.mn = Math.round(m / 60); if (t[0] != null && t[1] != null) { o.a = t[0]; o.z = t[1]; } else { const g = [x.sleepStartTimestampGMT, x.sleepEndTimestampGMT].map(v => (typeof v === 'number' ? Math.round(v / 6e4) : mins(v, '1970-01-01'))); if (g[0] != null && g[1] != null) { o.ga = g[0]; o.gz = g[1]; } /* minutes since 1970: the app knows the local clock */ }
       const g = ['deep', 'light', 'rem', 'awake'].map(k => num(x, k + 'SleepSeconds')); if (g.some(v => v != null)) o.sg = g.map(v => Math.round((v || 0) / 60));
-      set(o, 'sc', num(x, 'sleepScores.overall.value', 'sleepScores.overall')); set(o, 'nd', num(x, 'sleepNeed.actual', 'sleepNeed.baseline')); const nx = dayOf(x.nextSleepNeed), nv = num(x, 'nextSleepNeed.actual', 'nextSleepNeed.baseline'); if (nx > d && nv && put(D, nx).nd == null) set(D[nx], 'nd', nv); set(o, 'ss', num(x, 'avgSleepStress')); set(o, 'br', num(x, 'averageRespirationValue', 'averageRespiration'), 1); set(o, 'ox', num(x, 'averageSpO2Value', 'averageSpO2')); } } });
+      set(o, 'sc', num(x, 'sleepScores.overall.value', 'sleepScores.overall')); set(o, 'nd', num(x, 'sleepNeed.actual', 'sleepNeed.baseline')); coming(d, x.nextSleepNeed); set(o, 'ss', num(x, 'avgSleepStress')); set(o, 'br', num(x, 'averageRespirationValue', 'averageRespiration'), 1); set(o, 'ox', num(x, 'averageSpO2Value', 'averageSpO2')); } } });
     q.push({ p: `/hrv-service/hrv/daily/${s}/${e}`, f: r => { for (const x of rows(r, 'hrvSummaries')) { const d = dayOf(x); if (d) set(put(D, d), 'hv', num(x, 'lastNightAvg')); } } });
     /* the energy through each day. Garmin cuts the day into as many parts as it is told, and of each it gives the lowest and the highest; left alone it gives six numbers a day.
        Some come twice, not always in order, and the last rows may hold nothing. One each quarter of an hour is all a line needs: [minutes since 1970, level] */
@@ -110,10 +115,23 @@ function jobs(a, b, O) {
     set(o, 'm', num(x, 'distance')); set(o, 'hr', num(x, 'averageHR')); set(o, 'hx', num(x, 'maxHR')); if (typeof x.activityName === 'string') o.n = x.activityName.slice(0, 60); if (o.k === 'swim') o.w = swim(x); A[id] = o; } return L.length === 100 && s < 300 ? page(s + 100) : null; } }); q.push(page(0));
   return q;
 }
+/* how fit he is, asked for now and then up to day b, the first time over many months. F: from the day to begin at; the most oxygen his body can use, on the days it was measured (vo from runs, vc from rides); fa the age Garmin gives his body (f that age,
+   c his own, a what it could be, and of what it is made of [now, aim, the age with that aim]). A stretch that is refused for its length is asked for in pieces. ok: it was answered, even with nothing in it. A run or a ride holds the number it gave as well: that one stands
+   where nothing better was told */
+function fitness(F, b) {
+  const good = v => v > 10 && v < 100, runs = [], q = [], fill = () => { for (const [k, d, v] of runs) if (F[k][d] == null) set(F[k], d, v, 1); };
+  const met = (s, e) => ({ p: `/metrics-service/metrics/maxmet/daily/${s}/${e}`, f: (r, c) => { if (r == null && c !== 204 && plus(s, 28) <= e) return spans(s, e, 28).map(x => met(...x)); if (r != null || c === 204) F.ok = 1;
+    for (const x of rows(r)) for (const [k, g] of x && typeof x === 'object' ? [['vo', x.generic], ['vc', x.cycling]] : []) { const d = dayOf(g), v = num(g, 'vo2MaxPreciseValue', 'vo2MaxValue'); if (d && good(v)) set(F[k], d, v, 1); } fill(); } });
+  for (const x of spans(F.from, b, 182)) q.push(met(...x));
+  q.push({ p: `/fitnessage-service/fitnessage/v2/${b}?fullHistoryScan=true`, f: r => { const L = (Array.isArray(r) ? r : [r]).filter(x => x && typeof x === 'object'), x = L.filter(y => num(y, 'fitnessAge') != null).pop() || L.pop(); if (!x) return; const o = F.fa = {}; set(o, 'f', num(x, 'fitnessAge'), 1); set(o, 'c', num(x, 'chronologicalAge')); set(o, 'a', num(x, 'achievableFitnessAge'), 1); if (x.invalidReason) o.w = String(x.invalidReason).slice(0, 40);
+    for (const [k, n] of [['vd', 'vigorousDaysAvg'], ['vm', 'vigorousMinutesAvg'], ['rh', 'rhr'], ['bf', 'bodyFat'], ['bm', 'bmi']]) { const v = ['value', 'targetValue', 'potentialAge'].map(m => num(x, `components.${n}.${m}`)); if (v[0] != null) o[k] = v.map(m => (m == null ? null : +m.toFixed(1))); } } });
+  q.push({ p: `/activitylist-service/activities/search/activities?start=0&limit=100&startDate=${F.from}&endDate=${b}`, f: r => { for (const x of rows(r)) { const d = String(x && x.startTimeLocal || '').slice(0, 10), v = num(x, 'vO2MaxValue'), k = kindOf(String(at(x, 'activityType.typeKey') || '')); if (/^\d{4}-\d\d-\d\d$/.test(d) && good(v) && !/swim|str/.test(k)) runs.push([k === 'bike' ? 'vc' : 'vo', d, v]); } fill(); } });
+  return q;
+}
 const tidy = (O, a, b) => ({ v: 1, at: Date.now(), from: a, to: b, d: O.D, a: Object.values(O.A).sort((x, y) => (x.d + String(x.s).padStart(5, '0') < y.d + String(y.s).padStart(5, '0') ? -1 : 1)), w: O.W });
 /* names and kinds, no values: enough to see where a field went */
 const shape = (v, n = 0) => (v === null ? 'null' : Array.isArray(v) ? (v.length ? [shape(v[0], n + 1), 'x' + v.length] : []) : typeof v === 'object' ? (n > 5 ? '…' : Object.fromEntries(Object.keys(v).sort().map(k => [k, shape(v[k], n + 1)]))) : typeof v);
-const peek = t => { const a = plus(t, -6); return { summaries: `/usersummary-service/v2/dailysummaries?startDate=${a}&endDate=${t}`, sleep: `/sleep-service/sleep/dailySleepSummariesByDate?startDate=${a}&endDate=${t}`, hrv: `/hrv-service/hrv/daily/${a}/${t}`, battery: `/wellness-service/wellness/bodyBattery/reports/daily?startDate=${plus(t, -1)}&endDate=${t}&chunks=96`, heart: `/wellness-service/wellness/dailyHeartRate?date=${plus(t, -1)}`, weight: `/weight-service/weight/range/${plus(t, -27)}/${t}?includeAll=true`, workouts: '/activitylist-service/activities/search/activities?start=0&limit=3' }; };
+const peek = t => { const a = plus(t, -6); return { summaries: `/usersummary-service/v2/dailysummaries?startDate=${a}&endDate=${t}`, sleep: `/sleep-service/sleep/dailySleepSummariesByDate?startDate=${a}&endDate=${t}`, hrv: `/hrv-service/hrv/daily/${a}/${t}`, battery: `/wellness-service/wellness/bodyBattery/reports/daily?startDate=${plus(t, -1)}&endDate=${t}&chunks=96`, heart: `/wellness-service/wellness/dailyHeartRate?date=${plus(t, -1)}`, weight: `/weight-service/weight/range/${plus(t, -27)}/${t}?includeAll=true`, workouts: '/activitylist-service/activities/search/activities?start=0&limit=3', fitness: `/metrics-service/metrics/maxmet/daily/${plus(t, -181)}/${t}`, age: `/fitnessage-service/fitnessage/v2/${t}?fullHistoryScan=true` }; };
 /* ===== end of shared ===== */
 const some = async (list, f, n = 3) => { const q = list.slice(), out = []; await Promise.all(Array.from({ length: n }, async () => { while (q.length) out.push(await f(q.shift())); })); return out; };
 async function read(a, b) {
@@ -121,6 +139,8 @@ async function read(a, b) {
   await Promise.all(Array.from({ length: 4 }, async () => { while (q.length) { const j = q.shift(), x = await ask(j.p); all++; if (x === DOWN) { down++; continue; } const m = j.f(x); if (m) q.push(...[].concat(m)); } }));
   if (down === all) throw new Say(502, 'garmin'); return { ...tidy(O, a, b), cal: E.CALENDAR ? 1 : 0 };
 }
+/* how fit he is, from day f on: whatever goes wrong with it, his days are not held up */
+async function fit(f, b) { const F = { from: f, vo: {}, vc: {} }, q = fitness(F, b); while (q.length) { const j = q.shift(); let x = null; try { x = await ask(j.p); } catch (e) { if (e instanceof Say && e.why === 'busy') return F; throw e; } const m = j.f(x === DOWN ? null : x); if (m) q.push(...[].concat(m)); } return F; }
 const shapes = async () => Object.fromEntries(await some(Object.entries(peek(new Date().toISOString().slice(0, 10))), async ([k, p]) => { const x = await ask(p); return [k, x === DOWN ? 'down' : shape(x)]; }));
 
 /* ---------- the plan, on its way to the watch: one calendar is made to match it. Only events this program made are ever read or changed, and one that has begun is left as it is ---------- */
@@ -166,7 +186,7 @@ const server = http.createServer(async (req, res) => {
     if (u.pathname === '/shape') return out(200, await shapes());
     const a = u.searchParams.get('from'), b = u.searchParams.get('to'), ok = d => /^\d{4}-\d\d-\d\d$/.test(d || '') && !Number.isNaN(Date.parse(d + 'T00:00:00Z'));
     if (u.pathname !== '/' || !ok(a) || !ok(b) || a > b || (Date.parse(b) - Date.parse(a)) / DAY >= MAX) return out(400, { e: 'dates' });
-    out(200, await read(a, b));
+    const r = await read(a, b), f = u.searchParams.get('fit'); if (ok(f) && f <= b && (Date.parse(b) - Date.parse(f)) / DAY < 400) try { r.f = await fit(f, b); } catch (e) { if (!(e instanceof Say)) console.error('failed:', e && e.name); } out(200, r);
   } catch (e) { if (!(e instanceof Say)) console.error('failed:', e && e.name); out(e instanceof Say ? e.code : 502, { e: e instanceof Say ? e.why : 'net' }); }
 });
 if (require.main === module) server.listen(E.PORT || 8080, () => console.log('ready')); else module.exports = { server, read, shape, plan };

@@ -2880,6 +2880,56 @@ a.chip{text-decoration:none}
 .lsp b{font-weight:600}
 .lst .wsd>.wsb+small{display:block;margin-top:8px;font-size:var(--t2);color:var(--mut)}
 .lst .wsd>small+p{margin-top:14px}
+/* ---------- v8.3: tonight and what stands in its way, the rest that is left, the battery, and how fit he is ---------- */
+.nco{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:16px;padding:12px 14px;border-radius:var(--r4);background:color-mix(in srgb,var(--warn) 13%,var(--sf1))}
+.nco>span{flex:1 1 160px;min-width:0;display:flex;flex-direction:column;gap:2px}
+.nco b{font-size:var(--t3);font-weight:700;line-height:1.35;color:var(--ink)}
+.nco small{font-size:var(--t2);line-height:1.45;color:var(--mut)}
+.nco .btn{flex:none;margin-inline-start:auto;min-height:44px;padding-inline:14px}
+.nic .nco{margin:0;padding:12px 16px;border-radius:0;background:rgba(10,6,60,.22)}
+.nic .nco b,.nic .nco small{color:#fff}
+.nic .nco .btn{border:0;background:#fff;color:#33208f}
+.note.nc>svg.i{color:var(--slp)}
+.note.nc{flex-wrap:wrap}
+.note.nc .syx{flex:1 1 132px}
+.pns b{font-weight:700;color:var(--ink)}
+.note.bt>svg.i{color:var(--warn)}
+.ntt~.nco~.wxs{margin-top:14px}
+.fgt em.nb{color:var(--mut)}
+.fgt.off{display:none}
+.p-fit{--k:#1478ea}.ntz .p-fit{--k:#7fc2ff}
+.optg.rcg{color:var(--mut);white-space:nowrap}
+.wxs.pnf{margin-top:18px}
+.wxs.pnf>svg.i:first-child{width:24px;height:24px}
+.wxs.pnf>svg.i:last-child{width:18px;height:18px;color:var(--mut)}
+.wxs.pnf small em{color:var(--warn);font-style:normal}
+.wxs.pnf .niu{font-weight:700}
+.wxs.pnf .niu i{font-style:normal}
+.wpt .n i.wb{background:radial-gradient(closest-side,var(--sf1) 86%,transparent 88%),conic-gradient(var(--good) var(--b),var(--sf3) 0)}
+.wpt .n i.wb.lo{background:radial-gradient(closest-side,var(--sf1) 86%,transparent 88%),conic-gradient(var(--warn) var(--b),var(--sf3) 0)}
+.vsc{margin-top:16px}
+.vsb{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:3px;height:12px}
+.vsb i{border-radius:3px;opacity:.38}
+.vsb i.on{opacity:1}
+.vsb i:first-of-type{border-start-start-radius:999px;border-end-start-radius:999px}
+.vsb i:last-of-type{border-start-end-radius:999px;border-end-end-radius:999px}
+.vsb .z0{background:var(--f8)}.vsb .z1{background:var(--f4)}.vsb .z2{background:var(--f6)}.vsb .z3{background:var(--f1)}.vsb .z4{background:var(--f7)}
+.vsb u{position:absolute;top:50%;inset-inline-start:var(--p);width:22px;height:22px;margin-top:-11px;margin-inline-start:-11px;border:4px solid var(--sf1);border-radius:50%;background:var(--ink);box-shadow:0 1px 5px rgba(10,20,70,.35)}
+.vsc ul{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin:9px 0 0;padding:0;list-style:none;text-align:center}
+.vsc li{font-size:var(--t1);line-height:1.35;color:var(--mut)}
+.vsc li.on{font-weight:700;color:var(--ink)}
+.lnk.vsw{display:inline;min-height:0;padding:4px 2px;color:var(--brand);font-weight:600}
+.lnk.vsw:hover{background:none;text-decoration:underline}
+.fgd .sws{--c:var(--k);margin-top:4px;font-size:var(--t3)}
+.pnh4{margin:16px 0 6px;font:600 var(--t2)/1.4 var(--disp);color:var(--mut)}
+.fta{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.fta li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 12px;padding:10px 14px;border-radius:var(--r3);background:var(--sf2)}
+.fta small{font-size:var(--t2);line-height:1.4;color:var(--ink)}
+.fta span{display:inline-flex;align-items:center;gap:5px}
+.fta b{font:700 var(--t4)/1.2 var(--bigf)}
+.fta svg.i{width:15px;height:15px;color:var(--mut)}
+.fta em{grid-column:1/-1;font-size:var(--t2);font-style:normal;color:var(--mut)}
+.pnn{align-items:flex-start}
 </style>
 </head>
 <body>
@@ -2899,7 +2949,7 @@ a.chip{text-decoration:none}
 <div id="ask" class="sheet-bg ask" hidden><div class="sheet sm" role="alertdialog" aria-modal="true" aria-labelledby="askT"><h2 id="askT"></h2><p id="askP" class="mut"></p><div class="acts stack" id="askB"></div></div></div>
 <div id="toast" class="toast" role="status" hidden></div>
 <script src="firebase-config.js"></script>
-<script>window.BM_WEB=true;window.BM_VER='v8.2';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+<script>window.BM_WEB=true;window.BM_VER='v8.3';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 <script>
 {
 'use strict';
@@ -3344,7 +3394,65 @@ const STR={en:{
  ls_ph:'You do this on a computer. Open Ascend there and come to this same page.',
  ls_m1:'Plug the watch in with its cable. Open Terminal, paste the command and press Enter.',
  ls_m2:'When it asks for your line, copy it here and paste it there. It is the key of your watch: show it to nobody.',
- ls_m3:'The command takes away again what it brought. At the end it asks whether Garmin’s files should go too.'},
+ ls_m3:'The command takes away again what it brought. At the end it asks whether Garmin’s files should go too.',
+ bd_sg:'Garmin suggests sleep by',
+ bd_sgs:'Suggested sleep',
+ bd_sgp:'The morning is free. This hour is only a suggestion.',
+ bd_wu:'You wake up',
+ bd_mo:h=>`${h} more than you usually need`,
+ bd_le:h=>`${h} less than you usually need`,
+ bd_rs:{h:'you have slept too little lately',v:'your body is still recovering',t:'your training was hard',n:'you napped'},
+ bd_gw:(a,b)=>`Garmin suggests going to bed between ${a} and ${b}.`,
+ bd_gd:'The hour here goes by what you have in the morning.',
+ nc_lk:h=>`${h} of sleep missing`,
+ nc_ow:t=>`Your plan has you asleep from ${t}`,
+ nc_st:h=>`still ${h} missing`,
+ nc_go:t=>`Sleep from ${t}`,
+ nc_ok:t=>`Tonight you sleep from ${t}`,
+ nc_la:(n,t)=>`${n} goes on until ${t}`,
+ nc_ov:h=>`${h} after you should be asleep`,
+ hrs:n=>`${n} ${n===1?'hour':'hours'}`,
+ rc_l:'Recovery',
+ rc_p:h=>`rest ${h} h`,
+ rc_n:t=>`of rest left, until about ${t}`,
+ rc_h:'That is how long your body wants before the next hard workout. Until then, keep it easy. The watch goes on correcting it by how you sleep and move.',
+ rc_0:'You have rested enough from your last workout.',
+ rc_t:h=>`${h} h of rest left`,
+ rc_pk:h=>`By then your body still wants ${h} of rest. Easy is better.`,
+ bl_rc:h=>`${h} of rest left`,
+ bt_l:p=>`battery ${p}`,
+ bt_n:p=>`Your watch is down to ${p}`,
+ bt_h:'It may not last the night. Charge it a little before you sleep.',
+ pt_fit:'Fitness',
+ pn_fit:'Your fitness',
+ ft_v:'VO₂ max',
+ ft_cy:'on the bike',
+ ft_w:'How much oxygen your body can use when you give it everything. The higher it is, the longer you last before you tire.',
+ ft_z:['Low','Fair','Good','Excellent','Superior'],
+ ft_nx:(z,v)=>`${z} begins at ${v}`,
+ ft_top:'You are in the highest group',
+ ft_cm:(a,w)=>`Beside ${w?'women':'men'} of ${a}`,
+ ft_sx:w=>w?'Compare with men':'Compare with women',
+ ft_mo:'Over the months',
+ ft_sl:'It moves slowly. Look at the line, not at one number.',
+ ft_how:'see how',
+ ft_0:'How to get your number',
+ ft_1:'On the watch, start a run and go outside. Runs indoors do not count.',
+ ft_2:'Ten minutes or more, fast enough that you can only say short sentences.',
+ ft_3:'Stop, save, and the number comes here by itself. It takes a few runs to be right.',
+ ft_no:'Swimming and strength do not give it.',
+ ft_rf:'Garmin did not hand over this number this time. I will ask again tomorrow.',
+ ft_ag:'Your fitness age',
+ ft_rl:'your real age',
+ ft_ac:'what it could be',
+ ft_lv:'What would bring it down',
+ ft_vd:'Days a week with hard training',
+ ft_vm:'Hard minutes a week',
+ ft_rh:'Resting heart',
+ ft_to:a=>`your fitness age: ${a}`,
+ ft_by:'Put your birth date in Garmin Connect, and I can tell where your number stands among people your age.',
+ ft_yr:'years',
+ tn_t:'Tonight'},
 ar:{
  days:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],dsh:['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'],hd:['ح','ن','ث','ر','خ','ج','س'],
  mon:LEV?['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول']:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],comma:'،',sep:'، ',
@@ -3778,7 +3886,65 @@ ar:{
  ls_ph:'هاي بتعملها عالكمبيوتر. افتح ⁦Ascend⁩ هناك وادخل لنفس الصفحة.',
  ls_m1:'وصّل الساعة بالكيبل. افتح ⁦Terminal⁩، الصق الأمر واكبس ⁦Enter⁩.',
  ls_m2:'لما يطلب السطر، انسخه من هون والصقه هناك. هاد مفتاح ساعتك، فما تورجيه لحدا.',
- ls_m3:'الأمر بيمحي وراه كل إشي جابه. وبالآخر بيسألك إذا تمحي كمان ملفات ⁦Garmin⁩.'}};
+ ls_m3:'الأمر بيمحي وراه كل إشي جابه. وبالآخر بيسألك إذا تمحي كمان ملفات ⁦Garmin⁩.',
+ bd_sg:'⁦Garmin⁩ بتقترح تنام قبل',
+ bd_sgs:'النوم المقترح',
+ bd_sgp:'الصبح فاضي، فهاي الساعة مجرد اقتراح.',
+ bd_wu:'بتصحى',
+ bd_mo:h=>`أكتر من عادتك بـ ${h}`,
+ bd_le:h=>`أقل من عادتك بـ ${h}`,
+ bd_rs:{h:'نمت قليل هالأيام',v:'جسمك لسا عم يرتاح',t:'تمرينك كان قوي',n:'غفيت بالنهار'},
+ bd_gw:(a,b)=>`⁦Garmin⁩ بتقترح تروح عالسرير بين ${a} و${b}.`,
+ bd_gd:'الساعة اللي هون محسوبة على اللي عندك الصبح.',
+ nc_lk:h=>`ناقصك ${h} نوم`,
+ nc_ow:t=>`نومك بالخطة من ${t}`,
+ nc_st:h=>`وبيضل ناقصك ${h}`,
+ nc_go:t=>`نام من ${t}`,
+ nc_ok:t=>`نومك الليلة من ${t}`,
+ nc_la:(n,t)=>`${n} لحد ${t}`,
+ nc_ov:h=>`بعد وقت نومك بـ ${h}`,
+ hrs:n=>n===1?'ساعة':n===2?'ساعتين':n<=10?`${n} ساعات`:`${n} ساعة`,
+ rc_l:'راحة',
+ rc_p:h=>`راحة ${h} س`,
+ rc_n:t=>`لتكمّل راحتك، حوالي ${t}`,
+ rc_h:'هاد الوقت اللي بدّه ياه جسمك قبل التمرين القوي الجاي. لحد وقتها خليها خفيفة. والساعة بتضل تعدّله حسب نومك وحركتك.',
+ rc_0:'خلصت راحتك من آخر تمرين.',
+ rc_t:h=>`باقي راحة ${h} س`,
+ rc_pk:h=>`بهالوقت بيكون جسمك لسا بدّه ${h} راحة. خفيف أحسن.`,
+ bl_rc:h=>`باقيلك ${h} راحة`,
+ bt_l:p=>`البطارية ${p}`,
+ bt_n:p=>`بطارية ساعتك ${p}`,
+ bt_h:'يمكن ما تكمّل الليل. اشحنها شوي قبل ما تنام.',
+ pt_fit:'لياقة',
+ pn_fit:'لياقتك',
+ ft_v:'⁦VO₂ max⁩',
+ ft_cy:'عالدراجة',
+ ft_w:'قدّيش جسمك بيقدر يستعمل أكسجين لما تعطي كل طاقتك. كل ما كان أعلى، بتتحمّل أكتر قبل ما تتعب.',
+ ft_z:['ضعيف','مقبول','منيح','ممتاز','خارق'],
+ ft_nx:(z,v)=>`${z} بيبلّش من ${v}`,
+ ft_top:'إنت بأعلى مجموعة',
+ ft_cm:(a,w)=>`مقارنة ب${w?'نساء':'رجال'} أعمارهم ${a}`,
+ ft_sx:w=>w?'قارن مع رجال':'قارن مع نساء',
+ ft_mo:'مع الشهور',
+ ft_sl:'بيتغيّر على مهله. اطّلع عالخط، مش على رقم واحد.',
+ ft_how:'شوف كيف',
+ ft_0:'كيف بيطلع رقمك',
+ ft_1:'ابدأ ركض عالساعة واطلع برّا. الركض جوّا ما بينحسب.',
+ ft_2:'10 دقايق أو أكتر، بسرعة بتخلّيك تحكي جمل قصيرة بس.',
+ ft_3:'وقّف واحفظ، والرقم بيوصل هون لحاله. وبدّه كم ركضة ليصير دقيق.',
+ ft_no:'السباحة وتمارين القوة ما بيعطوه.',
+ ft_rf:'⁦Garmin⁩ ما سلّمت هالرقم هالمرة. بسألها كمان مرة بكرا.',
+ ft_ag:'عمر لياقتك',
+ ft_rl:'عمرك الحقيقي',
+ ft_ac:'ممكن يوصل',
+ ft_lv:'شو بينزّله',
+ ft_vd:'أيام بالأسبوع فيها تمرين قوي',
+ ft_vm:'دقايق قوية بالأسبوع',
+ ft_rh:'نبض الراحة',
+ ft_to:a=>`بيصير عمر لياقتك ${a}`,
+ ft_by:'حط تاريخ ميلادك بـ ⁦Garmin Connect⁩، وبقدر أقولك وين رقمك بين اللي بعمرك.',
+ ft_yr:'سنة',
+ tn_t:'الليلة'}};
 const secAr=n=>n===1?'ثانية':n===2?'ثانيتين':n<=10?`${n} ثواني`:`${n} ثانية`;
 const T=(k,...a)=>{const v=STR[LANG][k]??STR.en[k]??k;return typeof v==='function'?v(...a.map(x=>typeof x==='string'&&/\p{L}/u.test(x)?'\u2068'+x+'\u2069':x)):v};
 /* a name suggests its icon, in either language; the person can always pick another */
@@ -3879,11 +4045,11 @@ const Store={mode:'loading',db:null,pend:{},tmr:{},busy:{},jt:{},rq:new Set(),qu
    let s;try{s=await go()}catch(e){if(e&&e.code==='unavailable'){await sleep(400+Math.random()*700);s=await go()}else throw e}
    return s&&s.exists?clone(s.data()):null}
   const v=LS.get('bm:'+p);try{return v?JSON.parse(v):null}catch{return null}},
- save(p,obj){if(S.blocked)return;this.pend[p]=obj;if(!p.startsWith('bm/g-'))planSoon();
+ save(p,obj){if(S.blocked)return;this.pend[p]=obj;if(!/^bm\/(g-|fit$)/.test(p))planSoon();
   if(this.mode==='fb'&&FB.user){const t=Math.max(Date.now(),(this.jt[p]||0)+1);this.jt[p]=t;Jr.set(p,t,obj)}
   clearTimeout(this.tmr[p]);this.tmr[p]=setTimeout(()=>this.flush(p),450);status('saving')},
  resend(p){if(S.blocked)return;if(!S.ready||refreshing||booting){setTimeout(()=>this.resend(p),500);return}
-  this.rq.delete(p);if(this.pend[p]||this.busy[p])return;const o=p==='bm/core'?S.core:p.startsWith('bm/w-')?S.weeks[p.slice(5)]:p.startsWith('bm/c-')?S.checks[p.slice(5)]:p.startsWith('bm/g-')?S.wa.m[p.slice(5)]:null;if(o)this.save(p,o)},
+  this.rq.delete(p);if(this.pend[p]||this.busy[p])return;const o=p==='bm/core'?S.core:p.startsWith('bm/w-')?S.weeks[p.slice(5)]:p.startsWith('bm/c-')?S.checks[p.slice(5)]:p.startsWith('bm/g-')?S.wa.m[p.slice(5)]:p==='bm/fit'?S.wa.fit:null;if(o)this.save(p,o)},
  failed(c,fatal){const m=saveErr(c,fatal);status('err',m);if(this.mode==='fb'&&m&&!this.warned){this.warned=true;toast(m)}},
  async flush(p){
   if(this.busy[p])return;const obj=this.pend[p];if(!obj)return;const t=this.jt[p]||Date.now();delete this.pend[p];this.busy[p]=true;
@@ -4990,12 +5156,13 @@ function fgFit(ms=700,ez){if(!FG)return;const g=fgBox();if(!g)return;const f=$('
  const hd=$('.fgh',f),hb=hd.offsetTop+hd.offsetHeight,cb=g.wide?$('.top').offsetHeight+18:$('.fgx',f).offsetTop+$('.fgx',f).offsetHeight,A={1:RTL?hb:cb,'-1':RTL?cb:hb},B=$$('.fgt',f);
  if(g.wide)for(const b of B)b.style.left=g.W/2+spotOf(b.dataset.part)[0]*clamp(g.W*.25,265,400)+'px';
  const top=sd=>A[sd]+(g.wide?16:10),bot=g.u-10,gap=g.wide?12:8,side=sd=>B.filter(b=>spotOf(b.dataset.part)[0]===sd);
+ const ft=B.find(b=>b.dataset.part==='fit');if(ft){const s=side(spotOf('fit')[0]),k=()=>s.reduce((n,b)=>n+b.offsetHeight+gap,-gap);ft.classList.remove('off');const off=k()>bot-top(spotOf('fit')[0]);ft.classList.toggle('off',off);const l=$('#fgL [data-l="fit"]');if(l)l.style.display=off?'none':'';if(off)B.splice(B.indexOf(ft),1)}
  for(const sd of[-1,1]){const L=side(sd).map(b=>({b,h:b.offsetHeight,y:g.oy*g.H-spotOf(b.dataset.part)[1]*g.k})).sort((p,q)=>p.y-q.y);if(L.length)fgSpread(L,top(sd),bot,gap)}
  fgP={};for(const b of B){const sd=spotOf(b.dataset.part)[0],w=b.offsetWidth;fgP[b.dataset.part]=[g.wide?b.offsetLeft-sd*w/2:sd<0?b.offsetLeft+w:b.offsetLeft,b.offsetTop,sd]}
  FG.to({x:0,y:0,z:0,k:g.k,ox:g.cx,oy:g.oy,mx:0,pitch:.09,roll:0,ring:1},ms,ez);fgAct()}
 /* closer, to the part a panel is about; the panel leaves him the free part of the screen */
 function fgZoom(p,ms=720){const g=fgBox(),sh=$('#sheet .sheet');if(!g||!sh||!FG)return;fgV=p;$('#fg').classList.add('zoom');const v=g.wide?g.H:Math.max(150,g.H-sh.offsetHeight),top=g.wide?$('.top').offsetHeight:0,all={x:0,y:.35,z:0,k:Math.min((v-top-(g.wide?90:26))/18.6,g.wide?44:34)},Z=(x,y,z,m)=>({x,y,z,k:(v-top)/m*(g.wide?.8:1)});
- const to={goals:Z(-.2,7.9,.5,5.2),run:Z(.05,5.0,.8,8.4),sleep:Z(-.2,7.6,.6,6.2),heart:Z(.05,5.0,.8,8.4),lung:Z(-.2,5.0,.8,8.4)}[p]||all;FG.s.rest=p==='goals'?-.35:0;FG.o.free=p==='train';FG.act({week:'walk',steps:'walk',sleep:'sleep',run:'breathe',lung:'breathe',train:'hero'}[p]||'idle');
+ const to={goals:Z(-.2,7.9,.5,5.2),run:Z(.05,5.0,.8,8.4),sleep:Z(-.2,7.6,.6,6.2),heart:Z(.05,5.0,.8,8.4),lung:Z(-.2,5.0,.8,8.4)}[p]||all;FG.s.rest=p==='goals'?-.35:0;FG.o.free=p==='train';FG.act({week:'walk',steps:'walk',fit:'walk',sleep:'sleep',run:'breathe',lung:'breathe',train:'hero'}[p]||'idle');
  FG.to({...to,ox:g.wide?(RTL?.66:.34):.5,oy:(top+v)/2/g.H,mx:0,pitch:.08,roll:0,ring:to===all?1:0},ms)}
 /* what he does now: he walks when it is time to walk, sleeps when it is time to sleep, and stands tall when the day is done */
 function fgAct(){if(!FG||fgV||S.tab!=='me')return;const d=S.tday,z=d===tk()?topOf():{},it=z.cur,q=mePlan(d);FG.act(it&&isSleep(it)||z.night&&z.night.past?'sleep':it&&isWalk(it)?'walk':q.n&&q.k>=q.n?'hero':'idle',900)}
@@ -5012,10 +5179,10 @@ function dayLine(d){const W=Math.max(120,($('#fgE .l')||{}).clientWidth||190),H=
  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><path d="M7 ${y}H${W-7}" stroke="currentColor" stroke-opacity=".16" stroke-width="3" stroke-linecap="round"/>${bar}${ic}${lv?`<circle cx="${fx(X(nm))}" cy="${y}" r="6.6" fill="var(--en)" stroke="var(--cd)" stroke-width="2.8"/>`:''}</svg>`}
 /* the one line under him: what is on now, or what is next */
 function meNow(d){if(d!==tk())return'';const{cur:it,nx,bg,night:ni}=topOf(),row=(k,x,m)=>`<button type="button" class="bynw" ${agAttr(x)}>${icoIt(x)?`<i class="em">${esc(icoIt(x))}</i>`:tile('',x.t,'sm')}<span>${T(k)} <b>${ut(x.t)}</b></span><small class="ltr">${m}</small></button>`;return it?row('lv_now',it,`${hm(it.cont?it.ds:it.s)}–${hmE(it.cont?it.de:it.e)}`):ni?`<button type="button" class="bynw" data-ni><i class="em">🌙</i><span>${niMain(ni,nowM())[0]} <b class="niu">${niMain(ni,nowM())[1]}</b></span></button>`:nx?row('lv_next',nx,hm(nx.s)):bg?row('lv_now',bg,T('bg_to',hmE(bg.e))):''}
-const pillIn=(k,o)=>`<small>${o.l||T('pt_'+k)}</small><b class="ltr">${o.v}</b>${o.no?`<em>${o.no}</em>`:''}`,pill=(k,o)=>`<button type="button" class="fgt p-${k}${spotOf(k)[0]<0?' lf':''}${o.no?' lo':''}" data-part="${k}"><i>${I[PTI[k]]}</i><span>${pillIn(k,o)}</span></button>`;
+const pillIn=(k,o)=>`<small>${o.l||T('pt_'+k)}</small><b class="ltr">${o.v}</b>${o.no?`<em>${o.no}</em>`:o.nb?`<em class="nb">${o.nb}</em>`:''}`,pill=(k,o)=>`<button type="button" class="fgt p-${k}${spotOf(k)[0]<0?' lf':''}${o.no?' lo':''}" data-part="${k}"><i>${I[PTI[k]]}</i><span>${pillIn(k,o)}</span></button>`;
 const wxLine=()=>{const x=wxNow(),n=sunAt(new Date()).e<-.07,h=`<span class="ltr">${hm(nowM())}</span>`;return x?`${wxSvg(wxKind(x.c),n)}<b class="ltr">${Math.round(x.t)}°</b>${h}`:/* not known: no sun is promised */`${h}${!S.wx.on&&navigator.geolocation?`<button type="button" class="wxb" id="wxG" aria-label="${T('wx_go')}">${wxSvg('part',n)}<span>${T('wx_go')}</span></button>`:''}`};
 /* only what changed is written again */
-function mePaint(ms=260){const f=$('#fg');if(!f||!FG)return;const d=S.tday,t=tk(),q=mePlan(d),wm=waDay(d),en=wm?waE(d):null;S.wmd=wm;S.wmE=!!en;f.classList.toggle('wm',wm);const O=wm?waParts(d):partsOf(d),ag=wm&&d===t?waAged():'',[h,why]=ag?[T('wo_t',LRI(ag)),T(lvOn()?'wo_h':S.wa.err?'zs_e':'wo_h')]:wm?waSay(d):sayOf(d),val=k=>`${O[k].v}|${O[k].no||''}`;let fit=false;
+function mePaint(ms=260){const f=$('#fg');if(!f||!FG)return;const d=S.tday,t=tk(),q=mePlan(d),wm=waDay(d),en=wm?waE(d):null;S.wmd=wm;S.wmE=!!en;f.classList.toggle('wm',wm);const O=wm?waParts(d):partsOf(d),ag=wm&&d===t?waAged():'',[h,why]=ag?[T('wo_t',LRI(ag)),T(lvOn()?'wo_h':S.wa.err?'zs_e':'wo_h')]:wm?waSay(d):sayOf(d),val=k=>`${O[k].v}|${O[k].no||''}|${O[k].nb||''}`;let fit=false;
  setH($('.fgh .w',f),d===t?wxLine():'');if(setH($('.fgh h2',f),esc(h)))fit=true;if(setH($('.fgh p',f),esc(why)+(ag?`<button type="button" class="wxb wob" id="woB">${T('zs_s')}</button>`:'')))fit=true;
  const ks=Object.keys(O),kz=(wm?'w,':'')+ks.join();if(kz!==f.dataset.ks){f.dataset.ks=kz;$$('.fgt',f).forEach(b=>b.remove());$('.fgh',f).insertAdjacentHTML('afterend',ks.map(k=>pill(k,O[k])).join(''));$('#fgL').innerHTML=ks.map(k=>`<g data-l="${k}"${O[k].no?' class="lo"':''}><path/><circle r="6.5" class="r"/><circle r="3"/></g>`).join('');$$('.fgt',f).forEach(b=>{b.dataset.v=val(b.dataset.part);b.onclick=()=>openPart(b.dataset.part)});fit=true}
  else for(const k of ks){const b=$(`.fgt[data-part="${k}"]`,f);if(b.dataset.v!==val(k)){b.dataset.v=val(k);$('span',b).innerHTML=pillIn(k,O[k]);b.classList.toggle('lo',!!O[k].no);const l=$(`#fgL [data-l="${k}"]`);if(l)l.classList.toggle('lo',!!O[k].no);fit=true}}
@@ -5110,6 +5277,10 @@ function jobs(a, b, O) {
   const { D, A, W } = O, q = [];
   /* the pulse at rest has a place of its own for each day; it is only asked for when the summary of that day did not have it */
   const rest = (d, v) => { if (v > 20 && v < 150) put(D, d).rh = v; }, pulse = d => ({ p: `/wellness-service/wellness/dailyHeartRate?date=${d}`, f: x => rest(d, num(x || {}, 'restingHeartRate')) });
+  /* the night after day d: how long he needs (nd) and usually needs (nb), what moves it (nw: h short nights, v a pulse that varies less, t training, n a nap), and between which minutes of the clock Garmin would have him in bed (bw).
+     It is told together with the night before it, and the day it carries may be the one he goes to bed on or the one he wakes up on */
+  const coming = (d, x) => { const v = num(x, 'actual', 'baseline'), t = dayOf(x); if (!v || t && (t < d || t > plus(d, 1))) return; const o = put(D, plus(d, 1)), w = [num(x, 'recommendedBedtimeStartMins'), num(x, 'recommendedBedtimeEndMins')]; if (o.nd == null) set(o, 'nd', v); set(o, 'nb', num(x, 'baseline')); if (w.every(m => m != null && m >= 0 && m <= 2880)) o.bw = w.map(m => Math.round(m));
+    o.nw = [['h', 'sleepHistoryAdjustment', /INCREAS/i], ['v', 'hrvAdjustment', /INCREAS/i], ['t', 'trainingFeedback', /INCREAS|CHRONIC|ACUTE/i], ['n', 'napAdjustment', /DECREAS/i]].filter(([, k, r]) => r.test(x[k] || '')).map(q => q[0]).join(''); };
   for (const [s, e] of spans(a, b, 28)) {
     q.push({ p: `/usersummary-service/v2/dailysummaries?startDate=${s}&endDate=${e}`, f: y => { const L = rows(y, 'data'), more = []; for (const x of L) { const d = dayOf(x); if (!d) continue; const o = put(D, d);
       set(o, 'st', num(x, 'movement.steps.value', 'movement.steps', 'totalSteps')); const im = [num(x, 'intensityMinutes.moderate', 'moderateIntensityMinutes'), num(x, 'intensityMinutes.vigorous', 'vigorousIntensityMinutes')]; if (im.some(v => v != null)) o.im = (im[0] || 0) + 2 * (im[1] || 0);
@@ -5120,7 +5291,7 @@ function jobs(a, b, O) {
     q.push({ p: `/sleep-service/sleep/dailySleepSummariesByDate?startDate=${s}&endDate=${e}`, f: r => { for (const y of rows(r)) { const x = y.dailySleepDTO || y, d = dayOf(x) || dayOf(y), m = num(x, 'sleepTimeSeconds'); if (!d || !m) continue; const o = put(D, d), t = [x.sleepStartTimestampLocal, x.sleepEndTimestampLocal].map(v => mins(v, d));
       o.mn = Math.round(m / 60); if (t[0] != null && t[1] != null) { o.a = t[0]; o.z = t[1]; } else { const g = [x.sleepStartTimestampGMT, x.sleepEndTimestampGMT].map(v => (typeof v === 'number' ? Math.round(v / 6e4) : mins(v, '1970-01-01'))); if (g[0] != null && g[1] != null) { o.ga = g[0]; o.gz = g[1]; } /* minutes since 1970: the app knows the local clock */ }
       const g = ['deep', 'light', 'rem', 'awake'].map(k => num(x, k + 'SleepSeconds')); if (g.some(v => v != null)) o.sg = g.map(v => Math.round((v || 0) / 60));
-      set(o, 'sc', num(x, 'sleepScores.overall.value', 'sleepScores.overall')); set(o, 'nd', num(x, 'sleepNeed.actual', 'sleepNeed.baseline')); const nx = dayOf(x.nextSleepNeed), nv = num(x, 'nextSleepNeed.actual', 'nextSleepNeed.baseline'); if (nx > d && nv && put(D, nx).nd == null) set(D[nx], 'nd', nv); set(o, 'ss', num(x, 'avgSleepStress')); set(o, 'br', num(x, 'averageRespirationValue', 'averageRespiration'), 1); set(o, 'ox', num(x, 'averageSpO2Value', 'averageSpO2')); } } });
+      set(o, 'sc', num(x, 'sleepScores.overall.value', 'sleepScores.overall')); set(o, 'nd', num(x, 'sleepNeed.actual', 'sleepNeed.baseline')); coming(d, x.nextSleepNeed); set(o, 'ss', num(x, 'avgSleepStress')); set(o, 'br', num(x, 'averageRespirationValue', 'averageRespiration'), 1); set(o, 'ox', num(x, 'averageSpO2Value', 'averageSpO2')); } } });
     q.push({ p: `/hrv-service/hrv/daily/${s}/${e}`, f: r => { for (const x of rows(r, 'hrvSummaries')) { const d = dayOf(x); if (d) set(put(D, d), 'hv', num(x, 'lastNightAvg')); } } });
     /* the energy through each day. Garmin cuts the day into as many parts as it is told, and of each it gives the lowest and the highest; left alone it gives six numbers a day.
        Some come twice, not always in order, and the last rows may hold nothing. One each quarter of an hour is all a line needs: [minutes since 1970, level] */
@@ -5134,11 +5305,24 @@ function jobs(a, b, O) {
     set(o, 'm', num(x, 'distance')); set(o, 'hr', num(x, 'averageHR')); set(o, 'hx', num(x, 'maxHR')); if (typeof x.activityName === 'string') o.n = x.activityName.slice(0, 60); if (o.k === 'swim') o.w = swim(x); A[id] = o; } return L.length === 100 && s < 300 ? page(s + 100) : null; } }); q.push(page(0));
   return q;
 }
+/* how fit he is, asked for now and then up to day b, the first time over many months. F: from the day to begin at; the most oxygen his body can use, on the days it was measured (vo from runs, vc from rides); fa the age Garmin gives his body (f that age,
+   c his own, a what it could be, and of what it is made of [now, aim, the age with that aim]). A stretch that is refused for its length is asked for in pieces. ok: it was answered, even with nothing in it. A run or a ride holds the number it gave as well: that one stands
+   where nothing better was told */
+function fitness(F, b) {
+  const good = v => v > 10 && v < 100, runs = [], q = [], fill = () => { for (const [k, d, v] of runs) if (F[k][d] == null) set(F[k], d, v, 1); };
+  const met = (s, e) => ({ p: `/metrics-service/metrics/maxmet/daily/${s}/${e}`, f: (r, c) => { if (r == null && c !== 204 && plus(s, 28) <= e) return spans(s, e, 28).map(x => met(...x)); if (r != null || c === 204) F.ok = 1;
+    for (const x of rows(r)) for (const [k, g] of x && typeof x === 'object' ? [['vo', x.generic], ['vc', x.cycling]] : []) { const d = dayOf(g), v = num(g, 'vo2MaxPreciseValue', 'vo2MaxValue'); if (d && good(v)) set(F[k], d, v, 1); } fill(); } });
+  for (const x of spans(F.from, b, 182)) q.push(met(...x));
+  q.push({ p: `/fitnessage-service/fitnessage/v2/${b}?fullHistoryScan=true`, f: r => { const L = (Array.isArray(r) ? r : [r]).filter(x => x && typeof x === 'object'), x = L.filter(y => num(y, 'fitnessAge') != null).pop() || L.pop(); if (!x) return; const o = F.fa = {}; set(o, 'f', num(x, 'fitnessAge'), 1); set(o, 'c', num(x, 'chronologicalAge')); set(o, 'a', num(x, 'achievableFitnessAge'), 1); if (x.invalidReason) o.w = String(x.invalidReason).slice(0, 40);
+    for (const [k, n] of [['vd', 'vigorousDaysAvg'], ['vm', 'vigorousMinutesAvg'], ['rh', 'rhr'], ['bf', 'bodyFat'], ['bm', 'bmi']]) { const v = ['value', 'targetValue', 'potentialAge'].map(m => num(x, `components.${n}.${m}`)); if (v[0] != null) o[k] = v.map(m => (m == null ? null : +m.toFixed(1))); } } });
+  q.push({ p: `/activitylist-service/activities/search/activities?start=0&limit=100&startDate=${F.from}&endDate=${b}`, f: r => { for (const x of rows(r)) { const d = String(x && x.startTimeLocal || '').slice(0, 10), v = num(x, 'vO2MaxValue'), k = kindOf(String(at(x, 'activityType.typeKey') || '')); if (/^\d{4}-\d\d-\d\d$/.test(d) && good(v) && !/swim|str/.test(k)) runs.push([k === 'bike' ? 'vc' : 'vo', d, v]); } fill(); } });
+  return q;
+}
 const tidy = (O, a, b) => ({ v: 1, at: Date.now(), from: a, to: b, d: O.D, a: Object.values(O.A).sort((x, y) => (x.d + String(x.s).padStart(5, '0') < y.d + String(y.s).padStart(5, '0') ? -1 : 1)), w: O.W });
 /* names and kinds, no values: enough to see where a field went */
 const shape = (v, n = 0) => (v === null ? 'null' : Array.isArray(v) ? (v.length ? [shape(v[0], n + 1), 'x' + v.length] : []) : typeof v === 'object' ? (n > 5 ? '…' : Object.fromEntries(Object.keys(v).sort().map(k => [k, shape(v[k], n + 1)]))) : typeof v);
-const peek = t => { const a = plus(t, -6); return { summaries: `/usersummary-service/v2/dailysummaries?startDate=${a}&endDate=${t}`, sleep: `/sleep-service/sleep/dailySleepSummariesByDate?startDate=${a}&endDate=${t}`, hrv: `/hrv-service/hrv/daily/${a}/${t}`, battery: `/wellness-service/wellness/bodyBattery/reports/daily?startDate=${plus(t, -1)}&endDate=${t}&chunks=96`, heart: `/wellness-service/wellness/dailyHeartRate?date=${plus(t, -1)}`, weight: `/weight-service/weight/range/${plus(t, -27)}/${t}?includeAll=true`, workouts: '/activitylist-service/activities/search/activities?start=0&limit=3' }; };
-return{jobs,tidy,shape,peek}})();
+const peek = t => { const a = plus(t, -6); return { summaries: `/usersummary-service/v2/dailysummaries?startDate=${a}&endDate=${t}`, sleep: `/sleep-service/sleep/dailySleepSummariesByDate?startDate=${a}&endDate=${t}`, hrv: `/hrv-service/hrv/daily/${a}/${t}`, battery: `/wellness-service/wellness/bodyBattery/reports/daily?startDate=${plus(t, -1)}&endDate=${t}&chunks=96`, heart: `/wellness-service/wellness/dailyHeartRate?date=${plus(t, -1)}`, weight: `/weight-service/weight/range/${plus(t, -27)}/${t}?includeAll=true`, workouts: '/activitylist-service/activities/search/activities?start=0&limit=3', fitness: `/metrics-service/metrics/maxmet/daily/${plus(t, -181)}/${t}`, age: `/fitnessage-service/fitnessage/v2/${t}?fullHistoryScan=true` }; };
+return{jobs,fitness,tidy,shape,peek}})();
 const waUrl=()=>{const w=S.core&&S.core.set&&S.core.set.wa;return w&&typeof w.u==='string'?waAddr(w.u):''};
 /* the address he pasted, as it is used: a script's own address in its plain form, or the first part of any other. Nothing when it is neither */
 function waAddr(v){let u;try{u=new URL(String(v).trim())}catch{return''}if(u.protocol!=='https:'||u.username||u.password)return'';if(u.hostname!=='script.google.com')return u.search||!/^[\w.-]+$/.test(u.hostname)?'':u.origin;
@@ -5172,8 +5356,15 @@ function lvTake(L,quiet,again){const W=S.wa;if(!waGs()||!L||!(L.t>16e8)||L.t*1e3
  const x=day(d0);for(const k of['st','im'])if(L[k]>=0&&!(x[k]>=L[k]))x[k]=L[k];
  /* a workout is here before Garmin has told its story: it ticks its time, and makes room for the full one when that comes */
  const A=Array.isArray(L.a)?L.a:[];for(let i=0;i+3<A.length;i+=4){const[k,m,s,q]=A.slice(i,i+4);if(!(s>=60)||!(m>0))continue;const d=key(of(m)),M=W.m[mon(d)],b=mi(m);if(!M||M.a.some(a=>a.d===d&&Math.abs(a.s-b)<=5))continue;const a={i:'w'+m,d,s:b,e:b+Math.max(1,Math.round(s/60)),k:LVK[k]||'other',lv:1};if(q>0)a.m=Math.round(q);M.a.push(a);ld.add(mon(d))}
- const S1=lvPts(L.s),z=S1[S1.length-1];W.lv={t,hn:L.hn>=30?L.hn:null,s:z&&t/6e4-z[0]<25?z[1]:null,sl:S1.filter(p=>key(of(p[0]))===d0).map(p=>[mi(p[0]),p[1]]),wb:L.wb};W.L=L;W.done=true;if(!again)LS.set('bm:lv',JSON.stringify(L));
+ const S1=lvPts(L.s),z=S1[S1.length-1];W.lv={t,hn:L.hn>=30?L.hn:null,s:z&&t/6e4-z[0]<25?z[1]:null,sl:S1.filter(p=>key(of(p[0]))===d0).map(p=>[mi(p[0]),p[1]]),wb:L.wb>=0&&L.wb<=100?L.wb:null,rc:L.rc>=0&&L.rc<=500?L.rc:null};W.L=L;W.done=true;if(!again)LS.set('bm:lv',JSON.stringify(L));
  const first=!lvOn();if(first){S.core.set.wa.w=1;saveCore()}waBuild();if(!quiet){waShow();waSoon(900);lvKeep()}return first}
+/* ---------- v8.3: how many hours his body still wants before the next hard workout, at a moment of his day (milliseconds). The watch says it with every message, and between two of them the clock goes on.
+   A message older than half a day says nothing any more. rcEnd: when it is over, in words; rcBy: how many hours are left when this time of his begins, if it is a hard one that lies inside them */
+const rcAt=(ms=Date.now())=>{const l=S.wa.lv;return lvOn()&&l&&l.rc!=null&&lvAge()<720?Math.max(0,l.rc-(ms-l.t)/36e5):null};
+const rcEnd=()=>{const l=S.wa.lv,e=new Date(Math.ceil((l.t+l.rc*36e5)/18e5)*18e5),k=key(e),h=LRI(hm(e.getHours()*60+e.getMinutes()));return k===tk()?h:`${dayNm(k)} ${h}`};
+const rcBy=it=>{if(it.lt||it.fr>=1||it.d<tk()||it.d>add(tk(),1)||!hardIt(it)||isMiss(it)||it.d===tk()&&it.e<=nowM())return 0;const h=rcAt(Math.max(Date.now(),pd(it.d).getTime()+it.s*6e4));return h>=2?Math.round(h):0};
+/* its battery: so low in the evening that it may not see the night through. A night takes a few of its hundred, more with the screen always on or with oxygen measured */
+const BLOW=10,batLow=()=>{const l=S.wa.lv;return lvOn()&&l&&l.wb!=null&&l.wb<=BLOW&&lvAge()<=90};
 /* the documents are written every ten minutes at most, and when he leaves */
 function lvKeep(now){const W=S.wa;if(!W.ld||!W.ld.size||!now&&Date.now()-(W.lk||0)<6e5)return;W.lk=Date.now();for(const m of[...W.ld])if(W.m[m])waKeep(m);W.ld.clear()}
 /* fetch what it told last. W.lw: the page that sets it up is open, and waits for its first word */
@@ -5184,7 +5375,21 @@ const lvOver=(o,n)=>{o=o||{};const v={...o,...n};if(!lvOn())return v;if(n.b&&n.b
 const waDay=d=>!!waUrl()&&waHas(d);
 const fixG=c=>({d:c&&c.d&&typeof c.d==='object'?c.d:{},a:Array.isArray(c&&c.a)?c.a:[],w:c&&c.w&&typeof c.w==='object'?c.w:{},at:Number(c&&c.at)||0});
 /* the last three months, from this device's copy of his documents; then whatever is newer */
-async function waLoad(force){if(!waUrl())return false;const W=S.wa,M=recentMonths(3);try{const D=await Promise.all(M.map(m=>W.m[m]||Store.get('bm/g-'+m)));M.forEach((m,i)=>{if(!W.m[m])W.m[m]=fixG(D[i])});W.at=Math.max(0,...M.map(m=>W.m[m].at));waBuild();if(lvOn()&&!W.lv)try{lvTake(JSON.parse(LS.get('bm:lv')||'null'),true)}catch{}waShow()}catch{}lvPull();return waPull(force,6e4)}
+async function waLoad(force){if(!waUrl())return false;const W=S.wa,M=recentMonths(3);try{const fl=W.fit?null:fitLoad(),D=await Promise.all(M.map(m=>W.m[m]||Store.get('bm/g-'+m)));await fl;M.forEach((m,i)=>{if(!W.m[m])W.m[m]=fixG(D[i])});W.at=Math.max(0,...M.map(m=>W.m[m].at));waBuild();if(lvOn()&&!W.lv)try{lvTake(JSON.parse(LS.get('bm:lv')||'null'),true)}catch{}waShow()}catch{}lvPull();const p=await waPull(force,6e4);if(!p&&!W.busy)waFit(force);return p}
+/* ---------- v8.3: how fit he is. The numbers are few and go back many months, so they have a document of their own, bm/fit: vo and vc what was measured on a day (running, riding), fa the age Garmin gives
+   his body and the day d it was told, ok that a whole year was read once, and at when it was asked for last. In the settings: vw = 1 compares him with women ---------- */
+const fixFit=x=>{const o={vo:{},vc:{},fa:null,ok:0,at:0};if(!x||typeof x!=='object')return o;for(const k of['vo','vc'])for(const d in x[k]||{})if(isDate(d)&&x[k][d]>10&&x[k][d]<100)o[k][d]=x[k][d];if(x.fa&&typeof x.fa==='object')o.fa=x.fa;o.ok=x.ok?1:0;o.at=Number(x.at)||0;return o};
+const fitLoad=async()=>{try{S.wa.fit=fixFit(await Store.get('bm/fit'))}catch{}};
+/* asked for every few hours, and when he has been running, or riding, or walking since; the first time it is a year, and that right away */
+function fitFrom(force){const F=S.wa.fit,n=Date.now()-(F?F.at:0);if(!F||!force&&Date.now()<(S.wa.fx||0))return'';const run=S.wa.acts.some(a=>['run','walk','bike'].includes(a.k)&&pd(a.d).getTime()+a.e*6e4>F.at);return force||run&&n>6e5||n>(F.ok?108e5:72e6)?F.ok?add(key(new Date(F.at)),-7):add(tk(),-363):''}
+/* it goes after his days have come in, on its own: whatever Garmin says to it, they are here. fx: not before then again, when it did not get through */
+async function waFit(force){const W=S.wa;if(W.fb||!S.ready||S.blocked||!waUrl()||Store.mode!=='fb'||!FB.user||navigator.onLine===false)return;if(!W.fit)await fitLoad();const f=fitFrom(force),t=tk(),u=waUrl();if(!f||W.fb)return;W.fb=true;
+ try{let F=null,late=false;if(waGs()){F={from:f,vo:{},vc:{}};const q=GR.fitness(F,t);let n=0;while(q.length){const L=q.splice(0,24),r=await waAsk('/ask',u,{p:L.map(j=>j.p)});L.forEach((j,i)=>{const[c,x]=r.r[i]||[599,null];if(c===429||c>=500){late=true;return}n++;const m=j.f(c===200?x:null,c);if(m)q.push(...[].concat(m))})}if(!n)throw{code:'busy'}}else F=(await waAsk(`/?from=${t}&to=${t}&fit=${f}`,u)).f;
+  if(waUrl()!==u)return;if(F)await fitTake(F,late);W.fx=late?Date.now()+6e5:F?0:Date.now()+216e5;waShow()}catch(e){W.fx=Date.now()+6e5}finally{W.fb=false}}
+/* late: some of it did not come, so it is asked for again before long */
+async function fitTake(f,late){const W=S.wa,p='bm/fit';if(!Store.pend[p]&&!Store.busy[p])await fitLoad();const F=W.fit||(W.fit=fixFit(null)),n=fixFit({vo:{...F.vo,...f.vo},vc:{...F.vc,...f.vc},fa:f.fa&&(f.fa.f!=null||f.fa.w)?{...f.fa,d:tk()}:F.fa,ok:F.ok||f.ok,at:late?F.at:Date.now()});W.fit=n;Store.save(p,n)}
+/* what was measured, day by day, and the last of it on day d */
+const fitPts=(k,d)=>Object.entries(S.wa.fit?S.wa.fit[k]:{}).filter(x=>x[0]<=d).sort((a,b)=>a[0]<b[0]?-1:1),fitLast=(k,d)=>{const P=fitPts(k,d);return P[P.length-1]||null};
 /* one question. A script can neither read a header nor answer the browser's question before the question, so there everything travels in the body, as plain text */
 async function waAsk(p,u=waUrl(),b){let r;const g=waGs(u);try{const t=await FB.user.getIdToken(),s=g?JSON.stringify({t,p,b}):b?JSON.stringify(b):'';
   r=await fetch(g?u:u+p,{...(s?{method:'POST',body:s,keepalive:document.hidden&&s.length<6e4}:{}),...(g?{}:{headers:{Authorization:'Bearer '+t,...(s?{'Content-Type':'application/json'}:{})}}),credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:AbortSignal.timeout?AbortSignal.timeout(7e4):undefined})}catch(x){throw{code:'net',w:String(x&&x.name||x).slice(0,30)}}
@@ -5206,7 +5411,7 @@ async function waPull(force,old=3e5){const W=S.wa,now=Date.now();
   for(const m of new Set(Array.from({length:43},(_,i)=>add(t,-i)).filter(k=>k>=from).map(mon))){const p='bm/g-'+m;if(!Store.pend[p]&&!Store.busy[p]){const c=await Store.get(p);if(c)W.m[m]=fixG(c)}}
   if(lvOn()&&W.L)lvTake(W.L,true,true);
   /* the app may be reading its own documents again just now; it lets go of them when something is being saved, so this waits for it */
-  for(let i=0;i<60&&refreshing;i++)await sleep(100);if(!waUrl())return false;waMerge(r);W.err='';W.nx=0;W.at=Date.now();waBuild();W.done=true;waLog('');waShow();waSoon(700);planSoon(2500);return true}
+  for(let i=0;i<60&&refreshing;i++)await sleep(100);if(!waUrl())return false;waMerge(r);W.err='';W.nx=0;W.at=Date.now();waBuild();W.done=true;waLog('');waShow();waSoon(700);planSoon(2500);waFit(force);return true}
  catch(e){W.err=e&&e.code||'read';W.why=`${e&&e.w||!e.code&&e.message||''} ${W.why}`.trim().slice(0,90);W.done=true;waLog(W.err);W.nx=Date.now()+(['key','nokey','perm','script','owner','setup','signin'].includes(W.err)?36e5:3e5);if(S.tab==='me'&&$('#fg'))waDot();else if(S.tab==='today')waShow();return false}finally{if(W.id===id){W.busy=false;hudPaint();wsFresh()}}}
 /* the last tries, on this device: when, what came of it, and until when the watch had told */
 const waTries=()=>{try{const L=JSON.parse(LS.get('bm:wl')||'[]');return Array.isArray(L)?L:[]}catch{return[]}},waLog=c=>LS.set('bm:wl',JSON.stringify(waTries().concat([{t:Date.now(),c,u:waTo(),s:Math.round((Date.now()-S.wa.tb)/1e3),w:S.wa.why||''}]).slice(-8)));
@@ -5261,12 +5466,16 @@ const wtAt=d=>{const w=wtAll().filter(x=>x[0]<=d);return w.length?w[w.length-1][
 /* ---------- his page, when the watch speaks: the same places on him, other numbers ---------- */
 const WSPOT=RTL?{sleep:[-1,7.4,[-.62,8.5,1.0],4],lung:[-1,2.6,[-.95,4.7,1.35],2],steps:[-1,-4.8,[-1.75,-6.6,1.0],17],heart:[1,6.4,[.60,4.72,1.4],2],train:[1,2.4,[2.72,3.9,.55],6],weight:[1,-5.2,[1.75,-6.6,1.0],10]}
  :{sleep:[1,7.4,[.62,8.5,1.0],4],heart:[1,3.9,[.60,4.72,1.4],2],steps:[1,-4.8,[1.75,-6.6,1.0],10],lung:[-1,5.8,[-.95,4.7,1.35],2],train:[-1,1.8,[-2.72,3.9,.55],13],weight:[-1,-4.8,[-1.75,-6.6,1.0],17]};
-Object.assign(PTI,{heart:'heart',lung:'lungs',steps:'steps',str:'gust'});WSPOT.str=WSPOT.lung;I.gust=ic('<path d="M3 12h3.4l2.2-6 3.6 12 2.6-8 1.5 2H21"/>');const spotOf=k=>(S.wmd&&WSPOT[k])||SPOT[k];
+Object.assign(I,{fit:ic('<path d="M5.3 17.9a8.4 8.4 0 1 1 13.4 0"/><path d="m12 13.4 3.7-4.6"/><circle cx="12" cy="14" r="1.5"/>'),batt:ic('<rect x="3" y="7.5" width="16" height="9" rx="2.6"/><path d="M21.6 10.7v2.6M6.4 10.9v2.2"/>')});
+WSPOT.fit=RTL?[-1,-1.0,[-1.30,-2.6,1.25],16]:[1,-1.0,[1.30,-2.6,1.25],9];
+Object.assign(PTI,{heart:'heart',lung:'lungs',steps:'steps',str:'gust',fit:'fit'});WSPOT.str=WSPOT.lung;I.gust=ic('<path d="M3 12h3.4l2.2-6 3.6 12 2.6-8 1.5 2H21"/>');const spotOf=k=>(S.wmd&&WSPOT[k])||SPOT[k];
 function waParts(d){const n=S.wa.nt[d],y=S.wa.dy[d],O={},w=wtAt(d),q=meWeek('train',wks(d)),a=signOf('rh',d),b=signOf('hv',d),r=signOf('br',d),o=signOf('ox',d);if(n)O.sleep={v:hd(n.mn),no:nightOk(n)?'':T('nt_lo')};
  if(a||b)O.heart={v:a?sgV('rh',a):sgV('hv',b),no:a&&a.bad?T('nt_up'):b&&b.bad?T('nt_hv'):''};if(r||o)O.lung={v:r?sgV('br',r):sgV('ox',o),no:r&&r.bad?T('nt_up'):o&&o.bad?T('nt_ox'):''};
- const c=wkActs(d).length;if(q.n||c)O.train={v:q.n?`${q.k}<i>/${q.n}</i>`:String(c)};if(y)O.steps={v:nf(y.st)};const kg=w==null&&d===tk()?meKg():null;if(w!=null||kg)O.weight={v:fmtN(w??kg.v)};if(d===tk()&&lvNow()){const l=S.wa.lv;if(l.hn)O.heart={...(O.heart||{}),v:String(l.hn),l:T('lv_puls')};if(l.s!=null){delete O.lung;O.str={v:String(l.s),no:l.s>75?T('lv_strh'):'',l:T('lv_str')}}}return O}
+ const c=wkActs(d).length;if(q.n||c)O.train={v:q.n?`${q.k}<i>/${q.n}</i>`:String(c)};if(y)O.steps={v:nf(y.st)};const kg=w==null&&d===tk()?meKg():null;if(w!=null||kg)O.weight={v:fmtN(w??kg.v)};if(d===tk()&&lvNow()){const l=S.wa.lv;if(l.hn)O.heart={...(O.heart||{}),v:String(l.hn),l:T('lv_puls')};if(l.s!=null){delete O.lung;O.str={v:String(l.s),no:l.s>75?T('lv_strh'):'',l:T('lv_str')}}}
+ const F=S.wa.fit,fv=fitLast('vo',d)||fitLast('vc',d);if(fv)O.fit={v:String(Math.round(fv[1]))};else if(F&&F.at&&d===tk())O.fit={v:'–',nb:F.ok?T('ft_how'):''};
+ const rc=d===tk()?Math.round(rcAt()||0):0;if(rc)O.train=O.train?{...O.train,nb:T('rc_p',rc)}:{v:`${rc}<i>${T('h_s')}</i>`,l:T('rc_l')};return O}
 function waSay(d){const t=tk(),n=S.wa.nt[d],X=SGN.map(([k])=>signOf(k,d)).filter(o=>o&&o.bad),lf=usLeft(d),why=X.length?T('sy_bad',X.length):n&&!nightOk(n)?T('sy_sh'):!n?'':lf?T('sy_new',lf):T('sy_ok');if(d!==t)return[dlong(d)+yrOf(d),why];
- const z=enEnd(d);if(!z)return[T('wa_day'),why];const v=z[1],us=lineAt(enUsual(d),z[0]),low=(n&&n.en!=null&&n.en<40)||(us!=null&&v<us-14)||!!bodyLow(nowM()),nx=(instances(d)||[]).some(it=>it.fr<1&&it.s!=null&&it.e>nowM()&&isSport(it));return[T(nowM()<300||!nx&&nowM()>1020&&v<55?'st_ev':low?'st_lo':v>=62?'st_hi':'st_md'),why]}
+ const z=enEnd(d);if(!z)return[T('wa_day'),why];const v=z[1],us=lineAt(enUsual(d),z[0]),low=(n&&n.en!=null&&n.en<40)||(us!=null&&v<us-14)||!!bodyLow(nowM()),nx=(instances(d)||[]).some(it=>it.fr<1&&it.s!=null&&it.e>nowM()&&isSport(it));return[T(nowM()<300||!nx&&nowM()>1020&&v<55?'st_ev':low?'st_lo':v>=62&&!(rcAt()>=12)?'st_hi':'st_md'),why]}
 /* how much of it there is: now, or on another day when he woke up */
 const waE=d=>{const n=S.wa.nt[d],z=enEnd(d);return d===tk()?z?{v:z[1],l:T('nrg')}:null:n&&n.en!=null?{v:n.en,l:T('en_wk')}:null};
 /* the energy of this day as a line: solid where it has been, dotted where it usually goes from here */
@@ -5329,15 +5538,29 @@ function relOf(d){const A=[[],[]];for(let i=d===tk()?1:0;i<42;i++){const k=add(d
 const pnG=(id,l,c)=>`<div class="fig ${c}" id="${id}"><svg role="img" aria-label="${l}"></svg><div class="tip" hidden></div></div>`,pnTabs=(L,d)=>{const K=L.filter(k=>signOf(k,d));return K.length?`<div class="pn2" role="group">${K.map((k,i)=>{const x=signOf(k,d);return `<button type="button" data-sg="${k}" aria-pressed="${!i}" class="${x.bad?'lo':''}"><b class="ltr">${sgV(k,x)}</b><small>${T('sg_'+k)}</small></button>`}).join('')}</div>${pnG('sgF',T('sg_'+K[0]),'byf')}<p class="ntl" id="sgT"></p>`:''};
 function pnSign(sh,k,d){const x=signOf(k,d);if(!x)return;$$('[data-sg]',sh).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sg===k)));const box=$('#sgF',sh);box.innerHTML=`<svg role="img" aria-label="${T('sg_'+k)}"></svg><div class="tip" hidden></div>`;drawTrend(box,{P:signPts(k,d),f:v=>`${v.toFixed(x.f)}${k==='ox'?'%':''}`,n:T('sg_'+k)});$('#sgT',sh).textContent=`${T('sx_'+k)}${x.a==null&&usLeft(d)?` ${T('sy_new',usLeft(d))}.`:''}`}
 const sgGo=(L,d)=>sh=>{const k=L.find(q=>signOf(q,d));if(!k)return;pnSign(sh,k,d);$$('[data-sg]',sh).forEach(b=>b.onclick=()=>{buzz(5);pnSign(sh,b.dataset.sg,d)})},hdm=m=>hd(Math.round(m)),lastDays=(d,n)=>Array.from({length:n},(_,i)=>add(d,i-n+1));
+/* tonight, in one row: it stands with his nights, and opens the whole of it */
+const tnRow=()=>{const ni=tonight();if(!ni)return'';const[l,v]=niMain(ni,nowM()),w=ni.late?null:nightWay(ni);return `<button type="button" class="wxs pnf" id="tnB">${I.moon}<span>${T('tn_t')}: ${l} <b class="niu">${v}</b><small>${w?`<em>${w.b}</em>`:T('bd_need',durL(ni.nd))}</small></span>${CHF}</button>`};
+/* where a number of oxygen stands among people of his age: the borders between low, fair, good, excellent and superior, from the owner's manual of his watch (the Cooper Institute), men and women from 20 to 79 in tens of years.
+   i: his group, T: the borders, a: the ages, p: how far along the five he is, of 100 */
+const FTM=[[41.7,45.4,51.1,55.4],[40.5,44,48.3,54],[38.5,42.4,46.4,52.5],[35.6,39.2,43.4,48.9],[32.3,35.5,39.5,45.7],[29.4,32.3,36.7,42.1]],FTW=[[36.1,39.5,43.9,49.6],[34.4,37.8,42.4,47.4],[33,36.3,39.7,45.3],[30.1,33,36.7,41.1],[27.5,30,33,37.8],[25.9,28.1,30.9,36.7]];
+function fitZone(v,age,w){const k=Math.floor(age/10)-2;if(!(age>=20&&age<80))return null;const Q=(w?FTW:FTM)[k],i=Q.filter(q=>v>=q).length,lo=i?Q[i-1]:Q[0]-9,hi=i<4?Q[i]:Q[3]+9;return{i,T:Q,a:`${k*10+20}–${k*10+29}`,p:(i+clamp((v-lo)/(hi-lo),.05,.95))*20}}
 const WPN={
- sleep(d){const n=S.wa.nt[d],N=nights14(d).map(k=>S.wa.nt[k]),p=sleepPlan(d);return{t:T('pn_sleep'),h:`<div class="pnr">${pnN(hd(n.mn),n.h?esc(T('pn_from',LRI(hmX(n.a)),LRI(hmX(n.z)))):T('pt_sleep'),nightOk(n)?'':' lo')}${n.nd?pnN(hd(n.nd),T('by_nd'),' sm'):''}${n.sc?pnN(Math.round(n.sc),T('by_sc'),' sm'):''}</div>${n.st?splitBar(n.st,STGC,T('stg'),v=>hd(v)):''}${pnH(T('nt_h'))}${pnG('ntF',T('nt_h'),'nts')}<p class="ntl"${N.length<2?' hidden':''}>${esc(p?T('nt_pl',N.filter(nightOk).length,N.length):T('nt_sub',N.filter(nightOk).length,N.length,LRI(hd(390))))} · ${esc(T('nt_avg',LRI(hd(N.reduce((s,x)=>s+x.mn,0)/(N.length||1)))))}</p><div id="reB"></div>`,
-  go(sh){if(nights14(d).some(k=>S.wa.nt[k].h))drawNights($('#ntF',sh),d);else{const L=nights14(d);drawStk($('#ntF',sh),{c:['var(--slp)'],f:hdm,rows:L.map(k=>({p:[S.wa.nt[k].mn],l:HD[dow(k)],z:k===d,tip:[dlong(k),LRI(hd(S.wa.nt[k].mn))]}))})}const D=lastDays(d,42),W=[...new Set(D.map(wks))],f=()=>{const el=$('#reB',sh),R=relOf(d);if(!el||R[0]==null||R[1]==null)return;el.innerHTML=`${pnH(T('by_re'))}<div class="byr">${R.map((v,i)=>`<div class="${i?'b':'a'}"><b class="ltr">${v}%</b><span class="pbar" aria-hidden="true"><i style="width:${v}%"></i></span><small>${T(i?'re_b':'re_a')}</small></div>`).join('')}</div><p class="ntl">${T('re_h')}</p>`},q=need(W,[...new Set(D.map(mon))]);if(q)q.then(f,()=>{});else f()}}},
+ fit(d){const P=fitPts('vo',d),C=fitPts('vc',d),R=P.length?P:C,z=R[R.length-1],c=P.length&&C.length?C[C.length-1]:null,F=S.wa.fit||{},a=F.fa||{},w=S.core.set.vw===1,k=z?fitZone(z[1],a.c,w):null,Z=T('ft_z'),y=a.f!=null,on=q=>esc(q===tk()?T('today'):dshort(q)+yrOf(q)),
+  /* what would make it younger: only what he can do about it, and only where Garmin sees something to gain */
+  lv=y?[['vd',1],['vm',1],['rh',-1]].filter(([q,s])=>{const x=a[q];return Array.isArray(x)&&x[1]!=null&&x[2]!=null&&(x[1]-x[0])*s>0&&x[2]<a.f-.4}).sort((p,q)=>a[p[0]][2]-a[q[0]][2]).filter(([q],i,L)=>q!=='vm'||!L.some(x=>x[0]==='vd')).slice(0,2):[];
+  return{t:T('pn_fit'),h:`${z?`<div class="pnr">${pnN(fmtN(z[1]),`${T('ft_v')} · ${on(z[0])}`)}${c?pnN(fmtN(c[1]),T('ft_cy'),' sm'):''}</div>${k?`<div class="vsc" style="--p:${k.p.toFixed(1)}%"><div class="vsb" aria-hidden="true">${Z.map((_,i)=>`<i class="z${i}${i===k.i?' on':''}"></i>`).join('')}<u></u></div><ul>${Z.map((n,i)=>`<li${i===k.i?' class="on" aria-current="true"':''}>${n}</li>`).join('')}</ul></div>
+   <p class="ntl">${k.i<4?T('ft_nx',Z[k.i+1],LRI(k.T[k.i])):T('ft_top')} · ${T('ft_cm',LRI(k.a),w)} <button type="button" class="lnk vsw" id="ftS">${T('ft_sx',w)}</button></p>`:a.w?`<p class="ntl">${T('ft_by')}</p>`:''}<p class="pns">${T('ft_w')}</p>${pnH(T('ft_mo'))}${pnG('ftF',T('ft_v'),'byf')}<p class="ntl">${T('ft_sl')}</p>`
+   :F.ok?`<p class="pns"><b>${T('ft_v')}</b> ${T('ft_w')}</p>${pnH(T('ft_0'))}<ol class="sws"><li><span>${T('ft_1')}</span></li><li><span>${T('ft_2')}</span></li><li><span>${T('ft_3')}</span></li></ol><p class="ntl">${T('ft_no')}</p>`:`<p class="pns"><b>${T('ft_v')}</b> ${T('ft_w')}</p><p class="ntl">${T('ft_rf')}</p>`}
+  ${y?`${pnH(T('ft_ag'))}<div class="pnr">${pnN(Math.round(a.f),T('ft_yr'))}${a.c?pnN(a.c,T('ft_rl'),' sm'):''}${a.a!=null&&a.a<a.f-.4?pnN(Math.round(a.a),T('ft_ac'),' sm'):''}</div>${lv.length?`<h4 class="pnh4">${T('ft_lv')}</h4><ul class="fta">${lv.map(([q])=>`<li><small>${T('ft_'+q)}</small><span><b class="ltr">${fmtN(a[q][0])}</b>${CHF}<b class="ltr">${fmtN(a[q][1])}</b></span><em>${T('ft_to',LRI(Math.round(a[q][2])))}</em></li>`).join('')}</ul>`:''}`:''}`,
+  go(sh){if(z)drawTrend($('#ftF',sh),{P:R.map(([q,v])=>({d:q,v})),f:v=>fmtN(Math.round(v*10)/10),n:T('ft_v')});const b=$('#ftS',sh);if(b)b.onclick=()=>{buzz(5);if(w)delete S.core.set.vw;else S.core.set.vw=1;saveCore();openPart('fit')}}}},
+ sleep(d){const n=S.wa.nt[d],N=nights14(d).map(k=>S.wa.nt[k]),p=sleepPlan(d);return{t:T('pn_sleep'),h:`<div class="pnr">${pnN(hd(n.mn),n.h?esc(T('pn_from',LRI(hmX(n.a)),LRI(hmX(n.z)))):T('pt_sleep'),nightOk(n)?'':' lo')}${n.nd?pnN(hd(n.nd),T('by_nd'),' sm'):''}${n.sc?pnN(Math.round(n.sc),T('by_sc'),' sm'):''}</div>${n.st?splitBar(n.st,STGC,T('stg'),v=>hd(v)):''}${d===tk()?tnRow():''}${pnH(T('nt_h'))}${pnG('ntF',T('nt_h'),'nts')}<p class="ntl"${N.length<2?' hidden':''}>${esc(p?T('nt_pl',N.filter(nightOk).length,N.length):T('nt_sub',N.filter(nightOk).length,N.length,LRI(hd(390))))} · ${esc(T('nt_avg',LRI(hd(N.reduce((s,x)=>s+x.mn,0)/(N.length||1)))))}</p><div id="reB"></div>`,
+  go(sh){if($('#tnB',sh))$('#tnB',sh).onclick=openNight;if(nights14(d).some(k=>S.wa.nt[k].h))drawNights($('#ntF',sh),d);else{const L=nights14(d);drawStk($('#ntF',sh),{c:['var(--slp)'],f:hdm,rows:L.map(k=>({p:[S.wa.nt[k].mn],l:HD[dow(k)],z:k===d,tip:[dlong(k),LRI(hd(S.wa.nt[k].mn))]}))})}const D=lastDays(d,42),W=[...new Set(D.map(wks))],f=()=>{const el=$('#reB',sh),R=relOf(d);if(!el||R[0]==null||R[1]==null)return;el.innerHTML=`${pnH(T('by_re'))}<div class="byr">${R.map((v,i)=>`<div class="${i?'b':'a'}"><b class="ltr">${v}%</b><span class="pbar" aria-hidden="true"><i style="width:${v}%"></i></span><small>${T(i?'re_b':'re_a')}</small></div>`).join('')}</div><p class="ntl">${T('re_h')}</p>`},q=need(W,[...new Set(D.map(mon))]);if(q)q.then(f,()=>{});else f()}}},
  str(d){return{t:T('pn_str'),h:`<div class="pnr">${pnN(S.wa.lv?S.wa.lv.s??'–':'–',T('lv_str'),S.wa.lv&&S.wa.lv.s>75?' lo':'')}</div>${pnG('stF',T('pn_str'),'enf')}<p class="ntl">${T('lv_strn')}</p>`,go(sh){drawStr($('#stF',sh))}}},
  heart(d){return{t:T('pn_heart'),h:(d===tk()&&lvNow()&&S.wa.lv.hn?`<div class="pnr">${pnN(S.wa.lv.hn,T('lv_puls'))}</div>`:'')+pnTabs(['rh','hv','ss'],d),go:sgGo(['rh','hv','ss'],d)}},
  lung(d){return{t:T('pn_lung'),h:pnTabs(['br','ox'],d),go:sgGo(['br','ox'],d)}},
- train(d){const W=lastDays(d,56).map(wks).filter((w,i,a)=>a.indexOf(w)===i).slice(-8),K=SPT.filter(k=>S.wa.acts.some(a=>a.k===k&&W.includes(wks(a.d)))),sp=(w,k)=>S.wa.acts.filter(a=>a.k===k&&a.d<=d&&wks(a.d)===w).reduce((s,a)=>s+a.e-a.s,0),L=T('spl'),A=S.wa.acts.filter(a=>a.d<=d).slice(-6).reverse(),C=K.map(k=>SPC[SPT.indexOf(k)]),q=meWeek('train',wks(d)),t=tk();
-  return{t:T('pn_train'),h:`<div class="pnr">${q.n?pnN(`${q.k}<i>/${q.n}</i>`,T('thisweek')):''}${pnN(hdm(K.reduce((s,k)=>s+sp(wks(d),k),0)),T('tr_tm'),q.n?' sm':'')}</div>${K.length?`${pnH(T('me_8w'))}${pnG('byW',T('me_8w'),'nts')}<ul class="byk">${K.map((k,i)=>{const v=sp(wks(d),k);return `<li><i style="background:${C[i]}"></i><b class="ltr">${v?hdm(v):'—'}</b><small>${L[SPT.indexOf(k)]}</small></li>`}).join('')}</ul>${pnH(T('tr_last'))}<ul class="mel">${A.map(a=>`<li><button type="button" data-ac="${esc(a.i)}" style="--c:${SPC[SPT.indexOf(a.k)]}">${tile(SPE[a.k]||SPE.other,'')}<span class="mex"><b>${esc(L[SPT.indexOf(a.k)]||'')}</b><small>${esc(a.d===t?T('today'):dshort(a.d))} · ${esc(actTxt(a))}</small></span>${CHF}</button></li>`).join('')}</ul>`:`<p class="pns">${T('tr_none')}</p>`}${swGoal()||S.wa.acts.some(a=>a.k==='swim')?`<div class="acts"><button type="button" class="btn wide" data-swgo><i class="em">🏊</i><span>${T('sw_t')}</span></button></div>`:''}`,
-  go(sh){if($('#byW',sh))drawStk($('#byW',sh),{c:C,f:hdm,rows:W.map((w,i)=>{const p=K.map(k=>sp(w,k));return{p,l:wkLabel(w),z:i===W.length-1,tip:[T('weekof',dshort(w)),...p.map((m,j)=>m?`${L[SPT.indexOf(K[j])]} ${LRI(hdm(m))}`:'').filter(Boolean)]}})});$$('[data-ac]',sh).forEach(b=>b.onclick=()=>{const a=S.wa.acts.find(x=>x.i===b.dataset.ac);if(a)openAct(a)})}}},
+ train(d){const W=lastDays(d,56).map(wks).filter((w,i,a)=>a.indexOf(w)===i).slice(-8),K=SPT.filter(k=>S.wa.acts.some(a=>a.k===k&&W.includes(wks(a.d)))),sp=(w,k)=>S.wa.acts.filter(a=>a.k===k&&a.d<=d&&wks(a.d)===w).reduce((s,a)=>s+a.e-a.s,0),L=T('spl'),A=S.wa.acts.filter(a=>a.d<=d).slice(-6).reverse(),C=K.map(k=>SPC[SPT.indexOf(k)]),q=meWeek('train',wks(d)),t=tk(),r=d===t?rcAt():null,fv=fitLast('vo',d)||fitLast('vc',d);
+  return{t:T('pn_train'),h:`<div class="pnr">${q.n?pnN(`${q.k}<i>/${q.n}</i>`,T('thisweek')):''}${pnN(hdm(K.reduce((s,k)=>s+sp(wks(d),k),0)),T('tr_tm'),q.n?' sm':'')}${r>=.5?`<div class="pnn sm"><b>${Math.round(r)}<i> ${T('h_s')}</i></b><small>${T('rc_n',rcEnd())}</small></div>`:''}</div>${r==null?'':`<p class="ntl">${T(r>=.5?'rc_h':'rc_0')}</p>`}${K.length?`${pnH(T('me_8w'))}${pnG('byW',T('me_8w'),'nts')}<ul class="byk">${K.map((k,i)=>{const v=sp(wks(d),k);return `<li><i style="background:${C[i]}"></i><b class="ltr">${v?hdm(v):'—'}</b><small>${L[SPT.indexOf(k)]}</small></li>`}).join('')}</ul>${pnH(T('tr_last'))}<ul class="mel">${A.map(a=>`<li><button type="button" data-ac="${esc(a.i)}" style="--c:${SPC[SPT.indexOf(a.k)]}">${tile(SPE[a.k]||SPE.other,'')}<span class="mex"><b>${esc(L[SPT.indexOf(a.k)]||'')}</b><small>${esc(a.d===t?T('today'):dshort(a.d))} · ${esc(actTxt(a))}</small></span>${CHF}</button></li>`).join('')}</ul>`:`<p class="pns">${T('tr_none')}</p>`}${swGoal()||S.wa.acts.some(a=>a.k==='swim')?`<div class="acts"><button type="button" class="btn wide" data-swgo><i class="em">🏊</i><span>${T('sw_t')}</span></button></div>`:''}${S.wa.fit&&(fv||S.wa.fit.at&&d===t)?`<button type="button" class="wxs pnf" id="ftB">${I.fit}<span>${T('pn_fit')}<small>${fv?`${T('ft_v')} ${LRI(Math.round(fv[1]))}`:S.wa.fit.ok?T('ft_0'):T('ft_v')}</small></span>${CHF}</button>`:''}`,
+  go(sh){if($('#ftB',sh))$('#ftB',sh).onclick=()=>openPart('fit');if($('#byW',sh))drawStk($('#byW',sh),{c:C,f:hdm,rows:W.map((w,i)=>{const p=K.map(k=>sp(w,k));return{p,l:wkLabel(w),z:i===W.length-1,tip:[T('weekof',dshort(w)),...p.map((m,j)=>m?`${L[SPT.indexOf(K[j])]} ${LRI(hdm(m))}`:'').filter(Boolean)]}})});$$('[data-ac]',sh).forEach(b=>b.onclick=()=>{const a=S.wa.acts.find(x=>x.i===b.dataset.ac);if(a)openAct(a)})}}},
  steps(d){const y=S.wa.dy[d],D=lastDays(d,14).filter(k=>S.wa.dy[k]),im=weekDays(wks(d)).filter(k=>k<=d).reduce((s,k)=>s+((S.wa.dy[k]||{}).im||0),0);return{t:T('pn_steps'),h:`<div class="pnr">${pnN(nf(y.st),T('by_st'))}${im?pnN(im,T('by_im'),' sm'):''}</div>${pnH(T('by_st14'))}${pnG('byM',T('by_st14'),'nts')}`,go(sh){drawStk($('#byM',sh),{c:['var(--nrg)'],f:nf,rows:D.map(k=>({p:[S.wa.dy[k].st],l:HD[dow(k)],z:k===d,tip:[dlong(k),`${LRI(nf(S.wa.dy[k].st))} ${T('by_st')}`]}))})}}},
  weight(d){const P=wtAll().filter(x=>x[0]<=d);return P.length?{t:T('pn_weight'),h:`<div class="pnr">${pnN(fmtN(P[P.length-1][1]),`${T('u_kg')} · ${esc(P[P.length-1][0]===tk()?T('today'):dshort(P[P.length-1][0]))}`)}</div>${pnG('byK',T('pn_weight'),'byf')}`,go(sh){drawTrend($('#byK',sh),{P:P.map(([k,v])=>({d:k,v})),f:fmtN,n:T('pt_weight')})}}:null},
  en(d){const n=S.wa.nt[d],t=d===tk(),z=enEnd(d);return{t:T('pn_en'),h:`<div class="pnr">${t&&z?`<div class="pnn"><b class="ltr" style="color:var(--en)">${Math.round(z[1])}</b><small>${esc(T('en_at',LRI(hm(z[0]%1440))))}</small></div>`:''}${n&&n.en!=null?pnN(Math.round(n.en),T('en_wk'),(t?' sm':'')+(n.en<40?' lo':'')):''}</div>${pnG('enF',T('nrg'),'enf')}<p class="ntl">${T('en_h')}${enUsual(d).length>1?` ${T('en_u')}`:''}</p>`,go(sh){drawDay($('#enF',sh),d)}}}};
@@ -5401,7 +5624,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-gc]'))S.wa.go=D
 const lvMax=()=>lvOn()?40:120;
 const waAged=()=>{if(!waUrl())return'';const z=enEnd(tk());return z&&nowM()-z[0]>lvMax()?hm(Math.min(z[0],1439)):''};
 /* from the watch to Garmin Connect, and from there to here: which of the two steps it stops at is seen at once. A watch that sends by itself goes through the phone, and through nothing else */
-const wPath=()=>{if(lvOn()&&S.wa.lv){const n=(i,t,l='')=>`<span class="n"><i>${i}</i><b${l}>${t}</b></span>`,c=lvAge()>lvMax()?' no':'',t=new Date(S.wa.lv.t),h=key(t)===tk()?hm(t.getHours()*60+t.getMinutes()):esc(dshort(key(t)));return `<div class="wpt" aria-hidden="true">${n(I.watch,T('gc_w'))}<span class="l${c}"><em dir="auto">${h}</em></span>${n(I.phone,T('lv_ph'))}<span class="l${c?' un':''}"><em dir="auto">${h}</em></span>${n(I.asc,'Ascend',' dir="ltr"')}</div>`}const W=S.wa,o=stOld(),at=W.at?new Date(W.at):null,n=(i,t,l='')=>`<span class="n"><i>${i}</i><b${l}>${t}</b></span>`,l=(c,t)=>`<span class="l${c}"><em dir="auto">${t}</em></span>`;
+const wPath=()=>{if(lvOn()&&S.wa.lv){const n=(i,t,l='')=>`<span class="n"><i>${i}</i><b${l}>${t}</b></span>`,c=lvAge()>lvMax()?' no':'',wb=c?null:S.wa.lv.wb,t=new Date(S.wa.lv.t),h=key(t)===tk()?hm(t.getHours()*60+t.getMinutes()):esc(dshort(key(t)));return `<div class="wpt" aria-hidden="true">${wb==null?n(I.watch,T('gc_w')):`<span class="n"><i class="wb${wb<=BLOW?' lo':''}" style="--b:${wb}%">${I.watch}</i><b>${T('gc_w')}</b></span>`}<span class="l${c}"><em dir="auto">${h}</em></span>${n(I.phone,T('lv_ph'))}<span class="l${c?' un':''}"><em dir="auto">${h}</em></span>${n(I.asc,'Ascend',' dir="ltr"')}</div>`}const W=S.wa,o=stOld(),at=W.at?new Date(W.at):null,n=(i,t,l='')=>`<span class="n"><i>${i}</i><b${l}>${t}</b></span>`,l=(c,t)=>`<span class="l${c}"><em dir="auto">${t}</em></span>`;
  return `<div class="wpt" aria-hidden="true">${n(I.watch,T('gc_w'))}${l(W.err?' un':o.m>120?' no':'',o.b!=null?hm(o.b):esc(waTo()||'–'))}${n(I.phone,'Garmin Connect',' dir="ltr"')}${l(W.err?' no':'',W.err?'!':at?key(at)===tk()?hm(at.getHours()*60+at.getMinutes()):esc(dshort(key(at))):'–')}${n(I.asc,'Ascend',' dir="ltr"')}</div>`};
 /* he came back, perhaps from Garmin Connect. What it was handed there takes some seconds to reach Garmin, so as long as the numbers here are old it is asked once more, and twice more when it was this app that sent him there */
 async function waBack(){const W=S.wa,id=W.bk=(W.bk||0)+1,b=stOld(),go=Date.now()-(W.go||0)<18e5;if(go||Date.now()-(W.tb||0)>12e4)W.nx=0;if(!waUrl()||b.m<=120&&!go){waPull(false,6e4);return}
@@ -5457,7 +5680,7 @@ const keyIn=(l=T('ws_key'))=>`<label class="fl" for="wsK">${l}</label><input cla
 function openWatch(){return waUrl()?watchOn():watchAdd()}
 /* connected: how it is, the plan's way to the watch, and what to do when something is wrong */
 function watchOn(){const W=S.wa,g=waGs(),n=Object.keys(W.dy).length,bad=W.err==='key'||W.err==='nokey',o=stOld(),lv=lvOn()&&!!W.lv,ld=lv&&lvAge()>lvMax(),old=lv?ld:!W.err&&o.m>120,sh=sheet(`${shTop(T('ws_t'))}
- <div class="wsv${W.err&&!lv||old?' lo':''}">${wPath()}<span><b>${lv?ld?T('lv_old',LRI(lvAgo())):T('lv_ok'):old?o.b==null?T('zs_0'):T('zs_t',LRI(hm(o.b))):T(W.err?'ws_bad':'ws_ok')}</b><small id="wsM">${lv?ld?T('lv_oldh'):esc(T('lv_at',lvAgo())):W.err?esc(waErr(W.err)):old?T(o.b==null?'gc_h0':AND?'gc_h':'gc_hd'):W.at?esc(T('ws_at',waAgo())):''}</small></span>${old?gcLink(T('gc_o'),'btn pri wide'):''}</div>${g&&!lv&&!bad?`<button type="button" class="wxs lsg" id="wsL">${I.watch}<span>${T('ls_t')}<small>${T('ls_h')}</small></span>${CHF}</button>`:''}
+ <div class="wsv${W.err&&!lv||old?' lo':''}">${wPath()}<span><b>${lv?ld?T('lv_old',LRI(lvAgo())):T('lv_ok'):old?o.b==null?T('zs_0'):T('zs_t',LRI(hm(o.b))):T(W.err?'ws_bad':'ws_ok')}</b><small id="wsM">${lv?ld?T('lv_oldh'):esc(T('lv_at',lvAgo())+(W.lv.wb==null?'':` · ${T('bt_l',LRI(W.lv.wb+'%'))}`)):W.err?esc(waErr(W.err)):old?T(o.b==null?'gc_h0':AND?'gc_h':'gc_hd'):W.at?esc(T('ws_at',waAgo())):''}</small></span>${old?gcLink(T('gc_o'),'btn pri wide'):''}</div>${g&&!lv&&!bad?`<button type="button" class="wxs lsg" id="wsL">${I.watch}<span>${T('ls_t')}<small>${T('ls_h')}</small></span>${CHF}</button>`:''}
  ${bad?`${g?`<form id="wsR" class="wsr" novalidate>${keyIn()}<p class="err" role="alert"></p><div class="wsb"><button class="btn pri" id="wsN">${T('ws_keep')}</button><a class="btn" href="${WAK}" target="_blank" rel="noopener">${T('ws_1b')}</a></div></form>`:`<a class="btn wide" href="${WAK}" target="_blank" rel="noopener">${T('ws_1b')}</a>`}`:`${AND?`<details class="wtr wsd wau"><summary>${T(lv?'lv_cut':'gc_a')}${CHF}</summary><p>${T('gc_a1')}</p>${wsLine('Settings','Apps','Connect','Battery','Unrestricted')}<p>${T('gc_a2')}</p>${wsLine('Settings','Battery','Background usage limits','Never auto sleeping apps','+','Connect')}</details>`:''}<p class="pns">${T(lv?'lv_h':'ws_h')}${n&&!lv?` ${esc(T('ws_n',n))}${LANG==='ar'?'':'.'}`:''}</p>`}
  ${W.err?'':waCan()?`<button type="button" class="wxs wsp" id="wsP" role="switch" aria-checked="${waSends()}">${I.cal}<span>${T('wp_t')}<small>${W.perr&&waSends()?esc(waErr(W.perr)):T(g?'wp_h10':'wp_h')}</small></span><span class="wxw" aria-hidden="true"></span></button>`:`<div class="wxs wsp">${I.cal}<span>${T('wp_t')}<small>${T('wp_h')}</small></span><a class="btn sm" href="${WAC}" target="_blank" rel="noopener">${T('ws_2b')}</a></div>`}${W.err?'':`<button type="button" class="lnk" id="wsS">${T('ws_sh')}</button>`}
  ${waTries().length?`<details class="wtr"${W.err?' open':''}><summary>${T('zs_l')}</summary><ul>${waTries().slice(-5).reverse().map(x=>{const d=new Date(x.t),k=key(d);return `<li><b class="ltr">${k===tk()?'':dshort(k)+' '}${hm(d.getHours()*60+d.getMinutes())}</b><span>${x.c?esc(waErr(x.c)):`${I.check}${x.u?T('zs_o',LRI(x.u)):''}`}</span>${x.w||x.c?`<small class="ltr">${esc(`${x.c} ${x.w}`.trim())}</small>`:''}</li>`}).join('')}</ul></details>`:''}
@@ -5516,6 +5739,8 @@ let painted=-1;
 const NLATE=240,NFREE=30,rawDay=d=>((S.wa.m[mon(d)]||{}).d||{})[d]||{};
 /* the need for the night that ends on morning d; until the watch has told it, the last one it told */
 const ndFor=d=>{for(let i=0;i<8;i++){const v=rawDay(add(d,-i)).nd;if(typeof v==='number'&&v>=240&&v<=720)return Math.round(v)}return 0};
+/* v8.3: what else Garmin says about the night that ends on morning d: between which minutes it would have him in bed (gw, from the midnight that opens d), how much he usually needs (nb) and what has moved it (nw) */
+const gnOf=d=>{const x=rawDay(d),w=Array.isArray(x.bw)&&x.bw.length===2&&x.bw.every(Number.isFinite)?x.bw.map(v=>{v=((Math.round(v)%1440)+1440)%1440;return v>=720?v-1440:v}):null,nb=x.nd&&x.nb>=240&&x.nb<=720?Math.round(x.nb):0;return{gw:w&&w[0]>=-420&&w[1]<=300&&w[1]>=w[0]&&w[1]-w[0]<=240?w:null,nb,nw:nb&&typeof x.nw==='string'?x.nw:''}};
 /* the first thing on morning d, work too, but not an extra */
 const firstOf=d=>(instances(d)||[]).find(x=>!x.opt&&!isSleep(x)&&x.s>=NLATE&&x.s<720)||null;
 /* how long before it he gets up: what he chose; else what his nights say (the middle of them, once there are five); else half an hour */
@@ -5524,11 +5749,28 @@ function upMin(){const c=S.core.set.up;if(typeof c==='number')return[clamp(c,0,2
 const sleepIn=d=>{const y=(instances(add(d,-1))||[]).find(x=>isSleep(x)&&x.e>1440),z=y?null:(instances(d)||[]).find(x=>isSleep(x)&&x.s<300);return y?{a:y.s-1440,z:y.e-1440}:z?{a:z.s,z:z.e}:null};
 /* the night that ends on morning d, in minutes from the midnight that opens it: when to get up and when to be asleep by. A morning that starts late, or with nothing, has no such hour */
 function bedOf(d){const nd=waUrl()?ndFor(d):0;if(!nd||!S.weeks[wks(d)]||!S.weeks[wks(add(d,-1))])return null;const f=firstOf(d),own=sleepIn(d),ld=upMin(),up=own?f?Math.min(own.z,f.s):own.z:f?f.s-ld[0]:null,by=up==null?null:Math.floor((up-nd)/5)*5,bed=by==null?null:own?Math.min(by,own.a):by;
- return own||bed!=null&&bed<=NFREE?{d,nd,f,own,ld,up,bed}:{d,nd,f,own,ld,up:null,bed:null}}
+ return own||bed!=null&&bed<=NFREE?{d,nd,f,own,ld,up,bed,by,...gnOf(d)}:{d,nd,f,own,ld,up:null,bed:null,by:null,...gnOf(d)}}
 /* the same for tonight, in minutes from today's midnight. Until four in the morning tonight is still the night that began yesterday, unless the watch has seen him wake up from it.
-   soon: it is worth a word; get: how long he sleeps if he sleeps now */
-function tonight(){const t=tk(),nm=nowM(),late=nm<NLATE&&!S.wa.nt[t],b=bedOf(late?t:add(t,1));if(!b)return null;const o=late?0:1440,up=b.up==null?null:b.up+o,bed=b.bed==null?null:b.bed+o;if(late&&up!=null&&up-nm<60)return null;
- return{...b,late,up,bed,past:bed!=null&&nm>=bed,get:up==null?b.nd:up-nm,soon:late||nm>=(bed==null?1260:bed-180)}}
+   soon: it is worth a word; get: how long he sleeps if he sleeps now. sug: the morning has no hour of its own, and this one is what Garmin suggests, for as long as it is still ahead */
+function tonight(){const t=tk(),nm=nowM(),late=nm<NLATE&&!S.wa.nt[t],b=bedOf(late?t:add(t,1));if(!b)return null;const o=late?0:1440;let up=b.up==null?null:b.up+o,bed=b.bed==null?null:b.bed+o;if(late&&up!=null&&up-nm<60)return null;
+ const sug=bed==null&&!!b.gw&&nm<b.gw[1]+o;if(sug){bed=b.gw[1]+o;up=bed+b.nd}
+ return{...b,late,up,bed,sug,past:bed!=null&&nm>=bed,get:up==null?b.nd:up-nm,soon:late||nm>=(bed==null||sug?1260:bed-180),lack:0,to:null,last:null,over:0,...(bed==null||sug?{}:nightGap(b,o,nm))}}
+/* where his own plan stands in the way of it: his sleep begins too late (lack: by how much; to: the earliest it can begin tonight, once what comes before it is over), or something ends after the hour (last, and over by how much) */
+function nightGap(b,o,nm){const by=b.by+o,own=b.own?b.own.a+o:null,lack=own==null?0:own-by,L=o?(instances(tk())||[]).filter(x=>!isSleep(x)&&x.s!=null&&!x.opt&&!(x.fr>=1)&&!isMiss(x)&&x.e>Math.max(by,nm)):[],E=own==null?0:Math.max(0,...L.filter(x=>x.s<own).map(x=>x.e)),to=Math.max(by,E,Math.ceil(nm/5)*5),
+ last=L.filter(x=>!x.bg&&x.e>by+10).sort((p,q)=>q.e-p.e)[0]||null;return{lack:lack>=15?lack:0,to:lack>=15&&own-to>=10?to:null,last,over:last?last.e-by:0}}
+/* tonight's sleep begins earlier, this once, with a way back */
+function nightMove(){const ni=tonight();if(!ni||ni.to==null)return;const e=add(ni.d,-1),y=(instances(e)||[]).find(x=>isSleep(x)&&x.e>1440),it=y||(instances(ni.d)||[]).find(x=>isSleep(x)&&x.s<300);if(!it)return;const a=ni.to+(ni.late?1440:0),z=y?it.e:it.e+1440,v=a<1440?{d:e,s:a,e:z}:{d:ni.d,s:a-1440,e:z-1440},undo=snap([wks(e),wks(ni.d)]);
+ if(it.kind==='one'){const o=dropSingle(it.id,it.d);if(o)putSingle(Object.assign(o,v))}else detach(it,v);const q=LS.get('bm:nc');LS.set('bm:nc',JSON.stringify({d:tk(),n:0}));if(!$('#sheet').hidden)closeSheet();render();buzz(12);toast(T('nc_ok',LRI(hmX(a))),()=>{if(q)LS.set('bm:nc',q);else LS.del('bm:nc');undo()})}
+/* what is in the way, in words, and the one thing that can be done about it */
+const nightWay=ni=>ni.lack&&ni.to!=null?{b:T('nc_lk',durL(ni.lack)),s:T('nc_ow',LRI(hmX(ni.own.a))),x:ni.to-(ni.up-ni.nd)>=10?`${T('comma')} ${T('nc_st',durL(ni.to-(ni.up-ni.nd)))}`:'',k:'go',l:T('nc_go',LRI(hmX(ni.to)))}:ni.last?{b:T('nc_la',ut(ni.last.t),LRI(hmE(ni.last.e))),s:T('nc_ov',durL(ni.over)),k:'mv',l:T('bl_m')}:null;
+const wayBtn=(w,c)=>`<button type="button" class="${c}" data-nc="${w.k}">${w.l}</button>`;
+const wayBind=(el,ni)=>$$('[data-nc]',el).forEach(b=>b.onclick=()=>b.dataset.nc==='go'?nightMove():openMove(ni.last));
+/* on Today in the evening, as long as the night has not taken the top of the page. Waved away three evenings in a row, it is quiet for two weeks */
+const ncSaid=()=>{try{return JSON.parse(LS.get('bm:nc')||'{}')||{}}catch{return{}}};
+function nightNote(ni){const w=ni&&!ni.late&&(nowM()>=1020||ni.soon)?nightWay(ni):null,q=ncSaid(),t=tk();if(!w||q.d===t||q.n>=3&&isDate(q.d)&&dayDiff(q.d,t)<14)return'';return `<div class="note nc">${I.moon}<span class="syx"><b>${w.b}</b><small>${w.s}</small></span><span class="nta">${wayBtn(w,'chip')}<button type="button" class="ib sm" id="ncX" aria-label="${T('close')}">${I.x}</button></span></div>`}
+/* its battery, in the evening: gone as soon as it is charging */
+function batNote(){const nm=nowM();return waUrl()&&(nm>=1080||nm<NLATE)&&batLow()&&LS.get('bm:bt')!==(nm<NLATE?add(tk(),-1):tk())?`<div class="note bt">${I.batt}<span class="syx"><b>${T('bt_n',LRI(S.wa.lv.wb+'%'))}</b><small>${T('bt_h')}</small></span><span class="nta"><button type="button" class="ib sm" id="btX" aria-label="${T('close')}">${I.x}</button></span></div>`:''}
+function ncBind(ni){if(ni)wayBind($('#main'),ni);const x=$('#ncX'),y=$('#btX');if(x)x.onclick=()=>{const q=ncSaid(),t=tk();LS.set('bm:nc',JSON.stringify({d:t,n:isDate(q.d)&&dayDiff(q.d,t)<=3?(+q.n||0)+1:1}));render()};if(y)y.onclick=()=>{LS.set('bm:bt',nowM()<NLATE?add(tk(),-1):tk());render()}}
 /* what stands at the top of today, here and on his page: what is on now; else the night, once nothing comes before it; else what comes next. And bg: what all of it stands in front of */
 function topOf(L=dayData(tk()).ag){const nm=nowM(),ni=tonight(),up=L.filter(x=>x.fr<1&&!isMiss(x)&&!(ni&&isSleep(x)&&(x.cont||x.e>1440||x.s>=1080||x.s<300))),bg=L.filter(x=>x.bg&&x.s<=nm&&nm<x.e).sort((a,b)=>b.s-a.s)[0]||null,cur=up.filter(x=>!x.bg&&x.s<=nm&&nm<x.e).sort((a,b)=>b.s-a.s||a.e-b.e)[0]||null,
  nx=cur?null:up.filter(x=>!x.cont&&x.s>nm).sort((a,b)=>a.s-b.s||a.e-b.e)[0]||null,night=!cur&&ni&&ni.soon&&(ni.late||!nx||ni.bed!=null&&ni.bed<=nx.s)?ni:null;return{cur,bg,nx:night?null:nx,night,ni}}
@@ -5549,8 +5791,8 @@ function tasksHTML(it,fut,ar){const pr=it.pr;
 /* a level's notes, folded, on the blocks of its goal */
 function notesHTML(it,open){return (it.gs||[]).map(gl).filter(isSteps).map(g=>lvFor(g,it)).filter(x=>x&&pgOf(x).trim()).map(x=>pgBox(pgOf(x),'n:'+x.id+'@'+it.d,open,T('notes'))).join('')}
 /* nm is the minute the row is judged against: now for today, past the end of the day for a day gone by, before its start for a day to come */
-function agRow(it,nm){const miss=it.fr<1&&isMiss(it),late=!miss&&!it.opt&&it.s!=null&&it.e<=nm&&it.fr<1,pr=it.pr,g=gl(it.g),own=g&&String(g.t||'').trim()!==String(it.t||'').trim();
- const sub=(it.lt?`<span class="optg">${T('bl_w')}</span>`:'')+(waSub(it)||(own?`<span class="agn">${ut(g.t)}</span>`:''))+(pr.n&&!(it.lt&&it.fr>=1)?`<span class="tkc">${I.list}<span class="ltr">${pr.k}/${pr.n}</span></span>`:'')+(it.opt?`<span class="optg">${T('opt')}</span>`:'');
+function agRow(it,nm){const miss=it.fr<1&&isMiss(it),late=!miss&&!it.opt&&it.s!=null&&it.e<=nm&&it.fr<1,pr=it.pr,rc=it.s==null?0:rcBy(it),g=gl(it.g),own=g&&String(g.t||'').trim()!==String(it.t||'').trim();
+ const sub=(it.lt?`<span class="optg">${T('bl_w')}</span>`:'')+(waSub(it)||(own&&!rc?`<span class="agn">${ut(g.t)}</span>`:''))+(pr.n&&!(it.lt&&it.fr>=1)?`<span class="tkc">${I.list}<span class="ltr">${pr.k}/${pr.n}</span></span>`:'')+(it.opt?`<span class="optg">${T('opt')}</span>`:'')+(rc?`<span class="optg rcg">${T('rc_t',LRI(rc))}</span>`:'');
  return `<li class="arow${it.fr>=1?' on':''}${miss?' miss':''}${late?' late':''}${it.s==null?' any':''}" style="--c:${colOf(it)}">${it.s==null?'':`<span class="when ltr">${hm(it.cont?it.ds:it.s)}<small>${hmE(it.cont?it.de:it.e)}</small></span>`}
  <button type="button" class="ain" ${agAttr(it)}>${tile(icoIt(it),it.t)}<span class="atx"><b>${ut(it.t)}</b>${sub?`<span class="asub">${sub}</span>`:''}</span></button>
  ${chkBtn(it,futureLinked(it))}</li>`}
@@ -5559,19 +5801,19 @@ const lft=m=>m>=100?[`${Math.floor(m/60)}:${pad(m%60)}`,T('hour_w')]:[String(m),
 /* what all of it stands in front of: its name, how far along it is, and until when */
 const bgStrip=(it,nm)=>{const a=it.cont?it.ds-1440:it.s;return `<button type="button" class="bgs" data-pk ${agAttr(it)} style="--c:${colOf(it)};--p:${clamp((nm-a)/(it.e-a)*100,0,100).toFixed(1)}%">${tile(icoIt(it),it.t,'xs')}<b>${ut(it.t)}</b><i aria-hidden="true"></i><span>${T('bg_to',LRI(hmE(it.e)))}</span></button>`};
 /* in the evening the hour to be asleep by stands there instead */
-const niStrip=ni=>`<button type="button" class="bgs ni" data-ni>${I.moon}<b>${T('bd_by')} <span class="ltr">${hmX(ni.bed)}</span></b><span>${T('bd_need',durL(ni.nd))}</span></button>`;
+const niStrip=ni=>`<button type="button" class="bgs ni" data-ni>${I.moon}<b>${T(ni.sug?'bd_sgs':'bd_by')} <span class="ltr">${hmX(ni.bed)}</span></b><span>${T('bd_need',durL(ni.nd))}</span></button>`;
 /* nothing is on now: what comes next, and in how long */
-function nextCard({nx:it,bg,ni},nm){const[v,u]=lft(it.s-nm);return `<section class="nxc" style="--c:${colOf(it)}"><button type="button" class="nxm" data-pk ${agAttr(it)}>${tile(icoIt(it),it.t,'lg')}<span class="nxx"><small>${T('lv_next')}</small><b>${ut(it.t)}</b><span class="nxw"><span class="ltr">${hm(it.s)}–${hmE(it.e)}</span>${it.lt?` · ${T('bl_w')}`:''}</span></span><span class="nxt"><small>${T('in_w')}</small><b class="ltr">${v}</b><small>${u}</small></span></button>${bg?bgStrip(bg,nm):ni&&ni.soon&&ni.bed!=null?niStrip(ni):''}</section>`}
+function nextCard({nx:it,bg,ni},nm){const[v,u]=lft(it.s-nm),rc=rcBy(it);return `<section class="nxc" style="--c:${colOf(it)}"><button type="button" class="nxm" data-pk ${agAttr(it)}>${tile(icoIt(it),it.t,'lg')}<span class="nxx"><small>${T('lv_next')}</small><b>${ut(it.t)}</b><span class="nxw"><span class="ltr">${hm(it.s)}–${hmE(it.e)}</span>${it.lt?` · ${T('bl_w')}`:''}${rc?` · ${T('rc_t',LRI(rc))}`:''}</span></span><span class="nxt"><small>${T('in_w')}</small><b class="ltr">${v}</b><small>${u}</small></span></button>${bg?bgStrip(bg,nm):ni&&ni.soon&&ni.bed!=null?niStrip(ni):''}</section>`}
 /* the one thing to say about it, and its number: an hour of the clock or a length of time */
-const niMain=(ni,nm)=>ni.bed==null?[T('bd_free'),durB(ni.nd)]:ni.past?[T('bd_now'),durB(ni.get)]:[T('bd_by'),clkB(ni.bed)],niFirst=ni=>ni.f?T(ni.late?'bd_tod':'bd_tom',ut(ni.f.t),LRI(hm(ni.f.s))):T('bd_open');
+const niMain=(ni,nm)=>ni.bed==null?[T('bd_free'),durB(ni.nd)]:ni.sug?[T('bd_sg'),clkB(ni.bed)]:ni.past?[T('bd_now'),durB(ni.get)]:[T('bd_by'),clkB(ni.bed)],niFirst=ni=>ni.f?T(ni.late?'bd_tod':'bd_tom',ut(ni.f.t),LRI(hm(ni.f.s))):T('bd_open');
 /* the day is over: when to be asleep, and once that hour has gone, how much sleep is still in it */
-function nightCard(ni,nm,all){const[l,v]=niMain(ni,nm),free=ni.bed==null,[lv,lu]=free||ni.past?['','']:lft(ni.bed-nm),p=ni.past?ni.get/ni.nd*100:(1-(ni.bed-nm)/180)*100;
+function nightCard(ni,nm,all){const[l,v]=niMain(ni,nm),w=ni.late?null:nightWay(ni),free=ni.bed==null,[lv,lu]=free||ni.past?['','']:lft(ni.bed-nm),p=ni.past?ni.get/ni.nd*100:(1-(ni.bed-nm)/180)*100;
  return `<section class="nowc nic"><button type="button" class="nwt" data-ni><span class="nwx"><span class="live">${all?I.check:I.moon}${T(all?'t_alldone':'bd_t')}</span><span class="nil">${l}</span><b class="niv">${v}</b><span class="nis">${free?T('bd_wk',LRI(hmX(nm+ni.nd))):T('bd_need',durL(ni.nd))}</span><span class="nis">${niFirst(ni)}</span></span>
- ${free?`<span class="nim" aria-hidden="true">${I.moon}</span>`:`<span class="ring nwr" aria-hidden="true">${ringSVG(clamp(p,0,100))}<span class="rv">${ni.past?I.moon:`<small>${T('left_w')}</small><b class="ltr">${lv}</b><small>${lu}</small>`}</span></span>`}</button></section>`}
+ ${free?`<span class="nim" aria-hidden="true">${I.moon}</span>`:`<span class="ring nwr" aria-hidden="true">${ringSVG(clamp(p,0,100))}<span class="rv">${ni.past?I.moon:`<small>${T('left_w')}</small><b class="ltr">${lv}</b><small>${lu}</small>`}</span></span>`}</button>${w?`<div class="nwz nco"><span><b>${w.b}</b><small>${w.s}</small></span>${wayBtn(w,'btn')}</div>`:''}</section>`}
 /* the hour to be asleep by has its place in the day's list, and what stands behind the day is a band there: what begins inside it stands in the band. So does the hour it is now */
 const bedRow=ni=>`<li class="nib"><button type="button" data-ni><span class="when ltr">${hmX(ni.bed)}</span><i aria-hidden="true">${I.moon}</i><span class="nix"><b>${T('bd_ev')}</b><small>${T('bd_need',durL(ni.nd))}</small></span></button></li>`;
 const bandRow=(it,h)=>`<li class="bgz" style="--c:${colOf(it)}"><button type="button" class="bgh" data-pk ${agAttr(it)}><span class="when ltr">${hm(it.cont?it.ds:it.s)}<small>${hmE(it.cont?it.de:it.e)}</small></span>${tile(icoIt(it),it.t,'sm')}<b>${ut(it.t)}</b></button>${h?`<ul>${h}</ul>`:''}</li>`;
-function listHTML(L,nm,isT,ni){const M=[],out=new Set();if(isT&&L.length)M.push([nm+.5,nowMark(nm)]);if(ni&&ni.bed!=null&&!ni.own)M.push([ni.bed,bedRow(ni)]);M.sort((a,b)=>a[0]-b[0]);
+function listHTML(L,nm,isT,ni){const M=[],out=new Set();if(isT&&L.length)M.push([nm+.5,nowMark(nm)]);if(ni&&ni.bed!=null&&!ni.own&&!ni.sug)M.push([ni.bed,bedRow(ni)]);M.sort((a,b)=>a[0]-b[0]);
  const till=s=>{let h='';while(M.length&&M[0][0]<=s)h+=M.shift()[1];return h},row=it=>till(it.s)+agRow(it,nm);
  return L.map(it=>{if(out.has(it))return'';if(!it.bg)return row(it);const K=L.filter(x=>!x.bg&&!out.has(x)&&x.s>=it.s&&x.s<it.e);K.forEach(x=>out.add(x));return till(it.s)+bandRow(it,K.map(row).join('')+till(it.e-.5))}).join('')+till(1e6)}
 /* what is on now: its name, how long is left, its tasks and one big button */
@@ -5628,15 +5870,17 @@ function bindDials(t){const v=$('#dsV'),r=$('#dsR'),h=$('#dsH'),sg=RTL?-1:1,N=2*
   for(const[n,f]of[['pointermove',mv],['pointerup',up],['pointercancel',up]])addEventListener(n,f)});
  for(const n of['pointerdown','touchstart','focusin'])v.addEventListener(n,()=>grow(),{passive:true});
  put(S.dp);paint(6);say();if(S.dq!=null){const q=S.dq;S.dq=null;put(q,true)}dsT=setTimeout(rest,420)}
+/* why tonight is not like his other nights, when Garmin has told */
+const ndWhy=ni=>{const m=ni.nb?ni.nd-ni.nb:0,w=T('bd_rs'),W=[...ni.nw].filter(c=>m>0?'hvt'.includes(c):c==='n').map(c=>w[c]);return Math.abs(m)<10?'':`${T(m>0?'bd_mo':'bd_le',durL(Math.abs(m)))}${W.length?`: ${W.slice(0,2).join(T('sep'))}`:''}`};
 /* tonight, opened: the hour to be asleep by, how long he needs, when he gets up and how long before the first thing that is, and a reminder on the watch */
 Object.assign(I,{sunup:ic('<path d="M3.5 18.5h17M7.4 18.5a4.6 4.6 0 0 1 9.2 0M12 7v3M5.3 11.6l1.9 1.6M18.7 11.6l-1.9 1.6M8.2 21.4h7.6"/>')});
 function openNight(){const sh=sheet('',false),paint=k=>{const ni=tonight();if(!ni){closeSheet();return}const t=tk(),nm=nowM(),now=ni.bed==null||ni.past,up=ni.up??nm+ni.nd,L=S.wa.nt[t],rm=S.core.set.nb===1,st=(tm,ic,b,c='')=>`<li${c}><span class="ltr">${tm}</span><i aria-hidden="true">${ic}</i><b>${b}</b></li>`,gp=(b,s,x='')=>`<li class="g"><span></span><i aria-hidden="true"></i><span><b>${b}</b><small>${s}</small></span>${x}</li>`;
-  const at=ni.f?ni.f.s+(ni.late?0:1440):0,ld=ni.up!=null&&ni.f&&!ni.own?at-ni.up:0,step=`<span class="nst" dir="ltr"><button type="button" class="ib" data-ul="-5" aria-label="${T('bd_less')}"${ld<=0?' disabled':''}>−</button><button type="button" class="ib" data-ul="5" aria-label="${T('bd_more')}">+</button></span>`;
+  const at=ni.f?ni.f.s+(ni.late?0:1440):0,led=ni.up!=null&&ni.f&&!ni.own&&!ni.sug,ld=led?at-ni.up:0,w=ni.late?null:nightWay(ni),g=ni.gw&&!ni.past&&!ni.sug?ni.gw.map(v=>LRI(hmX(v))):null,far=g&&(ni.bed==null||ni.bed-(ni.late?0:1440)<ni.gw[0]-15||ni.bed-(ni.late?0:1440)>ni.gw[1]+15),step=`<span class="nst" dir="ltr"><button type="button" class="ib" data-ul="-5" aria-label="${T('bd_less')}"${ld<=0?' disabled':''}>−</button><button type="button" class="ib" data-ul="5" aria-label="${T('bd_more')}">+</button></span>`;
   /* from the hour he sleeps to the first thing in the morning, one under the other */
-  sh.innerHTML=`${shTop(T('bd_t'))}<ol class="ntt">${st(now?hm(nm):hmX(ni.bed),I.moon,T(now?'bd_if':'bd_by'),' class="m"')}${gp(durL(now&&ni.up!=null?ni.get:ni.nd),now&&ni.up!=null?T('bd_of',durL(ni.nd)):T('bd_src'))}${st(hmX(up),I.sunup,T('bd_up'))}${ni.up!=null&&ni.f&&!ni.own?gp(durL(ld),T(ni.ld[1]===2?'bd_ld_u':'bd_ld'),step):''}${ni.f&&at>=up?st(hm(ni.f.s),tile(icoIt(ni.f),ni.f.t,'sm'),ut(ni.f.t)):''}</ol>
-  ${ni.own&&ni.own.z-ni.own.a<ni.nd-5&&!now?`<p class="pns">${T('bd_own',LRI(hmX(ni.own.a)),durL(ni.own.z-ni.own.a))}</p>`:!ni.f&&!ni.own?`<p class="pns">${T('bd_free_p')}</p>`:''}${L?`<p class="ntl">${T('bd_ls',durL(L.mn))}</p>`:''}
+  sh.innerHTML=`${shTop(T('bd_t'))}<ol class="ntt">${st(now?hm(nm):hmX(ni.bed),I.moon,T(now?'bd_if':ni.sug?'bd_sg':'bd_by'),' class="m"')}${gp(durL(now&&ni.up!=null?ni.get:ni.nd),now&&ni.up!=null?T('bd_of',durL(ni.nd)):ndWhy(ni)||T('bd_src'))}${st(hmX(up),I.sunup,T(ni.sug||ni.up==null?'bd_wu':'bd_up'))}${led?gp(durL(ld),T(ni.ld[1]===2?'bd_ld_u':'bd_ld'),step):''}${ni.f&&at>=up?st(hm(ni.f.s),tile(icoIt(ni.f),ni.f.t,'sm'),ut(ni.f.t)):''}</ol>
+  ${w?`<div class="nco"><span><b>${w.b}</b><small>${w.s}${w.x||''}</small></span>${wayBtn(w,'btn')}</div>`:ni.own&&ni.own.z-ni.own.a<ni.nd-5&&!now?`<p class="pns">${T('bd_own',LRI(hmX(ni.own.a)),durL(ni.own.z-ni.own.a))}</p>`:ni.sug?`<p class="pns">${T('bd_sgp')}</p>`:!ni.f&&!ni.own?`<p class="pns">${T('bd_free_p')}</p>`:''}${g?`<p class="ntl">${T('bd_gw',...g)}${far?` ${T('bd_gd')}`:''}</p>`:''}${L?`<p class="ntl">${T('bd_ls',durL(L.mn))}</p>`:''}
   ${waSends()&&!ni.own?`<button type="button" class="wxs" id="niR" role="switch" aria-checked="${rm}">${I.watch}<span>${T('bd_rm')}<small>${T('bd_rm_h')}</small></span><span class="wxw" aria-hidden="true"></span></button>`:''}`;
-  $$('[data-close]',sh).forEach(b=>b.onclick=closeSheet);const show=()=>{if(S.tab==='today')render();else if(S.tab==='me'&&$('#fg'))mePaint(300)};
+  $$('[data-close]',sh).forEach(b=>b.onclick=closeSheet);wayBind(sh,ni);const show=()=>{if(S.tab==='today')render();else if(S.tab==='me'&&$('#fg'))mePaint(300)};
   $$('[data-ul]',sh).forEach(b=>b.onclick=()=>{buzz(5);S.core.set.up=clamp(Math.round((ld+ +b.dataset.ul)/5)*5,0,240);saveCore();show();paint(`[data-ul="${b.dataset.ul}"]`)});
   if($('#niR',sh))$('#niR',sh).onclick=()=>{buzz(5);if(rm)delete S.core.set.nb;else S.core.set.nb=1;saveCore();paint('#niR')};
   if(k&&$(k,sh)&&!$(k,sh).disabled)$(k,sh).focus({preventScroll:true})};paint()}
@@ -5661,7 +5905,7 @@ function rToday(){
  $('#main').innerHTML=`<div class="tgrid${fresh?' solo':''}"><section class="scene"><div class="scb" id="scene">${climber(`${full}/${n}`)}</div>
  <div class="sct"><h2>${title}</h2><p>${esc((named?dlong(d):dshort(d))+yrOf(d))}</p>${n&&d<=t?`<span class="vh ltr">${full}/${n}</span>`:''}</div></section><div class="pg">
  ${dialsHTML()}
- ${isT?(n=>n?`<section class="notes">${n}</section>`:'')(stNote()+swNote()+bodyHTML(bl)+fitHTML(fq)+catchHTML(y)+syInvite(t)+(fresh?'':wxAsk(t))):''}
+ ${isT?(n=>n?`<section class="notes">${n}</section>`:'')(stNote()+batNote()+(tp.night?'':nightNote(tp.ni))+swNote()+bodyHTML(bl)+fitHTML(fq)+catchHTML(y)+syInvite(t)+(fresh?'':wxAsk(t))):''}
  ${fresh?welcomeHTML():nothing?`${tp.night?nightCard(tp.night,nm,false):''}<div class="empty"><b>${T('t_empty')}</b><div class="acts c"><button type="button" class="btn pri" id="tAdd">${I.plus}<span>${T('add')}</span></button></div></div>`:`
  ${cur?nowCard(cur,nm):tp.night?nightCard(tp.night,nm,all):isT&&all?`<section class="nowc fin"><h3>${T('t_alldone')}</h3><p>${esc(T('sd_today',full,n))}${rnT.run>1?` · ${esc(T('sd_run',rnT.run))}`:''}</p></section>`:tp.nx?nextCard(tp,nm):tp.bg?`<section class="nxc">${bgStrip(tp.bg,nm)}</section>`:''}
  ${ag.length?`<ul class="tlist">${rows}</ul>`:''}
@@ -5670,7 +5914,7 @@ function rToday(){
  drawScene($('#scene'),{id:d,q:n?(full+(full<n?clamp(dn-full,0,.8):0))/n:0,n,fut:d>t,top:$('.top').offsetHeight});
  bindWelcome();bindTips($('#main'));bindDonut($('#main'));
  $$('#main [data-og]').forEach(el=>el.onclick=()=>openGoalPage(el.dataset.og));if($('#sgAdd'))$('#sgAdd').onclick=e=>openGoal(null,{},e.currentTarget);
- bindDials(t);wxBind();fitBind();bodyBind(bl);if($('#swI'))$('#swI').onclick=openSwim;stBind();
+ bindDials(t);wxBind();fitBind();bodyBind(bl);if($('#swI'))$('#swI').onclick=openSwim;stBind();ncBind(tp.ni);
  if($('#tAdd'))$('#tAdd').onclick=newTime;
  const find=el=>findIt(el.dataset.k,el.dataset.id,el.dataset.d);
  $$('#main .chk[data-k],#main .nowdone').forEach(b=>b.onclick=()=>{const it=find(b);if(!it)return;if(futureLinked(it)){toast(T('notyet'));return}
@@ -5802,7 +6046,7 @@ function bodyLow(at){const t=tk(),nm=nowM(),n=S.wa.nt[t],z=enEnd(t),W=[];if(!waU
  lo=(v,m,a,b)=>{const u=lineAt(U,m);return ok?0:u==null?v<=a?2:v<=b?1:0:v>60?0:v<u-20?2:v<u-10?1:0};
  if(n){const m=nd-n.mn;say(Math.max(0,(m>=120&&(us==null||n.mn<=us-45)?2:m>=75?1:0)-(ok?1:0)),T('bl_sl',durL(n.mn)))}
  say(Math.max(now!=null&&at-nm<=180?lo(now,z[0],15,25):0,n&&n.en!=null?lo(n.en,n.z,35,50):0),now!=null?T('bl_en',now):T('bl_wk',Math.round(n?n.en:0)));
- for(const k of['rh','hv']){const s=signOf(k,t);if(s&&s.bad)say(1,T('bl_'+k))}if(p<2)return null;const u=lineAt(U,now!=null?z[0]:n?n.z:0);return{p,why:W,n,nd,z:now,u:u==null?null:Math.round(u)}}
+ for(const k of['rh','hv']){const s=signOf(k,t);if(s&&s.bad)say(1,T('bl_'+k))}const rc=rcAt(pd(t).getTime()+at*6e4);if(rc>=24)say(1,T('bl_rc',T('hrs',Math.round(rc))));if(p<2)return null;const u=lineAt(U,now!=null?z[0]:n?n.z:0);return{p,why:W,n,nd,z:now,u:u==null?null:Math.round(u)}}
 const bodySaid=()=>{const q=S.core.set.bq;return q&&q.d===tk()&&Array.isArray(q.i)?q.i:[]},bodyDone=()=>!!(S.core.set.bq&&S.core.set.bq.d===tk());
 /* once he has answered for one, the next is not asked about before it is two hours away; after "as it is" twice in a row it takes more (three points) for a word */
 function bodyAsk(){if(bodyDone()&&S.core.set.bq.k)return null;const nm=nowM(),said=bodySaid(),L=(instances(tk())||[]).filter(it=>hardIt(it)&&it.fr<1&&!it.lt&&!isMiss(it)&&nm<it.s+10&&!said.includes(recOf(it))&&(!said.length||it.s-nm<=120));for(const it of L){const o=bodyLow(it.s);if(o&&o.p>=(+S.core.set.bq?.n>1?3:2))return{it,...o}}return null}
@@ -5821,7 +6065,7 @@ async function bodyDo(it,k,x){const t=tk();if(k==='m')try{await ensureWeek(wks(x
  saveCore();if(!$('#sheet').hidden)closeSheet();render();if(m){buzz(12);toast(m,undo)}}
 /* why, and what can be done about it: each answer is one tap */
 function openBody(o){const{it,n,nd,z,u}=o,un=u==null?'':T('bl_un',LRI(u)),x=bodyDay(it),e=it.s+fitLen(it.e-it.s),bar=(l,b,s,p)=>`<li><small>${l}</small><span class="blv"><b>${b}</b>${s?` <small>${s}</small>`:''}</span>${p==null?'':`<span class="blb" aria-hidden="true"><i style="width:${clamp(p,3,100).toFixed(0)}%"></i></span>`}</li>`,opt=(k,b,s,c='')=>`<button type="button" data-bd="${k}"${c}><b>${b}</b><small>${s}</small></button>`;
- const sgs=['rh','hv'].map(k=>[k,signOf(k,tk())]).filter(([,s])=>s&&s.bad).map(([k,s])=>bar(T('sg_'+k),`<span class="ltr">${sgV(k,s)}</span>`,T('bl_us',LRI(`${s.a.toFixed(s.f)}–${s.b.toFixed(s.f)}`)))).join('');
+ const sgs=['rh','hv'].map(k=>[k,signOf(k,tk())]).filter(([,s])=>s&&s.bad).map(([k,s])=>bar(T('sg_'+k),`<span class="ltr">${sgV(k,s)}</span>`,T('bl_us',LRI(`${s.a.toFixed(s.f)}–${s.b.toFixed(s.f)}`)))).join('')+(rcAt(pd(tk()).getTime()+it.s*6e4)>=24?bar(T('rc_l'),T('hrs',Math.round(rcAt())),T('bg_to',rcEnd())):'');
  const sh=sheet(`<div class="fit" style="--c:${colOf(it)}"><div class="peek"><h2 id="sheetT">${tile(icoIt(it),it.t,'lg')}<span>${ut(it.t||T('noname'))}</span></h2><p class="pk2">${I.clock}<span>${T('today')} · ${LRI(`${hm(it.s)}–${hmE(it.e)}`)}</span></p></div>
  <ul class="blg">${n?bar(T('pt_sleep'),durL(n.mn),T('bl_of',durL(nd)),n.mn/nd*100):''}${z!=null?bar(T('nrg'),`<span class="ltr">${z}</span>`,un,z):n&&n.en!=null?bar(T('en_wk'),`<span class="ltr">${Math.round(n.en)}</span>`,un,n.en):''}${sgs}</ul><p class="ftw"><b>${T('bl_p')}</b> ${T('bl_p2')}</p>
  <div class="fto">${opt('l',T('bl_l'),`<span class="ltr">${hm(it.s)}–${hmE(e)}</span>`,' class="on"')}${x?opt('m',T('bl_m'),`${dayNm(x.d)} <span class="ltr">${hm(x.s)}</span>`):it.kind==='one'?opt('x',T('bl_m'),T('bl_m2')):opt('r',T('bl_r'),T('bl_r2'))}</div><p class="ntl">${ltSay(it)}</p>
@@ -6010,7 +6254,7 @@ function paintPeek(sh,it,keep){const rec=it.kind==='hab'?hb(it.id):it.kind==='re
  const th=it.bg?null:tkHome(recOf(it),it),done=pr.fr>=1,miss=!done&&isMiss(it),y=sh.scrollTop,fits=rec&&!done&&fitDue(rec)&&fitRun(rec).run>=FQN?fitRun(rec,awayDays()).run:0;
  const canMove=!done&&it.d===tk()&&it.s!=null&&!it.cont&&it.e<=1440,mvAny=!done&&it.s!=null&&!it.cont&&it.e<=1440;
  sh.innerHTML=`<div class="peek" style="--c:${colOf(it)}"><h2 id="sheetT">${tile(icoIt(it),it.t,'lg')}<span>${ut(it.t||T('noname'))}</span></h2>
- <p class="pk1">${esc(dlong(it.d))} · ${it.s==null?T('anytime'):`<span class="ltr">${hm(it.s)}–${hmE(it.e)}</span>`}</p>${rt?`<p class="pk2">${I.rep}<span>${esc(rt)}</span></p>`:''}${fits?`<p class="pk2 pkf"><span>${T('fq_run',fits)}</span><button type="button" class="lnk" id="pkFit">${T('fq_go')}</button></p>`:''}${it.lt?`<p class="pk2 pkf"><span>${ltSay(it,pr.n)}</span>${done?'':`<button type="button" class="lnk" id="pkFull">${T('bl_fl')}</button>`}</p>`:''}
+ <p class="pk1">${esc(dlong(it.d))} · ${it.s==null?T('anytime'):`<span class="ltr">${hm(it.s)}–${hmE(it.e)}</span>`}</p>${rt?`<p class="pk2">${I.rep}<span>${esc(rt)}</span></p>`:''}${fits?`<p class="pk2 pkf"><span>${T('fq_run',fits)}</span><button type="button" class="lnk" id="pkFit">${T('fq_go')}</button></p>`:''}${it.lt?`<p class="pk2 pkf"><span>${ltSay(it,pr.n)}</span>${done?'':`<button type="button" class="lnk" id="pkFull">${T('bl_fl')}</button>`}</p>`:it.s!=null&&rcBy(it)?`<p class="pk2 pkf"><span>${T('rc_pk',T('hrs',rcBy(it)))}</span></p>`:''}
  ${gsl.length?`<div class="pkg">${gsl.map(g=>`<button type="button" class="chip sm" data-og="${esc(g.id)}"><i class="dot" style="--c:${gcol(g)}"></i>${ut(g.t)}</button>`).join('')}</div>`:''}${pkAct(it)}
  ${pr.n?`<div class="tksec"><div class="tkh"><span>${T('tasks')}</span><b class="ltr">${pr.k}/${pr.n}</b>${th?`<button type="button" class="ib sm" id="pkLv" aria-label="${T('edit')}: ${T('tasks')}">${I.edit}</button>`:''}</div>${tasksHTML(it,fut,'sheet')}</div>`
   :th?`<button type="button" class="lnk" id="pkLv">${I.plus}<span>${T('tk_add')}</span></button>`:''}
@@ -7031,11 +7275,11 @@ async function exportBackup(){try{Store.flushAll();await sleep(700);const docs=O
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'beast-mode',v:1,at:new Date().toISOString(),docs})],{type:'application/json'}));
  a.download=`ascend-${tk()}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},3000);toast(T('bk_done'))}catch{toast(T('bk_fail'))}}
 async function importBackup(file){let j=null;try{j=JSON.parse(await file.text())}catch{}
- const docs=j&&j.docs&&typeof j.docs==='object'?Object.entries(j.docs).filter(([p,d])=>/^bm\/(core|w-\d{4}-\d\d-\d\d|[cg]-\d{4}-\d\d)$/.test(p)&&d&&typeof d==='object'&&!Array.isArray(d)):[];
+ const docs=j&&j.docs&&typeof j.docs==='object'?Object.entries(j.docs).filter(([p,d])=>/^bm\/(core|fit|w-\d{4}-\d\d-\d\d|[cg]-\d{4}-\d\d)$/.test(p)&&d&&typeof d==='object'&&!Array.isArray(d)):[];
  if(!docs.some(([p])=>p==='bm/core'))return toast(T('bk_bad'));
  const c=await ask(T('bk_ask_t'),T('bk_ask_p',docs.length),[['y',T('bk_y'),'pri']]);if(c!=='y')return;
  Store.flushAll();for(let i=0;i<25&&!Store.idle();i++)await sleep(120);
- try{await Store.putMany(docs);closeSheet();S.ready=false;S.weeks={};S.checks={};S.wa.m={};await load();toast(T('bk_ok'))}catch{toast(T('bk_no'))}}
+ try{await Store.putMany(docs);closeSheet();S.ready=false;S.weeks={};S.checks={};S.wa.m={};S.wa.fit=null;await load();toast(T('bk_ok'))}catch{toast(T('bk_no'))}}
 
 /* ---------- shell ---------- */
 
