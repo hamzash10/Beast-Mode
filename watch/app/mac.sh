@@ -194,7 +194,7 @@ main() {
     KEY="$W/key.der"
     openssl genrsa -out "$W/key.pem" 4096 2>/dev/null && openssl pkcs8 -topk8 -inform PEM -outform DER -in "$W/key.pem" -out "$KEY" -nocrypt || halt 'The signature could not be made. Send a picture of this.'
   fi
-  "$W/$JNAME/Contents/Home/bin/java" -Xms256m -Dfile.encoding=UTF-8 -Dapple.awt.UIElement=true -jar "$JAR" -f "$APP/monkey.jungle" -o "$W/Ascend.prg" -y "$KEY" -d "$DEV" -l 0 -r -w < /dev/null \
+  "$W/$JNAME/Contents/Home/bin/java" -Xms256m -Dfile.encoding=UTF-8 -Duser.language=en -Duser.country=US -Dapple.awt.UIElement=true -jar "$JAR" -f "$APP/monkey.jungle" -o "$W/Ascend.prg" -y "$KEY" -d "$DEV" -l 0 -r -w < /dev/null \
     && [ -s "$W/Ascend.prg" ] || halt 'It did not build. Send a picture of the lines above.'
   good 'Built'
 

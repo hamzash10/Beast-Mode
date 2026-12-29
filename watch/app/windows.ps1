@@ -218,7 +218,7 @@ function Ascend {
             $pair = "(:background, :glance)`nmodule Pair {`n    const URL = `"$Url`";`n    const KEY = `"$Key`";`n}`n"
             [IO.File]::WriteAllText((Join $app @('source', 'Pair.mc')), $pair, (New-Object Text.UTF8Encoding $false))
             if (Test-Path -LiteralPath $prg) { Remove-Item -LiteralPath $prg -Force }
-            $with = @('-Xms256m', '-Dfile.encoding=UTF-8', '-jar', $jar, '-f', (Join $app @('monkey.jungle')), '-o', $prg, '-y', (Get-Signature), '-d', $dev, '-l', '0', '-r', '-w')
+            $with = @('-Xms256m', '-Dfile.encoding=UTF-8', '-Duser.language=en', '-Duser.country=US', '-jar', $jar, '-f', (Join $app @('monkey.jungle')), '-o', $prg, '-y', (Get-Signature), '-d', $dev, '-l', '0', '-r', '-w')
             & $java $with | Out-Host
             $ok = $LASTEXITCODE -eq 0 -and (Test-Path -LiteralPath $prg)
         } finally { Clear-Folder $src -Soft }   # your key was in it

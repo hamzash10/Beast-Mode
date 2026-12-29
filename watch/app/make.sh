@@ -71,7 +71,7 @@ module Pair {
 END
 )
 say "Building for $DEV ..."
-java -Xms256m -Dfile.encoding=UTF-8 -Dapple.awt.UIElement=true -jar "$JAR" -f bin/copy/monkey.jungle -o bin/Ascend.prg -y "$KEYS/key.der" -d "$DEV" -l 0 -r -w || stop "It did not build. Send a picture of the lines above."
+java -Xms256m -Dfile.encoding=UTF-8 -Duser.language=en -Duser.country=US -Dapple.awt.UIElement=true -jar "$JAR" -f bin/copy/monkey.jungle -o bin/Ascend.prg -y "$KEYS/key.der" -d "$DEV" -l 0 -r -w || stop "It did not build. Send a picture of the lines above."
 rm -rf bin/copy
 [ -s bin/Ascend.prg ] || stop "It did not build. Send a picture of the lines above."
 say ""
