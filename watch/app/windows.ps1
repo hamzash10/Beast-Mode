@@ -66,15 +66,12 @@ function Ascend {
         foreach ($d in $dirs) { Get-ChildItem -LiteralPath $d -Recurse -File -ErrorAction SilentlyContinue | ForEach-Object { $n++; $b += $_.Length } }
         "$n $b"
     }
+    function Wait-Still { while ($true) { $a = Get-Weight; Start-Sleep -Seconds 2; if ($a -eq (Get-Weight)) { return } } }
     function Wait-Kit {
         $told = ''
         while ($true) {
             $jar = Get-Jar; $have = @(Get-Size)
-            if ($jar -and $have.Count) {
-                $a = Get-Weight; Start-Sleep -Seconds 2
-                if ($a -eq (Get-Weight)) { return }
-                continue
-            }
+            if ($jar -and $have.Count) { Wait-Still; return }
             $now = "$([bool]$jar) $($have.Count)"
             if (-not $told) {
                 Say 'It is not complete yet. In the SDK Manager, from the page that opens now:'
@@ -194,8 +191,19 @@ function Ascend {
 
         Step '1/4' "Garmin's kit"
         Wait-Kit
-        $jar = Get-Jar; $have = @(Get-Size); $dev = $have[0]
-        if ($have.Count -gt 1) { Write-Host '      Which size is your watch, 47 or 42? ' -NoNewline; if ((Read-Host) -match '42') { $dev = 'fr57042mm' } }
+        $dev = @(Get-Size)[0]
+        # only one watch in the kit: that is his. More of them (all are being downloaded, or both sizes): he has to say it
+        if (@(Get-ChildItem -LiteralPath (Join $Kit @('Devices')) -Directory).Count -gt 1) {
+            $dev = ''
+            while (-not $dev) { Write-Host '      Which size is your watch, 47 or 42? ' -NoNewline; $x = Read-Host; if ($x -match '47') { $dev = 'fr57047mm' } elseif ($x -match '42') { $dev = 'fr57042mm' } }
+            $f = Join $Kit @('Devices', $dev, 'compiler.json')
+            if (-not (Test-Path -LiteralPath $f)) {
+                Say 'That one is not here yet. It goes on by itself when it is (SDK Manager, Devices, Forerunner 570).'
+                while (-not (Test-Path -LiteralPath $f)) { Start-Sleep -Seconds 3 }
+            }
+            Wait-Still
+        }
+        $jar = Get-Jar
         Good "Here, with the Forerunner 570 in $($Sizes[$dev])"
 
         Step '2/4' 'Java'

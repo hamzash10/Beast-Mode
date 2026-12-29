@@ -58,15 +58,14 @@ jar() {
 sizes() { for d in fr57047mm fr57042mm; do if [ -f "$KIT/Devices/$d/compiler.json" ]; then printf ' %s' "$d"; fi; done; }
 # how much of it is here: it stays the same only when nothing is being written any more
 weight() { p="$(jar)"; find "${p%/*}" "$KIT/Devices"/fr570* -type f -exec ls -ln {} + 2>/dev/null | awk '{ n++; b += $5 } END { print n, b }'; }
+settle() { while :; do a="$(weight)"; sleep 2; if [ "$a" = "$(weight)" ]; then return 0; fi; done; }
+# only one watch in the kit: that is his. More of them (all are being downloaded, or both sizes): he has to say it
+many() { c=0; for d in "$KIT/Devices"/*/; do if [ -d "$d" ]; then c=$((c + 1)); fi; done; [ "$c" -gt 1 ]; }
 wait_kit() {
   told=''
   while :; do
     j="$(jar)"; s="$(sizes)"
-    if [ -n "$j" ] && [ -n "$s" ]; then
-      a="$(weight)"; sleep 2
-      if [ "$a" = "$(weight)" ]; then return 0; fi
-      continue
-    fi
+    if [ -n "$j" ] && [ -n "$s" ]; then settle; return 0; fi
     now="${j:+sdk}:$s"
     if [ -z "$told" ]; then
       say 'It is not complete yet. In the SDK Manager, from the page that opens now:'
@@ -159,12 +158,20 @@ main() {
 
   step 1/4 "Garmin's kit"
   wait_kit
+  DEV="$(sizes | cut -d' ' -f2)"
+  if many; then
+    DEV=''
+    while [ -z "$DEV" ]; do
+      printf '      Which size is your watch, 47 or 42? '; x=''; read -r x || halt 'Run the command again.'
+      case "$x" in *47*) DEV=fr57047mm ;; *42*) DEV=fr57042mm ;; esac
+    done
+    if [ ! -f "$KIT/Devices/$DEV/compiler.json" ]; then
+      say 'That one is not here yet. It goes on by itself when it is (SDK Manager, Devices, Forerunner 570).'
+      while [ ! -f "$KIT/Devices/$DEV/compiler.json" ]; do sleep 3; done
+    fi
+    settle
+  fi
   JAR="$(jar)"
-  case "$(sizes)" in
-    ' fr57047mm') DEV=fr57047mm ;;
-    ' fr57042mm') DEV=fr57042mm ;;
-    *) printf '      Which size is your watch, 47 or 42? '; read -r x; case "$x" in *42*) DEV=fr57042mm ;; *) DEV=fr57047mm ;; esac ;;
-  esac
   good "Here, with the Forerunner 570 in $(printf '%s' "$DEV" | sed 's/fr570//; s/mm/ mm/')"
 
   step 2/4 'Your line'
