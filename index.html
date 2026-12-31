@@ -5,17 +5,22 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ascend</title>
 <meta name="description" content="Turn goals into a weekly plan, check off your day, and watch your progress.">
-<meta name="theme-color" content="#0f6cf0">
+<meta name="theme-color" content="#0b1526">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<link rel="preload" href="alpine/fonts/dm-700.woff" as="font" type="font/woff" crossorigin>
 <script>/* the saved language sets the page's direction before anything is drawn */try{var l=localStorage.getItem('bm:lang');if(l!=='ar'&&l!=='en')l=/^ar\b/i.test(navigator.language||'')?'ar':'en';document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr'}catch(e){}</script>
-<script>/* the page opens in the light of its own sky: the last one it had when that was a moment ago, else the hour's */(function(){var R=document.documentElement,h=new Date().getHours(),c=h>5&&h<17?'dyz':'ntz inkn',v=null;try{var k=JSON.parse(localStorage.getItem('bm:sk')||'null');if(k&&Date.now()-k.t<36e5&&Date.now()>=k.t&&/^(dyz|ntz)( inkt)?$/.test(k.c)){c=k.c;v=k.v}}catch(e){}R.className=c.replace(' inkn','');for(var n in v||{})if(/^--[a-z0-9]+$/.test(n)&&/^#[0-9a-f]{6}$/i.test(v[n]))R.style.setProperty(n,v[n]);var m=document.querySelector('meta[name=theme-color]');if(m)m.content=v&&v['--k0']||(c==='dyz'?'#0f6cf0':'#15165f')})()</script>
+<script>/* the page opens in the light of its own sky: the last one it had when that was a moment ago, else the hour's */(function(){var R=document.documentElement,h=new Date().getHours(),c=h>5&&h<17?'dyz':'ntz inkn',v=null;try{var k=JSON.parse(localStorage.getItem('bm:sk')||'null');if(k&&Date.now()-k.t<36e5&&Date.now()>=k.t&&/^(dyz|ntz)( inkt)?$/.test(k.c)){c=k.c;v=k.v}
+ var mode=localStorage.getItem('bm:appearance');
+ if(mode==='dark'||mode==='light'){
+  var forced=mode==='dark'?'ntz':'dyz';
+  if(c.indexOf(forced)!==0){v=null;c=forced}
+ }
+ }catch(e){}R.className=c.replace(' inkn','');for(var n in v||{})if(/^--[a-z0-9]+$/.test(n)&&/^#[0-9a-f]{6}$/i.test(v[n]))R.style.setProperty(n,v[n]);var m=document.querySelector('meta[name=theme-color]');if(m)m.content=c.startsWith('dyz')?'#f7f9fc':'#0b1526'})()</script>
 <style>
 /* VOICE   a coach in your corner: short Levantine lines, numbers first, nothing extra
    IDEA    a dashboard after dark: the day is a dial you close, and the week is seven of them
@@ -2974,6 +2979,7 @@ label#coFl:focus-within{outline:2px solid var(--brand);outline-offset:2px;border
 .wsi .seg{display:flex}
 .wsi .seg button{flex:1;min-height:40px;font-size:var(--t3)}
 </style>
+<link rel="stylesheet" href="alpine/ascend.css">
 </head>
 <body>
 <div id="sky" aria-hidden="true"></div>
@@ -2992,7 +2998,7 @@ label#coFl:focus-within{outline:2px solid var(--brand);outline-offset:2px;border
 <div id="ask" class="sheet-bg ask" hidden><div class="sheet sm" role="alertdialog" aria-modal="true" aria-labelledby="askT"><h2 id="askT"></h2><p id="askP" class="mut"></p><div class="acts stack" id="askB"></div></div></div>
 <div id="toast" class="toast" role="status" hidden></div>
 <script src="firebase-config.js"></script>
-<script>window.BM_WEB=true;window.BM_VER='v8.5';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+<script>window.BM_WEB=true;window.BM_VER='v8.6';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 <script>
 {
 'use strict';
@@ -3005,6 +3011,8 @@ document.documentElement.lang=LANG;document.documentElement.dir=RTL?'rtl':'ltr';
 /* the month names an Arabic reader in the Levant expects; the device's region decides */
 const LEV=(()=>{try{return /^Asia\/(Jerusalem|Hebron|Gaza|Amman|Beirut|Damascus|Baghdad)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone||'')||(navigator.languages||[]).some(l=>/^ar-(JO|LB|SY|PS|IQ|IL)\b/i.test(l))}catch{return false}})();
 const STR={en:{
+ appearance:'Appearance',themeAuto:'Auto',themeLight:'Light',themeDark:'Dark',themeInfo:'Auto follows the daylight in your sky.',
+ weekSoFar:'Week so far',showDay:'Show daily progress',showWeek:'Show weekly progress',ridgeCount:(k,n)=>`${k} of ${n} done`,openDay:'Open day',schedule:'Schedule',finished:n=>`${n} completed`,helloAM:'Good morning',helloPM:'Good afternoon',helloEve:'Good evening',
  days:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],dsh:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],hd:['S','M','T','W','T','F','S'],
  mon:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],comma:',',sep:', ',
  dur:m=>m<60?`${m}m`:`${Math.floor(m/60)}h${m%60?` ${m%60}m`:''}`,left:s=>`${s} left`,
@@ -3561,6 +3569,8 @@ const STR={en:{
  ft_nb:'no answer yet',
 },
 ar:{
+ appearance:'المظهر',themeAuto:'تلقائي',themeLight:'فاتح',themeDark:'داكن',themeInfo:'يتغيّر المظهر التلقائي مع ضوء النهار.',
+ weekSoFar:'الأسبوع حتى الآن',showDay:'اعرض تقدّم اليوم',showWeek:'اعرض تقدّم الأسبوع',ridgeCount:(k,n)=>`أنجزت ${k} من ${n}`,openDay:'يوم مفتوح',schedule:'الجدول',finished:n=>`أنجزت ${n}`,helloAM:'صباح الخير',helloPM:'نهارك سعيد',helloEve:'مساء الخير',
  days:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],dsh:['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'],hd:['ح','ن','ث','ر','خ','ج','س'],
  mon:LEV?['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول']:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],comma:'،',sep:'، ',
  dur:m=>m<60?`${m} د`:`${Math.floor(m/60)} س${m%60?` ${m%60} د`:''}`,left:s=>`باقي ${s}`,
@@ -4179,6 +4189,143 @@ google:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="curren
 
 /* ---------- storage: the artifact's db when this view has one, otherwise this browser ---------- */
 const LS={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch{return false}},del(k){try{localStorage.removeItem(k)}catch{}}};
+/* The day and the current week use the planner's counts. The moving marker also
+   includes progress inside an unfinished block. No extra completion data. */
+const appearance = () => {
+ const key=LS.get('bm:appearance');
+ return key==='light'||key==='dark'?key:'auto';
+};
+const displayDate = (d,withDay=true) => {
+ try {
+  return new Intl.DateTimeFormat(RTL?(LEV?'ar-JO':'ar-EG'):'en-US',
+    {weekday:withDay?'long':undefined,month:'long',day:'numeric',calendar:'gregory',numberingSystem:'latn',
+     ...(yrOf(d)?{year:'numeric'}:{})}).format(pd(d));
+ } catch {return dlong(d)+yrOf(d)}
+};
+const chevronDown='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+const globe='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4" ry="9.25"/><path d="M3 12h18"/></svg>';
+const googleMark='<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.76h3.57c2.09-1.92 3.27-4.74 3.27-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.76c-.98.66-2.23 1.05-3.71 1.05-2.86 0-5.29-1.93-6.16-4.53H2.15v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.84 14.1a6.6 6.6 0 0 1 0-4.2V7.06H2.15a11 11 0 0 0 0 9.88z"/><path fill="#EA4335" d="M12 5.37c1.62 0 3.06.56 4.2 1.64l3.15-3.15A10.57 10.57 0 0 0 12 1a11 11 0 0 0-9.85 6.06L5.84 9.9C6.71 7.3 9.14 5.37 12 5.37z"/></svg>';
+
+function dayHead(title,d) {
+ const live=S.wx.on&&wxNow();
+ return `<header class="day-head">
+   <div><p>${esc(displayDate(d,title!==DAYS[dow(d)]))}</p><h2>${esc(title)}</h2></div>
+   ${live&&d===tk()? `<button type="button" class="day-weather" id="dayWeather" aria-label="${T('wx_t')}">${wxSvg(wxKind(live.c),SK.n)}<b class="ltr">${Math.round(live.t)}°</b></button>`:''}
+ </header>`;
+}
+const ridgePanel=()=>`<section class="ridge" aria-label="${T('progress')}">
+  <div class="scb" id="scene" aria-hidden="true">${climber('')}</div>
+  <div class="ridge-copy">
+   <button type="button" id="rangeSwitch" hidden><span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-4-4M20 16H4l4 4"/></svg></button>
+   <span class="ridge-title" hidden></span>
+   <strong aria-live="polite" aria-atomic="true"></strong>
+  </div></section>`;
+
+/* Points follow the painted slope as fractions of the artboard. The SVG and
+   climber share one projection across sizes, in both reading directions. */
+function drawRidge(box,o) {
+ const me=$('.cl',box), n=o.n;
+ return picture(box,(w,h,layer)=>{
+  const line=[[.095,.946],[.194,.889],[.267,.891],[.36,.791],[.427,.783],[.52,.659],
+    [.61,.634],[.676,.54],[.73,.523],[.794,.435],[.834,.423],[.861,.316],[.883,.219]];
+  const track=trailOf(line.map(([x,y],i)=>[(RTL?1-x:x)*w,(y+(i>0&&i<line.length-1?(rnd(seedOf(o.id)+i)-.5)*.034:0))*h]));
+  const points=track.D.map(v=>track.at(v/track.len)), [x,y]=track.at(1),dir=RTL?-1:1;
+  const d=ptS(points),stops=n>1&&n<=Math.min(22,w/18)?Array.from({length:n-1},(_,i)=>(i+1)/n):[];
+  const mast=Math.min(28,y-5);
+  layer.innerHTML=`<svg class="route" viewBox="0 0 ${w} ${h}" aria-hidden="true">
+   <path d="${d}" fill="none" stroke="white" stroke-opacity=".94" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 5"/>
+   <path class="distance" d="${d}" pathLength="100" fill="none" stroke="var(--lit)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+   ${stops.map(q=>{const [cx,cy]=track.at(q);return `<circle class="post-dot" cx="${cx}" cy="${cy}" r="3.1"/>`}).join('')}
+   <g class="flg" transform="translate(${x} ${y}) scale(${dir} 1)">
+    <path d="M0 0V${-mast}" stroke-width="1.75" stroke-linecap="round"/>
+    <path class="fl" d="M0 ${-mast}l15 5-15 5z"/></g>
+   <circle class="pin" r="5.7" stroke="white" stroke-width="2.5"/></svg>`;
+  const flag=$('.flg',layer),dist=$('.distance',layer),pin=$('.pin',layer),dots=$$('.post-dot',layer);
+  me.hidden=!n||o.fut;
+  box.classList.toggle('night',SK.n);
+  const put=q=>{
+   const [u,v]=track.at(q), [cx,cy]=track.at(q*(1-12/track.len));
+   me.style.transform=`translate(${cx}px,${cy}px)`;
+   me.classList.toggle('won',q>=1);
+   pin.setAttribute('cx',u);pin.setAttribute('cy',v);
+   pin.style.display=me.hidden?'none':'';
+   dist.style.display=q>0?'':'none';
+   dist.setAttribute('stroke-dasharray',`${q*100} 101`);
+   dots.forEach((e,i)=>e.classList.toggle('passed',q>=stops[i]));
+   flag.classList.toggle('on',q>=1);
+  };
+  if(me.hidden){put(0);return}
+  walkTo(box,me,o,n,o.q,put,k=>{if(k.to===1){flag.classList.add('up');burst(box,[x,y])}});
+ });
+}
+function ridgeProgress(day,week,useWeek) {
+ const {n,full,dn}=day, weekly=!!(useWeek&&week&&week.plan);
+ const count=weekly?week.plan:n, done=weekly?week.full:full, amount=weekly?week.f:dn;
+ return {weekly,count,done,q:count?clamp(amount/count,0,1):0};
+}
+function bindRidge(day,week,isToday) {
+ const box=$('#scene'), root=box.parentElement, toggle=$('#rangeSwitch'),label=$('.ridge-title',root);
+ const show=()=>{
+  const {weekly,count,done,q}=ridgeProgress(day,week,isToday&&S.ridgeWeek);
+  const title=weekly?T('thisweek'):isToday?T('today'):T('v_day');
+  toggle.hidden=!(isToday&&week&&week.plan);label.hidden=!toggle.hidden;
+  label.textContent=$('span',toggle).textContent=title;
+  toggle.setAttribute('aria-label',title+' · '+T(weekly?'showDay':'showWeek'));
+  $('strong',root).textContent=count?T('ridgeCount',done,count):T('openDay');
+  if(S.stopRidge){S.stopRidge();box.innerHTML=climber('')}
+  const draw=drawRidge(box,{id:weekly?'week:'+wks(tk()):S.tday,n:count,q,fut:!weekly&&S.tday>tk()});
+  S.scn=draw; S.stopRidge=draw.dispose;
+ };
+ toggle.onclick=()=>{S.ridgeWeek=!S.ridgeWeek;show()};show();
+}
+
+/* Drag to reveal a second target for the same non-destructive check action.
+   Scrolling, taps, keyboard interaction and the original Undo stay intact. */
+function swipeAgenda(root) {
+ let active=null,open=null,swallowed=null;
+ const close=()=>{if(open){open.classList.remove('revealed');$('.swipe-action',open).inert=true;open=null}};
+ for(const row of $$('.arow',root)){
+  const tick=$('.chk[data-k]:not(:disabled)',row);if(!tick)continue;
+  const action=document.createElement('button');
+  action.type='button';action.className='swipe-action';action.tabIndex=-1;
+  action.inert=true;
+  action.innerHTML=tick.classList.contains('on')?ic('<path d="M9 4 3 10l6 6M3 10h11a6 6 0 0 1 0 12"/>'):I.check;
+  action.append(document.createTextNode(T(tick.classList.contains('on')?'undo':'done')));
+  action.onclick=()=>tick.click();row.append(action);row.classList.add('swipeable');
+ }
+ root.addEventListener('pointerdown',e=>{
+  swallowed=null;
+  if(e.target.closest('.swipe-action'))return;
+  const row=e.target.closest('.swipeable');
+  if(open&&open!==row)close();
+  if(!row||e.pointerType==='mouse'||!e.isPrimary||e.target.closest('.chk'))return;
+  active={row,x:e.clientX,y:e.clientY,id:e.pointerId,prior:row===open?82:0};
+ });
+ root.addEventListener('pointermove',e=>{
+  const a=active;if(!a||a.id!==e.pointerId)return;
+  const dx=(a.x-e.clientX)*(RTL?-1:1),dy=Math.abs(e.clientY-a.y);
+  if(!a.drag){
+   if(dy>9&&dy>Math.abs(dx)){active=null;return}
+   if(Math.abs(dx)<12||(!a.prior&&dx<0))return;
+   a.drag=true;a.row.setPointerCapture(e.pointerId);a.row.classList.add('sliding');
+  }
+  a.dist=clamp(dx+a.prior,0,82);
+  a.row.style.setProperty('--slide',(RTL?1:-1)*a.dist+'px');
+ });
+ const end=e=>{
+  const a=active;if(!a||a.id!==e.pointerId)return;active=null;
+  if(!a.drag)return;
+  a.row.style.removeProperty('--slide');a.row.classList.remove('sliding');close();
+  if(e.type==='pointerup'&&a.dist>38){open=a.row;open.classList.add('revealed');$('.swipe-action',open).inert=false}
+  swallowed=a.row;
+ };
+ root.addEventListener('pointercancel',end);root.addEventListener('pointerup',end);
+ root.addEventListener('click',e=>{
+  if(e.detail&&swallowed&&swallowed.contains(e.target)){swallowed=null;e.stopPropagation();return}
+  if(open&&!e.target.closest('.swipe-action,.chk')){close();e.stopPropagation()}
+ },true);
+}
+
 const TABN=['today','goals','cal','prog'],H0=location.hash.slice(1);
 const S={core:null,weeks:{},checks:{},tab:TABN.includes(H0)?H0:'today',view:LS.get('bm:view')||(innerWidth>=900?'week':'3'),anchor:tk(),goal:null,ready:false,blocked:false,scroll:null,day:tk(),tday:tk(),pgx:{},pv:LS.get('bm:pv')||'week',pa:tk(),lvup:null,pfocus:null};
 if(!['day','3','week'].includes(S.view))S.view='3';if(!['day','week','month'].includes(S.pv))S.pv='week';
@@ -4534,7 +4681,7 @@ const colOf=it=>{const g=gl(it.g);return g?gcol(g):fcol(it.f)};
 function nextGCol(){const used=S.core.goals.map(gcolN);for(let i=1;i<=8;i++)if(!used.includes(i))return i;return S.core.goals.length%8+1}
 const daysTxt=ds=>{const a=[...new Set(ds||[])].sort();return a.length===7?T('everyday'):a.map(i=>DSH[i]).join(T('sep'))};
 const leftTxt=g=>g.dl?T('dleft',Math.round((pd(g.dl)-pd(tk()))/864e5)):'';
-const loadingHTML=()=>`<div class="empty quiet"><b>${T('loading')}</b></div>`;
+const loadingHTML=()=>`<div class="skeleton" role="status"><span class="vh">${T('loading')}</span><i></i><i></i><i></i><i></i></div>`;
 /* the name of a goal or a block, with the icon it will carry in front: tapping the icon opens the choices */
 const icoField=(val,ph,max)=>`<div class="namerow"><button type="button" class="icob" id="icoB" aria-label="${T('icon')}" aria-expanded="false"></button><input dir="auto" class="in" name="t" maxlength="${max}" autocomplete="off" value="${esc(val)}" placeholder="${esc(ph)}" aria-label="${T('name')}"></div>
  <div class="icog" id="icoG" hidden>${EMOS.map(e=>`<button type="button" data-e="${e}">${e}</button>`).join('')}<button type="button" class="auto" data-e="">${T('auto')}</button></div>`;
@@ -4716,7 +4863,7 @@ const PROGS=()=>{const pod=PX('Pronunciation Podcast: الحلقة الجاية'
   b:[{t:PX('وزن الجمعة','Friday weigh-in'),i:'⚖️',days:[5],s:450,e:460}]},
  {i:'🍬',t:PX('بلا حلو بعد العشا','No sweets after dinner'),d:PX('كل مسا بينحسب لحاله. بتكبس بس إذا زلّيت','Every evening counts by itself. Tap only if you slip'),quit:1,b:[]},
  {i:'📚',t:PX('قراءة كل يوم','Read every day'),d:PX('20 دقيقة قبل النوم','20 minutes before bed'),b:[{t:PX('قراءة','Reading'),i:'📚',days:[0,1,2,3,4,5,6],s:1320,e:1340}]}]};
-function welcomeHTML(){return `<section class="welc"><h3>${T('w_title')}</h3>
+function welcomeHTML(){return `<section class="welc">${S.tab==='today'?`<p class="hello">${T(nowM()<720?'helloAM':nowM()<1020?'helloPM':'helloEve')}</p>`:''}<h3>${T('w_title')}</h3>
  <ol class="how"><li>${I.goal}<span>${T('w1')}</span></li><li>${I.cal}<span>${T('w2')}</span></li><li>${I.check}<span>${T('w3')}</span></li></ol>
  <button type="button" class="pgr pgnew" data-pgs>${I.list}<span><b>${T('pg_t')}</b><small>${T('pg_sub')}</small></span>${CHF}</button>
  <div class="tpls">${TPL().map((p,i)=>`<button type="button" class="tpl" data-tp="${i}"><span class="tile">${p[0]}</span><b>${p[1]}</b></button>`).join('')}<button type="button" class="tpl" data-tp="-1"><span class="tile">${I.plus}</span><b>${T('tp_own')}</b></button></div></section>`}
@@ -4823,8 +4970,8 @@ function drawArea(box,o){const svg=$('svg',box),tip=$('.tip',box),R=o.rows,n=R.l
  ro=new ResizeObserver(draw);ro.observe(svg);draw()}
 /* beside the day on a wide screen, under it on a phone: this week so far as one ring, days in a row, four weeks of days, and where the hours went */
 function sideStatsHTML(t,sw,st){const cur=st[st.length-1].all,pc=pcOf(cur),rn=runDays(t),tb=timeBy(sw.flatMap(weekDays),t);
- return `<aside class="tside tstats"><section class="card pan"><div class="panh"><h3>${T('thisweek')}</h3>${rn.run>1?`<span class="pill hot" title="${esc(T('sd_run_h'))}">${I.flame}${esc(T('sd_run',rn.run))}</span>`:''}</div>
-  <div class="wkr"><div class="ring lg${pc===100?' full':''}" role="img" aria-label="${esc(T('thisweek'))}: ${pc==null?'—':pc+'%'}">${ringSVG(pc||0)}<span class="rv"><b class="ltr">${pc==null?'—':pc+'%'}</b>${cur.n?`<small class="ltr">${cur.full}/${cur.n}</small>`:''}</span></div>
+ return `<aside class="tside tstats"><section class="card pan"><div class="panh"><h3>${T('weekSoFar')}</h3>${rn.run>1?`<span class="pill hot" title="${esc(T('sd_run_h'))}">${I.flame}${esc(T('sd_run',rn.run))}</span>`:''}</div>
+  <div class="wkr"><div class="ring lg${pc===100?' full':''}" role="img" aria-label="${esc(T('weekSoFar'))}: ${pc==null?'—':pc+'%'}">${ringSVG(pc||0)}<span class="rv"><b class="ltr">${pc==null?'—':pc+'%'}</b>${cur.n?`<small class="ltr">${cur.full}/${cur.n}</small>`:''}</span></div>
   <div class="w4x">${w4HTML(sw,st,t)}<small class="mut">${T('sd_4w')}</small></div></div></section>
   ${tb.tot?`<section class="card pan"><div class="panh"><h3>${T('sd_time')}</h3><small class="mut">${T('i_4w')}</small></div>${donutHTML(tb,'side')}</section>`:''}</aside>`}
 function sideGoalsHTML(W){const gs=goalsSorted();
@@ -4898,7 +5045,7 @@ function backdrop0(W,H,tb,foot,peak,now,hue,seed,ex=0,by=0,B=H){const G='k'+(++s
  return{G,X,wide,sun,night,c:[c0,c1,c2],lx,still:lay(W,H,'s0',s)+rg.join(''),back:lay(W,H,'s0',s)+live+rg[0]+ms(1,foot-hh*.62,Math.round(hh*.5),mo)+rg[1]+ms(2,foot-hh*.36,Math.round(hh*.46),mo)}}
 /* one picture is kept drawn at its box's size; draw(W,H) gives the layers. It rests while it is off the screen or under a sheet */
 function picture(box,draw){let ro,io,lw=0,lh=0;const lay=$('.lay',box),go=f=>{if(!box.isConnected){ro&&ro.disconnect();io&&io.disconnect();return}const W=box.clientWidth,H=box.clientHeight;if(!W||!H||(f!==1&&W===lw&&H===lh))return;lw=W;lh=H;lay.style.setProperty('--t0',fx(performance.now()/1000));pEnv(box);draw(W,H,lay)};
- ro=new ResizeObserver(()=>go());ro.observe(box);io=new IntersectionObserver(e=>box.classList.toggle('off',!e[e.length-1].isIntersecting));io.observe(box);go();return()=>go(1)}
+ ro=new ResizeObserver(()=>go());ro.observe(box);io=new IntersectionObserver(e=>box.classList.toggle('off',!e[e.length-1].isIntersecting));io.observe(box);go();const redraw=()=>go(1);redraw.dispose=()=>{ro.disconnect();io.disconnect()};return redraw}
 /* the mountain he climbs: how far along (0 the reading edge, 1 the other) and how high (0 the foot, 1 the summit); every day and every goal has its own */
 const CLIMB=[[0,.0],[.055,.045],[.13,.13],[.2,.15],[.29,.29],[.37,.32],[.46,.47],[.535,.5],[.62,.66],[.69,.71],[.755,.88],[.81,1],[.86,.83],[.925,.7],[1,.46]];
 const climbOf=seed=>{const du=(rnd(seed*1.7)-.5)*.05,TOP=11;return CLIMB.map(([u,h],i)=>i===0||i>12?[u,h]:[u+du*(i/TOP)+(i===TOP?0:(rnd(seed+i*2.3)-.5)*.022),i===TOP?1:clamp(h+(rnd(seed*3.1+i*5.7)-.5)*.075*(i===1?.3:1),.02,.93)])};
@@ -4938,7 +5085,7 @@ function drawScene0(box,o){const me=$('.cl',box),pill=me&&$('b',me),seed=seedOf(
 function walkTo(box,me,o,n,q,put,there){const c=climbs[o.id]&&climbs[o.id].n===n&&!o.walk?climbs[o.id]:null,t=performance.now(),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
  if(!c){const a=calm?q:o.from!=null?o.from:opened&&!o.walk?q:0;climbs[o.id]={n,from:a,to:q,t0:t+(o.wait||0),ms:o.from!=null?1300:500+900*q,did:o.from!=null}}
  else if(Math.abs(c.to-q)>1e-4)climbs[o.id]={n,from:calm?q:climbNow(c),to:q,t0:t,ms:760,did:true};opened=true;o.walk=false;
- const k=climbs[o.id],run=()=>{if(!box.isConnected||climbs[o.id]!==k)return;const on=performance.now()<k.t0+k.ms&&k.from!==k.to;put(on?climbNow(k):k.to);if(me){me.classList.toggle('go',on);requestAnimationFrame(()=>me.classList.add('set'))}if(on)requestAnimationFrame(run);else if(k.did){k.did=false;if(there)there(k)}};run()}
+ const k=climbs[o.id],run=()=>{if(!box.isConnected||(me&&!me.isConnected)||climbs[o.id]!==k)return;const on=performance.now()<k.t0+k.ms&&k.from!==k.to;put(on?climbNow(k):k.to);if(me){me.classList.toggle('go',on);requestAnimationFrame(()=>me.classList.add('set'))}if(on)requestAnimationFrame(run);else if(k.did){k.did=false;if(there)there(k)}};run()}
 /* light thrown from the summit when he gets there */
 function burst(box,p){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const d=document.createElement('div');d.className='brst';d.style.cssText=`left:${fx(p[0])}px;top:${fx(p[1])}px`;
  d.innerHTML='<u></u>'+Array.from({length:20},(_,i)=>`<i style="--a:${Math.round(i*18+rnd(i)*14)}deg;--d:${Math.round(44+rnd(i*3)*62)}px;--c:${['var(--lit)','#fff','#ffd27a'][i%3]};animation-delay:${Math.round(rnd(i*7)*110)}ms"></i>`).join('');box.append(d);setTimeout(()=>d.remove(),1700)}
@@ -5140,10 +5287,16 @@ void main(){float x=(vU.x-.5)*uV.x,y=(vU.y-1.+uV.z)*uV.y,d=wv(x)-y,go=uDr*uV.w;v
 const PWC=E=>{const k=E.k,m=(a,b)=>mixC(a,b,k),g=.34*E.cv+.12*E.rain,w=Math.exp(-((E.e-.03)**2)/.022)*.20,t=(h,q)=>rgb3(mixC(mixC(h,'#6fa7b8',g*q),E.sc,w*q));
  return{uW1:t(m('#54dcec','#8df5ea'),1),uW2:t(m('#1c86de','#17b6d8'),.8),uW3:t(m('#2f2ba6','#0a6cba'),.5),uR1:rgb3(mixC(mixC(E.c[1],E.sh,.34),'#ffffff',.06*k)),uR2:rgb3(mixC(E.c[1],E.sh,.58)),uHz:rgb3(mixC(E.c[2],E.c[1],.22)),uLt:rgb3(mixC('#cfc8ff','#ffffff',k))}};
 /* ---------- the sky of a moment: how high the sun stands, and how much cloud, rain and snow there is; everything in between runs through ---------- */
-const SKY3=[[-1,'#10125a','#2f2a94','#7a4fc0'],[-.4,'#17186a','#3d31a4','#a058c2'],[-.14,'#2a2386','#7a3fae','#f0708a'],[0,'#3b46b8','#e0708f','#ffb860'],[.16,'#1f6fe6','#7fb4f5','#ffdca0'],[.42,'#0f6cf0','#47a4ff','#bfe6ff'],[1,'#0a63ea','#3c9dff','#b8e3ff']];
+const SKY3=[[-1,'#071329','#163668','#47679b'],[-.4,'#0d2140','#264979','#7b7fa3'],[-.14,'#22365d','#78568f','#ed8c85'],[0,'#36539b','#de8091','#ffbd7a'],[.16,'#2665b1','#8ec5ef','#ffe1b2'],[.42,'#1669bd','#60abe9','#c8eaff'],[1,'#135eaa','#4c9fde','#c1e6ff']];
 const WXC={cl:[['#5e8cc6','#9dbfe2','#e3eef8'],['#1d2160','#3c3f8a','#7a72b4'],.70],rn:[['#34597f','#5f89ad','#a9c5da'],['#161a48','#2c3470','#565a9c'],.92],sn:[['#8db6e6','#c2daf4','#f4f9ff'],['#2a3078','#575fb0','#a9a8de'],.88]};
 const keyAt=(T,e)=>{let i=0;while(i<T.length-2&&T[i+1][0]<e)i++;const a=T[i],b=T[i+1],t=clamp((e-a[0])/(b[0]-a[0]),0,1);return[1,2,3].map(k=>mixC(a[k],b[k],t))},dayK=e=>{const t=clamp((e+.2)/.42,0,1);return t*t*(3-2*t)};
-function envOf(d,w){const S=sunAt(d),e=S.e,k=dayK(e);let c=keyAt(SKY3,e);for(const n of['cl','rn','sn']){const[a,b,z]=WXC[n];if(w[n]>.001)c=c.map((x,i)=>mixC(x,mixC(b[i],a[i],k),z*w[n]))}
+/* Manual appearance only affects the scene. The planner still uses local time. */
+function skySun(d){
+ if(displayMode==='light')return {day:true,p:.5,e:1};
+ if(displayMode==='dark')return {day:false,p:.5,e:-1};
+ return sunAt(d);
+}
+function envOf(d,w){const S=skySun(d),e=S.e,k=dayK(e);let c=keyAt(SKY3,e);for(const n of['cl','rn','sn']){const[a,b,z]=WXC[n];if(w[n]>.001)c=c.map((x,i)=>mixC(x,mixC(b[i],a[i],k),z*w[n]))}
  const cv=Math.max(w.cl*.85,w.rn,w.sn*.9),dawn=Math.exp(-((e-.03)**2)/.022),up=S.day?S.p:S.p<.5?1:0,sx=RTL?.93-.86*up:.07+.86*up,sy=S.day?.33+.45*Math.sin(Math.PI*S.p):.33+e*.6,mp=S.day?(S.p>.5?0:1):S.p,mx=RTL?.93-.86*mp:.07+.86*mp,my=S.day?.1:.34+.52*Math.sin(Math.PI*S.p);
  const nt=1-k,lc=mixC(mixC('#fff6e2','#ffb27a',dawn*.8),'#b9b6ff',nt*.9),dir=S.day||e>-.12?[(sx-.5)*1.7,.62,.62]:[(mx-.5)*1.7,.62,.62],dm=1-.45*w.rn-.25*w.cl;
  return{c,e,k,cl:mixC(mixC(mixC('#ffffff','#ffd2b8',dawn*.8),'#8c86e0',nt*.72),'#dfe7ef',w.rn*.6),cs:mixC(mixC(mixC('#a9c9ee','#b98ab8',dawn*.8),'#3a3591',nt*.86),k>.5?'#6f8aa6':'#2a2f6a',w.rn*.75),sc:mixC('#fff1b0','#ffb05a',dawn),sun:[sx,sy,clamp((e+.10)/.12,0,1)*clamp(1-cv*1.05,0,1),.036],moon:[mx,my,clamp((-e-.02)/.16,0,1)*clamp(1-cv*1.05,0,1),.036],cover:lerp(.50,.24,cv),dark:lerp(.86,.96,cv),stars:clamp((-e-.04)/.3,0,1)*(1-cv*.9),rain:w.rn,snow:w.sn,cv,mph:moonAt(d),ld:v3.n(dir),lc:rgb3(lc).map(v=>v*dm*(1-.35*nt)),sh:mixC(c[2],'#0a1a4a',.55)}}
@@ -5226,6 +5379,7 @@ const wxSvg=(k,n)=>`<svg class="wxi" viewBox="0 0 24 24" fill="none" stroke-widt
 
 /* ---------- one sky over the whole app. It is drawn once, behind every page, with the hour it is and, if he likes, the weather outside. The pages' own pictures stand in it, and
    everything else takes its light from it: white cards in the day, warm paper at dusk, deep glass at night ---------- */
+let displayMode=appearance();
 const SK={c:['#0f6cf0','#47a4ff','#bfe6ff'],bg:'#eaf4ff',sh:'#0b2a66',n:false,dk:false,sun:[.5,.8],e:1};
 /* how full he is, for the colours. By the plan nothing is a warning, so a day that has just begun is a fresh green and a full one is blue and mint; by the watch it is his energy as it is */
 const ceOf=e=>S.wmE?clamp(e||0,0,100):56+.44*clamp(e||0,0,100);
@@ -5236,7 +5390,7 @@ const svMoves=()=>{const v=S.sv;return Math.abs(v.G-v.g)>.01||Math.abs(v.K-v.k)>
 function svGo(){const v=S.sv,n=performance.now(),dt=Math.min(.1,(n-(v.at||n))/1e3),q=calm()||FG&&FG.flat?1:1-Math.exp(-dt*4.2);v.at=n;v.k+=(v.K-v.k)*q;v.t+=(v.T-v.t)*q;v.g+=(v.G-v.g)*q;if(Math.abs(v.K-v.k)<.004)v.k=v.K;if(Math.abs(v.T-v.t)<.004)v.t=v.T;if(v.h!==v.H){v.h=mixC(v.h,v.H,q);if(q===1||lumD(v.h,v.H)<.012)v.h=v.H}return v}
 function svMix(E,k,t,g,hu){
  if(t>0){const h=skyHue(E.e,hu);E.c=E.c.map((x,i)=>mixC(x,h[i],t*.92));E.cl=mixC(E.cl,mixC(hu,'#ffffff',.72),t*.5);E.cs=mixC(E.cs,h[1],t*.6);E.sh=mixC(E.c[2],'#0a1a4a',.55)}
- if(k>0){const H=innerHeight||800,ft=S.svF||260,tb=S.svB||60,S0=sunAt(new Date()),p=S0.p,f0=1-(ft-14)/H,f1=1-(tb+58)/H,X=u=>RTL?lerp(.52,.09,u):lerp(.48,.91,u),y=lerp(f0,f1,Math.sin(Math.PI*p)**.7),x=X(p);if(S0.day)E.sun=[lerp(E.sun[0],x,k),lerp(E.sun[1],y,k),E.sun[2],E.sun[3]*lerp(1,.62,k)];else{const mp=clamp((p-.02)/.96,0,1);E.moon=[lerp(E.moon[0],X(mp),k),lerp(E.moon[1],lerp(f0+.02,f1,Math.sin(Math.PI*mp)**.5),k),E.moon[2],E.moon[3]*lerp(1,.66,k)];E.sun=[lerp(E.sun[0],X(p<.5?1:0),k),lerp(E.sun[1],f0-.04,k),E.sun[2],E.sun[3]]}}
+ if(k>0){const H=innerHeight||800,ft=S.svF||260,tb=S.svB||60,S0=skySun(new Date()),p=S0.p,f0=1-(ft-14)/H,f1=1-(tb+58)/H,X=u=>RTL?lerp(.52,.09,u):lerp(.48,.91,u),y=lerp(f0,f1,Math.sin(Math.PI*p)**.7),x=X(p);if(S0.day)E.sun=[lerp(E.sun[0],x,k),lerp(E.sun[1],y,k),E.sun[2],E.sun[3]*lerp(1,.62,k)];else{const mp=clamp((p-.02)/.96,0,1);E.moon=[lerp(E.moon[0],X(mp),k),lerp(E.moon[1],lerp(f0+.02,f1,Math.sin(Math.PI*mp)**.5),k),E.moon[2],E.moon[3]*lerp(1,.66,k)];E.sun=[lerp(E.sun[0],X(p<.5?1:0),k),lerp(E.sun[1],f0-.04,k),E.sun[2],E.sun[3]]}}
  /* where a page's own buttons stand in the sky, its light is held back */
  if(g<.99){E.sun=[...E.sun.slice(0,2),E.sun[2]*g,E.sun[3]];E.moon=[...E.moon.slice(0,2),E.moon[2]*g,E.moon[3]]}
  return E}
@@ -5248,8 +5402,11 @@ const lumOf=h=>{const c=rgb3(h).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);
 /* the colours of the pages, worked out from that sky. True when they changed. They are kept on the device for the moment the app opens */
 let skOld='';
 /* day or night is the sky's own to say, so it is the same on every page; a goal's colour only tints it */
-function skin(){const b=envOf(new Date(),wxTo()).c,E=skyAim(),R=document.documentElement,n=lumOf(mixC(b[1],b[2],.3))<(SK.n?.20:.165);SK.c=E.c;SK.e=E.e;SK.n=n;/* white clouds make a bright sky: then what is written in it is dark */SK.dk=1.05/(lumOf(mixC(mixC(E.c[0],E.c[1],.35),mixC(E.cs,E.cl,.5),E.k*E.cv*.62))+.05)<2.7;SK.sun=E.sun[2]>.2?E.sun:E.moon;
- SK.bg=n?mixC(mixC(E.c[0],'#15114c',.5),E.c[1],.13):mixC(mixC(E.c[2],E.c[1],.08),'#ffffff',.72);SK.sh=n?'#0a0833':mixC(E.c[0],'#0a1c58',.62);const ce=ceOf(S.lvE),[a,c,d]=enCol(ce),V={'--bg':SK.bg,'--k0':E.c[0],'--k1':E.c[1],'--k2':E.c[2],'--e1':a,'--e2':c,'--e3':d,'--en':nrCol(ce,n)},k=(n?'ntz':'dyz')+(SK.dk?' inkt':''),sig=JSON.stringify(V)+k;
+function skin(){const b=envOf(new Date(),wxTo()).c,E=skyAim(),R=document.documentElement,
+ n=displayMode==='auto'?lumOf(mixC(b[1],b[2],.3))<(SK.n?.20:.165):displayMode==='dark';
+ R.dataset.light=n?'night':displayMode==='auto'&&E.e<.25?'twilight':'day';
+ R.dataset.weather=E.rain>.2?'rain':E.cv>.45?'cloud':'clear';SK.c=E.c;SK.e=E.e;SK.n=n;/* white clouds make a bright sky: then what is written in it is dark */SK.dk=1.05/(lumOf(mixC(mixC(E.c[0],E.c[1],.35),mixC(E.cs,E.cl,.5),E.k*E.cv*.62))+.05)<2.7;SK.sun=E.sun[2]>.2?E.sun:E.moon;
+ SK.bg=n?'#0b1526':R.dataset.light==='twilight'?'#faf7f4':'#f7f9fc';SK.sh=n?'#0a0833':mixC(E.c[0],'#0a1c58',.62);const ce=ceOf(S.lvE),[a,c,d]=enCol(ce),V={'--bg':SK.bg,'--k0':E.c[0],'--k1':E.c[1],'--k2':E.c[2],'--e1':a,'--e2':c,'--e3':d,'--en':nrCol(ce,n)},k=(n?'ntz':'dyz')+(SK.dk?' inkt':''),sig=JSON.stringify(V)+k;
  if(sig===skOld)return false;skOld=sig;for(const v in V)R.style.setProperty(v,V[v]);R.classList.toggle('ntz',n);R.classList.toggle('dyz',!n);R.classList.toggle('inkt',SK.dk);if(!S.sv.T)LS.set('bm:sk',JSON.stringify({t:Date.now(),c:k,v:V}));return true}
 /* the hour went on, or the weather came: the pages take the new light, and so do the pictures that stand in the sky */
 let skT=0;const skyPics=()=>{if(skT||S.tab==='me'||S.tab==='swim'||S.st)return;skT=setTimeout(()=>{skT=0;if(S.scn&&!S.st&&S.tab!=='me'&&!$('#main .cl.go'))S.scn()},140)};
@@ -5281,7 +5438,9 @@ new MutationObserver(()=>{if(S.tab!=='me')requestAnimationFrame(skyEdge)}).obser
 /* where this page has the sky's light; known before the page is drawn, since its colours come from it */
 function skyTo(){const v=S.sv,b=S.ready&&S.tab==='me',g=!S.ready?null:S.tab==='goals'?gl(S.goal):S.tab==='prog'?gl(S.pg):null;v.K=b?0:1;v.G=S.ready&&S.tab==='cal'?0:1;v.T=g?1:0;if(g){const h=hexOf(gcol(g));if(!v.t)v.h=h;v.H=h}}
 /* the sky rests when nobody is looking at it: under the page once it has scrolled away, behind a sheet or a whole screen, and when the phone has not been touched for a while */
-let skAt=performance.now();const skRest=()=>{const me=S.tab==='me'&&S.ready,q=performance.now()-skAt;return me?q>18e4:S.tab==='swim'?q>12e4||S.st||!$('#sheet').hidden:q>4e4||scrollY>(S.svF||260)||S.st||!$('#sheet').hidden},skWake=()=>{if(FG&&!skRest())FG.wake()};
+let skAt=performance.now();const skRest=()=>{
+ if(document.body.matches('.day-plan,.calmode,.gated'))return true;
+ const me=S.tab==='me'&&S.ready,q=performance.now()-skAt;return me?q>18e4:S.tab==='swim'?q>12e4||S.st||!$('#sheet').hidden:q>4e4||scrollY>(S.svF||260)||S.st||!$('#sheet').hidden},skWake=()=>{if(FG&&!skRest())FG.wake()};
 for(const n of['pointerdown','pointermove','keydown','wheel','touchmove'])addEventListener(n,()=>{skAt=performance.now();skWake()},{passive:true,capture:true});addEventListener('scroll',skWake,{passive:true});
 function skyPage(){const f=skyPlace(),b=S.ready&&S.tab==='me';if(!b)skyEdge();f.o.idle=b?0:72;if(S.ready&&S.tab==='swim'){f.o.idle=0;f.o.band=()=>S.swH||430;swFit();f.go();return}f.o.band=b||S.ready&&S.tab==='cal'?null:()=>document.body.classList.contains('nosc')?0:(S.svF||260)+70;if(!b){f.s.rest=0;f.o.still=null;f.o.free=false;f.to({al:0,ring:0,ar:0,mx:0},240)}f.go()}
 /* the hour goes on while the app is open, and the weather is asked for again now and then */
@@ -5988,7 +6147,7 @@ function nightCard(ni,nm,all){const[l,v]=niMain(ni,nm),w=ni.late?null:nightWay(n
 /* the hour to be asleep by has its place in the day's list, and what stands behind the day is a band there: what begins inside it stands in the band. So does the hour it is now */
 const bedRow=ni=>`<li class="nib"><button type="button" data-ni><span class="when ltr">${hmX(ni.bed)}</span><i aria-hidden="true">${I.moon}</i><span class="nix"><b>${T('bd_ev')}</b><small>${T('bd_need',durL(ni.nd))}</small></span></button></li>`;
 const bandRow=(it,h)=>`<li class="bgz" style="--c:${colOf(it)}"><button type="button" class="bgh" data-pk ${agAttr(it)}><span class="when ltr">${hm(it.cont?it.ds:it.s)}<small>${hmE(it.cont?it.de:it.e)}</small></span>${tile(icoIt(it),it.t,'sm')}<b>${ut(it.t)}</b></button>${h?`<ul>${h}</ul>`:''}</li>`;
-function listHTML(L,nm,isT,ni){const M=[],out=new Set();if(isT&&L.length)M.push([nm+.5,nowMark(nm)]);if(ni&&ni.bed!=null&&!ni.own&&!ni.sug)M.push([ni.bed,bedRow(ni)]);M.sort((a,b)=>a[0]-b[0]);
+function listHTML(L,nm,isT,ni){const M=[],out=new Set();if(isT&&L.some(it=>it.s<=nm)&&L.some(it=>it.s>nm))M.push([nm+.5,nowMark(nm)]);if(ni&&ni.bed!=null&&!ni.own&&!ni.sug)M.push([ni.bed,bedRow(ni)]);M.sort((a,b)=>a[0]-b[0]);
  const till=s=>{let h='';while(M.length&&M[0][0]<=s)h+=M.shift()[1];return h},row=it=>till(it.s)+agRow(it,nm);
  return L.map(it=>{if(out.has(it))return'';if(!it.bg)return row(it);const K=L.filter(x=>!x.bg&&!out.has(x)&&x.s>=it.s&&x.s<it.e);K.forEach(x=>out.add(x));return till(it.s)+bandRow(it,K.map(row).join('')+till(it.e-.5))}).join('')+till(1e6)}
 /* what is on now: its name, how long is left, its tasks and one big button */
@@ -6062,6 +6221,16 @@ function openNight(){const sh=sheet('',false),paint=k=>{const ni=tonight();if(!n
 /* back to today, from any day and from wherever the row is */
 function dayHome(){const t=tk();S.dw=null;if(S.tday!==t){S.tday=t;S.dq=DREST;render()}else if(S.dhome)S.dhome()}
 let dialsWait=null;
+/* A checked session inside a background block stays in that block. */
+function splitSchedule(agenda,current){
+ const active=[],completed=[],bands=agenda.filter(it=>it.bg);
+ for(const it of agenda){
+  if(it===current)continue;
+  const finished=!it.bg&&it.fr>=1&&!bands.some(b=>it.s>=b.s&&it.s<b.e);
+  (finished?completed:active).push(it);
+ }
+ return {active,completed};
+}
 function rToday(){
  const t=tk();S.dp=S.dp==null?DREST:Math.round(S.dp);
  const d=S.tday,isT=d===t,y=add(d,-1),strip=Array.from({length:7},(_,i)=>add(t,S.dp+i)),odM=odMon;
@@ -6074,19 +6243,31 @@ function rToday(){
  const{ag,loose,n,dn,full}=dayData(d),nm=isT?nowM():d<t?9999:-1;painted=nowM();
  const tp=isT?topOf(ag):{},cur=tp.cur||null,all=n>0&&full===n;
  const quits=S.core.goals.filter(isQuit),left=coLeftHTML(d),nothing=!ag.length&&!loose.length&&!left,fresh=nothing&&!S.core.goals.length&&!S.core.habits.length&&!S.core.series.length;
- const rows=listHTML(ag.filter(x=>x!==cur),nm,isT,tp.night?null:tp.ni),bl=isT&&!fresh?bodyAsk():null,fq=isT&&!fresh&&!bl&&!bodyDone()?fitTop():null;S.fqr=fq&&!fq.won?fq.r.id:'';
- const named=isT||d===add(t,-1)||d===add(t,1),title=isT?T('today'):d===add(t,-1)?T('yesterday'):d===add(t,1)?T('tomorrow'):DAYS[dow(d)];
+ const bl=isT&&!fresh?bodyAsk():null,fq=isT&&!fresh&&!bl&&!bodyDone()?fitTop():null;S.fqr=fq&&!fq.won?fq.r.id:'';
+ const title=isT?T('today'):d===add(t,-1)?T('yesterday'):d===add(t,1)?T('tomorrow'):DAYS[dow(d)];
  const st4=fresh?null:sw.map(w=>pStats(weekDays(w))),rnT=runDays(t);
- $('#main').innerHTML=`<div class="tgrid${fresh?' solo':''}"><section class="scene"><div class="scb" id="scene">${climber(`${full}/${n}`)}</div>
- <div class="sct"><h2>${title}</h2><p>${esc((named?dlong(d):dshort(d))+yrOf(d))}</p>${n&&d<=t?`<span class="vh ltr">${full}/${n}</span>`:''}</div></section><div class="pg">
+ const {active,completed}=splitSchedule(ag,cur);
+ const agenda=listHTML(active,nm,isT,tp.night?null:tp.ni);
+ const weekStats=!p1&&st4?st4[3].all:null;
+ $('#main').innerHTML=`<div class="tgrid${fresh?' solo':''}"><div class="pg">
+ ${dayHead(title,d)}
  ${dialsHTML()}
- ${isT?(n=>n?`<section class="notes">${n}</section>`:'')(stNote()+batNote()+auHTML()+(tp.night?'':nightNote(tp.ni))+swNote()+bodyHTML(bl)+fitHTML(fq)+catchHTML(y)+syInvite(t)+(fresh?'':wxAsk(t))):''}
+ ${ridgePanel()}
+  ${isT?(n=>n?`<section class="notes">${n}</section>`:'')(stNote()+batNote()+auHTML()+(tp.night?'':nightNote(tp.ni))+swNote()+bodyHTML(bl)+fitHTML(fq)+catchHTML(y)+syInvite(t)+(fresh?'':wxAsk(t))):''}
  ${fresh?welcomeHTML():nothing?`${tp.night?nightCard(tp.night,nm,false):''}<div class="empty"><b>${T('t_empty')}</b><div class="acts c"><button type="button" class="btn pri" id="tAdd">${I.plus}<span>${T('add')}</span></button></div></div>`:`
  ${cur?nowCard(cur,nm):tp.night?nightCard(tp.night,nm,all):isT&&all?`<section class="nowc fin"><h3>${T('t_alldone')}</h3><p>${esc(T('sd_today',full,n))}${rnT.run>1?` · ${esc(T('sd_run',rnT.run))}`:''}</p></section>`:tp.nx?nextCard(tp,nm):tp.bg?`<section class="nxc">${bgStrip(tp.bg,nm)}</section>`:''}
- ${ag.length?`<ul class="tlist">${rows}</ul>`:''}
+ ${active.length||completed.length?`<div class="plan-label"><h3>${T('schedule')}</h3>
+  ${d>=t?`<button type="button" class="add-session" id="scheduleNew">${I.plus}${T('g_cal_add')}</button>`:''}</div>`:''}
+ ${agenda?`<ul class="tlist">${agenda}</ul>`:''}
+ ${completed.length?`<details class="past-list"${S.expandedDay===d?' open':''}><summary>${I.check}<span>${T('finished',completed.length)}</span>${chevronDown}</summary>
+ <ul class="tlist">${completed.map(it=>agRow(it,nm)).join('')}</ul></details>`:''}
  ${loose.length?`<h3 class="sech">${T('anytime')}</h3><ul class="tlist">${loose.map(it=>agRow(it,nm)).join('')}</ul>`:''}${left}`}
  ${isT&&quits.length?`<h3 class="sech">${T('k_quit')}</h3><ul class="tlist">${quits.map(qRow).join('')}</ul>`:''}</div>${fresh?'':sideStatsHTML(t,sw,st4)+sideGoalsHTML(st4[3].G)}</div>`;
- drawScene($('#scene'),{id:d,q:n?(full+(full<n?clamp(dn-full,0,.8):0))/n:0,n,fut:d>t,top:$('.top').offsetHeight});
+ bindRidge({n,dn,full},weekStats,isT);
+ if($('#dayWeather'))$('#dayWeather').onclick=openSettings;
+ if($('#scheduleNew'))$('#scheduleNew').onclick=newTime;
+ const past=$('.past-list');if(past)past.ontoggle=()=>{if(past.isConnected)S.expandedDay=past.open?d:null};
+ swipeAgenda($('.tgrid>.pg'));
  bindWelcome();bindTips($('#main'));bindDonut($('#main'));
  $$('#main [data-og]').forEach(el=>el.onclick=()=>openGoalPage(el.dataset.og));if($('#sgAdd'))$('#sgAdd').onclick=e=>openGoal(null,{},e.currentTarget);
  bindDials(t);wxBind();fitBind();bodyBind(bl);if($('#swI'))$('#swI').onclick=openSwim;stBind();ncBind(tp.ni);auBind();coBind($('#main'));
@@ -7574,6 +7755,9 @@ function langFromData(){if(LS.get('bm:lang'))return false;const ar=LANG!=='ar'&&
  if(LS.set('bm:lang',ar?'ar':LANG)&&ar){location.reload();return true}return false}
 function openSettings(){if(!S.ready)return;const sh=sheet(`<h2 id="sheetT">${T('settings')}</h2>
  <h3 class="fl sth">${T('language')}</h3><div class="seg two" id="lgS" role="group" aria-label="${T('language')}">${['en','ar'].map(l=>`<button type="button" data-l="${l}" aria-pressed="${LANG===l}">${LNAME[l]}</button>`).join('')}</div>
+ <h3 class="fl sth">${T('appearance')}</h3>
+ <div class="seg" id="themeSwitch" role="group" aria-label="${T('appearance')}">${[['auto','themeAuto'],['light','themeLight'],['dark','themeDark']].map(([value,key])=>`<button type="button" data-theme="${value}" aria-pressed="${displayMode===value}">${T(key)}</button>`).join('')}</div>
+ <p class="wxc">${T('themeInfo')}</p>
  <h3 class="fl sth">${T('wx_t')}</h3><button type="button" class="wxs" id="wxS" role="switch" aria-checked="${S.wx.on}">${wxSvg(S.wx.on&&wxNow()?wxKind(wxNow().c):'part',SK.n)}<span>${T('wx_s')}</span><span class="wxw" aria-hidden="true"></span></button><p class="wxc">${T('wx_h')} ${T('wx_by')} <a class="ltr" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></p>
  ${waRow()}
  <h3 class="fl sth">${T('cal_hours')}</h3><div class="row2"><label class="fld"><span>${T('from')}</span><select class="in ltr" id="h0">${Array.from({length:13},(_,i)=>`<option value="${i}"${i===S.core.set.h0?' selected':''}>${pad(i)}:00</option>`).join('')}</select></label>
@@ -7584,6 +7768,12 @@ function openSettings(){if(!S.ready)return;const sh=sheet(`<h2 id="sheetT">${T('
  <div class="acts"><span class="sp"></span><button type="button" class="btn pri" data-close>${T('close')}</button></div>`);
  if(window.BM_WEB){$('#bkOut',sh).onclick=exportBackup;$('#bkIn',sh).onclick=()=>$('#bkFile',sh).click();$('#bkFile',sh).onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(f)importBackup(f)};if($('#lgOut',sh))$('#lgOut',sh).onclick=()=>FB.au.signOut(FB.auth).then(()=>location.reload())}
  S.repeek=openSettings;if($('#waB',sh))$('#waB',sh).onclick=openWatch;$('#wxS',sh).onclick=()=>{const b=$('#wxS',sh),again=()=>{if(b.isConnected&&!$('#sheet').hidden)openSettings()};LS.set('bm:wxq','1');if(S.wx.on){wxOff();again()}else{b.disabled=true;wxOn(again)}};
+ $('#themeSwitch',sh).onclick=e=>{
+  const b=e.target.closest('[data-theme]');if(!b)return;
+  displayMode=b.dataset.theme;LS.set('bm:appearance',displayMode);
+  $$('[data-theme]',sh).forEach(el=>el.setAttribute('aria-pressed',String(el===b)));
+  skyNew();skyBar();
+ };
  $('#lgS',sh).onclick=e=>{const b=e.target.closest('[data-l]');if(b)setLang(b.dataset.l)};
  $('#addR',sh).onclick=()=>openRule(null);$$('[data-r]',sh).forEach(b=>b.onclick=()=>openRule(S.core.rules.find(r=>r.id===b.dataset.r)));
  $('#h0',sh).onchange=e=>{S.core.set.h0=+e.target.value;S.scroll=null;saveCore();render()};$('#h1',sh).onchange=e=>{S.core.set.h1=+e.target.value;saveCore();render()}}
@@ -7632,22 +7822,28 @@ function openNew(){if(!S.ready)return;const nums=[];for(const g of S.core.goals)
  $('#nwG',sh).onclick=e=>overSheet(()=>openGoal(null,{},$('#nwG',sh)));$('#nwQ',sh).onclick=e=>overSheet(()=>openGoal(null,{quit:true},$('#nwQ',sh)));$('#nwB',sh).onclick=newTime;
  $$('[data-n]',sh).forEach(b=>b.onclick=()=>{const o=nums[+b.dataset.n];if(o.q)openQuit(o.g,true);else if(o.m)openMsLog(o.g,o.m);else openLog(o.g)})}
 $('#newBot').onclick=openNew;$('#newTop').onclick=openNew;
-const skyBar=()=>{const m=$('meta[name=theme-color]');if(m)m.content=S.bar||(document.body.classList.contains('scrolled')?SK.bg:SK.c[0]);document.documentElement.style.setProperty('--sk1',SK.c[1])};
+const skyBar=()=>{const m=$('meta[name=theme-color]');if(m)m.content=S.bar||(document.body.matches('.day-plan,.calmode,.scrolled,.gated')?SK.bg:SK.c[0]);document.documentElement.style.setProperty('--sk1',SK.c[1])};
 const topH=()=>document.documentElement.style.setProperty('--toph',$('.top').offsetHeight+'px');
 /* a browser that always shows its scrollbars (a mouse is connected) gets a quiet one of ours, and pictures as wide as the page is without it */
 {const R=document.documentElement,e=document.createElement('div');e.style.cssText='position:absolute;visibility:hidden;width:60px;height:60px;overflow:scroll';document.body.append(e);R.classList.toggle('sb',e.offsetWidth>e.clientWidth);e.remove();const w=()=>R.style.setProperty('--vw',R.clientWidth+'px');w();new ResizeObserver(w).observe(R);const sh=$('#sheet .sheet');if(R.classList.contains('sb'))new ResizeObserver(()=>sh.style.setProperty('--bar',Math.max(0,sh.offsetWidth-sh.clientWidth-2)+'px')).observe(sh)}
 const underBar=()=>{const b=document.body.classList,on=scrollY>10;if(on!==b.contains('scrolled')){b.toggle('scrolled',on);skyBar()}};
 addEventListener('scroll',underBar,{passive:true});
 addEventListener('resize',topH,{passive:true});
-function render(){const ae=document.activeElement;if(ae&&ae.matches('.here textarea'))ae.blur();document.body.classList.toggle('calmode',S.tab==='cal');const gp=S.ready&&gl(S.tab==='goals'?S.goal:S.tab==='prog'?S.pg:null);document.body.classList.toggle('sub',!!gp||S.tab==='swim');document.body.classList.toggle('sky',S.ready&&(!!gp||S.tab==='today'||S.tab==='me'||S.tab==='swim'||(S.tab==='goals'&&S.core.goals.length>0)||(S.tab==='prog'&&!!S.pic)));document.body.classList.toggle('figmode',S.ready&&S.tab==='me');topH();hudPaint();skyTo();skin();skyBar();requestAnimationFrame(underBar);syncSoon();$$('.tabs [data-t]').forEach(b=>b.setAttribute('aria-current',b.dataset.t===S.tab?'page':'false'));
+function render(){
+ if(S.stopRidge){S.stopRidge();S.stopRidge=null;S.scn=null}
+ document.body.classList.toggle('day-plan',S.ready&&S.tab==='today');
+ const ae=document.activeElement;if(ae&&ae.matches('.here textarea'))ae.blur();document.body.classList.toggle('calmode',S.tab==='cal');const gp=S.ready&&gl(S.tab==='goals'?S.goal:S.tab==='prog'?S.pg:null);document.body.classList.toggle('sub',!!gp||S.tab==='swim');document.body.classList.toggle('sky',S.ready&&(!!gp||S.tab==='today'||S.tab==='me'||S.tab==='swim'||(S.tab==='goals'&&S.core.goals.length>0)||(S.tab==='prog'&&!!S.pic)));document.body.classList.toggle('figmode',S.ready&&S.tab==='me');topH();hudPaint();skyTo();skin();skyBar();requestAnimationFrame(underBar);syncSoon();$$('.tabs [data-t]').forEach(b=>b.setAttribute('aria-current',b.dataset.t===S.tab?'page':'false'));
  if(!S.ready){skyPage();return}document.body.classList.toggle('swmode',S.tab==='swim');if(S.tab!=='swim')swOff();({today:rToday,goals:rGoals,me:rMe,cal:rCal,prog:rProg,swim:rSwim})[S.tab]();skyPage();if(fo)foPaint()}
 render();
 /* signing in: the name, one line of what it is, one button, and the other language */
-function showGate(failed){document.body.classList.add('gated');topH();skyTo();skin();skyBar();
- $('#main').innerHTML=`<div class="gate"><div class="scb" id="scene"><div class="lay"></div></div><div class="card"><h2 class="ltr" dir="ltr"><svg class="bmk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 19 12 12.8l6.5 6.2"/><path d="M5.5 11.6 12 5.4l6.5 6.2"/></svg>Ascend</h2><p>${failed?T('e_load'):T('tagline')}</p>
- ${failed?`<button type="button" class="btn pri" id="gRe">${T('retry')}</button>`:`<button type="button" class="btn pri big" id="gIn">${I.google}<span>${T('gate_in')}</span></button>`}<p class="err" id="gErr"></p>
- <button type="button" class="lnk" id="gLang">${LNAME[LANG==='ar'?'en':'ar']}</button></div></div>`;
- drawScene($('#scene'),{n:0,top:$('.top').offsetHeight});skyPage();
+function showGate(failed){
+ if(S.stopRidge){S.stopRidge();S.stopRidge=null;S.scn=null}
+ document.body.classList.remove('day-plan','calmode');
+ document.body.classList.add('gated');topH();skyTo();skin();skyBar();
+ $('#main').innerHTML=`<div class="gate"><div class="scb" aria-hidden="true"><img src="alpine/summit.webp" alt="" fetchpriority="high"></div><div class="card"><h2 class="ltr" dir="ltr"><svg class="bmk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 19 12 12.8l6.5 6.2"/><path d="M5.5 11.6 12 5.4l6.5 6.2"/></svg>Ascend</h2><p>${failed?T('e_load'):T('tagline')}</p>
+ ${failed?`<button type="button" class="btn pri" id="gRe">${T('retry')}</button>`:`<button type="button" class="btn pri big" id="gIn">${googleMark}<span>${T('gate_in')}</span></button>`}<p class="err" id="gErr" role="alert"></p>
+ </div><button type="button" class="lnk" id="gLang" lang="${RTL?'en':'ar'}">${globe}${LNAME[LANG==='ar'?'en':'ar']}</button></div>`;
+ skyPage();
  if(failed)$('#gRe').onclick=()=>location.reload();else $('#gIn').onclick=signIn;
  $('#gLang').onclick=()=>setLang(LANG==='ar'?'en':'ar')}
 let booting=false;
