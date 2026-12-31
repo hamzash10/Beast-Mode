@@ -4,7 +4,7 @@ Called Beast Mode until v4.3.1. The repository keeps its old name, so the link a
 
 Goals, turned into a weekly plan you check off: **a goal → its habits (the weekly blocks that move it) → today → progress**. English and Arabic, one tap to switch.
 
-- **Today** opens with a scrollable row of seven dates. Pick a date to see its plan. Tap **Today** on the mountain to switch between the day and the whole week. The climber moves part of the way for each task you check, while the label counts finished sessions. **Week so far** measures just the sessions due by now.
+- **Today** opens on a mountain that changes with the date and the sky. Pick a date in the seven-day strip to see its plan. Tap the **Today** heading to switch between the daily and weekly routes. The climber moves part of the way for each task you check, while the label counts finished sessions. **Week so far** measures just the sessions due by now.
 - **Your schedule** puts the current block and its timer first. Tap **Done** or **Focus** on that card. Tap the circle on a scheduled session or swipe to reveal the same action. Open the completed section to review or undo a session. A long background block such as work keeps its sessions together.
 - **Appearance** follows the sky in Auto. Choose Light or Dark in Settings to keep the same look all day. The date strip, the climb and the swipe direction mirror in Arabic.
 - **You, in glass**: a small figure at the top of every page is as full as today's plan is done. A tap opens his own page: he stands under the sky, filled to the same height, with the day as one line, what is on now, the row of days, and a few numbers around him (sessions for your goals, days in a row, training, sleep, the week, and your weight when one of your numbers is a weight). A number opens its last eight weeks. He turns under a finger, the liquid in him leans with the phone, he walks when it is time to walk and sleeps when it is time to sleep.
@@ -47,7 +47,7 @@ Install Ascend on a phone as a progressive web app. After the initial load the i
 
 ## How it is built
 
-- Serve `index.html` directly. There is no build step. The interface uses `alpine/ascend.css`, two WebP illustrations and local copies of DM Sans and Noto Sans Arabic. Both font licenses are in `alpine/fonts/`.
+- Serve `index.html` directly. There is no build step. The Today view draws the mountain and route with `alpine/terrain.js`. The interface uses `alpine/ascend.css`, a WebP sign-in image, SVG contours and local copies of DM Sans and Noto Sans Arabic. Both font licenses are in `alpine/fonts/`.
 - The appearance preference lives on this device in `bm:appearance`. The trail uses the existing planner data. No Firestore migration is needed.
 - Run `node --test tests/alpine.test.cjs` for the interface checks and `node watch/test.js` for the simulated watch and calendar checks.
 - Data: Firebase Firestore under `users/{uid}/bm/*`, signed in with Google. Firestore's local cache keeps it working offline and syncs when back online.

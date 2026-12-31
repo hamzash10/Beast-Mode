@@ -1,6 +1,6 @@
 /* Ascend offline shell. Pages come from the network first so updates show up; everything else from cache. Firebase traffic is never touched. */
-const V='bm-alpine-86-a',LABEL='v8.6'; // an open app looks here for a newer version
-const CORE=['./','./index.html','./manifest.webmanifest','./firebase-config.js','./vendor/firebase.js','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png','./alpine/ascend.css','./alpine/summit.webp','./alpine/ridge.webp','./alpine/fonts/dm-400.woff','./alpine/fonts/dm-700.woff','./alpine/fonts/arabic-Regular.woff','./alpine/fonts/arabic-Bold.woff'];
+const V='bm-summit-87-a',LABEL='v8.7'; // an open app looks here for a newer version
+const CORE=['./','./index.html','./manifest.webmanifest','./firebase-config.js','./vendor/firebase.js','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png','./alpine/ascend.css?v=87','./alpine/summit.webp','./alpine/terrain.js','./alpine/contours.svg','./alpine/fonts/dm-400.woff','./alpine/fonts/dm-700.woff','./alpine/fonts/arabic-Regular.woff','./alpine/fonts/arabic-Bold.woff'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 /* pages skip the browser's HTTP cache, so a new version shows up on the next open */
 const fresh=r=>r.mode==='navigate'?fetch(new Request(r.url,{cache:'no-cache',redirect:'manual'})):fetch(r,{cache:'no-cache'});
