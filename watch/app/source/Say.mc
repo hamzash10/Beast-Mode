@@ -34,6 +34,15 @@ module Say {
         return (s / 86400).toString() + " days ago";
     }
 
+    //! A name as long as there is room for it, the first screen being round.
+    function fit(dc, s as Lang.String, font, room) as Lang.String {
+        var t = s;
+        while (t.length() > 8 && dc.getTextWidthInPixels(t, font) > room) {
+            t = t.substring(0, t.length() - (t.equals(s) ? 1 : 4)) + "...";
+        }
+        return t;
+    }
+
     //! his energy in the colours the app gives it
     function colour(e) as Lang.Number {
         if (e == null) {

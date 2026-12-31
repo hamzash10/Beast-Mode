@@ -5,11 +5,19 @@ the workouts of the last two days to your own script (`watch/Code.gs`), and Asce
 Connect for them. It has to stay installed on your phone and be allowed to run in the background, because that is how a Garmin
 watch reaches the internet.
 
-It talks to your script and to nobody else. The key it carries can only put numbers in; it cannot read anything.
+It also shows your day. The first screen and the glance say what is on now or comes next. The button at the top on the right (or a tap,
+or turning the page) opens the list of today, the next one in front: choosing a time ticks it, choosing it again takes the tick back. A
+tick is sent at once, or with the next numbers when the phone is away, and is in Ascend within a minute. The list comes from your script
+too, where Ascend leaves today and tomorrow, so it is there after midnight as well. What you change in the app later counts more than an
+older tick. Holding the middle button on the left sends everything again.
+
+It talks to your script and to nobody else. The key it carries opens two things: putting numbers and ticks in, and, with its first half
+alone, reading the list of the day.
 
 ## Putting it on your watch, once
 
-Ascend guides you through the same steps: Watch, "Let your watch send by itself".
+Ascend guides you through the same steps: Watch, "Let your watch send by itself". For a newer version it is the same command once more
+(Watch, "Your day on the watch"); the watch keeps its settings, and Ascend has to be opened on it once.
 
 1. **The script.** Paste the new `watch/Code.gs` over the old one in your Apps Script project and save. Deploy, Manage
    deployments, the pencil, Version: New version, Deploy. The address stays the same.
@@ -51,10 +59,13 @@ Ascend guides you through the same steps: Watch, "Let your watch send by itself"
 | Set it up again | The key is not the script's any more. Copy the line again and build again |
 | Not sent (-104) | The phone is there, but Garmin Connect on it is not running. Open it once, and let it run in the background |
 | Not sent (another number) | Send a picture of it |
+| No list opens | The script is an old one, or Ascend was not opened since the newer app is on the watch. Open it once on the phone, then press the button again |
+| The names are boxes or read backwards | In Ascend: Watch, "Names in English on the watch" |
 
 ## How it is made
 
 `source/Body.mc` reads the watch, `Sender.mc` sends, `Service.mc` is what runs while the app is closed, `Arm.mc` arms it, and
-`MainView.mc` and `SmallView.mc` are what you see. Between midnight and six it sends every fifteen minutes. How events are armed
+`MainView.mc`, `DayMenu.mc` and `SmallView.mc` are what you see, and `Day.mc` keeps the list of the day and what was ticked. Between midnight
+and six it sends every fifteen minutes; by day every five, or every ten or fifteen as set in Ascend, without a cable. How events are armed
 and a request is repeated follows two open projects, both under the MIT licence:
 [Backhaul](https://github.com/tallekene/backhaul) and [GarminHomeAssistant](https://github.com/house-of-abbey/GarminHomeAssistant).

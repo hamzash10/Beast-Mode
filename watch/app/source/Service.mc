@@ -17,9 +17,13 @@ class Service extends System.ServiceDelegate {
     }
 
     function onTemporalEvent() as Void {
-        // at night once in a quarter of an hour is plenty
+        // at night once in a quarter of an hour is plenty, and by day as often as he has set in the app. What he has ticked does not wait
         var at = Storage.getValue("at");
-        if (System.getClockTime().hour < 6 && at != null && Time.now().value() - at < 840) {
+        var every = Day.every();
+        if (System.getClockTime().hour < 6 && every < 15) {
+            every = 15;
+        }
+        if (at != null && Time.now().value() - at < every * 60 - 60 && Day.ticks("x").size() == 0) {
             Background.exit(null);
             return;
         }

@@ -7,17 +7,23 @@ using Toybox.Time;
 
 //! One delivery: read, send, and note what came of it. "at" is when something last arrived (seconds), "code" how the last try
 //! ended: -1 it was never told where to, 0 there was no phone, else what the answer said.
+//! What was ticked on the watch goes along. The answer may bring his day with it; when it does not, and the list here is an old one, it
+//! is asked for by itself: a question that a phone follows to where Google keeps the answer.
 (:background)
 class Sender {
 
     hidden var mDone;
     hidden var mBody;
     hidden var mTries;
+    hidden var mTicks;
+    hidden var mOk;
 
     function initialize(done) {
         mDone = done;
         mBody = null;
         mTries = 0;
+        mTicks = [];
+        mOk = false;
     }
 
     function go() as Void {
@@ -36,7 +42,13 @@ class Sender {
         if (at != null && at / 60 - 30 > from) {
             from = at / 60 - 30;
         }
-        mBody = { "k" => Pair.KEY, "w" => Body.all(from) };
+        var w = Body.all(from);
+        w["av"] = 2;
+        mTicks = Day.ticks("x");
+        if (mTicks.size() > 0) {
+            w["x"] = mTicks;
+        }
+        mBody = { "k" => Pair.KEY, "w" => w, "d" => 1 };
         post();
     }
 
@@ -90,11 +102,56 @@ class Sender {
         }
         if (ok) {
             Storage.setValue("at", Time.now().value());
+            if (mTicks.size() > 0) {
+                Day.sent(mTicks);
+            }
         }
         Storage.setValue("code", said);
         mBody = null;
+        mOk = ok;
+        if (ok && data instanceof Lang.Dictionary && data["day"] != null) {
+            Day.keep(data["day"]);
+        } else if (ok && Day.stale() && !asked()) {
+            ask();
+            return;
+        }
+        end();
+    }
+
+    // a script from before does not know the question: it is not asked every five minutes
+    hidden function asked() as Lang.Boolean {
+        var at = Storage.getValue("askAt");
+        return at != null && Time.now().value() - at < 600;
+    }
+
+    // the first half of the key opens the list, and nothing else
+    hidden function ask() as Void {
+        Storage.setValue("askAt", Time.now().value());
+        Communications.makeWebRequest(
+            Pair.URL,
+            { "r" => Pair.KEY.substring(0, 20) },
+            {
+                :method       => Communications.HTTP_REQUEST_METHOD_GET,
+                :responseType => Communications.HTTP_RESPONSE_CONTENT_TYPE_JSON
+            },
+            method(:onDay)
+        );
+    }
+
+    function onDay(
+        code as Lang.Number,
+        data as Lang.Dictionary or Lang.String or PersistedContent.Iterator or Null
+    ) as Void {
+        Storage.setValue("dcode", code);
+        if (code == 200) {
+            Day.keep(data);
+        }
+        end();
+    }
+
+    hidden function end() as Void {
         if (mDone != null) {
-            mDone.invoke(ok);
+            mDone.invoke(mOk);
         }
     }
 }

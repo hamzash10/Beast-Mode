@@ -2,7 +2,7 @@ using Toybox.Graphics;
 using Toybox.Lang;
 using Toybox.WatchUi;
 
-//! The line in the list of glances: his energy, and when it was last sent.
+//! The line in the list of glances: his energy, and what is on now or next. With nothing ahead, when it was last sent.
 (:glance)
 class SmallView extends WatchUi.GlanceView {
 
@@ -19,6 +19,7 @@ class SmallView extends WatchUi.GlanceView {
         dc.setColor(Say.colour(e), Graphics.COLOR_TRANSPARENT);
         dc.drawText(0, h * 0.28, Graphics.FONT_TINY, "Ascend " + (e == null ? "" : e.toString()), left);
         dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(0, h * 0.72, Graphics.FONT_XTINY, Say.state(), left);
+        var next = Day.line();
+        dc.drawText(0, h * 0.72, Graphics.FONT_XTINY, next == null ? Say.state() : next, left);
     }
 }

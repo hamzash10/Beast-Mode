@@ -4,7 +4,8 @@ using Toybox.Lang;
 using Toybox.Time;
 using Toybox.WatchUi;
 
-//! The one screen: his energy in a ring, and when it was last sent. Opening it sends at once.
+//! The first screen: his energy in a ring, what is on now or next, and when it was last sent. Opening it sends at once, and so does
+//! coming back from the list with something ticked.
 class MainView extends WatchUi.View {
 
     hidden var mSender;
@@ -16,7 +17,7 @@ class MainView extends WatchUi.View {
 
     function onShow() as Void {
         var at = Storage.getValue("at");
-        if (at == null || Time.now().value() - at > 60) {
+        if (at == null || Time.now().value() - at > 60 || Day.ticks("x").size() > 0 || Day.today() == null) {
             send();
         }
     }
@@ -61,10 +62,16 @@ class MainView extends WatchUi.View {
         chevron(dc, w / 2, h * 0.25, w * 0.045);
         var both = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w / 2, h * 0.46, Graphics.FONT_NUMBER_HOT, e == null ? "--" : e.toString(), both);
+        dc.drawText(w / 2, h * 0.44, Graphics.FONT_NUMBER_HOT, e == null ? "--" : e.toString(), both);
+        var next = Day.line();
+        if (next != null) {
+            dc.drawText(w / 2, h * 0.66, Graphics.FONT_TINY, Say.fit(dc, next, Graphics.FONT_TINY, w * 0.74), both);
+        }
         dc.setColor(0xb9b3ea, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w / 2, h * 0.66, Graphics.FONT_TINY, "Energy", both);
-        dc.drawText(w / 2, h * 0.77, Graphics.FONT_XTINY, mSender != null ? "Sending" : Say.state(), both);
+        if (next == null) {
+            dc.drawText(w / 2, h * 0.66, Graphics.FONT_TINY, Day.today() == null ? "Energy" : "Nothing ahead", both);
+        }
+        dc.drawText(w / 2, h * 0.78, Graphics.FONT_XTINY, mSender != null ? "Sending" : Say.state(), both);
     }
 
     hidden function chevron(dc as Graphics.Dc, x, y, s) as Void {
@@ -73,7 +80,7 @@ class MainView extends WatchUi.View {
     }
 }
 
-//! The button in the corner, or a tap: send again.
+//! The button in the corner, a tap, or turning the page: his day. Holding the middle button on the left: send again.
 class MainInput extends WatchUi.BehaviorDelegate {
 
     hidden var mView;
@@ -84,6 +91,23 @@ class MainInput extends WatchUi.BehaviorDelegate {
     }
 
     function onSelect() as Lang.Boolean {
+        if (!DayMenu.open()) {
+            Storage.deleteValue("askAt");
+            mView.send();
+        }
+        return true;
+    }
+
+    function onNextPage() as Lang.Boolean {
+        return DayMenu.open();
+    }
+
+    function onPreviousPage() as Lang.Boolean {
+        return DayMenu.open();
+    }
+
+    function onMenu() as Lang.Boolean {
+        Storage.deleteValue("askAt");
         mView.send();
         return true;
     }
