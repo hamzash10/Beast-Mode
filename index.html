@@ -2930,6 +2930,41 @@ a.chip{text-decoration:none}
 .fta svg.i{width:15px;height:15px;color:var(--mut)}
 .fta em{grid-column:1/-1;font-size:var(--t2);font-style:normal;color:var(--mut)}
 .pnn{align-items:flex-start}
+/* v8.4: the coach's sessions, and what the app changed by itself */
+.was.cog{color:var(--mut)}
+.was.cog svg.i{stroke-width:1.9}
+.pkw b{font-weight:600;color:var(--ink)}
+.pkw>svg.i{color:var(--nrg)}
+.note.au>svg.i{width:22px;height:22px;margin-inline:9px;color:var(--slp)}
+.note.au{flex-wrap:wrap;row-gap:8px}
+.note.au .syx{flex:1 1 132px}
+.note.au .ib{flex:none;margin-inline-end:-6px;color:var(--mut)}
+.note.au .nta:only-child{margin-inline-start:auto}
+.arow.cow{gap:8px}
+.arow.cow .chip{flex:none;min-height:40px;padding:0 13px}
+.arow.cow .ib{flex:none;margin-inline-end:-6px;color:var(--mut)}
+.mel.coq .cod{padding:12px 0 2px;font-size:var(--t2);font-weight:600;color:var(--mut)}
+.mel.coq .cod:first-child{padding-top:0}
+.wsv+.mel.coq{margin-top:18px}
+.cot{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:1px;font-size:var(--t2);color:var(--mut)}
+.cot b{font-size:var(--t3);font-weight:600;color:var(--ink)}
+.cot small{color:var(--mut)}
+.cot.no{color:var(--warn);font-weight:600}
+.wsv:has(.cov){display:flex;flex-direction:row;align-items:center;gap:14px;text-align:start}
+.cov{display:grid;place-items:center;flex:none;width:48px;height:48px;margin:0;border-radius:50%;background:var(--sf1);color:var(--nrg)}
+.cov svg.i{width:26px;height:26px}
+.wsv.lo .cov{color:var(--warn)}
+#coS{margin-top:12px}
+#coS .err:empty{display:none}
+#coFl{cursor:pointer}
+label.lnk#coFl{display:inline-flex;align-items:center;min-height:44px}
+label#coFl:focus-within{outline:2px solid var(--brand);outline-offset:2px;border-radius:var(--r2)}
+.wxs.wsk{margin-top:14px}
+.wxs.wsk>svg.i:last-child{width:18px;height:18px;color:var(--mut)}
+.wxs.wsk+.wxs{margin-top:10px}
+.lst .err:empty{display:none}
+.wsd.cog2{margin-top:10px}
+.wsd.cog2 .btn{background:var(--sf1)}
 </style>
 </head>
 <body>
@@ -2949,7 +2984,7 @@ a.chip{text-decoration:none}
 <div id="ask" class="sheet-bg ask" hidden><div class="sheet sm" role="alertdialog" aria-modal="true" aria-labelledby="askT"><h2 id="askT"></h2><p id="askP" class="mut"></p><div class="acts stack" id="askB"></div></div></div>
 <div id="toast" class="toast" role="status" hidden></div>
 <script src="firebase-config.js"></script>
-<script>window.BM_WEB=true;window.BM_VER='v8.3';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+<script>window.BM_WEB=true;window.BM_VER='v8.4';if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 <script>
 {
 'use strict';
@@ -3441,7 +3476,7 @@ const STR={en:{
  ft_2:'Ten minutes or more, fast enough that you can only say short sentences.',
  ft_3:'Stop, save, and the number comes here by itself. It takes a few runs to be right.',
  ft_no:'Swimming and strength do not give it.',
- ft_rf:'Garmin did not hand over this number this time. I will ask again tomorrow.',
+ ft_rf:'Garmin did not hand over this number this time. I will ask again soon.',
  ft_ag:'Your fitness age',
  ft_rl:'your real age',
  ft_ac:'what it could be',
@@ -3452,7 +3487,62 @@ const STR={en:{
  ft_to:a=>`your fitness age: ${a}`,
  ft_by:'Put your birth date in Garmin Connect, and I can tell where your number stands among people your age.',
  ft_yr:'years',
- tn_t:'Tonight'},
+ tn_t:'Tonight',
+ co_chs:'Garmin changed your plan',
+ co_set:'Put it there',
+ co_setd:(d,t)=>`${d} at ${t}`,
+ au_was:t=>`was ${t}`,
+ au_t:'My day follows my body',
+ au_h:'When your body needs it: your sleep starts earlier, and a hard workout turns easy. You can always put it back.',
+ au_n:t=>`Tonight you sleep from ${t}`,
+ au_nw:(h,t)=>`You need ${h}, and the plan said ${t}`,
+ au_lm:(m,n)=>`${m} instead of ${n}`,
+ au_b:'Put it back',
+ au_bd:'It is back as it was, and stays so today',
+ co_t:'Garmin Coach',
+ co_h:'Your coach’s workouts come into your calendar by themselves, and change when Garmin changes them.',
+ co_n:n=>n?`${n===1?'1 workout':n+' workouts'} in the coming days`:'Nothing planned in the coming days',
+ co_in:n=>n?`${n===1?'1 workout is':n+' workouts are'} here`:'Connected. Nothing is planned yet',
+ co_1:'Publish your calendar in Garmin Connect',
+ co_1b:'Open the calendar',
+ co_1h:'On a computer, from the three dots above the calendar:',
+ co_2:'Paste the link here',
+ co_j:'Connect',
+ co_f:'Or choose the file you downloaded',
+ co_f2:'Choose the file',
+ co_fh:'A file holds only the days it was made with. With the link they come by themselves.',
+ co_ok:'Your coach is in your calendar',
+ co_at:s=>`Last read ${s}`,
+ co_atf:s=>`From the file you gave ${s}`,
+ co_go:'Read it now',
+ co_gone:'Disconnected. What was still ahead was taken out',
+ co_0:'Nothing is planned in the coming days.',
+ co_from:'From your coach',
+ co_by:'Garmin Coach:',
+ co_pick:'Pick a time',
+ co_none:'No time yet',
+ co_with:n=>`with ${n}`,
+ co_len:'Garmin gives the name and the day. The hour and the length are set here, and it learns from what you change.',
+ co_len1:'The length is a guess. Change it once and it is remembered.',
+ co_bike:'This is a ride, not a run',
+ co_run:'This is a run, not a ride',
+ co_ch:(d,n)=>`${d}: now ${n}`,
+ co_was:n=>`Garmin changed your plan. It was ${n}`,
+ co_rm:(d,n)=>`${d}: no ${n}`,
+ co_rmh:'Garmin took it out of your plan',
+ co_e_l:'That is not the link. It comes from Publish Calendar, and has /calendar/export/ in it',
+ co_e_n:'The link is missing. Paste it again',
+ co_e_g:'Garmin did not give the calendar to your script',
+ co_e_f:'This is not a calendar file. It ends in .ics',
+ co_gc:'Let Google Calendar bring it: add the same link there, wait a minute, then press Connect again.',
+ co_gb:'Add it to Google Calendar',
+ co_sw:'Swim',
+ co_act:b=>b?'Warm-up for the ride':'Warm-up for the run',
+ co_o:{str:'Strength',core:'Core',mob:'Mobility',walk:'Walk'},
+ co_r:{'':'Run',rec:'Recovery run',base:'Easy run',long:'Long run',tempo:'Tempo run',thr:'Threshold run',vo2:'Fast intervals',ana:'Short intervals',spr:'Sprints',pace:'Race-pace run',test:'Test run',race:'Race'},
+ co_b:{'':'Ride',rec:'Recovery ride',base:'Easy ride',long:'Long ride',tempo:'Tempo ride',thr:'Threshold ride',vo2:'Fast intervals on the bike',ana:'Short intervals on the bike',spr:'Sprints on the bike',pace:'Race-pace ride',test:'Test ride',race:'Race',brick:'Ride, then run'},
+ ft_nb:'no answer yet',
+},
 ar:{
  days:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],dsh:['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'],hd:['ح','ن','ث','ر','خ','ج','س'],
  mon:LEV?['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول']:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],comma:'،',sep:'، ',
@@ -3933,7 +4023,7 @@ ar:{
  ft_2:'10 دقايق أو أكتر، بسرعة بتخلّيك تحكي جمل قصيرة بس.',
  ft_3:'وقّف واحفظ، والرقم بيوصل هون لحاله. وبدّه كم ركضة ليصير دقيق.',
  ft_no:'السباحة وتمارين القوة ما بيعطوه.',
- ft_rf:'⁦Garmin⁩ ما سلّمت هالرقم هالمرة. بسألها كمان مرة بكرا.',
+ ft_rf:'⁦Garmin⁩ ما سلّمت هالرقم هالمرة. بسألها كمان مرة بعد شوي.',
  ft_ag:'عمر لياقتك',
  ft_rl:'عمرك الحقيقي',
  ft_ac:'ممكن يوصل',
@@ -3944,7 +4034,62 @@ ar:{
  ft_to:a=>`بيصير عمر لياقتك ${a}`,
  ft_by:'حط تاريخ ميلادك بـ ⁦Garmin Connect⁩، وبقدر أقولك وين رقمك بين اللي بعمرك.',
  ft_yr:'سنة',
- tn_t:'الليلة'}};
+ tn_t:'الليلة',
+ co_chs:'⁦Garmin⁩ غيّرت خطتك',
+ co_set:'حطه هون',
+ co_setd:(d,t)=>`${d} الساعة ${t}`,
+ au_was:t=>`كان ${t}`,
+ au_t:'يومي يمشي مع جسمي',
+ au_h:'لما جسمك بدّه: نومك بيبدأ أبكر، والتمرين القوي بيصير خفيف. ودايماً فيك ترجّعه.',
+ au_n:t=>`نومك الليلة من ${t}`,
+ au_nw:(h,t)=>`لازمك ${h}، وكان بالخطة ${t}`,
+ au_lm:(m,n)=>`${m} بدل ${n}`,
+ au_b:'رجّعه',
+ au_bd:'رجع متل ما كان، وبيضل هيك اليوم',
+ co_t:'خطة ⁦Garmin Coach⁩',
+ co_h:'تمارين مدرّبك بتنزل بتقويمك لحالها، وبتتغيّر لما ⁦Garmin⁩ تغيّرها.',
+ co_n:n=>n===1?'تمرين واحد بالأيام الجاي':n===2?'تمرينين بالأيام الجاي':n?`${n} ${n<11?'تمارين':'تمرين'} بالأيام الجاي`:'ما في إشي بالأيام الجاي',
+ co_in:n=>n===1?'وصل تمرين واحد':n===2?'وصلوا تمرينين':n?`وصلوا ${n} ${n<11?'تمارين':'تمرين'}`:'موصول. لسا ما في تمارين',
+ co_1:'انشر تقويمك من ⁦Garmin Connect⁩',
+ co_1b:'افتح التقويم',
+ co_1h:'عالكمبيوتر، من التلات نقط اللي فوق التقويم:',
+ co_2:'الصق الرابط هون',
+ co_j:'وصّلها',
+ co_f:'أو اختار الملف اللي نزل',
+ co_f2:'اختار الملف',
+ co_fh:'الملف فيه بس الأيام اللي كانت لما نزّلته. بالرابط بيوصلوا لحالهم.',
+ co_ok:'مدرّبك صار بتقويمك',
+ co_at:s=>`آخر قراءة ${s}`,
+ co_atf:s=>`من الملف اللي عطيته ${s}`,
+ co_go:'اقراها هلأ',
+ co_gone:'انفصلت. واللي كان لسا جاي انشال',
+ co_0:'ما في تمارين بالأيام الجاي.',
+ co_from:'من مدرّبك',
+ co_by:'من المدرّب:',
+ co_pick:'اختار ساعة',
+ co_none:'بلا ساعة',
+ co_with:n=>`مع ${n}`,
+ co_len:'⁦Garmin⁩ بتعطي الاسم واليوم بس. الساعة والمدة من هون، وبتتعلّم من اللي بتغيّره.',
+ co_len1:'المدة تقدير. غيّرها مرة وبتضل.',
+ co_bike:'هاد دراجة، مش ركض',
+ co_run:'هاد ركض، مش دراجة',
+ co_ch:(d,n)=>`${d} صار ${n}`,
+ co_was:n=>`⁦Garmin⁩ غيّرت خطتك، وكان ${n}`,
+ co_rm:(d,n)=>`${d} ما عاد في ${n}`,
+ co_rmh:'⁦Garmin⁩ شالته من خطتك',
+ co_e_l:'مش هاد الرابط. بيطلعلك من ⁦Publish Calendar⁩، وفيه ⁦/calendar/export/⁩',
+ co_e_n:'الرابط ناقص. الصقه كمان مرة',
+ co_e_g:'⁦Garmin⁩ ما عطت التقويم للبرنامج',
+ co_e_f:'هاد مش ملف تقويم. بيخلص بـ ⁦.ics⁩',
+ co_gc:'خلّي ⁦Google Calendar⁩ يجيبها: ضيف نفس الرابط هناك، انطر دقيقة، وارجع اكبس وصّلها.',
+ co_gb:'ضيفه لـ ⁦Google Calendar⁩',
+ co_sw:'سباحة',
+ co_act:b=>b?'تجهيز للدراجة':'تجهيز للركض',
+ co_o:{str:'قوة',core:'تمارين وسط',mob:'إطالة وحركة',walk:'مشي'},
+ co_r:{'':'ركض',rec:'ركض للراحة',base:'ركض هادي',long:'ركض طويل',tempo:'ركض ثابت وقوي',thr:'ركض عالحد',vo2:'ركض فترات قوية',ana:'ركض فترات قصيرة',spr:'ركض سرعات',pace:'ركض بسرعة السباق',test:'ركض فحص',race:'سباق'},
+ co_b:{'':'دراجة',rec:'دراجة للراحة',base:'دراجة هادية',long:'دراجة طويلة',tempo:'دراجة ثابتة وقوية',thr:'دراجة عالحد',vo2:'دراجة فترات قوية',ana:'دراجة فترات قصيرة',spr:'دراجة سرعات',pace:'دراجة بسرعة السباق',test:'دراجة فحص',race:'سباق',brick:'دراجة وبعدها ركض'},
+ ft_nb:'لسا ما وصل',
+}};
 const secAr=n=>n===1?'ثانية':n===2?'ثانيتين':n<=10?`${n} ثواني`:`${n} ثانية`;
 const T=(k,...a)=>{const v=STR[LANG][k]??STR.en[k]??k;return typeof v==='function'?v(...a.map(x=>typeof x==='string'&&/\p{L}/u.test(x)?'\u2068'+x+'\u2069':x)):v};
 /* a name suggests its icon, in either language; the person can always pick another */
@@ -4045,11 +4190,11 @@ const Store={mode:'loading',db:null,pend:{},tmr:{},busy:{},jt:{},rq:new Set(),qu
    let s;try{s=await go()}catch(e){if(e&&e.code==='unavailable'){await sleep(400+Math.random()*700);s=await go()}else throw e}
    return s&&s.exists?clone(s.data()):null}
   const v=LS.get('bm:'+p);try{return v?JSON.parse(v):null}catch{return null}},
- save(p,obj){if(S.blocked)return;this.pend[p]=obj;if(!/^bm\/(g-|fit$)/.test(p))planSoon();
+ save(p,obj){if(S.blocked)return;this.pend[p]=obj;if(!/^bm\/(g-|fit$|coach$)/.test(p)){planSoon();if(S.ready&&S.wa&&S.wa.done){auSoon(2500);if(coOn())coSoon(3e3)}}
   if(this.mode==='fb'&&FB.user){const t=Math.max(Date.now(),(this.jt[p]||0)+1);this.jt[p]=t;Jr.set(p,t,obj)}
   clearTimeout(this.tmr[p]);this.tmr[p]=setTimeout(()=>this.flush(p),450);status('saving')},
  resend(p){if(S.blocked)return;if(!S.ready||refreshing||booting){setTimeout(()=>this.resend(p),500);return}
-  this.rq.delete(p);if(this.pend[p]||this.busy[p])return;const o=p==='bm/core'?S.core:p.startsWith('bm/w-')?S.weeks[p.slice(5)]:p.startsWith('bm/c-')?S.checks[p.slice(5)]:p.startsWith('bm/g-')?S.wa.m[p.slice(5)]:p==='bm/fit'?S.wa.fit:null;if(o)this.save(p,o)},
+  this.rq.delete(p);if(this.pend[p]||this.busy[p])return;const o=p==='bm/core'?S.core:p.startsWith('bm/w-')?S.weeks[p.slice(5)]:p.startsWith('bm/c-')?S.checks[p.slice(5)]:p.startsWith('bm/g-')?S.wa.m[p.slice(5)]:p==='bm/fit'?S.wa.fit:p==='bm/coach'?S.co.doc:null;if(o)this.save(p,o)},
  failed(c,fatal){const m=saveErr(c,fatal);status('err',m);if(this.mode==='fb'&&m&&!this.warned){this.warned=true;toast(m)}},
  async flush(p){
   if(this.busy[p])return;const obj=this.pend[p];if(!obj)return;const t=this.jt[p]||Date.now();delete this.pend[p];this.busy[p]=true;
@@ -4256,7 +4401,7 @@ const fin=it=>{it.bg=isBg(it);if(it.bg){it.done=false;it.pr={ts:[],n:0,k:0,fr:0,
 function instances(d){const w=S.weeks[wks(d)];if(!w)return null;const out=[],wd=dow(d);
  for(const b of w.b){if(b.d!==d)continue;const h=b.h?hb(b.h):null;
   if(h){const c=chk(h.id,b.od||d);out.push({kind:'one',id:b.id,t:b.t,f:hfront(h),g:hg1(h),gs:hgs(h),h:h.id,r:'',od:b.od||'',s:+b.s,e:+b.e,done:isDone(c),d,lt:!!b.lt})}
-  else{const gs=(Array.isArray(b.gs)?b.gs:[b.g]).filter(x=>gl(x)),r=b.r&&srs(b.r)?b.r:'';out.push({kind:'one',id:b.id,t:b.t,f:b.f||gfront(gs),g:gs[0]||'',gs,h:'',r,od:r?b.od||'':'',s:+b.s,e:+b.e,done:!!b.done,d,bv:b.bg,lt:!!b.lt})}}
+  else{const gs=(Array.isArray(b.gs)?b.gs:[b.g]).filter(x=>gl(x)),r=b.r&&srs(b.r)?b.r:'';out.push({kind:'one',id:b.id,t:b.t,f:b.f||gfront(gs),g:gs[0]||'',gs,h:'',r,od:r?b.od||'':'',s:+b.s,e:+b.e,done:!!b.done,d,bv:b.bg,lt:!!b.lt,...(b.co?{t:b.t||coBT(b),co:b.co,ck:b.ck,cl:b.cl,cd:b.cd,opt:b.cl==='act'}:{})})}}
  for(const s of S.core.series){if(!sched(s,d))continue;const k=s.id+'@'+d,[s0,e0]=timeAt(s,d);if(w.sk[k])continue;
   const gs=sGs(s);out.push({kind:'rep',id:s.id,t:s.t,f:s.f||gfront(gs),g:gs[0]||'',gs,h:'',r:'',s:s0??+s.s,e:e0??+s.e,done:!!w.dn[k],d})}
  for(const h of S.core.habits){const[s0,e0]=timeAt(h,d);if(s0==null||!sched(h,d)||w.sk[h.id+'@'+d])continue;
@@ -5357,12 +5502,12 @@ function lvTake(L,quiet,again){const W=S.wa;if(!waGs()||!L||!(L.t>16e8)||L.t*1e3
  /* a workout is here before Garmin has told its story: it ticks its time, and makes room for the full one when that comes */
  const A=Array.isArray(L.a)?L.a:[];for(let i=0;i+3<A.length;i+=4){const[k,m,s,q]=A.slice(i,i+4);if(!(s>=60)||!(m>0))continue;const d=key(of(m)),M=W.m[mon(d)],b=mi(m);if(!M||M.a.some(a=>a.d===d&&Math.abs(a.s-b)<=5))continue;const a={i:'w'+m,d,s:b,e:b+Math.max(1,Math.round(s/60)),k:LVK[k]||'other',lv:1};if(q>0)a.m=Math.round(q);M.a.push(a);ld.add(mon(d))}
  const S1=lvPts(L.s),z=S1[S1.length-1];W.lv={t,hn:L.hn>=30?L.hn:null,s:z&&t/6e4-z[0]<25?z[1]:null,sl:S1.filter(p=>key(of(p[0]))===d0).map(p=>[mi(p[0]),p[1]]),wb:L.wb>=0&&L.wb<=100?L.wb:null,rc:L.rc>=0&&L.rc<=500?L.rc:null};W.L=L;W.done=true;if(!again)LS.set('bm:lv',JSON.stringify(L));
- const first=!lvOn();if(first){S.core.set.wa.w=1;saveCore()}waBuild();if(!quiet){waShow();waSoon(900);lvKeep()}return first}
+ const first=!lvOn();if(first){S.core.set.wa.w=1;saveCore()}waBuild();if(!quiet){waShow();waSoon(900);lvKeep();auSoon(2200)}return first}
 /* ---------- v8.3: how many hours his body still wants before the next hard workout, at a moment of his day (milliseconds). The watch says it with every message, and between two of them the clock goes on.
    A message older than half a day says nothing any more. rcEnd: when it is over, in words; rcBy: how many hours are left when this time of his begins, if it is a hard one that lies inside them */
 const rcAt=(ms=Date.now())=>{const l=S.wa.lv;return lvOn()&&l&&l.rc!=null&&lvAge()<720?Math.max(0,l.rc-(ms-l.t)/36e5):null};
 const rcEnd=()=>{const l=S.wa.lv,e=new Date(Math.ceil((l.t+l.rc*36e5)/18e5)*18e5),k=key(e),h=LRI(hm(e.getHours()*60+e.getMinutes()));return k===tk()?h:`${dayNm(k)} ${h}`};
-const rcBy=it=>{if(it.lt||it.fr>=1||it.d<tk()||it.d>add(tk(),1)||!hardIt(it)||isMiss(it)||it.d===tk()&&it.e<=nowM())return 0;const h=rcAt(Math.max(Date.now(),pd(it.d).getTime()+it.s*6e4));return h>=2?Math.round(h):0};
+const rcBy=it=>{if(it.lt||it.co||it.fr>=1||it.d<tk()||it.d>add(tk(),1)||!hardIt(it)||isMiss(it)||it.d===tk()&&it.e<=nowM())return 0;const h=rcAt(Math.max(Date.now(),pd(it.d).getTime()+it.s*6e4));return h>=2?Math.round(h):0};
 /* its battery: so low in the evening that it may not see the night through. A night takes a few of its hundred, more with the screen always on or with oxygen measured */
 const BLOW=10,batLow=()=>{const l=S.wa.lv;return lvOn()&&l&&l.wb!=null&&l.wb<=BLOW&&lvAge()<=90};
 /* the documents are written every ten minutes at most, and when he leaves */
@@ -5375,7 +5520,7 @@ const lvOver=(o,n)=>{o=o||{};const v={...o,...n};if(!lvOn())return v;if(n.b&&n.b
 const waDay=d=>!!waUrl()&&waHas(d);
 const fixG=c=>({d:c&&c.d&&typeof c.d==='object'?c.d:{},a:Array.isArray(c&&c.a)?c.a:[],w:c&&c.w&&typeof c.w==='object'?c.w:{},at:Number(c&&c.at)||0});
 /* the last three months, from this device's copy of his documents; then whatever is newer */
-async function waLoad(force){if(!waUrl())return false;const W=S.wa,M=recentMonths(3);try{const fl=W.fit?null:fitLoad(),D=await Promise.all(M.map(m=>W.m[m]||Store.get('bm/g-'+m)));await fl;M.forEach((m,i)=>{if(!W.m[m])W.m[m]=fixG(D[i])});W.at=Math.max(0,...M.map(m=>W.m[m].at));waBuild();if(lvOn()&&!W.lv)try{lvTake(JSON.parse(LS.get('bm:lv')||'null'),true)}catch{}waShow()}catch{}lvPull();const p=await waPull(force,6e4);if(!p&&!W.busy)waFit(force);return p}
+async function waLoad(force){if(!waUrl())return false;const W=S.wa,M=recentMonths(3);try{const fl=W.fit?null:fitLoad(),cl=S.co.doc?null:coLoad(),D=await Promise.all(M.map(m=>W.m[m]||Store.get('bm/g-'+m)));await fl;await cl;M.forEach((m,i)=>{if(!W.m[m])W.m[m]=fixG(D[i])});W.at=Math.max(0,...M.map(m=>W.m[m].at));waBuild();if(lvOn()&&!W.lv)try{lvTake(JSON.parse(LS.get('bm:lv')||'null'),true)}catch{}waShow();coSoon(1500)}catch{}lvPull();const p=await waPull(force,waOften()/4);if(!p&&!W.busy)waFit(force);coRead(force);return p}
 /* ---------- v8.3: how fit he is. The numbers are few and go back many months, so they have a document of their own, bm/fit: vo and vc what was measured on a day (running, riding), fa the age Garmin gives
    his body and the day d it was told, ok that a whole year was read once, and at when it was asked for last. In the settings: vw = 1 compares him with women ---------- */
 const fixFit=x=>{const o={vo:{},vc:{},fa:null,ok:0,at:0};if(!x||typeof x!=='object')return o;for(const k of['vo','vc'])for(const d in x[k]||{})if(isDate(d)&&x[k][d]>10&&x[k][d]<100)o[k][d]=x[k][d];if(x.fa&&typeof x.fa==='object')o.fa=x.fa;o.ok=x.ok?1:0;o.at=Number(x.at)||0;return o};
@@ -5384,8 +5529,9 @@ const fitLoad=async()=>{try{S.wa.fit=fixFit(await Store.get('bm/fit'))}catch{}};
 function fitFrom(force){const F=S.wa.fit,n=Date.now()-(F?F.at:0);if(!F||!force&&Date.now()<(S.wa.fx||0))return'';const run=S.wa.acts.some(a=>['run','walk','bike'].includes(a.k)&&pd(a.d).getTime()+a.e*6e4>F.at);return force||run&&n>6e5||n>(F.ok?108e5:72e6)?F.ok?add(key(new Date(F.at)),-7):add(tk(),-363):''}
 /* it goes after his days have come in, on its own: whatever Garmin says to it, they are here. fx: not before then again, when it did not get through */
 async function waFit(force){const W=S.wa;if(W.fb||!S.ready||S.blocked||!waUrl()||Store.mode!=='fb'||!FB.user||navigator.onLine===false)return;if(!W.fit)await fitLoad();const f=fitFrom(force),t=tk(),u=waUrl();if(!f||W.fb)return;W.fb=true;
- try{let F=null,late=false;if(waGs()){F={from:f,vo:{},vc:{}};const q=GR.fitness(F,t);let n=0;while(q.length){const L=q.splice(0,24),r=await waAsk('/ask',u,{p:L.map(j=>j.p)});L.forEach((j,i)=>{const[c,x]=r.r[i]||[599,null];if(c===429||c>=500){late=true;return}n++;const m=j.f(c===200?x:null,c);if(m)q.push(...[].concat(m))})}if(!n)throw{code:'busy'}}else F=(await waAsk(`/?from=${t}&to=${t}&fit=${f}`,u)).f;
-  if(waUrl()!==u)return;if(F)await fitTake(F,late);W.fx=late?Date.now()+6e5:F?0:Date.now()+216e5;waShow()}catch(e){W.fx=Date.now()+6e5}finally{W.fb=false}}
+ try{let F=null,late=false;if(waGs()){F={from:f,vo:{},vc:{}};const q=GR.fitness(F,t),no=[];let n=0;while(q.length){const L=q.splice(0,24),r=await waAsk('/ask',u,{p:L.map(j=>j.p)});L.forEach((j,i)=>{const[c,x]=r.r[i]||[599,null];if(c!==200&&c!==204)no.push(`${j.p.split('/')[1].split('-')[0]} ${c}`);if(c===429||c>=500){late=true;return}n++;const m=j.f(c===200?x:null,c);if(m)q.push(...[].concat(m))})}W.fe=[...new Set(no)].join(', ');if(!n)throw{code:'busy'}}else F=(await waAsk(`/?from=${t}&to=${t}&fit=${f}`,u)).f;
+  if(waUrl()!==u)return;if(F)await fitTake(F,late);W.fx=late?Date.now()+6e5:F?0:Date.now()+216e5;if(late)fitAgain();waShow()}catch(e){W.fx=Date.now()+6e5;if(!W.fe||e&&e.code!=='busy')W.fe=`${e&&e.code||'net'} ${e&&e.w||''}`.trim();fitAgain();waShow()}finally{W.fb=false}}
+const fitAgain=()=>{const W=S.wa;if((W.fn=(W.fn||0)+1)<4)setTimeout(()=>{W.fx=0;if(!document.hidden)waFit()},9e4)};
 /* late: some of it did not come, so it is asked for again before long */
 async function fitTake(f,late){const W=S.wa,p='bm/fit';if(!Store.pend[p]&&!Store.busy[p])await fitLoad();const F=W.fit||(W.fit=fixFit(null)),n=fixFit({vo:{...F.vo,...f.vo},vc:{...F.vc,...f.vc},fa:f.fa&&(f.fa.f!=null||f.fa.w)?{...f.fa,d:tk()}:F.fa,ok:F.ok||f.ok,at:late?F.at:Date.now()});W.fit=n;Store.save(p,n)}
 /* what was measured, day by day, and the last of it on day d */
@@ -5393,7 +5539,7 @@ const fitPts=(k,d)=>Object.entries(S.wa.fit?S.wa.fit[k]:{}).filter(x=>x[0]<=d).s
 /* one question. A script can neither read a header nor answer the browser's question before the question, so there everything travels in the body, as plain text */
 async function waAsk(p,u=waUrl(),b){let r;const g=waGs(u);try{const t=await FB.user.getIdToken(),s=g?JSON.stringify({t,p,b}):b?JSON.stringify(b):'';
   r=await fetch(g?u:u+p,{...(s?{method:'POST',body:s,keepalive:document.hidden&&s.length<6e4}:{}),...(g?{}:{headers:{Authorization:'Bearer '+t,...(s?{'Content-Type':'application/json'}:{})}}),credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:AbortSignal.timeout?AbortSignal.timeout(7e4):undefined})}catch(x){throw{code:'net',w:String(x&&x.name||x).slice(0,30)}}
- let j=null;try{j=await r.json()}catch{}if(!r.ok||!j||j.e)throw{code:j&&j.e||'net',w:`${r.status} ${(r.headers.get('content-type')||'').slice(0,16)}`};S.wa.t0=Date.now();if(j.cal!=null)LS.set('bm:wc',j.cal?'1':'0');if(g&&u===waUrl()){if(j.w!=null)LS.set('bm:ww','1');if(j.live)lvTake(j.live)}return j}
+ let j=null;try{j=await r.json()}catch{}if(!r.ok||!j||j.e)throw{code:j&&j.e||'net',c:j&&j.c||0,w:`${r.status} ${(r.headers.get('content-type')||'').slice(0,16)}`};S.wa.t0=Date.now();if(j.cal!=null)LS.set('bm:wc',j.cal?'1':'0');if(g&&u===waUrl()){if(j.w!=null)LS.set('bm:ww','1');if(j.c!=null)LS.set('bm:wk','1');if(j.live)lvTake(j.live)}return j}
 /* the days from a to b. The program reads Garmin's answers itself; the script passes them on, and they are read here. What was down is asked once more, at the end */
 async function waRead(a,b){if(!waGs())return waAsk(`/?from=${a}&to=${b}`);const O={D:{},A:{},W:{}},q=GR.jobs(a,b,O),u=waUrl(),W=S.wa;let ok=0,bad=0;
  while(q.length){const L=q.splice(0,24),r=await waAsk('/ask',u,{p:L.map(j=>j.p)});L.forEach((j,i)=>{const[c,x]=r.r[i]||[599,null];if(c===429)throw{code:'busy'};if(c>=500){if(!j.n){j.n=1;q.push(j)}return}if(c===200)ok++;else bad=c;let m=null;try{m=j.f(c===200?x:null)}catch(e){W.why=`${W.why||''} ${j.p.split('?')[0].split('/').slice(-2).join('/')}: ${String(e&&e.message).slice(0,60)}`.trim()}if(m)q.push(...[].concat(m))})}
@@ -5402,7 +5548,8 @@ async function waRead(a,b){if(!waGs())return waAsk(`/?from=${a}&to=${b}`);const 
 async function waShape(){if(!waGs())return waAsk('/shape');const P=GR.peek(tk()),K=Object.keys(P),r=await waAsk('/ask',waUrl(),{p:K.map(k=>P[k])});return Object.fromEntries(K.map((k,i)=>[k,r.r[i][0]===200?GR.shape(r.r[i][1]):r.r[i][0]]))}
 /* what is new since the last time: two days back are read again, because a day and its night go on filling up. The first time it is six weeks. When it fails it is tried again after a while,
    and much later when it is he who has to do something about it */
-async function waPull(force,old=3e5){const W=S.wa,now=Date.now();
+const waOften=()=>lvOn()&&lvAge()<=40&&S.wa.nt[tk()]&&!S.wa.acts.some(a=>a.lv&&a.d>=add(tk(),-1))?12e5:3e5;
+async function waPull(force,old=waOften()){const W=S.wa,now=Date.now();
  /* one that was cut off when the phone put the app to sleep may never come back: it holds up the next for a minute and a half and no longer */
  if(W.busy&&now-(W.t0||0)>9e4)W.busy=false;
  if(!S.ready||S.blocked||!waUrl()||Store.mode!=='fb'||!FB.user||W.busy||navigator.onLine===false||!force&&(Math.abs(now-W.at)<old||now<W.nx))return false;const id=W.id=(W.id||0)+1;W.busy=true;W.t0=W.tb=now;W.why='';hudPaint();
@@ -5411,7 +5558,7 @@ async function waPull(force,old=3e5){const W=S.wa,now=Date.now();
   for(const m of new Set(Array.from({length:43},(_,i)=>add(t,-i)).filter(k=>k>=from).map(mon))){const p='bm/g-'+m;if(!Store.pend[p]&&!Store.busy[p]){const c=await Store.get(p);if(c)W.m[m]=fixG(c)}}
   if(lvOn()&&W.L)lvTake(W.L,true,true);
   /* the app may be reading its own documents again just now; it lets go of them when something is being saved, so this waits for it */
-  for(let i=0;i<60&&refreshing;i++)await sleep(100);if(!waUrl())return false;waMerge(r);W.err='';W.nx=0;W.at=Date.now();waBuild();W.done=true;waLog('');waShow();waSoon(700);planSoon(2500);waFit(force);return true}
+  for(let i=0;i<60&&refreshing;i++)await sleep(100);if(!waUrl())return false;waMerge(r);W.err='';W.nx=0;W.at=Date.now();waBuild();W.done=true;waLog('');waShow();waSoon(700);planSoon(2500);waFit(force);coRead(force);auSoon(3e3);return true}
  catch(e){W.err=e&&e.code||'read';W.why=`${e&&e.w||!e.code&&e.message||''} ${W.why}`.trim().slice(0,90);W.done=true;waLog(W.err);W.nx=Date.now()+(['key','nokey','perm','script','owner','setup','signin'].includes(W.err)?36e5:3e5);if(S.tab==='me'&&$('#fg'))waDot();else if(S.tab==='today')waShow();return false}finally{if(W.id===id){W.busy=false;hudPaint();wsFresh()}}}
 /* the last tries, on this device: when, what came of it, and until when the watch had told */
 const waTries=()=>{try{const L=JSON.parse(LS.get('bm:wl')||'[]');return Array.isArray(L)?L:[]}catch{return[]}},waLog=c=>LS.set('bm:wl',JSON.stringify(waTries().concat([{t:Date.now(),c,u:waTo(),s:Math.round((Date.now()-S.wa.tb)/1e3),w:S.wa.why||''}]).slice(-8)));
@@ -5428,7 +5575,7 @@ function waShow(){if(!S.ready)return;if(!$('#sheet').hidden)S.wa.late=true;if(S.
 const KSP=[['swim',/^🏊|سباح|\bswim/iu],['run',/^🏃|ركض|هرول|\brun/iu],['walk',/^[🚶👟]|مشي|\bwalk/iu],['bike',/^🚴|دراج|\bbik|cycl/iu],['str',/^[🏋💪🤸🧗🥊]|قوة|تمرين|تمارين|جيم|نادي|\bgym|strength|workout/iu]],ovl=(a,s,e)=>Math.min(a.e,e)-Math.max(a.s,s);
 const kindOf=it=>{const x=KSP.find(([,r])=>r.test(icoIt(it)||''))||KSP.find(([,r])=>r.test(it.t||''));return x?x[0]:null};
 /* the time it was done in: the one it lies over, unless that is for another sport; else one of its own kind that day */
-const actOf=(a,L)=>{const C=L.filter(it=>!it.bg&&!it.cont&&it.s!=null&&isSport(it));return C.find(it=>{const k=kindOf(it),o=ovl(a,it.s,it.e);return o>=.5*(a.e-a.s)&&o>=.35*(it.e-it.s)&&(!k||k===a.k||a.k==='other')})||(a.k==='walk'?null:C.find(it=>kindOf(it)===a.k))||null},same=(x,y)=>x&&y&&x.id===y.id&&x.kind===y.kind&&x.d===y.d;
+const actOf=(a,L)=>{const C=L.filter(it=>!it.bg&&!it.cont&&it.s!=null&&isSport(it)),nm=a.n?coSlug(a.n):'';return(nm&&C.find(it=>it.co&&nm.includes(coSlug(it.co))))||C.find(it=>{const k=kindOf(it),o=ovl(a,it.s,it.e);return o>=.5*(a.e-a.s)&&o>=.35*(it.e-it.s)&&(!k||k===a.k||a.k==='other')})||(a.k==='walk'?null:C.find(it=>kindOf(it)===a.k))||null},same=(x,y)=>x&&y&&x.id===y.id&&x.kind===y.kind&&x.d===y.d;
 const actFor=it=>waUrl()&&it.s!=null&&!it.cont?S.wa.acts.find(a=>a.d===it.d&&same(actOf(a,instances(it.d)||[]),it))||null:null;
 /* the morning a planned sleep ends on, and the night the watch saw there */
 const mornOf=it=>it.s==null||it.cont||!isSleep(it)?null:it.e>1440||it.s>=720?add(it.d,1):it.d,nightFor=it=>{const k=waUrl()?mornOf(it):null;return k&&S.wa.nt[k]||null};
@@ -5472,7 +5619,7 @@ Object.assign(PTI,{heart:'heart',lung:'lungs',steps:'steps',str:'gust',fit:'fit'
 function waParts(d){const n=S.wa.nt[d],y=S.wa.dy[d],O={},w=wtAt(d),q=meWeek('train',wks(d)),a=signOf('rh',d),b=signOf('hv',d),r=signOf('br',d),o=signOf('ox',d);if(n)O.sleep={v:hd(n.mn),no:nightOk(n)?'':T('nt_lo')};
  if(a||b)O.heart={v:a?sgV('rh',a):sgV('hv',b),no:a&&a.bad?T('nt_up'):b&&b.bad?T('nt_hv'):''};if(r||o)O.lung={v:r?sgV('br',r):sgV('ox',o),no:r&&r.bad?T('nt_up'):o&&o.bad?T('nt_ox'):''};
  const c=wkActs(d).length;if(q.n||c)O.train={v:q.n?`${q.k}<i>/${q.n}</i>`:String(c)};if(y)O.steps={v:nf(y.st)};const kg=w==null&&d===tk()?meKg():null;if(w!=null||kg)O.weight={v:fmtN(w??kg.v)};if(d===tk()&&lvNow()){const l=S.wa.lv;if(l.hn)O.heart={...(O.heart||{}),v:String(l.hn),l:T('lv_puls')};if(l.s!=null){delete O.lung;O.str={v:String(l.s),no:l.s>75?T('lv_strh'):'',l:T('lv_str')}}}
- const F=S.wa.fit,fv=fitLast('vo',d)||fitLast('vc',d);if(fv)O.fit={v:String(Math.round(fv[1]))};else if(F&&F.at&&d===tk())O.fit={v:'–',nb:F.ok?T('ft_how'):''};
+ const F=S.wa.fit,fv=fitLast('vo',d)||fitLast('vc',d);if(fv)O.fit={v:String(Math.round(fv[1]))};else if(d===tk()&&Store.mode==='fb'&&(F&&F.at||S.wa.fe||S.wa.fb))O.fit={v:'–',nb:F&&F.ok?T('ft_how'):S.wa.fe?T('ft_nb'):''};
  const rc=d===tk()?Math.round(rcAt()||0):0;if(rc)O.train=O.train?{...O.train,nb:T('rc_p',rc)}:{v:`${rc}<i>${T('h_s')}</i>`,l:T('rc_l')};return O}
 function waSay(d){const t=tk(),n=S.wa.nt[d],X=SGN.map(([k])=>signOf(k,d)).filter(o=>o&&o.bad),lf=usLeft(d),why=X.length?T('sy_bad',X.length):n&&!nightOk(n)?T('sy_sh'):!n?'':lf?T('sy_new',lf):T('sy_ok');if(d!==t)return[dlong(d)+yrOf(d),why];
  const z=enEnd(d);if(!z)return[T('wa_day'),why];const v=z[1],us=lineAt(enUsual(d),z[0]),low=(n&&n.en!=null&&n.en<40)||(us!=null&&v<us-14)||!!bodyLow(nowM()),nx=(instances(d)||[]).some(it=>it.fr<1&&it.s!=null&&it.e>nowM()&&isSport(it));return[T(nowM()<300||!nx&&nowM()>1020&&v<55?'st_ev':low?'st_lo':v>=62&&!(rcAt()>=12)?'st_hi':'st_md'),why]}
@@ -5550,7 +5697,7 @@ const WPN={
   lv=y?[['vd',1],['vm',1],['rh',-1]].filter(([q,s])=>{const x=a[q];return Array.isArray(x)&&x[1]!=null&&x[2]!=null&&(x[1]-x[0])*s>0&&x[2]<a.f-.4}).sort((p,q)=>a[p[0]][2]-a[q[0]][2]).filter(([q],i,L)=>q!=='vm'||!L.some(x=>x[0]==='vd')).slice(0,2):[];
   return{t:T('pn_fit'),h:`${z?`<div class="pnr">${pnN(fmtN(z[1]),`${T('ft_v')} · ${on(z[0])}`)}${c?pnN(fmtN(c[1]),T('ft_cy'),' sm'):''}</div>${k?`<div class="vsc" style="--p:${k.p.toFixed(1)}%"><div class="vsb" aria-hidden="true">${Z.map((_,i)=>`<i class="z${i}${i===k.i?' on':''}"></i>`).join('')}<u></u></div><ul>${Z.map((n,i)=>`<li${i===k.i?' class="on" aria-current="true"':''}>${n}</li>`).join('')}</ul></div>
    <p class="ntl">${k.i<4?T('ft_nx',Z[k.i+1],LRI(k.T[k.i])):T('ft_top')} · ${T('ft_cm',LRI(k.a),w)} <button type="button" class="lnk vsw" id="ftS">${T('ft_sx',w)}</button></p>`:a.w?`<p class="ntl">${T('ft_by')}</p>`:''}<p class="pns">${T('ft_w')}</p>${pnH(T('ft_mo'))}${pnG('ftF',T('ft_v'),'byf')}<p class="ntl">${T('ft_sl')}</p>`
-   :F.ok?`<p class="pns"><b>${T('ft_v')}</b> ${T('ft_w')}</p>${pnH(T('ft_0'))}<ol class="sws"><li><span>${T('ft_1')}</span></li><li><span>${T('ft_2')}</span></li><li><span>${T('ft_3')}</span></li></ol><p class="ntl">${T('ft_no')}</p>`:`<p class="pns"><b>${T('ft_v')}</b> ${T('ft_w')}</p><p class="ntl">${T('ft_rf')}</p>`}
+   :F.ok?`<p class="pns"><b>${T('ft_v')}</b> ${T('ft_w')}</p>${pnH(T('ft_0'))}<ol class="sws"><li><span>${T('ft_1')}</span></li><li><span>${T('ft_2')}</span></li><li><span>${T('ft_3')}</span></li></ol><p class="ntl">${T('ft_no')}</p>`:`<p class="pns"><b>${T('ft_v')}</b> ${T('ft_w')}</p><p class="ntl">${T('ft_rf')}</p>${S.wa.fe?`<p class="ntl ltr" dir="ltr">${esc(S.wa.fe)}</p>`:''}`}
   ${y?`${pnH(T('ft_ag'))}<div class="pnr">${pnN(Math.round(a.f),T('ft_yr'))}${a.c?pnN(a.c,T('ft_rl'),' sm'):''}${a.a!=null&&a.a<a.f-.4?pnN(Math.round(a.a),T('ft_ac'),' sm'):''}</div>${lv.length?`<h4 class="pnh4">${T('ft_lv')}</h4><ul class="fta">${lv.map(([q])=>`<li><small>${T('ft_'+q)}</small><span><b class="ltr">${fmtN(a[q][0])}</b>${CHF}<b class="ltr">${fmtN(a[q][1])}</b></span><em>${T('ft_to',LRI(Math.round(a[q][2])))}</em></li>`).join('')}</ul>`:''}`:''}`,
   go(sh){if(z)drawTrend($('#ftF',sh),{P:R.map(([q,v])=>({d:q,v})),f:v=>fmtN(Math.round(v*10)/10),n:T('ft_v')});const b=$('#ftS',sh);if(b)b.onclick=()=>{buzz(5);if(w)delete S.core.set.vw;else S.core.set.vw=1;saveCore();openPart('fit')}}}},
  sleep(d){const n=S.wa.nt[d],N=nights14(d).map(k=>S.wa.nt[k]),p=sleepPlan(d);return{t:T('pn_sleep'),h:`<div class="pnr">${pnN(hd(n.mn),n.h?esc(T('pn_from',LRI(hmX(n.a)),LRI(hmX(n.z)))):T('pt_sleep'),nightOk(n)?'':' lo')}${n.nd?pnN(hd(n.nd),T('by_nd'),' sm'):''}${n.sc?pnN(Math.round(n.sc),T('by_sc'),' sm'):''}</div>${n.st?splitBar(n.st,STGC,T('stg'),v=>hd(v)):''}${d===tk()?tnRow():''}${pnH(T('nt_h'))}${pnG('ntF',T('nt_h'),'nts')}<p class="ntl"${N.length<2?' hidden':''}>${esc(p?T('nt_pl',N.filter(nightOk).length,N.length):T('nt_sub',N.filter(nightOk).length,N.length,LRI(hd(390))))} · ${esc(T('nt_avg',LRI(hd(N.reduce((s,x)=>s+x.mn,0)/(N.length||1)))))}</p><div id="reB"></div>`,
@@ -5559,8 +5706,8 @@ const WPN={
  heart(d){return{t:T('pn_heart'),h:(d===tk()&&lvNow()&&S.wa.lv.hn?`<div class="pnr">${pnN(S.wa.lv.hn,T('lv_puls'))}</div>`:'')+pnTabs(['rh','hv','ss'],d),go:sgGo(['rh','hv','ss'],d)}},
  lung(d){return{t:T('pn_lung'),h:pnTabs(['br','ox'],d),go:sgGo(['br','ox'],d)}},
  train(d){const W=lastDays(d,56).map(wks).filter((w,i,a)=>a.indexOf(w)===i).slice(-8),K=SPT.filter(k=>S.wa.acts.some(a=>a.k===k&&W.includes(wks(a.d)))),sp=(w,k)=>S.wa.acts.filter(a=>a.k===k&&a.d<=d&&wks(a.d)===w).reduce((s,a)=>s+a.e-a.s,0),L=T('spl'),A=S.wa.acts.filter(a=>a.d<=d).slice(-6).reverse(),C=K.map(k=>SPC[SPT.indexOf(k)]),q=meWeek('train',wks(d)),t=tk(),r=d===t?rcAt():null,fv=fitLast('vo',d)||fitLast('vc',d);
-  return{t:T('pn_train'),h:`<div class="pnr">${q.n?pnN(`${q.k}<i>/${q.n}</i>`,T('thisweek')):''}${pnN(hdm(K.reduce((s,k)=>s+sp(wks(d),k),0)),T('tr_tm'),q.n?' sm':'')}${r>=.5?`<div class="pnn sm"><b>${Math.round(r)}<i> ${T('h_s')}</i></b><small>${T('rc_n',rcEnd())}</small></div>`:''}</div>${r==null?'':`<p class="ntl">${T(r>=.5?'rc_h':'rc_0')}</p>`}${K.length?`${pnH(T('me_8w'))}${pnG('byW',T('me_8w'),'nts')}<ul class="byk">${K.map((k,i)=>{const v=sp(wks(d),k);return `<li><i style="background:${C[i]}"></i><b class="ltr">${v?hdm(v):'—'}</b><small>${L[SPT.indexOf(k)]}</small></li>`}).join('')}</ul>${pnH(T('tr_last'))}<ul class="mel">${A.map(a=>`<li><button type="button" data-ac="${esc(a.i)}" style="--c:${SPC[SPT.indexOf(a.k)]}">${tile(SPE[a.k]||SPE.other,'')}<span class="mex"><b>${esc(L[SPT.indexOf(a.k)]||'')}</b><small>${esc(a.d===t?T('today'):dshort(a.d))} · ${esc(actTxt(a))}</small></span>${CHF}</button></li>`).join('')}</ul>`:`<p class="pns">${T('tr_none')}</p>`}${swGoal()||S.wa.acts.some(a=>a.k==='swim')?`<div class="acts"><button type="button" class="btn wide" data-swgo><i class="em">🏊</i><span>${T('sw_t')}</span></button></div>`:''}${S.wa.fit&&(fv||S.wa.fit.at&&d===t)?`<button type="button" class="wxs pnf" id="ftB">${I.fit}<span>${T('pn_fit')}<small>${fv?`${T('ft_v')} ${LRI(Math.round(fv[1]))}`:S.wa.fit.ok?T('ft_0'):T('ft_v')}</small></span>${CHF}</button>`:''}`,
-  go(sh){if($('#ftB',sh))$('#ftB',sh).onclick=()=>openPart('fit');if($('#byW',sh))drawStk($('#byW',sh),{c:C,f:hdm,rows:W.map((w,i)=>{const p=K.map(k=>sp(w,k));return{p,l:wkLabel(w),z:i===W.length-1,tip:[T('weekof',dshort(w)),...p.map((m,j)=>m?`${L[SPT.indexOf(K[j])]} ${LRI(hdm(m))}`:'').filter(Boolean)]}})});$$('[data-ac]',sh).forEach(b=>b.onclick=()=>{const a=S.wa.acts.find(x=>x.i===b.dataset.ac);if(a)openAct(a)})}}},
+  return{t:T('pn_train'),h:`<div class="pnr">${q.n?pnN(`${q.k}<i>/${q.n}</i>`,T('thisweek')):''}${pnN(hdm(K.reduce((s,k)=>s+sp(wks(d),k),0)),T('tr_tm'),q.n?' sm':'')}${r>=.5?`<div class="pnn sm"><b>${Math.round(r)}<i> ${T('h_s')}</i></b><small>${T('rc_n',rcEnd())}</small></div>`:''}</div>${r==null?'':`<p class="ntl">${T(r>=.5?'rc_h':'rc_0')}</p>`}${d===t&&coOn()?`${pnH(T('co_t'))}${coList(6)}`:''}${K.length?`${pnH(T('me_8w'))}${pnG('byW',T('me_8w'),'nts')}<ul class="byk">${K.map((k,i)=>{const v=sp(wks(d),k);return `<li><i style="background:${C[i]}"></i><b class="ltr">${v?hdm(v):'—'}</b><small>${L[SPT.indexOf(k)]}</small></li>`}).join('')}</ul>${pnH(T('tr_last'))}<ul class="mel">${A.map(a=>`<li><button type="button" data-ac="${esc(a.i)}" style="--c:${SPC[SPT.indexOf(a.k)]}">${tile(SPE[a.k]||SPE.other,'')}<span class="mex"><b>${esc(L[SPT.indexOf(a.k)]||'')}</b><small>${esc(a.d===t?T('today'):dshort(a.d))} · ${esc(actTxt(a))}</small></span>${CHF}</button></li>`).join('')}</ul>`:`<p class="pns">${T('tr_none')}</p>`}${swGoal()||S.wa.acts.some(a=>a.k==='swim')?`<div class="acts"><button type="button" class="btn wide" data-swgo><i class="em">🏊</i><span>${T('sw_t')}</span></button></div>`:''}${S.wa.fit&&(fv||S.wa.fit.at&&d===t)?`<button type="button" class="wxs pnf" id="ftB">${I.fit}<span>${T('pn_fit')}<small>${fv?`${T('ft_v')} ${LRI(Math.round(fv[1]))}`:S.wa.fit.ok?T('ft_0'):T('ft_v')}</small></span>${CHF}</button>`:''}`,
+  go(sh){coBind(sh);if($('#ftB',sh))$('#ftB',sh).onclick=()=>openPart('fit');if($('#byW',sh))drawStk($('#byW',sh),{c:C,f:hdm,rows:W.map((w,i)=>{const p=K.map(k=>sp(w,k));return{p,l:wkLabel(w),z:i===W.length-1,tip:[T('weekof',dshort(w)),...p.map((m,j)=>m?`${L[SPT.indexOf(K[j])]} ${LRI(hdm(m))}`:'').filter(Boolean)]}})});$$('[data-ac]',sh).forEach(b=>b.onclick=()=>{const a=S.wa.acts.find(x=>x.i===b.dataset.ac);if(a)openAct(a)})}}},
  steps(d){const y=S.wa.dy[d],D=lastDays(d,14).filter(k=>S.wa.dy[k]),im=weekDays(wks(d)).filter(k=>k<=d).reduce((s,k)=>s+((S.wa.dy[k]||{}).im||0),0);return{t:T('pn_steps'),h:`<div class="pnr">${pnN(nf(y.st),T('by_st'))}${im?pnN(im,T('by_im'),' sm'):''}</div>${pnH(T('by_st14'))}${pnG('byM',T('by_st14'),'nts')}`,go(sh){drawStk($('#byM',sh),{c:['var(--nrg)'],f:nf,rows:D.map(k=>({p:[S.wa.dy[k].st],l:HD[dow(k)],z:k===d,tip:[dlong(k),`${LRI(nf(S.wa.dy[k].st))} ${T('by_st')}`]}))})}}},
  weight(d){const P=wtAll().filter(x=>x[0]<=d);return P.length?{t:T('pn_weight'),h:`<div class="pnr">${pnN(fmtN(P[P.length-1][1]),`${T('u_kg')} · ${esc(P[P.length-1][0]===tk()?T('today'):dshort(P[P.length-1][0]))}`)}</div>${pnG('byK',T('pn_weight'),'byf')}`,go(sh){drawTrend($('#byK',sh),{P:P.map(([k,v])=>({d:k,v})),f:fmtN,n:T('pt_weight')})}}:null},
  en(d){const n=S.wa.nt[d],t=d===tk(),z=enEnd(d);return{t:T('pn_en'),h:`<div class="pnr">${t&&z?`<div class="pnn"><b class="ltr" style="color:var(--en)">${Math.round(z[1])}</b><small>${esc(T('en_at',LRI(hm(z[0]%1440))))}</small></div>`:''}${n&&n.en!=null?pnN(Math.round(n.en),T('en_wk'),(t?' sm':'')+(n.en<40?' lo':'')):''}</div>${pnG('enF',T('nrg'),'enf')}<p class="ntl">${T('en_h')}${enUsual(d).length>1?` ${T('en_u')}`:''}</p>`,go(sh){drawDay($('#enF',sh),d)}}}};
@@ -5627,7 +5774,7 @@ const waAged=()=>{if(!waUrl())return'';const z=enEnd(tk());return z&&nowM()-z[0]
 const wPath=()=>{if(lvOn()&&S.wa.lv){const n=(i,t,l='')=>`<span class="n"><i>${i}</i><b${l}>${t}</b></span>`,c=lvAge()>lvMax()?' no':'',wb=c?null:S.wa.lv.wb,t=new Date(S.wa.lv.t),h=key(t)===tk()?hm(t.getHours()*60+t.getMinutes()):esc(dshort(key(t)));return `<div class="wpt" aria-hidden="true">${wb==null?n(I.watch,T('gc_w')):`<span class="n"><i class="wb${wb<=BLOW?' lo':''}" style="--b:${wb}%">${I.watch}</i><b>${T('gc_w')}</b></span>`}<span class="l${c}"><em dir="auto">${h}</em></span>${n(I.phone,T('lv_ph'))}<span class="l${c?' un':''}"><em dir="auto">${h}</em></span>${n(I.asc,'Ascend',' dir="ltr"')}</div>`}const W=S.wa,o=stOld(),at=W.at?new Date(W.at):null,n=(i,t,l='')=>`<span class="n"><i>${i}</i><b${l}>${t}</b></span>`,l=(c,t)=>`<span class="l${c}"><em dir="auto">${t}</em></span>`;
  return `<div class="wpt" aria-hidden="true">${n(I.watch,T('gc_w'))}${l(W.err?' un':o.m>120?' no':'',o.b!=null?hm(o.b):esc(waTo()||'–'))}${n(I.phone,'Garmin Connect',' dir="ltr"')}${l(W.err?' no':'',W.err?'!':at?key(at)===tk()?hm(at.getHours()*60+at.getMinutes()):esc(dshort(key(at))):'–')}${n(I.asc,'Ascend',' dir="ltr"')}</div>`};
 /* he came back, perhaps from Garmin Connect. What it was handed there takes some seconds to reach Garmin, so as long as the numbers here are old it is asked once more, and twice more when it was this app that sent him there */
-async function waBack(){const W=S.wa,id=W.bk=(W.bk||0)+1,b=stOld(),go=Date.now()-(W.go||0)<18e5;if(go||Date.now()-(W.tb||0)>12e4)W.nx=0;if(!waUrl()||b.m<=120&&!go){waPull(false,6e4);return}
+async function waBack(){const W=S.wa,id=W.bk=(W.bk||0)+1,b=stOld(),go=Date.now()-(W.go||0)<18e5;if(go||Date.now()-(W.tb||0)>12e4)W.nx=0;if(!waUrl()||b.m<=120&&!go){waPull(false,waOften()/4);return}
  for(const w of go?[0,12e3,25e3]:[0,2e4]){if(w)await sleep(w);for(let i=0;i<240&&W.busy&&Date.now()-(W.t0||0)<9e4;i++)await sleep(250);if(W.bk!==id||document.hidden)return;await waPull(false,4e3);if(W.err)return;const n=stOld();if(n.b!=null&&n.b!==b.b){W.go=0;toast(T('gc_in',LRI(hm(n.b))));return}}}
 /* nothing new from the watch for three hours, or the way to it is broken: which of the two it is, and what to do about it. Not before the app has tried, and not again on a day he waved it away */
 const stOld=()=>{const t=tk(),x=((S.wa.m[mon(t)]||{}).d||{})[t]||{},z=enEnd(t),b=x.bt>0?Math.min(x.bt,1439):z?Math.min(z[0],1439):null;return{b,m:nowM()-(b==null?360:b)}};
@@ -5652,7 +5799,7 @@ function upSay(){try{const u=JSON.parse(LS.get('bm:up')||'null');if(u&&u.n&&u.v=
    through the same small program, whenever the plan changes. Work and other long stretches stay out: they are where he is, not something to be reminded of ---------- */
 const PDAYS=8,waCan=()=>!!waUrl()&&LS.get('bm:wc')==='1',waSends=()=>waCan()&&S.core.set.wa.p!==0;let wpT=0,wpBusy=false;
 function planOf(){const t=tk(),D=Array.from({length:PDAYS},(_,i)=>add(t,i)),L=[];for(const d of D)for(const it of instances(d)||[]){if(it.s==null||it.cont||!String(it.t||'').trim()||it.bg)continue;const gone=d===t&&it.s<=nowM();if(!gone&&(it.fr>=1||isMiss(it)))continue;
-  L.push({k:`${it.kind}:${it.id}:${d}`,d,s:Math.round(it.s),e:Math.round(it.e),t:it.t.trim()+(it.lt?` · ${T('bl_w')}`:''),n:(it.lt?[ltSay(it,it.pr&&it.pr.n)]:[]).concat(it.pr&&it.pr.ts?it.pr.ts.map(x=>x.t):[]).join('\n')})}
+  L.push({k:`${it.kind}:${it.id}:${d}`,d,s:Math.round(it.s),e:Math.round(it.e),t:it.t.trim()+(it.lt?` · ${T('bl_w')}`:''),n:(it.lt?[ltSay(it,it.pr&&it.pr.n)]:[]).concat(coNames(it)).concat(it.pr&&it.pr.ts?it.pr.ts.map(x=>x.t):[]).join('\n')})}
  if(S.core.set.nb===1)for(let i=1;i<PDAYS;i++){const b=bedOf(D[i]);if(!b||b.bed==null||b.own)continue;const y=b.bed<0,d=D[y?i-1:i],s=y?b.bed+1440:b.bed;if(d===t&&s<=nowM())continue;L.push({k:'bed::'+D[i],d,s,e:s+b.up-b.bed,t:T('bd_ev'),n:T('bd_need',durL(b.nd)).replace(/[⁦-⁩]/g,'')})}
  return{from:t,to:D[PDAYS-1],tz:Intl.DateTimeFormat().resolvedOptions().timeZone,items:L}}
 /* asked for by every change that is kept; it goes when he has been still for a moment, or when he leaves */
@@ -5682,15 +5829,16 @@ function openWatch(){return waUrl()?watchOn():watchAdd()}
 function watchOn(){const W=S.wa,g=waGs(),n=Object.keys(W.dy).length,bad=W.err==='key'||W.err==='nokey',o=stOld(),lv=lvOn()&&!!W.lv,ld=lv&&lvAge()>lvMax(),old=lv?ld:!W.err&&o.m>120,sh=sheet(`${shTop(T('ws_t'))}
  <div class="wsv${W.err&&!lv||old?' lo':''}">${wPath()}<span><b>${lv?ld?T('lv_old',LRI(lvAgo())):T('lv_ok'):old?o.b==null?T('zs_0'):T('zs_t',LRI(hm(o.b))):T(W.err?'ws_bad':'ws_ok')}</b><small id="wsM">${lv?ld?T('lv_oldh'):esc(T('lv_at',lvAgo())+(W.lv.wb==null?'':` · ${T('bt_l',LRI(W.lv.wb+'%'))}`)):W.err?esc(waErr(W.err)):old?T(o.b==null?'gc_h0':AND?'gc_h':'gc_hd'):W.at?esc(T('ws_at',waAgo())):''}</small></span>${old?gcLink(T('gc_o'),'btn pri wide'):''}</div>${g&&!lv&&!bad?`<button type="button" class="wxs lsg" id="wsL">${I.watch}<span>${T('ls_t')}<small>${T('ls_h')}</small></span>${CHF}</button>`:''}
  ${bad?`${g?`<form id="wsR" class="wsr" novalidate>${keyIn()}<p class="err" role="alert"></p><div class="wsb"><button class="btn pri" id="wsN">${T('ws_keep')}</button><a class="btn" href="${WAK}" target="_blank" rel="noopener">${T('ws_1b')}</a></div></form>`:`<a class="btn wide" href="${WAK}" target="_blank" rel="noopener">${T('ws_1b')}</a>`}`:`${AND?`<details class="wtr wsd wau"><summary>${T(lv?'lv_cut':'gc_a')}${CHF}</summary><p>${T('gc_a1')}</p>${wsLine('Settings','Apps','Connect','Battery','Unrestricted')}<p>${T('gc_a2')}</p>${wsLine('Settings','Battery','Background usage limits','Never auto sleeping apps','+','Connect')}</details>`:''}<p class="pns">${T(lv?'lv_h':'ws_h')}${n&&!lv?` ${esc(T('ws_n',n))}${LANG==='ar'?'':'.'}`:''}</p>`}
- ${W.err?'':waCan()?`<button type="button" class="wxs wsp" id="wsP" role="switch" aria-checked="${waSends()}">${I.cal}<span>${T('wp_t')}<small>${W.perr&&waSends()?esc(waErr(W.perr)):T(g?'wp_h10':'wp_h')}</small></span><span class="wxw" aria-hidden="true"></span></button>`:`<div class="wxs wsp">${I.cal}<span>${T('wp_t')}<small>${T('wp_h')}</small></span><a class="btn sm" href="${WAC}" target="_blank" rel="noopener">${T('ws_2b')}</a></div>`}${W.err?'':`<button type="button" class="lnk" id="wsS">${T('ws_sh')}</button>`}
+ ${W.err?'':waCan()?`<button type="button" class="wxs wsp" id="wsP" role="switch" aria-checked="${waSends()}">${I.cal}<span>${T('wp_t')}<small>${W.perr&&waSends()?esc(waErr(W.perr)):T(g?'wp_h10':'wp_h')}</small></span><span class="wxw" aria-hidden="true"></span></button>`:`<div class="wxs wsp">${I.cal}<span>${T('wp_t')}<small>${T('wp_h')}</small></span><a class="btn sm" href="${WAC}" target="_blank" rel="noopener">${T('ws_2b')}</a></div>`}<button type="button" class="wxs wsk" id="wsK">${I.whis}<span>${T('co_t')}<small>${coOn()?S.co.err?esc(coErr()):esc(T('co_n',coN())):T('co_h')}</small></span>${CHF}</button><button type="button" class="wxs wsp" id="wsA" role="switch" aria-checked="${auOn()}">${I.moon}<span>${T('au_t')}<small>${T('au_h')}</small></span><span class="wxw" aria-hidden="true"></span></button>${W.err?'':`<button type="button" class="lnk" id="wsS">${T('ws_sh')}</button>`}
  ${waTries().length?`<details class="wtr"${W.err?' open':''}><summary>${T('zs_l')}</summary><ul>${waTries().slice(-5).reverse().map(x=>{const d=new Date(x.t),k=key(d);return `<li><b class="ltr">${k===tk()?'':dshort(k)+' '}${hm(d.getHours()*60+d.getMinutes())}</b><span>${x.c?esc(waErr(x.c)):`${I.check}${x.u?T('zs_o',LRI(x.u)):''}`}</span>${x.w||x.c?`<small class="ltr">${esc(`${x.c} ${x.w}`.trim())}</small>`:''}</li>`}).join('')}</ul></details>`:''}
  <div class="acts"><button type="button" class="btn" id="wsX">${T('ws_off')}</button><span class="sp"></span><button type="button" class="btn${old&&AND?'':' pri'}" id="wsG">${T('ws_go')}</button></div>`,false),go=$('#wsG',sh);S.repeek=openWatch;
  const sync=async()=>{if(lvOn())await lvPull(true);for(let i=0;i<240&&S.wa.busy;i++)await sleep(250);await waPull(true)};if($('#wsL',sh))$('#wsL',sh).onclick=()=>openLive();
  go.onclick=async()=>{go.disabled=true;$('#wsM',sh).textContent=T('ws_ing');await sync();if($('#wsG')===go)openWatch()};
  const R=$('#wsR',sh);if(R)R.onsubmit=async e=>{e.preventDefault();const b=$('#wsN',sh),k=R.k.value.trim();if(!k)return formErr(R,T('we_nk'));b.disabled=true;b.textContent=T('ws_ing');formErr(R,'');try{await waAsk('/key',waUrl(),{key:k});R.k.value='';S.wa.nx=0;await sync();if($('#wsR')===R)openWatch();toast(S.wa.err?waErr(S.wa.err):T('ws_yes'))}catch(x){b.disabled=false;b.textContent=T('ws_keep');formErr(R,waErr(x&&x.code))}};
+ $('#wsK',sh).onclick=()=>openCoach();$('#wsA',sh).onclick=()=>{buzz(5);if(auOn())S.core.set.au=0;else delete S.core.set.au;saveCore();const y=sh.scrollTop;openWatch();sh.scrollTop=y;$('#wsA').focus({preventScroll:true});if(auOn())auSoon(300)};
  const P=$('#wsP',sh);if(P)P.onclick=async()=>{const off=waSends(),w=S.core.set.wa;P.disabled=true;P.setAttribute('aria-checked',String(!off));$('small',P).textContent=T('ws_ing');if(off){w.p=0;saveCore();LS.del('bm:wp');await planGo({none:true,force:true})}else{delete w.p;saveCore();await planGo({force:true})}if($('#wsP')===P)openWatch();toast(S.wa.perr?waErr(S.wa.perr):T(off?'wp_off':'wp_on'))};
  const Q=$('#wsS',sh);if(Q)Q.onclick=async()=>{Q.disabled=true;let s='';try{s=JSON.stringify(await waShape())}catch(x){toast(waErr(x&&x.code));Q.disabled=false;return}Q.disabled=false;copyOr(s,T('ws_shc'),Q)};
- $('#wsX',sh).onclick=async e=>{const b=e.currentTarget;if(waSends()){b.disabled=true;b.textContent=T('ws_ing');await planGo({none:true,force:true})}delete S.core.set.wa;for(const k of['bm:wc','bm:wp','bm:ww','bm:lv'])LS.del(k);S.wa.lv=null;saveCore();S.wa.err=S.wa.perr='';closeSheet();render();toast(T('ws_gone'))}}
+ $('#wsX',sh).onclick=async e=>{const b=e.currentTarget;if(waSends()){b.disabled=true;b.textContent=T('ws_ing');await planGo({none:true,force:true})}delete S.core.set.wa;for(const k of['bm:wc','bm:wp','bm:ww','bm:wk','bm:lv'])LS.del(k);S.wa.lv=null;saveCore();S.wa.err=S.wa.perr='';closeSheet();render();toast(T('ws_gone'))}}
 /* setting it up, once: his script learns to listen, the app is built on his computer with Garmin's own kit, and goes onto the watch with its cable. What is done is ticked by itself */
 const LSC='git clone https://github.com/hamzash10/Beast-Mode.git && cd Beast-Mode/watch/app && ./make.sh',LSD='https://developer.garmin.com/connect-iq/sdk/',LSP='https://script.google.com/home',WINPC=/Windows NT/.test(navigator.userAgent),PHONE=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1,MACPC=!PHONE&&/Macintosh/.test(navigator.userAgent),PCI=ic('<rect x="3" y="4" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16.5v4"/>');
 const LSM='/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/hamzash10/Beast-Mode/main/watch/app/mac.sh)"';
@@ -5767,7 +5915,7 @@ const wayBtn=(w,c)=>`<button type="button" class="${c}" data-nc="${w.k}">${w.l}<
 const wayBind=(el,ni)=>$$('[data-nc]',el).forEach(b=>b.onclick=()=>b.dataset.nc==='go'?nightMove():openMove(ni.last));
 /* on Today in the evening, as long as the night has not taken the top of the page. Waved away three evenings in a row, it is quiet for two weeks */
 const ncSaid=()=>{try{return JSON.parse(LS.get('bm:nc')||'{}')||{}}catch{return{}}};
-function nightNote(ni){const w=ni&&!ni.late&&(nowM()>=1020||ni.soon)?nightWay(ni):null,q=ncSaid(),t=tk();if(!w||q.d===t||q.n>=3&&isDate(q.d)&&dayDiff(q.d,t)<14)return'';return `<div class="note nc">${I.moon}<span class="syx"><b>${w.b}</b><small>${w.s}</small></span><span class="nta">${wayBtn(w,'chip')}<button type="button" class="ib sm" id="ncX" aria-label="${T('close')}">${I.x}</button></span></div>`}
+function nightNote(ni){const w=ni&&!ni.late&&(nowM()>=1020||ni.soon)?nightWay(ni):null,q=ncSaid(),t=tk();if(!w||w.k==='go'&&auOn()&&auR().x.includes('n')||q.d===t||q.n>=3&&isDate(q.d)&&dayDiff(q.d,t)<14)return'';return `<div class="note nc">${I.moon}<span class="syx"><b>${w.b}</b><small>${w.s}</small></span><span class="nta">${wayBtn(w,'chip')}<button type="button" class="ib sm" id="ncX" aria-label="${T('close')}">${I.x}</button></span></div>`}
 /* its battery, in the evening: gone as soon as it is charging */
 function batNote(){const nm=nowM();return waUrl()&&(nm>=1080||nm<NLATE)&&batLow()&&LS.get('bm:bt')!==(nm<NLATE?add(tk(),-1):tk())?`<div class="note bt">${I.batt}<span class="syx"><b>${T('bt_n',LRI(S.wa.lv.wb+'%'))}</b><small>${T('bt_h')}</small></span><span class="nta"><button type="button" class="ib sm" id="btX" aria-label="${T('close')}">${I.x}</button></span></div>`:''}
 function ncBind(ni){if(ni)wayBind($('#main'),ni);const x=$('#ncX'),y=$('#btX');if(x)x.onclick=()=>{const q=ncSaid(),t=tk();LS.set('bm:nc',JSON.stringify({d:t,n:isDate(q.d)&&dayDiff(q.d,t)<=3?(+q.n||0)+1:1}));render()};if(y)y.onclick=()=>{LS.set('bm:bt',nowM()<NLATE?add(tk(),-1):tk());render()}}
@@ -5792,7 +5940,7 @@ function tasksHTML(it,fut,ar){const pr=it.pr;
 function notesHTML(it,open){return (it.gs||[]).map(gl).filter(isSteps).map(g=>lvFor(g,it)).filter(x=>x&&pgOf(x).trim()).map(x=>pgBox(pgOf(x),'n:'+x.id+'@'+it.d,open,T('notes'))).join('')}
 /* nm is the minute the row is judged against: now for today, past the end of the day for a day gone by, before its start for a day to come */
 function agRow(it,nm){const miss=it.fr<1&&isMiss(it),late=!miss&&!it.opt&&it.s!=null&&it.e<=nm&&it.fr<1,pr=it.pr,rc=it.s==null?0:rcBy(it),g=gl(it.g),own=g&&String(g.t||'').trim()!==String(it.t||'').trim();
- const sub=(it.lt?`<span class="optg">${T('bl_w')}</span>`:'')+(waSub(it)||(own&&!rc?`<span class="agn">${ut(g.t)}</span>`:''))+(pr.n&&!(it.lt&&it.fr>=1)?`<span class="tkc">${I.list}<span class="ltr">${pr.k}/${pr.n}</span></span>`:'')+(it.opt?`<span class="optg">${T('opt')}</span>`:'')+(rc?`<span class="optg rcg">${T('rc_t',LRI(rc))}</span>`:'');
+ const sub=(it.lt?`<span class="optg">${T('bl_w')}</span>`:'')+(waSub(it)||coTag(it)||(own&&!rc?`<span class="agn">${ut(g.t)}</span>`:''))+(pr.n&&!(it.lt&&it.fr>=1)?`<span class="tkc">${I.list}<span class="ltr">${pr.k}/${pr.n}</span></span>`:'')+(it.opt&&!it.co?`<span class="optg">${T('opt')}</span>`:'')+(rc?`<span class="optg rcg">${T('rc_t',LRI(rc))}</span>`:'')+auTag(it);
  return `<li class="arow${it.fr>=1?' on':''}${miss?' miss':''}${late?' late':''}${it.s==null?' any':''}" style="--c:${colOf(it)}">${it.s==null?'':`<span class="when ltr">${hm(it.cont?it.ds:it.s)}<small>${hmE(it.cont?it.de:it.e)}</small></span>`}
  <button type="button" class="ain" ${agAttr(it)}>${tile(icoIt(it),it.t)}<span class="atx"><b>${ut(it.t)}</b>${sub?`<span class="asub">${sub}</span>`:''}</span></button>
  ${chkBtn(it,futureLinked(it))}</li>`}
@@ -5898,23 +6046,23 @@ function rToday(){
  if(p1&&!dialsWait){dialsWait=p1;p1.then(()=>{dialsWait=null;whenStill(()=>{if(S.tab==='today'&&S.ready&&$('#sheet').hidden&&$('#ask').hidden&&!busyUI())render()})},()=>{dialsWait=null})}
  const{ag,loose,n,dn,full}=dayData(d),nm=isT?nowM():d<t?9999:-1;painted=nowM();
  const tp=isT?topOf(ag):{},cur=tp.cur||null,all=n>0&&full===n;
- const quits=S.core.goals.filter(isQuit),nothing=!ag.length&&!loose.length,fresh=nothing&&!S.core.goals.length&&!S.core.habits.length&&!S.core.series.length;
+ const quits=S.core.goals.filter(isQuit),left=coLeftHTML(d),nothing=!ag.length&&!loose.length&&!left,fresh=nothing&&!S.core.goals.length&&!S.core.habits.length&&!S.core.series.length;
  const rows=listHTML(ag.filter(x=>x!==cur),nm,isT,tp.night?null:tp.ni),bl=isT&&!fresh?bodyAsk():null,fq=isT&&!fresh&&!bl&&!bodyDone()?fitTop():null;S.fqr=fq&&!fq.won?fq.r.id:'';
  const named=isT||d===add(t,-1)||d===add(t,1),title=isT?T('today'):d===add(t,-1)?T('yesterday'):d===add(t,1)?T('tomorrow'):DAYS[dow(d)];
  const st4=fresh?null:sw.map(w=>pStats(weekDays(w))),rnT=runDays(t);
  $('#main').innerHTML=`<div class="tgrid${fresh?' solo':''}"><section class="scene"><div class="scb" id="scene">${climber(`${full}/${n}`)}</div>
  <div class="sct"><h2>${title}</h2><p>${esc((named?dlong(d):dshort(d))+yrOf(d))}</p>${n&&d<=t?`<span class="vh ltr">${full}/${n}</span>`:''}</div></section><div class="pg">
  ${dialsHTML()}
- ${isT?(n=>n?`<section class="notes">${n}</section>`:'')(stNote()+batNote()+(tp.night?'':nightNote(tp.ni))+swNote()+bodyHTML(bl)+fitHTML(fq)+catchHTML(y)+syInvite(t)+(fresh?'':wxAsk(t))):''}
+ ${isT?(n=>n?`<section class="notes">${n}</section>`:'')(stNote()+batNote()+auHTML()+(tp.night?'':nightNote(tp.ni))+swNote()+bodyHTML(bl)+fitHTML(fq)+catchHTML(y)+syInvite(t)+(fresh?'':wxAsk(t))):''}
  ${fresh?welcomeHTML():nothing?`${tp.night?nightCard(tp.night,nm,false):''}<div class="empty"><b>${T('t_empty')}</b><div class="acts c"><button type="button" class="btn pri" id="tAdd">${I.plus}<span>${T('add')}</span></button></div></div>`:`
  ${cur?nowCard(cur,nm):tp.night?nightCard(tp.night,nm,all):isT&&all?`<section class="nowc fin"><h3>${T('t_alldone')}</h3><p>${esc(T('sd_today',full,n))}${rnT.run>1?` · ${esc(T('sd_run',rnT.run))}`:''}</p></section>`:tp.nx?nextCard(tp,nm):tp.bg?`<section class="nxc">${bgStrip(tp.bg,nm)}</section>`:''}
  ${ag.length?`<ul class="tlist">${rows}</ul>`:''}
- ${loose.length?`<h3 class="sech">${T('anytime')}</h3><ul class="tlist">${loose.map(it=>agRow(it,nm)).join('')}</ul>`:''}`}
+ ${loose.length?`<h3 class="sech">${T('anytime')}</h3><ul class="tlist">${loose.map(it=>agRow(it,nm)).join('')}</ul>`:''}${left}`}
  ${isT&&quits.length?`<h3 class="sech">${T('k_quit')}</h3><ul class="tlist">${quits.map(qRow).join('')}</ul>`:''}</div>${fresh?'':sideStatsHTML(t,sw,st4)+sideGoalsHTML(st4[3].G)}</div>`;
  drawScene($('#scene'),{id:d,q:n?(full+(full<n?clamp(dn-full,0,.8):0))/n:0,n,fut:d>t,top:$('.top').offsetHeight});
  bindWelcome();bindTips($('#main'));bindDonut($('#main'));
  $$('#main [data-og]').forEach(el=>el.onclick=()=>openGoalPage(el.dataset.og));if($('#sgAdd'))$('#sgAdd').onclick=e=>openGoal(null,{},e.currentTarget);
- bindDials(t);wxBind();fitBind();bodyBind(bl);if($('#swI'))$('#swI').onclick=openSwim;stBind();ncBind(tp.ni);
+ bindDials(t);wxBind();fitBind();bodyBind(bl);if($('#swI'))$('#swI').onclick=openSwim;stBind();ncBind(tp.ni);auBind();coBind($('#main'));
  if($('#tAdd'))$('#tAdd').onclick=newTime;
  const find=el=>findIt(el.dataset.k,el.dataset.id,el.dataset.d);
  $$('#main .chk[data-k],#main .nowdone').forEach(b=>b.onclick=()=>{const it=find(b);if(!it)return;if(futureLinked(it)){toast(T('notyet'));return}
@@ -6039,17 +6187,17 @@ function doneMsg(it){const h=it.kind==='hab'?hb(it.id):null;if(!h)return T('done
 /* ---------- v7.7: the day follows his body. After a short night, or with little left in him, the hard session that is still ahead can be made light, moved to a better day, or kept as it is.
    It speaks only when the watch is clear about it (two points or more), of one session at a time, and the choice is his. In the settings: bq {d, i: [...], k, n}, the ones he has answered about
    today, and how often in a row it was "as it is". On a one-time block: lt, it is a light one, and how many minutes the full one takes ---------- */
-const hardIt=it=>!it.bg&&it.s!=null&&it.e-it.s>=20&&isSport(it)&&kindOf(it)!=='walk'&&!/^🧘/u.test(icoIt(it)||'')&&!/يوغا|إطالة|\byoga|stretch/i.test(it.t||'');
+const hardIt=it=>!it.bg&&it.s!=null&&it.e-it.s>=20&&!(it.co&&coWhat(it.co).f<2)&&isSport(it)&&kindOf(it)!=='walk'&&!/^🧘/u.test(icoIt(it)||'')&&!/يوغا|إطالة|\byoga|stretch/i.test(it.t||'');
 /* how he is, for something that begins at minute at of today. A level is held against his own usual at that hour once it is known (from the fifth day); until then only a very low one says anything. What is
    left in him now matters for the next three hours alone, and plenty of it, 65 and more, makes up for part of a short night. A night too short, but like most of his, is one point and no more */
-function bodyLow(at){const t=tk(),nm=nowM(),n=S.wa.nt[t],z=enEnd(t),W=[];if(!waUrl()||!n&&!z)return null;let p=0;const say=(k,x)=>{p+=k;if(k>0)W.push(x)},U=enUsual(t),N=nights14(add(t,-1)).map(d=>S.wa.nt[d].mn).sort((a,b)=>a-b),us=N.length>4?N[N.length>>1]:null,nd=n?n.nd||(sleepPlan(t)||{}).m||450:0,now=z&&z[0]>=nm-120?Math.round(z[1]):null,ok=now>=65,
+function bodyLow(at){const t=tk(),nm=nowM(),n=S.wa.nt[t],z=enEnd(t),W=[];if(!waUrl()||!n&&!z)return null;let p=0;const say=(k,x)=>{p+=k;if(k>0)W.push([k,x])},U=enUsual(t),N=nights14(add(t,-1)).map(d=>S.wa.nt[d].mn).sort((a,b)=>a-b),us=N.length>4?N[N.length>>1]:null,nd=n?n.nd||(sleepPlan(t)||{}).m||450:0,now=z&&z[0]>=nm-120?Math.round(z[1]):null,ok=now>=65,
  lo=(v,m,a,b)=>{const u=lineAt(U,m);return ok?0:u==null?v<=a?2:v<=b?1:0:v>60?0:v<u-20?2:v<u-10?1:0};
  if(n){const m=nd-n.mn;say(Math.max(0,(m>=120&&(us==null||n.mn<=us-45)?2:m>=75?1:0)-(ok?1:0)),T('bl_sl',durL(n.mn)))}
  say(Math.max(now!=null&&at-nm<=180?lo(now,z[0],15,25):0,n&&n.en!=null?lo(n.en,n.z,35,50):0),now!=null?T('bl_en',now):T('bl_wk',Math.round(n?n.en:0)));
- for(const k of['rh','hv']){const s=signOf(k,t);if(s&&s.bad)say(1,T('bl_'+k))}const rc=rcAt(pd(t).getTime()+at*6e4);if(rc>=24)say(1,T('bl_rc',T('hrs',Math.round(rc))));if(p<2)return null;const u=lineAt(U,now!=null?z[0]:n?n.z:0);return{p,why:W,n,nd,z:now,u:u==null?null:Math.round(u)}}
+ for(const k of['rh','hv']){const s=signOf(k,t);if(s&&s.bad)say(1,T('bl_'+k))}/* v8.4: a day of rest that is still open says enough by itself */const rc=rcAt(pd(t).getTime()+at*6e4);if(rc>=24)say(rc>=36?3:2,T('bl_rc',T('hrs',Math.round(rc))));if(p<2)return null;const u=lineAt(U,now!=null?z[0]:n?n.z:0);return{p,why:W.sort((a,b)=>b[0]-a[0]).map(x=>x[1]),n,nd,z:now,u:u==null?null:Math.round(u)}}
 const bodySaid=()=>{const q=S.core.set.bq;return q&&q.d===tk()&&Array.isArray(q.i)?q.i:[]},bodyDone=()=>!!(S.core.set.bq&&S.core.set.bq.d===tk());
 /* once he has answered for one, the next is not asked about before it is two hours away; after "as it is" twice in a row it takes more (three points) for a word */
-function bodyAsk(){if(bodyDone()&&S.core.set.bq.k)return null;const nm=nowM(),said=bodySaid(),L=(instances(tk())||[]).filter(it=>hardIt(it)&&it.fr<1&&!it.lt&&!isMiss(it)&&nm<it.s+10&&!said.includes(recOf(it))&&(!said.length||it.s-nm<=120));for(const it of L){const o=bodyLow(it.s);if(o&&o.p>=(+S.core.set.bq?.n>1?3:2))return{it,...o}}return null}
+function bodyAsk(){if(bodyDone()&&S.core.set.bq.k)return null;const nm=nowM(),said=bodySaid(),L=(instances(tk())||[]).filter(it=>hardIt(it)&&!it.co&&it.fr<1&&!it.lt&&!isMiss(it)&&nm<it.s+10&&!said.includes(recOf(it))&&(!said.length||it.s-nm<=120)&&/* the app does it by itself, but not in the last minutes before it begins */(!auOn()||it.s-nm<10&&!auR().x.includes(recOf(it))));for(const it of L){const o=bodyLow(it.s);if(o&&o.p>=(+S.core.set.bq?.n>1?3:2))return{it,...o}}return null}
 const bodyHTML=o=>o?`<div class="note bl" ${agAttr(o.it)} style="--c:${colOf(o.it)}">${tile(icoIt(o.it),o.it.t)}<span class="syx"><b>${ut(o.it.t)} <span class="ltr">${hm(o.it.s)}</span></b><small>${o.why.slice(0,2).join(T('sep'))}</small></span><span class="nta"><button type="button" class="chip" data-bl="go">${T('bl_go')}</button><button type="button" class="ib sm" data-bl="k" aria-label="${T('bl_k')}">${I.x}</button></span></div>`:'';
 function bodyBind(o){$$('#main .bl [data-bl]').forEach(b=>b.onclick=()=>b.dataset.bl==='go'?openBody(o):bodyDo(o.it,'k'))}
 /* a better day for it: one of the next three, not one it is on already, first of all one with nothing hard in it; at its own hour, or the free one closest to it */
@@ -6057,7 +6205,7 @@ function bodyDay(it){const t=tk(),n=it.e-it.s,r=findRec(recOf(it)),O=[];for(let 
   const S0=F.filter(([a,z])=>up15(a)+n<=z).map(([a,z])=>clamp(it.s,up15(a),Math.max(up15(a),z-n))).sort((a,b)=>Math.abs(a-it.s)-Math.abs(b-it.s));if(S0.length&&Math.abs(S0[0]-it.s)<=180)O.push({d,s:S0[0],h:(instances(d)||[]).some(x=>hardIt(x)&&x.id!==it.id)?1:0})}return O.sort((a,b)=>a.h-b.h||(a.d<b.d?-1:1))[0]||null}
 const ltHint=it=>T({swim:'bl_hs',str:'bl_ht',run:'bl_hr',bike:'bl_hr'}[kindOf(it)]||'bl_ho'),ltSay=(it,n)=>{const h=ltHint(it);return`${T('bl_w')}: ${h[0].toLowerCase()+h.slice(1)}${n?` ${T('bl_hf')}`:''}`},dayNm=d=>d===add(tk(),1)?T('tomorrow'):DAYS[dow(d)];
 /* the light one whole again: where that is its weekly time as it was, it is simply that time once more */
-function bodyFull(it){const k=wks(it.d),w=S.weeks[k],undo=snap([k]),o=dropSingle(it.id,it.d);if(!o)return;const r=findRec(recOf(it)),q=r&&o.od===it.d&&sched(r,it.d)?timeAt(r,it.d):null;o.e=o.s+o.lt;delete o.lt;
+function bodyFull(it){const by=auOf(it);if(by&&by.k==='l'){closeSheet();auBack(auK(by));return}const k=wks(it.d),w=S.weeks[k],undo=snap([k]),o=dropSingle(it.id,it.d);if(!o)return;const r=findRec(recOf(it)),q=r&&o.od===it.d&&sched(r,it.d)?timeAt(r,it.d):null;o.e=o.s+o.lt;delete o.lt;delete o.lk;
  if(q&&q[0]===o.s&&q[1]===o.e&&o.t===r.t){delete w.sk[r.id+'@'+it.d];saveWeek(k)}else putSingle(o);closeSheet();render();toast(T('bl_df',it.t||T('noname')),undo)}
 async function bodyDo(it,k,x){const t=tk();if(k==='m')try{await ensureWeek(wks(x.d))}catch{toast(T('e_week'));return}const undo=snap([wks(t)].concat(x?[wks(x.d)]:[])),nm=it.t||T('noname');was=S.core.set.bq;let m='';S.core.set.bq={d:t,i:bodySaid().concat(recOf(it))};/* as it is: then nothing more is said today */if(k==='k')Object.assign(S.core.set.bq,{k:1,n:(was&&+was.n||0)+1});
  if(k==='l'){const v={d:t,s:it.s,e:it.s+fitLen(it.e-it.s),lt:it.e-it.s};if(it.kind==='one'){const o=dropSingle(it.id,it.d);if(o)putSingle(Object.assign(o,v))}else detach(it,v);m=T('bl_dl',nm)}
@@ -6071,6 +6219,136 @@ function openBody(o){const{it,n,nd,z,u}=o,un=u==null?'':T('bl_un',LRI(u)),x=body
  <div class="fto">${opt('l',T('bl_l'),`<span class="ltr">${hm(it.s)}–${hmE(e)}</span>`,' class="on"')}${x?opt('m',T('bl_m'),`${dayNm(x.d)} <span class="ltr">${hm(x.s)}</span>`):it.kind==='one'?opt('x',T('bl_m'),T('bl_m2')):opt('r',T('bl_r'),T('bl_r2'))}</div><p class="ntl">${ltSay(it)}</p>
  <button type="button" class="lnk ftk" data-bd="k">${T('bl_k')}</button></div><button type="button" class="ib shx" data-close aria-label="${T('close')}">${I.x}</button>`,false);
  $$('[data-bd]',sh).forEach(b=>b.onclick=()=>b.dataset.bd==='x'?openMove(it):bodyDo(it,b.dataset.bd,b.dataset.bd==='m'?x:undefined))}
+/* ---------- v8.4: the plan of Garmin Coach, in his calendar. Garmin Connect publishes what is planned, days and names and nothing else, as a calendar at an address of its own; his script reads it and hands it
+   on, or he gives the file here. What is known of it is in bm/coach: {at: read last, ev: [[day, name], ...], z: since when it has come back empty}. In the settings co: u 1 through the script or f 1 from a file,
+   h the hours and m the minutes he has given such a session himself, k the sport of a name that says none.
+   A session stands in a time of his own that day when there is one for the same sport: his swim on Monday is the coach's swim. Else it gets a time of its own: a single one, co its name, ck its sport, cl how it is
+   meant, cd its day, cp where it was put. Where he moves it, it stays. When Garmin changes the plan, what is still ahead changes with it ---------- */
+S.co={doc:null,busy:false,err:'',nx:0};
+Object.assign(I,{whis:ic('<path d="M9 9.2h12v3.6h-5.2l-1.2.8A5.8 5.8 0 1 1 9 9.2z"/><circle cx="9" cy="15" r="1.7"/><path d="M9.4 5.9V3.4M13 6.2l1.3-2.1M5.8 6.2 4.5 4.1"/>')});
+const coSet=()=>S.core&&S.core.set.co&&typeof S.core.set.co==='object'?S.core.set.co:null,coOn=()=>{const c=coSet();return!!(c&&(c.u||c.f))},coDoc=()=>S.co.doc||{at:0,ev:[]};
+const coTidy=L=>(Array.isArray(L)?L:[]).filter(x=>Array.isArray(x)&&isDate(x[0])&&typeof x[1]==='string'&&x[1].trim()).map(x=>[x[0],x[1].trim().slice(0,90)]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0).slice(0,150);
+const fixCo=x=>({at:Number(x&&x.at)||0,ev:coTidy(x&&x.ev),z:Number(x&&x.z)||0});
+/* the days and names in a calendar file; null when it is not one */
+function coParse(s){s=String(s||'');if(!/^\uFEFF?\s*BEGIN:VCALENDAR/i.test(s))return null;const O=[];let e=null;for(const l of s.replace(/\r\n?/g,'\n').replace(/\n[ \t]/g,'').split('\n')){if(/^BEGIN:VEVENT/i.test(l)){e={};continue}if(/^END:VEVENT/i.test(l)){if(e&&e.d&&e.n)O.push([e.d,e.n]);e=null;continue}
+  const m=e&&/^(SUMMARY|DTSTART)(?:;[^:]*)?:(.*)$/i.exec(l);if(!m)continue;if(/^s/i.test(m[1]))e.n=m[2].replace(/\\n/gi,' ').replace(/\\([,;\\])/g,'$1');else{const x=/^(\d{4})(\d\d)(\d\d)(?:T(\d\d)(\d\d)\d\d(Z)?)?/.exec(m[2].trim());if(x)e.d=x[6]?key(new Date(Date.UTC(+x[1],x[2]-1,+x[3],+x[4],+x[5]))):`${x[1]}-${x[2]}-${x[3]}`}}return coTidy(O)}
+const coSlug=n=>String(n).toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-+|-+$/g,'').slice(0,28)||'x';
+/* what a name says: the sport (k), how it is meant (l), how many minutes such a one usually takes (m) and whether it is hard (f). They are Garmin's own words for its workouts. A run and a ride can carry the same ones: then k is empty */
+function coWhat(n){const s=String(n).toLowerCase(),has=r=>r.test(s),k=has(/\b(ride|riding|bikes?|biking|cycl\w*|spin\w*|cadence|trainer|ftp)\b/)?'bike':has(/\b(runs?|running|jog\w*|strides?|hills?)\b/)?'run':'';
+ if(has(/triathlon|ironman|\bmarathon|\brace day|\brace$/))return{k:k||'run',l:'race',m:120,f:2};if(has(/activation|warm.?up/))return{k:'str',l:'act',m:10,f:0};if(has(/mobility|flexib|stretch|yoga|pilates/))return{k:'mob',l:'mob',m:15,f:0};
+ if(has(/swim|freestyle|\bcss\b|open water/))return{k:'swim',l:'',m:45,f:1};if(has(/\bcore\b|stability|plank/))return{k:'str',l:'core',m:20,f:0};if(has(/strength|\b(upper|lower|full|total)\b.*\bbody|\bbody\b|plyo|glute|squat|\blegs?\b/))return{k:'str',l:'str',m:30,f:1};
+ if(has(/\bpull\b|\bkick/))return{k:'swim',l:'',m:45,f:1};if(has(/brick/))return{k:'bike',l:'brick',m:75,f:2};if(has(/\bwalk/))return{k:'walk',l:'',m:40,f:0};const L=(l,m,f)=>({k,l,m:k==='bike'?Math.round(m*1.3/5)*5:m,f});
+ return has(/recover|\beasy\b|shake.?out/)?L('rec',30,0):has(/\blong\b/)?L('long',75,1):has(/anaerobic/)?L('ana',45,2):has(/\bbase\b|endurance|aerobic/)?L('base',45,0):has(/vo.?2/)?L('vo2',45,2):has(/threshold|lactate/)?L('thr',45,2):has(/tempo|sweet.?spot/)?L('tempo',45,2):has(/sprint|speed|strides?/)?L('spr',40,2):has(/\bpace\b/)?L('pace',45,2):has(/\btest\b|benchmark|time trial|assessment/)?L('test',40,2):L('',45,1)}
+/* a name that says no sport: what he said of it, else what warms up for it that day, else a run */
+const coSport=(e,D)=>{const o=(coSet()||{}).k||{},x=o[e.id]||o[coSlug(e.n)+dow(e.d)];if(['run','bike'].includes(x))return x;return D.some(y=>y.l==='act'&&/\b(ride|bike|cycl)/i.test(y.n))?'bike':'run'};
+/* every session of the plan: the same name twice in a day has two ids. q: its sport is a guess */
+let coM=null;function coEvs(){const J=JSON.stringify((coSet()||{}).k||0);if(coM&&coM.d===S.co.doc&&coM.j===J)return coM.v;const C={},O=coDoc().ev.map(([d,n])=>{const q=coSlug(n),i=C[d+q]=(C[d+q]||0)+1;return{d,n,id:`gc${d.replace(/-/g,'')}-${q}${i>1?'-'+i:''}`,...coWhat(n)}});for(const e of O)if(!e.k&&!e.l)e.k='other';else if(!e.k){e.q=true;e.k=coSport(e,O.filter(y=>y.d===e.d))}coM={d:S.co.doc,j:J,v:O};return O}
+const coIco=e=>({swim:'🏊',run:'🏃',bike:'🚴',walk:'🚶',mob:'🧘',str:e.l==='str'?'💪':'🤸'}[e.k]||'🤸'),coT=(k,l,n)=>k==='swim'?T('co_sw'):l==='act'?T('co_act',/\b(ride|bike|cycl)/i.test(n||'')?1:0):T('co_'+(k==='bike'?'b':k==='run'?'r':'o'))[l||(k==='walk'?'walk':'')]||n||'',coBT=b=>coT(b.ck,b.cl,b.co);
+const coHas=id=>Object.values(S.weeks).some(w=>w.b.some(b=>b.id===id)),coSkip=e=>!!((S.weeks[wks(e.d)]||{sk:{}}).sk[e.id]);
+/* the times of his own on day d that stand for one of the coach's: his swim for a swim, his strength for strength and core, his run for a run. By the time's own id; any: also those that have a time of their own */
+function coJoin(d,any){const M=new Map(),W=S.weeks[wks(d)],E=W&&coOn()?coEvs().filter(e=>e.d===d&&!['act','race','mob'].includes(e.l)&&!W.sk[e.id]&&(any||!coHas(e.id))):[];if(!E.length)return M;const L=(instances(d)||[]).filter(it=>!it.co&&!it.bg&&it.s!=null&&isSport(it)),used=new Set();
+ for(const e of E){const it=L.find(x=>kindOf(x)===e.k&&(e.k==='str'||!used.has(x)));if(it){used.add(it);const i=recOf(it);M.set(i,(M.get(i)||[]).concat(e))}}return M}
+const coNames=it=>it.co?[it.co]:coOn()&&it.s!=null&&!it.bg&&it.d>=add(tk(),-1)?(coJoin(it.d).get(recOf(it))||[]).map(e=>e.n):[],coTag=it=>{const L=coNames(it);return L.length?`<span class="was cog">${I.whis}<span class="ltr" dir="ltr">${esc(L.join(', '))}</span></span>`:''};
+/* those that found no place: he picks the hour */
+const coLeft=d=>{if(!coOn()||d<tk()||!S.weeks[wks(d)])return[];const J=new Set([...coJoin(d).values()].flat().map(e=>e.id));return coEvs().filter(e=>e.d===d&&!J.has(e.id)&&!coSkip(e)&&!coHas(e.id))};
+/* how long: what he set himself, else how long it took him the last times, else what is usual */
+function coLen(e){const q=coSlug(e.n),m=((coSet()||{}).m||{})[q];if(m>=5&&m<=360)return m;const L=q.length>3?S.wa.acts.filter(a=>!a.lv&&typeof a.n==='string'&&coSlug(a.n).includes(q)).slice(-5).map(a=>a.e-a.s).filter(x=>x>=5&&x<=360).sort((a,b)=>a-b):[];return L.length?Math.max(5,Math.round(L[L.length>>1]/5)*5):e.m}
+/* around when: where he put the last one of its kind, on that weekday first; a run or a ride on a day without work in the morning; else the hour he usually trains at */
+function coHour(e){const h=(coSet()||{}).h||{},x=h[e.k+dow(e.d)]??h[e.k];if(Number.isFinite(x))return x;if(['run','bike','walk'].includes(e.k)&&!(instances(e.d)||[]).some(y=>y.bg))return 600;const t=tk(),R=S.core.habits.concat(S.core.series).filter(r=>timed(r)&&!recBg(r)&&!(r.until&&r.until<t)&&(SPI.test(icoR(r)||'')||SPW.test(r.t||''))&&kindOf({kind:isHab(r)?'hab':'rep',id:r.id,t:r.t,g:'',d:t})!=='swim').map(r=>+r.s).sort((a,b)=>a-b);return R.length?R[R.length>>1]:1020}
+/* the free time closest to it, long enough, once he is up and not right before he sleeps; null when there is none within five hours */
+function coSlot(d,n,want){const t=tk(),a=sleepIn(d),z=S.weeks[wks(add(d,1))]?sleepIn(add(d,1)):null,lo=Math.max(420,a?up15(a.z)+30:0,d===t?up15(nowM()+30):0),hi=Math.min(1320,z?1440+z.a-60:1320);let F=hi>lo?[[lo,hi]]:[];for(const b of busyD(d))F=F.flatMap(([p,q])=>b.e<=p||b.s>=q?[[p,q]]:[[p,b.s],[b.e,q]]);
+ const O=F.filter(([p,q])=>up15(p)+n<=q).map(([p,q])=>clamp(want,up15(p),Math.max(up15(p),dn15(q-n)))).filter(s=>Math.abs(s-want)<=300).sort((p,q)=>Math.abs(p-want)-Math.abs(q-want));return O.length?O[0]:null}
+/* a pool has hours and a race has its own: for these he picks the time himself */
+const coSelf=e=>e.k==='swim'||e.l==='race',coArea=()=>{const C={};for(const r of S.core.habits.concat(S.core.series))if(SPI.test(icoR(r)||'')||SPW.test(r.t||'')){const f=isHab(r)?hfront(r):r.f||gfront(sGs(r));if(f)C[f]=(C[f]||0)+1}return Object.keys(C).sort((a,b)=>C[b]-C[a])[0]||''};
+const coPut=(e,d,s,n,o={})=>putSingle({id:e.id,t:'',i:coIco(e),f:coArea(),g:'',gs:[],d,s,e:s+n,done:false,co:e.n,ck:e.k,cl:e.l,cd:e.d,cp:[s,s+n],...o});
+/* what he does with such a time by hand is how the next ones are placed */
+function coLearn(o){const c=coSet();if(!c||!o.co||!Array.isArray(o.cp)||o.lt)return;let ch=false;if(o.s!==o.cp[0]){const h=c.h=c.h||{};if(h[o.ck+dow(o.d)]!==o.s||h[o.ck]!==o.s){h[o.ck+dow(o.d)]=h[o.ck]=o.s;ch=true}}const n=o.e-o.s;if(n!==o.cp[1]-o.cp[0]){const m=c.m=c.m||{},q=coSlug(o.co);if(m[q]!==n){m[q]=n;ch=true}}if(ch)saveCore()}
+/* does it still stand where the app put it? */
+const coAuto=b=>b.d===b.cd&&Array.isArray(b.cp)&&b.s===b.cp[0]&&b.e===b.cp[1]&&!b.t&&!b.done&&b.miss!==1;
+/* what is different between the plan and his calendar, from today on. Nothing is changed here */
+function coDiff(){const t=tk(),nm=nowM(),E=coEvs().filter(e=>e.d>=t),ids=new Set(E.map(e=>e.id)),B=[];for(const k in S.weeks)for(const b of S.weeks[k].b)if(b.co&&b.cd>=t)B.push(b);const J=new Set([...new Set(E.map(e=>e.d))].flatMap(d=>[...coJoin(d,true).values()].flat().map(e=>e.id))),ahead=b=>!b.done&&b.miss!==1&&(b.d>t||b.d===t&&b.s>nm),
+ left=B.filter(b=>!ids.has(b.id)&&ahead(b)&&(b.cd>t||E.some(e=>e.d===t))),dbl=B.filter(b=>ids.has(b.id)&&J.has(b.id)&&coAuto(b)&&ahead(b)),swap=[];let put=E.filter(e=>!coSkip(e)&&!J.has(e.id)&&!B.some(b=>b.id===e.id));
+ for(const e of put.slice()){const i=left.findIndex(b=>b.cd===e.d&&(b.cl==='act')===(e.l==='act')&&(b.ck===e.k||!put.some(x=>x!==e&&x.d===e.d&&x.k===b.ck)));if(i>=0){swap.push([left[i],e]);left.splice(i,1);put=put.filter(x=>x!==e)}}
+ return{drop:left.filter(b=>b.cd>t),dbl,swap,put:put.filter(e=>!coSelf(e)&&coSlot(e.d,coLen(e),coHour(e))!=null)}}
+const coAny=D=>D.drop.length+D.dbl.length+D.swap.length+D.put.length>0;
+/* and here it is. The sessions first, then what warms up for one, right before it. What Garmin has changed is said at the top of today */
+function coPlace(D){const A=clone(auR()),t=tk(),P=D.put.map(e=>({e})),say=(k,d,x)=>{if(dayDiff(t,d)<8&&(x.n||x.o)[1]!=='act'&&!(x.n&&coT(...x.n)===coT(...x.o)))A.L.push({k,d,...x})};for(const b of D.dbl)dropSingle(b.id,b.d);for(const b of D.drop){dropSingle(b.id,b.d);say('x',b.cd,{id:b.id,o:[b.ck,b.cl,b.co]})}
+ for(const[b,e]of D.swap){const own=coAuto(b);dropSingle(b.id,b.d);if(!own)putSingle({...b,id:e.id,co:e.n,ck:e.k,cl:e.l,i:coIco(e)});else if(!coSelf(e))P.push({e,w:b.s});say('c',e.d,{id:e.id,n:[e.k,e.l,e.n],o:[b.ck,b.cl,b.co]})}
+ P.sort((p,q)=>p.e.d<q.e.d?-1:p.e.d>q.e.d?1:(p.e.l==='act')-(q.e.l==='act'));
+ for(const{e,w}of P){const n=coLen(e);if(e.l==='act'){const L=(instances(e.d)||[]).filter(x=>!x.bg&&x.s!=null&&['run','bike'].includes(kindOf(x))),m=L[0],free=m&&!busyD(e.d).some(b=>b.s<m.s&&b.e>m.s-n),s=free?m.s-n:(m?coSlot(e.d,n,m.s-n):null)??coSlot(e.d,n,coHour(e));if(s!=null)coPut(e,e.d,s,n);continue}
+  const a=['run','bike'].includes(e.k)?P.find(x=>x.e.d===e.d&&x.e.l==='act'):null,na=a?coLen(a.e):0,want=w??coHour(e),s0=na?coSlot(e.d,n+na,want-na):null,s=s0!=null?s0+na:coSlot(e.d,n,want)??coSlot(e.d,n,coHour(e));if(s!=null)coPut(e,e.d,s,n)}
+ if(A.L.length!==auR().L.length){S.core.set.ad=A;saveCore()}}
+/* the page is quiet and what is written on is what his other devices know: only then does the app change something by itself */
+const atRest=()=>!S.st&&$('#sheet').hidden&&$('#ask').hidden&&!drag&&!busyUI()&&!booting,freshen=async()=>Date.now()-lastRead<2e4||await refresh()===true;
+let coTm=0;const coSoon=(ms=900)=>{clearTimeout(coTm);coTm=setTimeout(()=>coGo().catch(()=>{}),ms)};
+async function coGo(){if(!S.ready||S.blocked||!coOn())return;/* another device of his may have read a newer plan */try{const x=fixCo(await Store.get('bm/coach'));if(!S.co.doc||x.at>S.co.doc.at)S.co.doc=x}catch{}if(!S.co.doc)return;const t=tk(),E=coEvs().filter(e=>e.d>=t),z=E.length?E[E.length-1].d:t,W=[];for(let w=wks(add(t,-1));w<=wks(add(z,1))||w<=wks(add(t,1));w=add(w,7))W.push(w);const all=()=>need(W,W.flatMap(weekMonths));let p=all();if(p)await p;if(!coAny(coDiff()))return;if(!atRest())return coSoon(4e3);if(!await freshen())return coSoon(5e3);p=all();if(p)await p;const D=coDiff();if(!coAny(D)||!atRest())return;coPlace(D);render();auSoon(400)}
+const coLoad=async()=>{try{S.co.doc=fixCo(await Store.get('bm/coach'))}catch{}};
+/* read again after an hour, and after a workout: that is when Garmin thinks it over. An empty answer is not believed for a day and a half */
+async function coRead(force){const C=S.co,c=coSet();if(!S.ready||S.blocked||!waGs()||Store.mode!=='fb'||!FB.user||navigator.onLine===false||C.busy||!c||!c.u)return false;if(!C.doc)await coLoad();const n=Date.now(),at=coDoc().at,run=S.wa.acts.some(a=>pd(a.d).getTime()+a.e*6e4>at&&pd(a.d).getTime()+a.e*6e4<n-3e5);if(C.busy||!force&&(n<C.nx||n-at<(run?6e5:36e5)))return false;C.busy=true;
+ try{coTake(await waAsk('/coach',waUrl(),force?{now:1}:{}));return true}catch(e){C.err=e&&e.code||'net';C.c=e&&e.c||0;C.nx=n+18e5;return false}finally{C.busy=false}}
+function coTake(j){const ev=j.ics!=null?coParse(j.ics):Array.isArray(j.ev)?coTidy(j.ev):null;if(!ev)throw{code:'cgar',c:200};const o=coDoc(),t=tk(),n=Date.now(),none=!ev.length&&o.ev.some(x=>x[0]>=t),z=none?o.z||n:0,keep=none&&n-z<1296e5,D={at:n,ev:keep?o.ev:ev,z},same=JSON.stringify(D.ev)===JSON.stringify(o.ev);S.co.doc=D;S.co.err='';S.co.nx=0;if(!same||D.z!==o.z||n-(S.co.sv||0)>108e5){S.co.sv=n;Store.save('bm/coach',D)}if(!same)waShow();coSoon()}
+/* a time for one that has none; or it is let go */
+const coOne=id=>coEvs().find(e=>e.id===id);
+function openCoPut(id){const e=coOne(id);if(!e)return;const n=coLen(e),s=coSlot(e.d,n,coHour(e))??clamp(coHour(e),420,1320);openMove({kind:'co',id:e.id,d:e.d,s,e:s+n,t:coT(e.k,e.l,e.n),i:coIco(e)},(d,a,b)=>coPut(e,d,a,b-a,{cp:[-1,n-1]}))}
+function coNo(id){const e=coOne(id);if(!e)return;const w=wks(e.d),undo=snap([w]);S.weeks[w].sk[e.id]=2;saveWeek(w);render();toast(T('cu_skipped'),undo)}
+const coLeftHTML=d=>{const L=coLeft(d);return L.length?`<h3 class="sech">${T('co_from')}</h3><ul class="tlist">${L.map(e=>`<li class="arow any cow" style="--c:${fcol(coArea())}"><button type="button" class="ain" data-cop="${esc(e.id)}">${tile(coIco(e),e.n)}<span class="atx"><b>${esc(coT(e.k,e.l,e.n))}</b><span class="asub"><span class="was cog">${I.whis}<span class="ltr" dir="ltr">${esc(e.n)}</span></span></span></span></button><button type="button" class="chip" data-cop="${esc(e.id)}">${T('co_pick')}</button><button type="button" class="ib sm" data-con="${esc(e.id)}" aria-label="${T('cu_skip')}">${I.x}</button></li>`).join('')}</ul>`:''};
+function coBind(r){$$('[data-cop]',r).forEach(b=>b.onclick=()=>openCoPut(b.dataset.cop));$$('[data-con]',r).forEach(b=>b.onclick=()=>coNo(b.dataset.con));$$('[data-cog]',r).forEach(b=>b.onclick=()=>coOpen(b.dataset.cog))}
+/* where a session of the plan is: its own time, a time of his, or none yet */
+const coAt=e=>{for(const w of Object.values(S.weeks)){const b=w.b.find(x=>x.id===e.id);if(b)return(instances(b.d)||[]).find(x=>x.kind==='one'&&x.id===b.id)||null}for(const[i,L]of coJoin(e.d))if(L.some(x=>x.id===e.id))return(instances(e.d)||[]).find(x=>recOf(x)===i)||null;return null};
+function coOpen(id){const e=coOne(id),it=e&&coAt(e);if(it)openPeek(it);else if(e)openCoPut(id)}
+/* on the sheet of a time: what the coach calls it, that its length is a guess, and, where Garmin's name says no sport, the other one */
+function coPeek(it){const L=coNames(it);if(!L.length)return'';const e=it.co?coEvs().find(x=>x.id===it.id):null,g=it.co&&!((coSet()||{}).m||{})[coSlug(it.co)]&&it.fr<1;return`<p class="pk2 pkw">${I.whis}<span>${T('co_by')} <b class="ltr" dir="ltr">${esc(L.join(', '))}</b></span></p>${it.co&&it.fr<1&&(g||e&&e.q)?`<p class="pk2 pkf"><span>${g?T('co_len1'):''}</span>${e&&e.q?`<button type="button" class="lnk" id="pkCo">${T(e.k==='bike'?'co_run':'co_bike')}</button>`:''}</p>`:''}`}
+function coTurn(it){const e=coEvs().find(x=>x.id===it.id),c=coSet();if(!e||!c)return;const w=wks(it.d),undo=snap([w]),k=e.k==='bike'?'run':'bike',m=c.k=c.k||{};m[e.id]=m[coSlug(e.n)+dow(e.d)]=k;const b=S.weeks[w].b.find(x=>x.id===it.id);if(b){b.ck=k;b.i=coIco({...e,k});saveWeek(w)}saveCore();render();const n=findIt('one',it.id,it.d);if(n)openPeek(n);else closeSheet();toast(coT(k,e.l,e.n),undo)}
+/* the coming days of the plan, one under the other */
+function coList(n=8){const t=tk(),E=coEvs().filter(e=>e.d>=t&&!coSkip(e)).slice(0,n);if(!E.length)return`<p class="pns">${T('co_0')}</p>`;let d='';return`<ul class="mel coq">${E.map((e,i)=>[e,coAt(e),i]).sort((p,q)=>p[0].d<q[0].d?-1:p[0].d>q[0].d?1:(p[1]?p[1].s:1e4)-(q[1]?q[1].s:1e4)||p[2]-q[2]).map(([e,it])=>{const nd=e.d!==d;d=e.d;return`${nd?`<li class="cod">${esc(e.d===t?T('today'):e.d===add(t,1)?T('tomorrow'):dlong(e.d))}</li>`:''}<li><button type="button" data-cog="${esc(e.id)}" style="--c:${it?colOf(it):fcol(coArea())}">${tile(coIco(e),e.n)}<span class="mex"><b>${esc(coT(e.k,e.l,e.n))}</b><small><bdi dir="ltr">${esc(e.n)}</bdi></small></span><span class="cot${it||!S.weeks[wks(e.d)]?'':' no'}">${it?`${it.co?'':`<small>${esc(T('co_with',iso(it.t)))}</small>`}${it.d!==e.d?`<small>${esc(DAYS[dow(it.d)])}</small>`:''}<b class="ltr">${hm(it.s)}</b>`:S.weeks[wks(e.d)]?T('co_none'):''}</span></button></li>`}).join('')}</ul>`}
+const coErr=()=>T({clink:'co_e_l',cnone:'co_e_n',cgar:'co_e_g',cfile:'co_e_f'}[S.co.err]||'')||waErr(S.co.err),coAgo=()=>{const a=coDoc().at,m=Math.round((Date.now()-a)/6e4),d=new Date(a);return!a?'':m<1?T('ws_nowt'):m<60?T('ws_min',m):key(d)===tk()?LRI(hm(d.getHours()*60+d.getMinutes())):dshort(key(d))};
+const coN=()=>{const t=tk();return coEvs().filter(e=>e.d>=t&&!coSkip(e)).length};
+const coWks=()=>{if(!coOn())return[];const t=tk(),z=add(t,20);return[...new Set(coEvs().filter(e=>e.d>=t&&e.d<=z).map(e=>wks(e.d)))]};
+/* connecting it, and how it is. An older script does not know how: it is brought up to date first, and that step ticks itself */
+const COC='https://connect.garmin.com/app/calendar',COG='https://calendar.google.com/calendar/u/0/r/settings/addbyurl';
+function openCoach(err){const on=coOn(),g=waGs(),up=LS.get('bm:wk')==='1',c=coSet()||{},sh=sheet(on?`${shTop(T('co_t'))}<div class="wsv${S.co.err?' lo':''}"><div class="cov">${I.whis}</div><span><b>${T(S.co.err?'ws_bad':'co_ok')}</b><small id="coM">${S.co.err?esc(coErr()):coDoc().at?esc(T(c.u?'co_at':'co_atf',coAgo())):''}</small></span></div>${coList(12)}<p class="ntl">${T('co_len')}</p>${c.u?'':`<p class="pns">${T('co_fh')}</p>`}<div class="acts"><button type="button" class="btn" id="coX">${T('ws_off')}</button><span class="sp"></span>${c.u?`<button type="button" class="btn pri" id="coG">${T('co_go')}</button>`:`<label class="btn pri" id="coFl">${T('co_f2')}<input type="file" id="coF" accept=".ics,text/calendar" hidden></label>`}</div>`
+ :`${shTop(T('co_t'),`<p class="pns">${T('co_h')}</p>`)}<ol class="wst lst">${g?`<li${up?' class="lok"':''}><div><span>${T('ls_1')}</span>${up?`<small>${T('ls_yes')}</small>`:`<div class="wsb"><button type="button" class="btn sm" id="lsC">${I.copy}${T('ws_2c')}</button><a class="btn sm" href="${LSP}" target="_blank" rel="noopener">${T('ws_2o')}</a></div><div class="wsd"><p>${T('ls_1h')}</p>${wsLine('Deploy','Manage deployments','✎')}${wsLine('Version','New version','Deploy')}</div><div class="wsb"><button type="button" class="btn pri sm" id="coK">${T('ls_chk')}</button></div><p class="err" id="coKe" role="alert"></p>`}</div></li>`:''}
+ <li><div><span>${T('co_1')}</span><div class="wsb"><a class="btn sm" href="${COC}" target="_blank" rel="noopener">${T('co_1b')}</a></div><div class="wsd"><p>${T('co_1h')}</p>${wsLine('⋮','Publish Calendar')}</div></div></li>${g?`<li><div><span>${T('co_2')}</span></div></li>`:''}</ol>
+ ${g?`<form id="coS" novalidate><input class="in ltr" id="coU" name="u" type="url" inputmode="url" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="https://connect.garmin.com/…/export/…" aria-label="${T('co_2')}"${up?'':' disabled'}><p class="err" role="alert">${err?esc(err):''}</p>${S.co.err==='cgar'?`<div class="wsd cog2"><p>${T('co_gc')}</p><div class="wsb"><a class="btn sm" href="${COG}" target="_blank" rel="noopener">${T('co_gb')}</a></div></div>`:''}<div class="acts"><label class="lnk" id="coFl">${T('co_f')}<input type="file" id="coF" accept=".ics,text/calendar" hidden></label><span class="sp"></span><button class="btn pri" id="coJ"${up?'':' disabled'}>${T('co_j')}</button></div></form>`:`<div class="acts"><span class="sp"></span><label class="btn pri" id="coFl">${T('co_f2')}<input type="file" id="coF" accept=".ics,text/calendar" hidden></label></div>`}`,false);S.repeek=openCoach;coBind(sh);
+ const here=()=>!$('#sheet').hidden&&sh.isConnected&&!!$('#coFl,#coG',sh),done=async m=>{for(let i=0;i<40&&!Store.idle();i++)await sleep(150);await coGo().catch(()=>{});render();openCoach();toast(m)};
+ const F=$('#coF',sh);if(F)F.onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;let ev=null;try{ev=coParse(await f.text())}catch{}if(!ev){toast(T('co_e_f'));return}S.core.set.co={...c,f:1};delete S.core.set.co.u;saveCore();S.co.doc={at:Date.now(),ev,z:0};S.co.err='';Store.save('bm/coach',S.co.doc);closeSheet();await sleep(60);await done(T('co_in',coN()))};
+ const C=$('#lsC',sh);if(C){waCodeGet();C.onclick=async()=>{const s=waCode||await waCodeGet();if(s)copyOr(s,T('ws_cc'),C);else open(WAG,'_blank','noopener')}}
+ const K=$('#coK',sh);if(K)K.onclick=async()=>{K.disabled=true;K.textContent=T('ws_ing');$('#coKe',sh).textContent='';let e='';try{await waAsk('/ok')}catch(x){e=x&&x.code||'net'}if(!here())return;if(LS.get('bm:wk')==='1'){toast(T('ls_yes'));openCoach();return}K.disabled=false;K.textContent=T('ls_chk');$('#coKe',sh).textContent=e?waErr(e):T('ls_no')};
+ const f=$('#coS',sh),J=$('#coJ',sh);if(f)f.onsubmit=async e=>{e.preventDefault();const u=f.u.value.trim();if(!/^https:\/\/connect\.garmin\.com\/(modern|app)\/calendar\/export\/[0-9a-f]{16,64}\/?$/i.test(u))return formErr(f,T('co_e_l'));J.disabled=true;J.textContent=T('ws_ing');formErr(f,'');
+  try{const j=await waAsk('/coach',waUrl(),{u});S.core.set.co={...c,u:1};delete S.core.set.co.f;saveCore();coTake(j);closeSheet();await sleep(60);await done(T('co_in',coN()))}catch(x){S.co.err=x&&x.code||'net';S.co.c=x&&x.c||0;const m=coErr()+(S.co.err==='cgar'&&S.co.c?` ${LRI(`(${S.co.c})`)}`:'');if(here()){openCoach(m);$('#coU').value=u}if(!coOn())S.co.err=''}};
+ const G=$('#coG',sh);if(G)G.onclick=async()=>{G.disabled=true;$('#coM',sh).textContent=T('ws_ing');await coRead(true);if(!here())return;closeSheet();for(let i=0;i<40&&!Store.idle();i++)await sleep(150);await coGo().catch(()=>{});openCoach()};
+ const X=$('#coX',sh);if(X)X.onclick=async()=>{X.disabled=true;const t=tk(),W=Object.keys(S.weeks),undo=snap(W);for(const w of W)for(const b of S.weeks[w].b.filter(b=>b.co&&!b.done&&b.miss!==1&&(b.d>t||b.d===t&&b.s>nowM())))dropSingle(b.id,b.d);if(c.u&&g)waAsk('/coach',waUrl(),{off:1}).catch(()=>{});delete S.core.set.co;saveCore();S.co.doc={at:0,ev:[],z:0};S.co.err='';Store.save('bm/coach',S.co.doc);closeSheet();render();toast(T('co_gone'),c.u?null:undo)};
+ if(g&&!on&&!up)(async()=>{while(here()){await sleep(6e3);if(!here()||document.hidden)continue;try{await waAsk('/ok')}catch{}if(here()&&LS.get('bm:wk')==='1'){buzz(12);openCoach();break}}})()}
+
+/* ---------- v8.4: his day follows his body by itself. Two things, for today only, and each is said at the top of today with a way back: tonight's sleep begins earlier when the plan leaves him less than he needs, and a hard session
+   of his own turns into a light one when the watch is clear that he is not ready for it: a day or more of rest is still open when it begins, or bodyLow has two points. What the coach plans is left to Garmin, which goes by the same signs.
+   What he has moved with his own hand, or taken back, is left alone until tomorrow. In the settings: au 0 turns it off; ad {d, L, x, h}: what was changed today, what he took back, what he has read ---------- */
+const auOn=()=>!!waUrl()&&S.core.set.au!==0,auArr=v=>Array.isArray(v)?v:[],auR=()=>{const a=S.core.set.ad,t=tk();return a&&a.d===t?{d:t,L:auArr(a.L),x:auArr(a.x),h:auArr(a.h)}:{d:t,L:[],x:[],h:[]}},auK=q=>q.k==='n'?'n':`${q.k}:${q.i||q.id}`,auId=x=>`au${tk().replace(/-/g,'')}-${x}`;
+/* the sleep of tonight as it stands: its time in the calendar, and from when to when, from today's midnight */
+function auSleep(){const t=tk(),y=(instances(t)||[]).find(x=>isSleep(x)&&x.e>1440),it=y||(instances(add(t,1))||[]).find(x=>isSleep(x)&&x.s<300);return it?{it,s:y?it.s:it.s+1440,e:y?it.e:it.e+1440}:null}
+/* what it should be. Not before Garmin has told tonight's need, or the evening has come; never into something he still has to do */
+function auNight(A){const ni=tonight(),nm=nowM(),z=auSleep(),q=A.L.find(x=>x.k==='n');if(!ni||ni.late||ni.sug||!ni.own||ni.by==null||!z||A.x.includes('n'))return null;if(q?z.it.id!==q.id||z.s!==q.s:z.it.kind==='one')return q?{off:true}:null;
+ const own=q?q.o:z.s;if(nm>=own-15||!(rawDay(ni.d).nd>0)&&nm<1020)return null;const E=Math.max(0,...(instances(tk())||[]).filter(x=>!isSleep(x)&&x.s!=null&&!x.opt&&!(x.fr>=1)&&!isMiss(x)&&x.s<own).map(x=>x.e)),to=Math.min(own,Math.max(ni.by+1440,E,Math.ceil((nm+5)/5)*5)),s=own-to>=15?to:own;return s===z.s||s!==own&&Math.abs(s-z.s)<10?null:{z,s,own,nd:ni.nd,q}}
+function auNightDo(A,o){const t=tk();if(o.off){A.L=A.L.filter(x=>x.k!=='n');A.x.push('n');return}if(o.s===o.own){auOut(o.q);A.L=A.L.filter(x=>x!==o.q);return}const v=o.s<1440?{d:t,s:o.s,e:o.z.e}:{d:add(t,1),s:o.s-1440,e:o.z.e-1440};
+ if(o.q){const b=dropSingle(o.z.it.id,o.z.it.d);if(b)putSingle(Object.assign(b,v));Object.assign(o.q,{s:o.s,nd:o.nd});A.h=A.h.filter(x=>x!=='n')}else{const id=auId('n'),r=o.z.it;detach(r,{...v,id});A.L.push({k:'n',id,r:r.id,od:r.d,s:o.s,o:o.own,nd:o.nd});A.h=A.h.filter(x=>x!=='n')}}
+/* the hard ones of today that are more than he has in him. After he took it back twice it takes more */
+function auBody(A){const t=tk(),nm=nowM(),bq=S.core.set.bq||{},slow=+bq.n>1,O=[];for(const it of instances(t)||[]){const i=recOf(it);if(!hardIt(it)||it.co||it.fr>0||it.lt||isMiss(it)||nm>=it.s-10||A.x.includes(i)||A.L.some(q=>q.i===i)||bodySaid().includes(i))continue;const o=bodyLow(it.s);if(o&&o.p>=(slow?3:2))O.push({it,i,w:o.why.slice(0,2)})}return O}
+/* half as long; a swim keeps its hour, because a class does, and only its pace changes */
+function auBodyDo(A,{it,i,w}){const n=it.e-it.s,half=kindOf(it)==='swim'?n:fitLen(n)||n,v={d:it.d,s:it.s,e:it.s+half,lt:n,...(half===n?{lk:1}:{})},one=it.kind==='one',id=one?it.id:auId('l-'+i);if(one){const o=dropSingle(it.id,it.d);if(o)putSingle(Object.assign(o,v))}else detach(it,{...v,id});A.L.push({k:'l',i,id,r:one?'':it.id,od:it.d,m:half,n,w:w.join(T('sep'))})}
+let auTm=0;const auSoon=(ms=1500)=>{clearTimeout(auTm);auTm=setTimeout(()=>auGo().catch(()=>{}),ms)};
+async function auGo(){if(!S.ready||S.blocked||!auOn()||!S.wa.done)return;const t=tk(),W=[wks(add(t,-1)),wks(t),wks(add(t,1))],all=()=>need(W,W.flatMap(weekMonths)),want=A=>{const n=auNight(A);return{n,L:auBody(A)}};let p=all();if(p)await p;let o=want(auR());if(!o.n&&!o.L.length)return;if(!atRest())return auSoon(4e3);if(!await freshen())return auSoon(5e3);p=all();if(p)await p;if(!atRest())return auSoon(4e3);
+ const A=clone(auR());o=want(A);if(!o.n&&!o.L.length)return;if(o.n)auNightDo(A,o.n);for(const x of o.L)auBodyDo(A,x);S.core.set.ad=A;saveCore();render()}
+/* the time that stood in is taken out, and the weekly one is back as it was; a single one gets its length again */
+function auOut(q){for(const w in S.weeks){const b=S.weeks[w].b.find(x=>x.id===q.id);if(!b)continue;if(!q.r){if(b.lt){b.e=b.s+b.lt;delete b.lt;delete b.lk}saveWeek(w);return}dropSingle(b.id,b.d);const k=wks(q.od),W=S.weeks[k];if(W){delete W.sk[q.r+'@'+q.od];if(b.r&&b.done)W.dn[q.r+'@'+q.od]=1;saveWeek(k)}return}}
+function auBack(k){const A=clone(auR()),q=A.L.find(x=>auK(x)===k);if(!q)return;const t=tk(),undo=snap([wks(add(t,-1)),wks(t),wks(add(t,1))]);auOut(q);A.L=A.L.filter(x=>x!==q);A.x.push(q.k==='n'?'n':q.i);S.core.set.ad=A;if(q.k==='l'){const b=S.core.set.bq||{};S.core.set.bq={d:t,i:bodySaid().concat(q.i),n:(+b.n||0)+1}}saveCore();render();buzz(8);toast(T('au_bd'),undo)}
+const auRow=(q,ic,b,s,back,c)=>`<div class="note au"${c?` style="--c:${c}"`:''}>${ic}<span class="syx"><b>${b}</b><small>${s}</small></span><span class="nta">${back?`<button type="button" class="chip" data-ab="${esc(auK(q))}">${T('au_b')}</button>`:''}<button type="button" class="ib sm" data-ax="${esc(auK(q))}" aria-label="${T('close')}">${I.x}</button></span></div>`;
+function auHTML(){const A=auR(),t=tk(),nm=nowM(),z=A.L.length?auSleep():null,L=A.L.filter(q=>!A.h.includes(auK(q))),G=L.filter(q=>q.k==='c'||q.k==='x').filter(q=>q.d>=t),many=G.length>1?`<div class="note au">${I.whis}<span class="syx"><b>${T('co_chs')}</b><small>${esc([...new Set(G.map(q=>q.d))].sort().map(d=>d===t?T('today'):dayNm(d)).join(T('sep')))}</small></span><span class="nta"><button type="button" class="chip" data-ag>${T('cu_see')}</button><button type="button" class="ib sm" data-ax="${esc(G.map(auK).join('|'))}" aria-label="${T('close')}">${I.x}</button></span></div>`:'';return many+(many?L.filter(q=>!G.includes(q)):L).map(q=>{if(q.k==='n')return z&&z.it.id===q.id&&nm<q.o+60&&(nm>=1020||nm>=q.s-180)?auRow(q,I.moon,T('au_n',LRI(hmX(q.s))),T('au_nw',durL(q.nd),LRI(hmX(q.o))),true):'';
+  if(q.k==='l'){const it=(instances(t)||[]).find(x=>x.id===q.id&&x.lt);return it&&it.fr<1&&nm<it.e?auRow(q,tile(icoIt(it),it.t),T('bl_dl',ut(it.t||T('noname'))),`${q.m<q.n?`${T('au_lm',durL(q.m),durL(q.n))}. `:''}${esc(q.w||'')}`,true,colOf(it)):''}
+  if((q.k==='c'||q.k==='x')&&q.d>=t&&Array.isArray(q.o)){const d=q.d===t?T('today'):dayNm(q.d);return q.k==='c'&&Array.isArray(q.n)?auRow(q,I.whis,T('co_ch',d,esc(coT(...q.n))),T('co_was',esc(coT(...q.o)))):auRow(q,I.whis,T('co_rm',d,esc(coT(...q.o))),T('co_rmh'))}return''}).join('')}
+function auBind(){$$('#main [data-ab]').forEach(b=>b.onclick=()=>auBack(b.dataset.ab));$$('#main [data-ax]').forEach(b=>b.onclick=()=>{const A=clone(auR());A.h.push(...b.dataset.ax.split('|'));S.core.set.ad=A;saveCore();render()});const g=$('#main [data-ag]');if(g)g.onclick=()=>openCoach()}
+/* what the app did to a time, on the time itself */
+const auOf=it=>it.kind==='one'&&(it.d===tk()||it.d===add(tk(),1))?auR().L.find(q=>q.id===it.id&&(q.k==='n'?q.s===(it.d===tk()?it.s:it.s+1440):q.k==='l'&&it.lt))||null:null,auTag=it=>{const q=auOf(it);return q&&q.k==='n'?`<span class="optg">${T('au_was',LRI(hmX(q.o)))}</span>`:''};
+const auPeek=it=>{const q=auOf(it);return q&&q.k==='n'&&it.fr<1?`<p class="pk2 pkf"><span>${T('au_nw',durL(q.nd),LRI(hmX(q.o)))}</span><button type="button" class="lnk" id="pkAu">${T('au_b')}</button></p>`:q&&q.k==='l'&&q.w?`<p class="pk2"><span>${esc(q.w)}</span></p>`:''}
 /* ---------- v7.6: a time that does not work out. Three of its sessions in a row that were not done, and the next day the app has something to offer: another hour that is free on all of its
    days, less of it, a rest, or an end. One question a day at most, and an answer is kept for a while. Days he was away say nothing: three or more in a row with nothing done at all.
    On the time: aq, the day from which it may be asked about again, and fx (see changed). In the settings: qa, the last answer {d: its day, i: the time it was about} ---------- */
@@ -6126,11 +6404,11 @@ function clDo(o,dir){if(!o)return;const undo=snap(),x=clMove(o,dir);if(!x)return
  saveCore();buzz(10);render();toast(T(x.from>tk()?'cl_set':'cl_now',x.txt),undo)}
 const clTap=(it,tid,dir)=>{const t=(it.pr||progOf(it)).ts.find(x=>x.id===tid);clDo(t&&t.o,dir)};
 const clTapG=(rid,tid,dir)=>{const h=tkHome(rid);clDo(h&&(h.x?lvTk(h.x):ownTk(h.r)).find(t=>t.id===tid),dir)};
-function putSingle(o){const k=wks(o.d);if(o.lt&&o.e-o.s>=o.lt)delete o.lt;S.weeks[k].b.push(o);saveWeek(k)}
+function putSingle(o){const k=wks(o.d);if(o.lt&&(o.lk?o.e-o.s>o.lt:o.e-o.s>=o.lt)){delete o.lt;delete o.lk}if(o.co)coLearn(o);S.weeks[k].b.push(o);saveWeek(k)}
 function dropSingle(id,d){const k=wks(d),w=S.weeks[k];const i=w.b.findIndex(x=>x.id===id);if(i<0)return null;const[o]=w.b.splice(i,1);saveWeek(k);return o}
 function skipRep(it){const k=wks(it.d),w=S.weeks[k];w.sk[it.id+'@'+it.d]=1;delete w.dn[it.id+'@'+it.d];saveWeek(k)}
 /* one day of a weekly block moves on its own; it keeps its tasks and its ticks */
-function detach(it,v){skipRep(it);const o={id:uid(),t:v.t??it.t,f:it.f,g:it.g,d:v.d,s:v.s,e:v.e,od:it.d};if(v.lt)o.lt=v.lt;
+function detach(it,v){skipRep(it);const o={id:v.id||uid(),t:v.t??it.t,f:it.f,g:it.g,d:v.d,s:v.s,e:v.e,od:it.d};if(v.lt)o.lt=v.lt;if(v.lk)o.lk=1;
  if(it.kind==='hab')o.h=it.id;else{o.r=it.id;o.gs=it.gs;o.done=it.done}putSingle(o)}
 const askScope=()=>ask(T('sc_t'),T('sc_p'),[['one',T('sc_one')],['all',T('sc_all'),'pri']]);
 async function changeTime(it,v){
@@ -6239,14 +6517,14 @@ function openItem(src){
 /* a weekly time made now starts today, or tomorrow when its hour today is already behind him: a day he could not have done is not a day he missed */
 const fromDay=e=>e!=null&&e<=nowM()?add(tk(),1):tk();
 /* v4.5: move one session to another day and time: only this one, the block's other days stay */
-function openMove(it){const t=tk(),W={rep:'o',d:it.d<t?t:it.d,cur:0,list:[{days:[],s:it.s,e:Math.max(it.s+15,it.e),any:false,set:true}]},E=W.list[0],nm=d=>d===t?T('today'):d===add(t,1)?T('tomorrow'):DAYS[dow(d)];
- const sh=sheet(`<h2 id="sheetT">${T('mv_t')}</h2><button type="button" class="ib shx" data-close aria-label="${T('cancel')}">${I.x}</button><p class="from">${tile(icoIt(it),it.t,'sm')}<span>${ut(it.t||T('noname'))}</span></p>
- <form id="mvf" class="mk" novalidate><div class="wkb" id="mvB"></div><div class="acts"><p class="say" id="mvS" aria-live="polite"></p><button class="btn pri" id="mvGo">${T('mv_go')}</button></div></form>`);
+function openMove(it,put){const t=tk(),W={rep:'o',d:it.d<t?t:it.d,cur:0,list:[{days:[],s:it.s,e:Math.max(it.s+15,it.e),any:false,set:true}]},E=W.list[0],nm=d=>d===t?T('today'):d===add(t,1)?T('tomorrow'):DAYS[dow(d)];
+ const sh=sheet(`<h2 id="sheetT">${T(put?'co_pick':'mv_t')}</h2><button type="button" class="ib shx" data-close aria-label="${T('cancel')}">${I.x}</button><p class="from">${tile(icoIt(it),it.t,'sm')}<span>${ut(it.t||T('noname'))}</span></p>
+ <form id="mvf" class="mk" novalidate><div class="wkb" id="mvB"></div><div class="acts"><p class="say" id="mvS" aria-live="polite"></p><button class="btn pri" id="mvGo">${T(put?'co_set':'mv_go')}</button></div></form>`);
  sh.style.setProperty('--c',colOf(it));const say=()=>{$('#mvS',sh).textContent=whenSay(W)};whenBoard($('#mvB',sh),W,{skip:it.id,change:say,bg:()=>it.bg});say();
  $('#mvf',sh).onsubmit=async e=>{e.preventDefault();const s=E.s,en=E.e,sel=W.d;
   try{await ensureWeek(wks(sel))}catch{toast(T('e_week'));return}const undo=snap([wks(it.d),wks(sel)]);
-  if(it.kind==='one'){const o=dropSingle(it.id,it.d);if(o){Object.assign(o,{d:sel,s,e:en});putSingle(o)}}else detach(it,{d:sel,s,e:en});
-  closeSheet();render();toast(T('mv_done',nm(sel),hm(s)),undo)}}
+  if(put)put(sel,s,en);else if(it.kind==='one'){const o=dropSingle(it.id,it.d);if(o){Object.assign(o,{d:sel,s,e:en});putSingle(o)}}else detach(it,{d:sel,s,e:en});
+  closeSheet();render();toast(T(put?'co_setd':'mv_done',nm(sel),hm(s)),undo)}}
 /* tapping a block (calendar or Today) shows that day of it: when, its goals, its tasks to tick, and one big button for done */
 function openPeek(it){const sh=sheet('',false);paintPeek(sh,it)}
 function paintPeek(sh,it,keep){const rec=it.kind==='hab'?hb(it.id):it.kind==='rep'?srs(it.id):null,fut=futureLinked(it),pr=it.pr||progOf(it),gsl=(it.gs||[]).map(gl).filter(Boolean);
@@ -6254,7 +6532,7 @@ function paintPeek(sh,it,keep){const rec=it.kind==='hab'?hb(it.id):it.kind==='re
  const th=it.bg?null:tkHome(recOf(it),it),done=pr.fr>=1,miss=!done&&isMiss(it),y=sh.scrollTop,fits=rec&&!done&&fitDue(rec)&&fitRun(rec).run>=FQN?fitRun(rec,awayDays()).run:0;
  const canMove=!done&&it.d===tk()&&it.s!=null&&!it.cont&&it.e<=1440,mvAny=!done&&it.s!=null&&!it.cont&&it.e<=1440;
  sh.innerHTML=`<div class="peek" style="--c:${colOf(it)}"><h2 id="sheetT">${tile(icoIt(it),it.t,'lg')}<span>${ut(it.t||T('noname'))}</span></h2>
- <p class="pk1">${esc(dlong(it.d))} · ${it.s==null?T('anytime'):`<span class="ltr">${hm(it.s)}–${hmE(it.e)}</span>`}</p>${rt?`<p class="pk2">${I.rep}<span>${esc(rt)}</span></p>`:''}${fits?`<p class="pk2 pkf"><span>${T('fq_run',fits)}</span><button type="button" class="lnk" id="pkFit">${T('fq_go')}</button></p>`:''}${it.lt?`<p class="pk2 pkf"><span>${ltSay(it,pr.n)}</span>${done?'':`<button type="button" class="lnk" id="pkFull">${T('bl_fl')}</button>`}</p>`:it.s!=null&&rcBy(it)?`<p class="pk2 pkf"><span>${T('rc_pk',T('hrs',rcBy(it)))}</span></p>`:''}
+ <p class="pk1">${esc(dlong(it.d))} · ${it.s==null?T('anytime'):`<span class="ltr">${hm(it.s)}–${hmE(it.e)}</span>`}</p>${rt?`<p class="pk2">${I.rep}<span>${esc(rt)}</span></p>`:''}${coPeek(it)}${auPeek(it)}${fits?`<p class="pk2 pkf"><span>${T('fq_run',fits)}</span><button type="button" class="lnk" id="pkFit">${T('fq_go')}</button></p>`:''}${it.lt?`<p class="pk2 pkf"><span>${ltSay(it,pr.n)}</span>${done?'':`<button type="button" class="lnk" id="pkFull">${T('bl_fl')}</button>`}</p>`:it.s!=null&&rcBy(it)?`<p class="pk2 pkf"><span>${T('rc_pk',T('hrs',rcBy(it)))}</span></p>`:''}
  ${gsl.length?`<div class="pkg">${gsl.map(g=>`<button type="button" class="chip sm" data-og="${esc(g.id)}"><i class="dot" style="--c:${gcol(g)}"></i>${ut(g.t)}</button>`).join('')}</div>`:''}${pkAct(it)}
  ${pr.n?`<div class="tksec"><div class="tkh"><span>${T('tasks')}</span><b class="ltr">${pr.k}/${pr.n}</b>${th?`<button type="button" class="ib sm" id="pkLv" aria-label="${T('edit')}: ${T('tasks')}">${I.edit}</button>`:''}</div>${tasksHTML(it,fut,'sheet')}</div>`
   :th?`<button type="button" class="lnk" id="pkLv">${I.plus}<span>${T('tk_add')}</span></button>`:''}
@@ -6263,7 +6541,7 @@ function paintPeek(sh,it,keep){const rec=it.kind==='hab'?hb(it.id):it.kind==='re
  ${canFo(it)?`<button type="button" class="btn foc" id="pkFo">${I.peak}<span>${T('fo')}</span></button>`:''}
  ${mvAny?`<div class="pkmv">${canMove&&it.e+60<=1440?`<button type="button" class="chip" data-mv="h">${I.clock}<span>${T('plus1h')}</span></button>`:''}${canMove?`<button type="button" class="chip" data-mv="d">${CHF}<span>${T('tomorrow')}</span></button>`:''}<button type="button" class="chip" data-mv="x">${I.cal}<span>${T('mv')}</span></button></div>`:''}
  <div class="acts"><button type="button" class="ib danger" id="pkDel" aria-label="${T('delete')}">${I.trash}</button><span class="sp"></span><button type="button" class="btn" data-close>${T('close')}</button><button type="button" class="btn" id="pkEd">${I.edit}${T('edit')}</button></div></div>`;
- $$('[data-close]',sh).forEach(b=>b.onclick=closeSheet);
+ $$('[data-close]',sh).forEach(b=>b.onclick=closeSheet);if($('#pkCo',sh))$('#pkCo',sh).onclick=()=>coTurn(it);if($('#pkAu',sh))$('#pkAu',sh).onclick=()=>{closeSheet();auBack('n')};
  const again=f=>{const n=findIt(it.kind,it.id,it.d);if(!n){closeSheet();return}paintPeek(sh,n,f)};S.repeek=()=>again();
  if($('#pkFo',sh))$('#pkFo',sh).onclick=()=>overSheet(()=>openFocus(it,$('#pkFo',sh)));
  if($('#pkFit',sh))$('#pkFit',sh).onclick=()=>openFit(rec);if($('#pkFull',sh))$('#pkFull',sh).onclick=()=>bodyFull(it);$('#pkEd',sh).onclick=()=>openItem({inst:it});$('#pkDel',sh).onclick=()=>delItem(it);
@@ -6283,7 +6561,7 @@ function paintPeek(sh,it,keep){const rec=it.kind==='hab'?hb(it.id):it.kind==='re
  bindCk(sh,()=>again(),sKey(it));
  if(keep){sh.scrollTop=y;const el=$(keep,sh);if(el)el.focus({preventScroll:true})}}
 async function delItem(inst,rec){
- if(inst&&inst.kind==='one'){const undo=snap([wks(inst.d)]);dropSingle(inst.id,inst.d);closeSheet();render();toast(T('deleted'),undo);return}
+ if(inst&&inst.kind==='one'){const cw=inst.co&&isDate(inst.cd)?wks(inst.cd):'',undo=snap([wks(inst.d),cw]);dropSingle(inst.id,inst.d);/* one of the coach's does not come back */if(cw&&S.weeks[cw]){S.weeks[cw].sk[inst.id]=2;saveWeek(cw)}closeSheet();render();toast(T('deleted'),undo);return}
  rec=rec||(inst&&findRec(inst.id));if(!rec)return;
  const c=await ask(T('del_rep'),'',inst?[['one',T('d_one')],['next',T('d_next')],['all',T('d_all'),'danger']]:[['next',T('d_from')],['all',T('d_all'),'danger']]);if(!c)return;
  const undo=snap(inst?[wks(inst.d)]:[]);
@@ -7275,11 +7553,11 @@ async function exportBackup(){try{Store.flushAll();await sleep(700);const docs=O
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'beast-mode',v:1,at:new Date().toISOString(),docs})],{type:'application/json'}));
  a.download=`ascend-${tk()}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},3000);toast(T('bk_done'))}catch{toast(T('bk_fail'))}}
 async function importBackup(file){let j=null;try{j=JSON.parse(await file.text())}catch{}
- const docs=j&&j.docs&&typeof j.docs==='object'?Object.entries(j.docs).filter(([p,d])=>/^bm\/(core|fit|w-\d{4}-\d\d-\d\d|[cg]-\d{4}-\d\d)$/.test(p)&&d&&typeof d==='object'&&!Array.isArray(d)):[];
+ const docs=j&&j.docs&&typeof j.docs==='object'?Object.entries(j.docs).filter(([p,d])=>/^bm\/(core|fit|coach|w-\d{4}-\d\d-\d\d|[cg]-\d{4}-\d\d)$/.test(p)&&d&&typeof d==='object'&&!Array.isArray(d)):[];
  if(!docs.some(([p])=>p==='bm/core'))return toast(T('bk_bad'));
  const c=await ask(T('bk_ask_t'),T('bk_ask_p',docs.length),[['y',T('bk_y'),'pri']]);if(c!=='y')return;
  Store.flushAll();for(let i=0;i<25&&!Store.idle();i++)await sleep(120);
- try{await Store.putMany(docs);closeSheet();S.ready=false;S.weeks={};S.checks={};S.wa.m={};S.wa.fit=null;await load();toast(T('bk_ok'))}catch{toast(T('bk_no'))}}
+ try{await Store.putMany(docs);closeSheet();S.ready=false;S.weeks={};S.checks={};S.wa.m={};S.wa.fit=null;S.co.doc=null;await load();toast(T('bk_ok'))}catch{toast(T('bk_no'))}}
 
 /* ---------- shell ---------- */
 
@@ -7329,7 +7607,7 @@ function showGate(failed){document.body.classList.add('gated');topH();skyTo();sk
 let booting=false;
 async function load(){if(booting)return;booting=true;status('loading');$('#main').innerHTML=loadingHTML();
  try{const core=await Store.get('bm/core');S.core=fixCore(core);if(langFromData())return;const cw=wks(tk());await Promise.all([ensureWeek(cw),...weekMonths(cw).map(ensureMonth)]);
-  S.ready=true;S.blocked=false;status(Store.idle()?'ok':'saving');render();foBack();waLoad();upSay();
+  S.ready=true;S.blocked=false;lastRead=Date.now();status(Store.idle()?'ok':'saving');render();foBack();waLoad();upSay();
   Promise.all(recentMonths(4).map(m=>ensureMonth(m).catch(()=>null))).then(()=>{if(S.tab!=='cal'&&$('#sheet').hidden&&!busyUI())render()})}
  catch{S.blocked=true;status('off');$('#main').innerHTML=`<div class="empty"><b>${T('e_data')}</b>${T('e_data_p')}<div class="acts c"><button type="button" class="btn pri" id="retry">${T('retry')}</button></div></div>`;$('#retry').onclick=load}
  finally{booting=false}}
@@ -7350,15 +7628,15 @@ setInterval(()=>{const t=tk();if(t!==S.day){if(S.pa===S.day)S.pa=t;if(S.anchor==
  if(S.tab==='cal'&&S.ready){const n=$('.now'),q=$('.nowt'),top=nowTop();if(n&&top!=null)n.style.top=top+'px';if(q&&top!=null){q.style.top=top+'px';q.textContent=hm(nowM())}}
  if(S.tab==='today'&&S.ready&&!drag&&!S.st&&$('#sheet').hidden&&$('#ask').hidden&&nowM()!==painted&&!busyUI())render()},30000);
 /* another device may have changed things while this one sat in the background: re-read when it comes back, never over unsaved edits */
-let refreshing=false,lastRefresh=0;
+let refreshing=false,lastRefresh=0,lastRead=0;
 async function refresh(){
  /* a story or a year on the screen reads weeks a refresh would let go of: it waits until they are closed */
  if(S.st&&!fo){S.late=true;return}
  if(!S.ready||S.blocked||refreshing||Date.now()-lastRefresh<800||!Store.idle()||busyUI())return;refreshing=true;lastRefresh=Date.now();
- try{const dd=S.tab==='today'||S.tab==='me'?[S.tday,add(S.tday,-1)]:[],wk=[...new Set([wks(tk()),...dd.map(wks),...(fo?[wks(fo.d)]:[]),...calDays().map(wks)])],ms=[...new Set([...recentMonths(4),...weekMonths(wks(tk())),...dd.map(mon)])];
+ try{const dd=S.tab==='today'||S.tab==='me'?[S.tday,add(S.tday,-1)]:[],wk=[...new Set([wks(tk()),...dd.map(wks),...(fo?[wks(fo.d)]:[]),...calDays().map(wks),...coWks()])],ms=[...new Set([...recentMonths(4),...weekMonths(wks(tk())),...dd.map(mon)])];
   const [core,ws,cs]=await Promise.all([Store.get('bm/core'),Promise.all(wk.map(k=>Store.get('bm/w-'+k))),Promise.all(ms.map(m=>Store.get('bm/c-'+m)))]);
   if(!Store.idle()||drag||(S.st&&!fo)||!$('#sheet').hidden||!$('#ask').hidden||busyUI())return;
-  S.core=fixCore(core);S.weeks={};wk.forEach((k,i)=>S.weeks[k]=fixWeek(ws[i]));S.checks={};ms.forEach((m,i)=>S.checks[m]={d:cs[i]&&cs[i].d&&typeof cs[i].d==='object'?cs[i].d:{}});render()}
+  S.core=fixCore(core);S.weeks={};wk.forEach((k,i)=>S.weeks[k]=fixWeek(ws[i]));S.checks={};ms.forEach((m,i)=>S.checks[m]={d:cs[i]&&cs[i].d&&typeof cs[i].d==='object'?cs[i].d:{}});lastRead=Date.now();render();return true}
  catch{}finally{refreshing=false}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')Store.flushAll();else{if(fo){awake();foTick()}refresh()}});
 addEventListener('pagehide',()=>Store.flushAll());
