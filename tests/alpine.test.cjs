@@ -48,10 +48,10 @@ test('the offline install includes local artwork, styles, fonts, icons and the a
     self: { addEventListener() {} }
   });
   assert.equal(LABEL, html.match(/window\.BM_VER='([^']+)'/)[1]);
-  for (const file of CORE) assert.ok(fs.existsSync(path.join(root, file)), file);
+  for (const file of CORE) assert.ok(fs.existsSync(path.join(root, file.split('?')[0])), file);
   const assets = [...read('alpine/ascend.css').matchAll(/url\(([^)]+)\)/g)].map(m => 'alpine/' + m[1]);
   const icons = JSON.parse(read('manifest.webmanifest')).icons.map(icon => icon.src);
-  for (const file of ['index.html','alpine/ascend.css','alpine/summit.webp',...assets,...icons]) {
+  for (const file of ['index.html',html.match(/href="(alpine\/ascend\.css[^"]*)"/)[1],'alpine/summit.webp','alpine/terrain.js',...assets,...icons]) {
     assert.ok(CORE.includes('./' + file), file);
   }
 });
@@ -99,5 +99,28 @@ test('both languages have all of the new controls', () => {
       assert.ok(strings[lang][key], lang + ' ' + key);
     }
     assert.match(strings[lang].ridgeCount(2, 5), /2.*5/);
+  }
+});
+
+test('each route reaches the flag and mirrors across the screen in Arabic', () => {
+  const terrain = vm.runInNewContext(read('alpine/terrain.js') + '\nsummitTerrain');
+  for (const width of [320, 390, 1360]) {
+    for (const [night, twilight, haze] of [[false,false,0], [false,true,0.8], [true,false,0.1]]) {
+      const dimensions = { width, height: width < 600 ? 240 : 360, top: 60 };
+      const options = { ...dimensions, seed: 17, night, twilight, haze, season: 0.5,
+        id: 'test', sky: ['#13234a','#274380','#526f99'] };
+      const a = terrain({ ...options, rtl: false });
+      const b = terrain({ ...options, rtl: true });
+      for (const scene of [a,b]) {
+        assert.doesNotMatch(scene.distant + scene.middle + scene.foreground, /NaN|undefined|Infinity/);
+        assert.deepEqual(scene.trail.at(-1), scene.peak);
+        assert.ok(scene.trail.every(([x,y]) => x > 0 && x < width &&
+          y > dimensions.top && y < dimensions.height));
+      }
+      a.trail.forEach(([x,y], i) => {
+        assert.ok(Math.abs(x + b.trail[i][0] - width) < 0.11);
+        assert.equal(y, b.trail[i][1]);
+      });
+    }
   }
 });
